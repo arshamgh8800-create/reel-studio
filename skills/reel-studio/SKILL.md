@@ -43,6 +43,7 @@ New reels use the **UI-explainer style**: `references/style-ui-explainer.md`, en
 7. Write Instagram + YouTube Shorts metadata (templates in `references/project.md`).
 
 ## Caption rules (user's corrections - must keep)
+- No full stops (.) in on-screen captions; keep ? ! , and : where they help.
 - Numbers the narrator says appear as digits (24, 5 AM, DAY 6, 10, 31ST, RULE 1, PART 2); "zero" in "no zero days" stays a word.
 - One sentence at a time: a sentence ends, then the next appears; never join the end of one sentence to the start of the next.
 - Motion: each sentence chunk slides up, the word being spoken is yellow and pops; max 3 words per chunk.

@@ -153,11 +153,11 @@ NUM = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6
 NUM_KEEP = {"zero"}
 
 def disp(w, prev=None):
-    core = w.rstrip('.,:?!;'); tail = w[len(core):]
+    core = w.rstrip('.,:?!;'); tail = w[len(core):].replace('.', '')  # no full stops in captions (user's rule)
     lw = core.lower()
     if lw in NUM and not (lw == 'one' and prev and prev.lower().startswith('the')):
         return NUM[lw] + tail
-    return w
+    return core + tail
 
 def sentences(words):
     out, cur = [], []
