@@ -11,6 +11,12 @@ Talk to the user in Persian (Farsi), short and precise, no filler. All on-screen
 Read `references/project.md` first: it holds the user's preferences, decisions, the 10-topic plan with dates,
 voice settings, caption templates and what has been made so far.
 
+## Current style (since 7 Dec 2026)
+New reels use the **UI-explainer style**: `references/style-ui-explainer.md`, engine `scripts/ui.py`, copy
+`scripts/reel3.py` as the template (LINES = (scene fn, 'dark'|'light' background, key words, sfx)). Voice prompt tag
+`[confident, conversational]`, `[faster]` before the steps. Render: `seq 0 N | xargs -P4 -I{} python3 reelX.py scene {}`,
+`python3 reelX.py audio`, concat, `mix.sh`. The pixel pipeline below is kept for reference.
+
 ## The pipeline (what worked)
 
 1. **Script**: second-person thriller story ("You..."), 16-18 short lines, about 60 s, ends with a very fast recap

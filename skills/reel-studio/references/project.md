@@ -8,6 +8,9 @@
 - Page niche: discipline, order, habit building. Instagram + YouTube Shorts. English content.
 
 ## Style decisions he made
+- **7 Dec: switched the whole look to the "UI explainer" style** (from a reference reel he uploaded):
+  see `references/style-ui-explainer.md`. Engine `scripts/ui.py`; template `scripts/reel3.py`. The pixel hero stays
+  as a small mascot. Older pixel-engine notes below still apply to captions-numbers and voice.
 - Pixel-art animated story reels (he chose to continue "the pixel videos").
 - Many short scenes (~2-3 s), fast pace, so eyes don't get tired.
 - Tell the topic as an exciting second-person story; end with a very fast recap, then "Follow for part 2".
@@ -24,13 +27,15 @@
 5. **"Winter Arc Reel v2"** - topic 1, with ElevenLabs voice (Declan Sage), fine pixels. Final. Publish 8 Dec.
 6. **"Locked In: Your Next 6 Months"** - topic 2, `scripts/lockedin.py` + `lockedin_timing.json`, 66 s, 18 scenes,
    HUD shows MONTH x/6 + 3-digit streak. Ends "Follow for part three". Made 7 Dec. Publish 11 Dec.
+7. **"Motivation vs Discipline vs Obsession"** - topic 3, FIRST reel in the NEW "UI explainer" style
+   (`scripts/ui.py` engine + `scripts/reel3.py` + `reel3_timing.json`), 58 s, 16 scenes. Made 7 Dec. Publish 15 Dec.
 
 ## 10-topic plan (in order)
 | # | Title | Story angle | Publish |
 |---|---|---|---|
 | 1 | The Winter Arc: 24 Days Left | everyone waits for January, you start now | 8 Dec - DONE |
 | 2 | Locked In: Your Next 6 Months | month-by-month, HUD changes, a different you | 11 Dec - DONE |
-| 3 | Motivation vs Discipline vs Obsession | 3 pixel characters dig for treasure; motivation quits | 15 Dec |
+| 3 | Motivation vs Discipline vs Obsession | 3 people (Mo/Dee/Ob) start Jan 1; UI cards | 15 Dec - DONE |
 | 4 | 7 Days in Monk Mode | phone away, day by day: itch, silence, focus | 18 Dec |
 | 5 | The Comeback | you fell off for weeks, you come back | 22 Dec |
 | 6 | Don't Make Resolutions. Build a System. | resolution guy vs tiny-system guy through January | 29 Dec |

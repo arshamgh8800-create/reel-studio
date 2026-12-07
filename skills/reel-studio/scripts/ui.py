@@ -1,0 +1,298 @@
+"""UI-explainer engine (style card: references/style-ui-explainer.md).
+Smooth 1080x1920 renderer: grid backgrounds, rounded UI cards with shadows, top sentence captions with the key word
+in italic serif inside a blue selection box, pixel-hero mascot, 3D bars, counters, cursor."""
+import math, json, functools, random
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import pixel
+
+W, H, FPS = 1080, 1920, 30
+DARK_BG, LIGHT_BG = (13, 13, 16), (233, 230, 220)
+INK, MUTED_D, MUTED_L = (24, 24, 26), (128, 128, 136), (138, 134, 124)
+WHITE = (250, 250, 250); BLUE = (80, 130, 255); RED = (232, 72, 60); GREEN = (52, 199, 89)
+ORANGE = (255, 149, 0); YELLOW = (255, 214, 10); CARD_D = (24, 25, 30); CARD_L = (252, 251, 247)
+EDGE_D = (44, 45, 52); EDGE_L = (221, 216, 204)
+
+FONTS = {'r': 'Inter-Regular', 'm': 'Inter-Medium', 's': 'Inter-SemiBold', 'b': 'Inter-Bold', 'x': 'InterDisplay-ExtraBold'}
+@functools.lru_cache(None)
+def font(kind, size):
+    if kind == 'i':
+        return ImageFont.truetype('/usr/share/fonts/truetype/crosextra/Caladea-Italic.ttf', size)
+    return ImageFont.truetype(f'/usr/share/fonts/opentype/inter/{FONTS[kind]}.otf', size)
+
+def ease(x):
+    x = max(0.0, min(1.0, x)); return 1 - (1 - x) ** 3
+
+def k_in(t, t0, d=0.3):
+    return ease((t - t0) / d)
+
+def lerp(a, b, k):
+    return tuple(int(x + (y - x) * k) for x, y in zip(a, b))
+
+# ---------- backgrounds ----------
+@functools.lru_cache(None)
+def background(kind):
+    base, line = (DARK_BG, (24, 24, 29)) if kind == 'dark' else (LIGHT_BG, (222, 218, 207))
+    im = Image.new('RGB', (W, H), base); d = ImageDraw.Draw(im)
+    for x in range(0, W, 36): d.line([(x, 0), (x, H)], fill=line, width=1)
+    for y in range(0, H, 36): d.line([(0, y), (W, y)], fill=line, width=1)
+    yy, xx = np.mgrid[0:H, 0:W]
+    r = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H * 0.45) / (H * 0.7)) ** 2)
+    v = np.clip(1 - 0.55 * np.clip(r - 0.35, 0, 1), 0, 1)[..., None]
+    arr = np.array(im).astype(np.float32) * (v if kind == 'dark' else (0.85 + 0.15 * v))
+    return Image.fromarray(arr.astype(np.uint8)).convert('RGBA')
+
+# ---------- cards ----------
+@functools.lru_cache(64)
+def card_base(w, h, dark, radius=36, shadow=True):
+    m = 60
+    im = Image.new('RGBA', (w + 2 * m, h + 2 * m), (0, 0, 0, 0))
+    if shadow:
+        sh = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(sh).rounded_rectangle([m, m + 18, m + w, m + h + 18], radius, fill=(0, 0, 0, 150 if dark else 60))
+        im = sh.filter(ImageFilter.GaussianBlur(24))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([m, m, m + w, m + h], radius, fill=CARD_D if dark else CARD_L, outline=EDGE_D if dark else EDGE_L, width=2)
+    return im
+
+class Card:
+    """Draw content with .d at card coordinates (0,0 = card top-left); place() pastes it animated."""
+    M = 60
+    def __init__(self, w, h, dark=True, radius=36):
+        self.w, self.h, self.dark = w, h, dark
+        self.im = card_base(w, h, dark, radius).copy()
+        self.d = ImageDraw.Draw(self.im)
+    def text(self, x, y, s, kind='m', size=40, fill=None, anchor='la'):
+        fill = fill or (WHITE if self.dark else INK)
+        self.d.text((x + self.M, y + self.M), s, font=font(kind, size), fill=fill, anchor=anchor)
+    def rect(self, x0, y0, x1, y1, fill, r=0, outline=None, width=1):
+        self.d.rounded_rectangle([x0 + self.M, y0 + self.M, x1 + self.M, y1 + self.M], r, fill=fill, outline=outline, width=width)
+    def ellipse(self, x0, y0, x1, y1, fill, outline=None, width=1):
+        self.d.ellipse([x0 + self.M, y0 + self.M, x1 + self.M, y1 + self.M], fill=fill, outline=outline, width=width)
+    def line(self, pts, fill, width=4):
+        self.d.line([(x + self.M, y + self.M) for x, y in pts], fill=fill, width=width, joint='curve')
+    def paste(self, img, x, y):
+        self.im.alpha_composite(img, (int(x + self.M), int(y + self.M)))
+
+def place(frame, layer, cx, cy, k, out=0.0):
+    """Paste an RGBA layer centred at (cx, cy) with a scale/fade/slide entry (k: 0->1) and blur-out (out: 0->1)."""
+    if k <= 0 or out >= 1:
+        return
+    s = 0.92 + 0.08 * k
+    a = k * (1 - out)
+    lw, lh = layer.size
+    im = layer
+    if s != 1:
+        im = im.resize((max(1, int(lw * s)), max(1, int(lh * s))), Image.BILINEAR)
+    if out > 0:
+        im = im.filter(ImageFilter.GaussianBlur(14 * out))
+    if a < 1:
+        al = im.getchannel('A').point(lambda v: int(v * a)); im = im.copy(); im.putalpha(al)
+    frame.alpha_composite(im, (int(cx - im.size[0] / 2), int(cy - im.size[1] / 2 + 40 * (1 - k))))
+
+def pill(text, dark=False, dot=RED, size=40, fill=None):
+    f = font('s', size); tw = f.getlength(text)
+    w, h = int(tw + size * 2.6), int(size * 2.1)
+    c = Card(w, h, dark, radius=h // 2)
+    c.ellipse(size * 0.55, h / 2 - size * 0.55, size * 1.65, h / 2 + size * 0.55, fill=lerp(dot, (255, 255, 255), 0.75))
+    c.ellipse(size * 0.85, h / 2 - size * 0.25, size * 1.35, h / 2 + size * 0.25, fill=dot)
+    c.text(size * 2.0, h / 2, text, 's', size, fill=fill, anchor='lm')
+    return c.im
+
+def big_number(frame, s, cx, cy, size=170, fill=WHITE, k=1.0):
+    if k <= 0: return
+    lay = Image.new('RGBA', (W, size * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    d.text((W / 2 + 6, size + 8), s, font=font('x', size), fill=(0, 0, 0, 120), anchor='mm')
+    d.text((W / 2, size), s, font=font('x', size), fill=fill, anchor='mm')
+    place(frame, lay, cx, cy, k)
+
+def bar3d(d, x, y_base, w, h, col, depth=None):
+    """Isometric bar: front face from (x, y_base-h) to (x+w, y_base)."""
+    depth = depth or w * 0.45; dy = depth * 0.55
+    top = lerp(col, (255, 255, 255), 0.35); side = lerp(col, (0, 0, 0), 0.35)
+    d.polygon([(x + w, y_base - h), (x + w + depth, y_base - h - dy), (x + w + depth, y_base - dy), (x + w, y_base)], fill=side)
+    d.polygon([(x, y_base - h), (x + depth, y_base - h - dy), (x + w + depth, y_base - h - dy), (x + w, y_base - h)], fill=top)
+    d.rectangle([x, y_base - h, x + w, y_base], fill=col)
+
+def cursor(frame, x, y, click=0.0):
+    d = ImageDraw.Draw(frame)
+    if click > 0:
+        r = 20 + 50 * click
+        d.ellipse([x - r, y - r, x + r, y + r], outline=(255, 255, 255, int(200 * (1 - click))), width=4)
+    pts = [(0, 0), (0, 52), (13, 40), (22, 62), (32, 58), (23, 37), (40, 37)]
+    d.polygon([(x + px, y + py) for px, py in pts], fill=(255, 255, 255), outline=(0, 0, 0))
+
+# ---------- mascot (pixel hero, smooth-upscaled) ----------
+@functools.lru_cache(None)
+def mascot_img(shirt=(255, 149, 0), frame='idle', scale=11):
+    rows = pixel.HEAD[:] + pixel.BODY + pixel.LEGS[frame]
+    pal = dict(pixel.SPR); pal['o'] = shirt
+    h, w = len(rows), len(rows[0])
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); px = im.load()
+    for r, row in enumerate(rows):
+        for c, ch in enumerate(row):
+            if ch != '.': px[c, r] = pal[ch] + (255,)
+    return im.resize((w * scale, h * scale), Image.NEAREST)
+
+def mascot(frame, x, y, t, shirt=(255, 149, 0), scale=11, walk=False, k=1.0, shadow=True):
+    """x, y = feet centre."""
+    if k <= 0: return
+    fr = ['w1', 'idle', 'w2', 'idle'][int(t * 10) % 4] if walk else 'idle'
+    im = mascot_img(shirt, fr, scale)
+    bob = 0 if walk else int(3 * math.sin(t * 4))
+    if shadow:
+        d = ImageDraw.Draw(frame); sw = im.size[0] * 0.6
+        d.ellipse([x - sw, y - 6, x + sw, y + 8], fill=(0, 0, 0, 70))
+    a = im if k >= 1 else im.copy()
+    if k < 1: a.putalpha(a.getchannel('A').point(lambda v: int(v * k)))
+    frame.alpha_composite(a, (int(x - im.size[0] / 2), int(y - im.size[1] + bob + 30 * (1 - k))))
+
+# ---------- captions ----------
+NUM = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "eight": "8",
+       "nine": "9", "ten": "10", "ninety": "90", "first": "1ST"}
+NUM_KEEP = {"zero"}
+
+def disp(w, prev=None):
+    core = w.rstrip('.,:?!;'); tail = w[len(core):]
+    lw = core.lower()
+    if lw in NUM and not (lw == 'one' and prev and prev.lower().startswith('the')):
+        return NUM[lw] + tail
+    return w
+
+def sentences(words):
+    out, cur = [], []
+    for w, t in words:
+        cur.append((w, t))
+        if w.endswith(('.', '?', '!')):
+            out.append(cur); cur = []
+    if cur: out.append(cur)
+    return out
+
+def layout_line(items, size):
+    """items: list of (text, is_key). Returns total width and per-item (x, width, font)."""
+    res, x = [], 0
+    for s, key in items:
+        f = font('i', int(size * 1.12)) if key else font('m', size)
+        wdt = f.getlength(s)
+        pad = size * 0.22 if key else 0
+        x += pad; res.append((x, wdt, f)); x += wdt + pad + size * 0.28
+    return x - size * 0.28, res
+
+def caption(frame, t, words, keys, dark, y=300, size=62):
+    """Sentence grows word by word at the top; key words italic serif in a blue selection box."""
+    sents = sentences(words)
+    cur = None
+    for s in sents:
+        if t >= s[0][1] - 0.02: cur = s
+    if cur is None: return
+    shown = [(w, wt) for w, wt in cur if t >= wt - 0.02]
+    toks = []; prev = None
+    for w, wt in cur:
+        toks.append((disp(w, prev), w.rstrip('.,:?!;').lower() in keys, wt)); prev = w
+    # wrap into lines of max width 900
+    lines, line_ = [], []
+    for tok in toks:
+        test = line_ + [tok]
+        if line_ and layout_line([(a, b) for a, b, _ in test], size)[0] > 900:
+            lines.append(line_); line_ = [tok]
+        else:
+            line_ = test
+    if line_: lines.append(line_)
+    d = ImageDraw.Draw(frame)
+    cur_fill = WHITE if dark else INK; old = MUTED_D if dark else MUTED_L
+    last_t = max(wt for _, _, wt in toks if t >= wt - 0.02)
+    for li, ln in enumerate(lines):
+        sz = size if li == 0 else int(size * 0.86)
+        tw, lay = layout_line([(a, b) for a, b, _ in ln], sz)
+        x0 = (W - tw) / 2; yy = y + li * sz * 1.35
+        for (s, key, wt), (x, wdt, f) in zip(ln, lay):
+            if t < wt - 0.02: continue
+            age = t - wt
+            dy = 10 * (1 - ease(age / 0.15))
+            fill = cur_fill if (wt == last_t or key) else old
+            if key:
+                kk = ease(age / 0.2)
+                bx0, by0, bx1, by1 = x0 + x - 12, yy - sz * 0.62, x0 + x + wdt + 12, yy + sz * 0.52
+                ov = Image.new('RGBA', frame.size, (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+                od.rectangle([bx0, by0, bx0 + (bx1 - bx0) * kk, by1], fill=(80, 130, 255, 70), outline=BLUE + (255,), width=3)
+                if kk >= 1:
+                    for hx, hy in [(bx0, by0), (bx1, by0), (bx0, by1), (bx1, by1)]:
+                        od.rectangle([hx - 7, hy - 7, hx + 7, hy + 7], fill=(255, 255, 255, 255), outline=BLUE + (255,), width=3)
+                frame.alpha_composite(ov)
+                d = ImageDraw.Draw(frame)
+                fill = cur_fill
+            d.text((x0 + x, yy + dy), s, font=f, fill=fill, anchor='lm')
+
+def section_flash(frame, t, d=0.28):
+    if t >= d: return frame
+    k = 1 - t / d
+    fr = frame.filter(ImageFilter.GaussianBlur(18 * k))
+    white = Image.new('RGBA', frame.size, (255, 255, 255, int(70 * k)))
+    fr.alpha_composite(white)
+    return fr
+
+# ---------- audio ----------
+def build_audio(total, starts, sections, sfx, out, bright_from, seed=4):
+    SR = 44100; N = int(total * SR); mus = np.zeros(N); fx = np.zeros(N); rng = np.random.default_rng(seed)
+    mf = lambda m: 440 * 2 ** ((m - 69) / 12)
+    def env(n, rel):
+        e = np.exp(-np.arange(n) / (SR * rel)); a = min(n, 120); e[:a] *= np.linspace(0, 1, a); return e
+    def add(buf, t0, sig, g):
+        i = int(t0 * SR)
+        if i < 0 or i >= len(buf): return
+        j = min(len(buf), i + len(sig)); buf[i:j] += sig[:j - i] * g
+    def sine(f, d): tt = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * f * tt)
+    def noise(d, rel): n = int(d * SR); return rng.uniform(-1, 1, n) * env(n, rel)
+    def kick():
+        n = int(0.35 * SR); tt = np.arange(n) / SR
+        return np.sin(2 * np.pi * (45 + 110 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 7)
+    def clap():
+        s = noise(0.18, 0.05); return np.convolve(s, [1, -0.6], 'same')
+    def hat(): s = noise(0.05, 0.012); return np.diff(np.concatenate([[0], s]))
+    dark_prog = [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 55, 59]]   # Am F G Em
+    bright_prog = [[53, 57, 60], [55, 59, 62], [57, 60, 64], [60, 64, 67]]  # F G Am C
+    bpm = 96; beat = 60 / bpm; bar = beat * 4; t = 0.0; b = 0; end = total - 1.0
+    while t < end:
+        br = t >= bright_from
+        ch = (bright_prog if br else dark_prog)[b % 4]
+        # pad chord (soft sines with slow attack)
+        n = int(bar * SR); tt = np.arange(n) / SR; a = np.minimum(1, tt / 0.4) * np.exp(-tt * 0.4)
+        pad = sum(np.sin(2 * np.pi * mf(m) * tt) + 0.3 * np.sin(2 * np.pi * mf(m + 12) * tt) for m in ch)
+        add(mus, t, pad * a, 0.035)
+        # sub bass on root
+        for k, off in enumerate([0, 1.5, 2.5]):
+            add(mus, t + off * beat, sine(mf(ch[0] - 24), beat * 0.9) * env(int(beat * 0.9 * SR), 0.35), 0.32)
+        for s in range(8):
+            tb = t + s * beat / 2
+            if s in (0, 3, 4) : add(mus, tb, kick(), 0.55)
+            if s in (2, 6): add(mus, tb, clap(), 0.22)
+            add(mus, tb, hat(), 0.09 if s % 2 else 0.05)
+            if br and s % 2: add(mus, tb + beat / 4, hat(), 0.05)
+        t += bar; b += 1
+    add(mus, end, sum(sine(mf(m), 1.0) for m in [60, 64, 67]) * env(int(SR), 0.4), 0.05)
+    for i, s in enumerate(starts):
+        if i and i in sections:
+            n = int(0.3 * SR); w = rng.uniform(-1, 1, n) * np.sin(np.linspace(0, np.pi, n)) ** 2
+            add(fx, s - 0.12, np.convolve(w, np.ones(12) / 12, 'same'), 0.12)
+        for t0, kind in sfx.get(i, []):
+            a = s + t0
+            if kind == 'pop':
+                add(fx, a, sine(1400, 0.05) * env(int(0.05 * SR), 0.012), 0.09); add(fx, a, noise(0.01, 0.003), 0.03)
+            elif kind == 'click':
+                add(fx, a, noise(0.02, 0.004), 0.25)
+            elif kind == 'ding':
+                add(fx, a, (sine(mf(84), 0.5) + 0.5 * sine(mf(91), 0.5)) * env(int(0.5 * SR), 0.15), 0.06)
+            elif kind == 'thud':
+                n = int(0.4 * SR); tt = np.arange(n) / SR
+                add(fx, a, np.sin(2 * np.pi * (60 * np.exp(-tt * 8) + 30) * tt) * np.exp(-tt * 8), 0.5)
+            elif kind == 'tick':
+                for k in range(12): add(fx, a + k * 0.07, sine(2200, 0.015) * env(int(0.015 * SR), 0.004), 0.05)
+            elif kind == 'whoosh':
+                n = int(0.35 * SR); w = rng.uniform(-1, 1, n) * np.sin(np.linspace(0, np.pi, n)) ** 2
+                add(fx, a, np.convolve(w, np.ones(10) / 10, 'same'), 0.12)
+    mix = mus + fx
+    f = int(0.5 * SR); mix[-f:] *= np.linspace(1, 0, f)
+    mix = np.tanh(mix * 1.2) * 0.8
+    import wave
+    with wave.open(out, 'w') as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes((mix * 32767).astype(np.int16).tobytes())
