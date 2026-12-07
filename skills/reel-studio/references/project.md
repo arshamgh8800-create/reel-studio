@@ -1,5 +1,18 @@
 # Project memory (as of 2026-12-07, after reel 2)
 
+## START HERE (state at end of session, 7 Dec 2026)
+- Done: reel 1 Winter Arc (pixel), reel 2 Locked In (pixel), reel 3 Motivation vs Discipline vs Obsession
+  (new UI-explainer style, final, with cover + metadata given). Next: **topic 4 "7 Days in Monk Mode"** (publish 18 Dec)
+  in the UI-explainer style: copy `scripts/reel3.py`, follow the checklist in `SKILL.md`.
+- Finished files are in `media/` (final mp4, narrator mp3, cover). The style reference reel is described in
+  `references/style-ui-explainer.md` (the video itself is not stored here).
+- Cloud environment "reel-studio" (personal) allows elevenlabsusercontent.com, so voice files download with curl.
+- Plugins enabled for this repo (`.claude/settings.json`): Ponytail, EGM. On the account: watch-video
+  (ZSky / Social Media Skills / claude-code-setup were offered; check with ListPlugins).
+- Metadata pattern the user approved (reel 3): IG caption = hook line, 3-line story, numbered system,
+  one-word-answer question, "Save this for...", 5 hashtags; alt text; YT title "<A> vs <B> - <question> #Shorts",
+  description, tags, People & Blogs, not for kids, Altered content: Yes.
+
 ## User
 - **Channel:** Instagram `@voidmind_srd`, YouTube `Voidmind_SRD`. Profile picture (white "VM" on black, same on both):
   `assets/profile.png`. Every end card uses the REAL channel via `ui.channel_card()` - never a made-up profile.
