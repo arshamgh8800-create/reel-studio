@@ -17,6 +17,13 @@ New reels use the **UI-explainer style**: `references/style-ui-explainer.md`, en
 `[confident, conversational]`, `[faster]` before the steps. Render: `seq 0 N | xargs -P4 -I{} python3 reelX.py scene {}`,
 `python3 reelX.py audio`, concat, `mix.sh`. The pixel pipeline below is kept for reference.
 
+Every new reel, check:
+- End card = the real channel (`ui.channel_card()`, Voidmind_SRD / @voidmind_srd, `assets/profile.png`).
+- Never end with "Follow for part N": end on a strong story line or a one-word-answer question (e.g. "Are you Mo, Dee, or Ob?").
+- Captions: no full stops, numbers as digits, one sentence at a time.
+- Cover: adapt `scripts/thumb.py` (9:16 + 3:4 grid check; never reveal the payoff on the cover).
+- Before delivering, run the `reel-critic` skill (`skills/reel-critic/SKILL.md`).
+
 ## The pipeline (what worked)
 
 1. **Script**: second-person thriller story ("You..."), 16-18 short lines, about 60 s, ends with a very fast recap

@@ -1,10 +1,10 @@
 # reel-studio
 
-Source of truth for the user's Instagram/YouTube reel project (discipline / habit-building niche, pixel-art story reels).
+Source of truth for the user's Instagram/YouTube reel project (discipline / habit-building niche; UI-explainer reels with a pixel mascot since Dec 2026).
 Reply to the user in Persian (Farsi), short and precise. All reel text and voiceover in English.
 
 - Start by reading `skills/reel-studio/SKILL.md` and `skills/reel-studio/references/project.md`.
-- Engine code: `skills/reel-studio/scripts/` (copy `winter.py` as the template for a new reel).
+- Engine code: `skills/reel-studio/scripts/` (copy `reel3.py` + `ui.py` engine for a new reel; `winter.py` = old pixel style).
 - Style copying from a link: `skills/reel-style-cloner/SKILL.md`.
 - Honest audience-eye critique of a rendered reel: `skills/reel-critic/SKILL.md`.
 
