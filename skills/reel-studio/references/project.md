@@ -19,6 +19,8 @@
 - Narrator is FIXED for every reel: ElevenLabs **Declan Sage** (`kqVT88a5QfII1HNAEPTJ`, model `eleven_v4`,
   prompt starts `[serious, low]`). Used in reels 1 and 2. Never change it unless the user asks.
 - Background music/SFX quieter than the voice.
+- **No "Follow for part N" endings** (he finds it weak). End on a strong, story-based line or a one-word-answer
+  question that drives comments; the channel card stays on screen silently.
 - Smaller pixels (fine renderer), numbers as digits in captions, one sentence at a time in captions, motion on captions.
 
 ## Made so far
@@ -30,7 +32,8 @@
 6. **"Locked In: Your Next 6 Months"** - topic 2, `scripts/lockedin.py` + `lockedin_timing.json`, 66 s, 18 scenes,
    HUD shows MONTH x/6 + 3-digit streak. Ends "Follow for part three". Made 7 Dec. Publish 11 Dec.
 7. **"Motivation vs Discipline vs Obsession"** - topic 3, FIRST reel in the NEW "UI explainer" style
-   (`scripts/ui.py` engine + `scripts/reel3.py` + `reel3_timing.json`), 58 s, 16 scenes. Made 7 Dec. Publish 15 Dec.
+   (`scripts/ui.py` engine + `scripts/reel3.py` + `reel3_timing.json`), 60 s, 16 scenes. Made 7 Dec. Publish 15 Dec.
+   Ending changed to "Be honest. Are you Mo, Dee, or Ob?" (last line re-voiced and spliced at 54.88 s).
 
 ## 10-topic plan (in order)
 | # | Title | Story angle | Publish |

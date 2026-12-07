@@ -238,16 +238,20 @@ def s14(fr, t, sc):
         mascot(fr, 880, 1620, t, C_DIS, scale=14, walk=True)
 
 def s15(fr, t, sc):
-    tf = at(sc, 'follow')
-    if t < tf - 0.1:
-        place(fr, pill("MOTIVATION  →  STARTS IT", True, dot=C_MOT, size=44), W / 2, 850, k_in(t, at(sc, 'motivation')))
-        place(fr, pill("DISCIPLINE  →  FINISHES IT", True, dot=C_DIS, size=44), W / 2, 1050, k_in(t, at(sc, 'discipline')))
-    else:
-        c = ui.channel_card("Part 4 next", following=t > tf + 0.75)
-        place(fr, c, W / 2, 950, k_in(t, tf - 0.1))
-        k = ease((t - tf) / 0.5)
-        cursor(fr, int(900 - 420 * k), int(1500 - 395 * k), click=max(0, min(1, (t - tf - 0.6) / 0.4)) if t > tf + 0.6 else 0)
-        mascot(fr, 540, 1560, t, C_DIS, scale=16, k=k_in(t, tf + 0.2))
+    tb = at(sc, 'be')
+    if t < tb - 0.1:
+        place(fr, pill("MOTIVATION  \u2192  STARTS IT", True, dot=C_MOT, size=44), W / 2, 850, k_in(t, at(sc, 'motivation')))
+        place(fr, pill("DISCIPLINE  \u2192  FINISHES IT", True, dot=C_DIS, size=44), W / 2, 1050, k_in(t, at(sc, 'discipline')))
+        return
+    # "Be honest. Are you Mo, Dee, or Ob?" - each card lights up as its name is said; real channel card stays silent
+    for i, (col, nm) in enumerate([(C_MOT, "Mo"), (C_DIS, "Dee"), (C_OBS, "Ob")]):
+        on = t >= at(sc, nm.lower())
+        c = Card(280, 380, True)
+        c.rect(30, 30, 250, 250, lerp(col, (0, 0, 0), 0.25 if on else 0.6), r=30)
+        c.paste(ui.mascot_img(col, 'idle', 12), 140 - 42, 55)
+        c.text(140, 310, nm, 'b', 44, fill=WHITE if on else MUTED_D, anchor='mm')
+        place(fr, c.im, 210 + i * 330, 820 - (25 if on else 0), k_in(t, tb - 0.1 + i * 0.1))
+    place(fr, ui.channel_card("comment yours \u2193"), W / 2, 1400, k_in(t, at(sc, 'ob') + 0.3))
 
 # scene, background, key words (italic serif + blue box), sfx
 LINES = [
@@ -266,7 +270,7 @@ LINES = [
     (s12, 'dark', {'hottest', 'never'}, [(0.05, 'pop'), (2.4, 'ding')]),
     (s13, 'light', {'boring', 'works'}, [(0.6, 'pop'), (1.0, 'pop'), (1.4, 'pop')]),
     (s14, 'dark', {'system', 'small', 'time', 'twice'}, [(0.05, 'pop'), (1.3, 'pop'), (4.4, 'pop'), (6.6, 'pop')]),
-    (s15, 'dark', {'starts', 'finishes', 'follow'}, [(0.15, 'pop'), (1.6, 'pop'), (3.2, 'pop'), (3.85, 'click')]),
+    (s15, 'dark', {'starts', 'finishes', 'mo', 'dee', 'ob'}, [(0.15, 'pop'), (1.6, 'pop'), (3.5, 'whoosh'), (4.87, 'pop'), (5.51, 'pop'), (6.47, 'pop'), (6.8, 'ding')]),
 ]
 
 def scene_list():
