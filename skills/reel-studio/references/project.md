@@ -9,6 +9,7 @@
 - Cloud environment "reel-studio" (personal) allows elevenlabsusercontent.com, so voice files download with curl.
 - Plugins enabled for this repo (`.claude/settings.json`): Ponytail, EGM. On the account: watch-video
   (ZSky / Social Media Skills / claude-code-setup were offered; check with ListPlugins).
+- **Always send the IG + YT posting text together with every finished reel, without being asked** (rule from 7 Dec).
 - Metadata pattern the user approved (reel 3): IG caption = hook line, 3-line story, numbered system,
   one-word-answer question, "Save this for...", 5 hashtags; alt text; YT title "<A> vs <B> - <question> #Shorts",
   description, tags, People & Blogs, not for kids, Altered content: Yes.

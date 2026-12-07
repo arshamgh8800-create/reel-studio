@@ -22,6 +22,8 @@ Every new reel, check:
 - Never end with "Follow for part N": end on a strong story line or a one-word-answer question (e.g. "Are you Mo, Dee, or Ob?").
 - Captions: no full stops, numbers as digits, one sentence at a time.
 - Cover: adapt `scripts/thumb.py` (9:16 + 3:4 grid check; never reveal the payoff on the cover).
+- **ALWAYS deliver the posting text with the reel, unasked** (the user had to ask twice): Instagram caption + alt text,
+  YouTube title + description + tags + settings, saved as `media/reelN/metadata.md` and pasted in the reply.
 - Before delivering, run the `reel-critic` skill (`skills/reel-critic/SKILL.md`).
 
 ## The pipeline (what worked)
