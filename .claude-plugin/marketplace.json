@@ -1,0 +1,2 @@
+{ "name": "reel-studio", "owner": { "name": "arshamgh8800-create" },
+  "plugins": [ { "name": "reel-studio", "source": "./", "description": "Pixel-art discipline reels pipeline and style cloner." } ] }

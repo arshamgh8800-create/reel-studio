@@ -1,0 +1,51 @@
+# Project memory (as of 2026-12-07)
+
+## User
+- Persian speaker in Eskisehir, Turkey; edits video himself (basic-intermediate), works on phone and a Windows PC
+  (device name "arsham", user folder C:\Users\arsha).
+- Wants precise answers, no filler, in Persian. Gets frustrated by manual steps: do as much as possible yourself,
+  and when a step truly needs him, say exactly one action.
+- Page niche: discipline, order, habit building. Instagram + YouTube Shorts. English content.
+
+## Style decisions he made
+- Pixel-art animated story reels (he chose to continue "the pixel videos").
+- Many short scenes (~2-3 s), fast pace, so eyes don't get tired.
+- Tell the topic as an exciting second-person story; end with a very fast recap, then "Follow for part 2".
+- Deep male American English narrator, casual and fluent.
+- Background music/SFX quieter than the voice.
+- Smaller pixels (fine renderer), numbers as digits in captions, one sentence at a time in captions, motion on captions.
+
+## Made so far
+1. "Reel 5 Discipline Rules" (Persian text, no voice) - early test.
+2. "Pixel Reel 1 Percent Rule" (no voice).
+3. "Pixel Reel Habit Building" (17 scenes, no voice).
+4. "Pixel Story The 66 Day Mission" (story format, no voice; brief for an illustrated version in Story Reel Brief.md).
+5. **"Winter Arc Reel v2"** - topic 1, with ElevenLabs voice (Declan Sage), fine pixels. Final. Publish 8 Dec.
+
+## 10-topic plan (in order)
+| # | Title | Story angle | Publish |
+|---|---|---|---|
+| 1 | The Winter Arc: 24 Days Left | everyone waits for January, you start now | 8 Dec - DONE |
+| 2 | Locked In: Your Next 6 Months | month-by-month, HUD changes, a different you | 11 Dec |
+| 3 | Motivation vs Discipline vs Obsession | 3 pixel characters dig for treasure; motivation quits | 15 Dec |
+| 4 | 7 Days in Monk Mode | phone away, day by day: itch, silence, focus | 18 Dec |
+| 5 | The Comeback | you fell off for weeks, you come back | 22 Dec |
+| 6 | Don't Make Resolutions. Build a System. | resolution guy vs tiny-system guy through January | 29 Dec |
+| 7 | 365 Days. 365 Chances. | one button / one X per day, the year fills up | 1 Jan |
+| 8 | Quitter's Day: Why You'll Quit on January 8 | Jan 1 gym packed, second Friday empty, you stay | 5 Jan |
+| 9 | What Happens If You Do 20 Push-Ups Every Day | week 1, month 1, month 6 progress | 12 Jan |
+| 10 | Do You Need Motivation to Brush Your Teeth? | habits on autopilot | 19 Jan |
+Evidence used: Winter Arc / Great Lock-In trends; vidIQ outliers (Nov-Dec 2026): "Locked in" reel ~730x median,
+animated "Discipline vs Obsession" ~1000x, "The ComeBack" ~1M views, "20 push-ups every day" animated explainer,
+"do you need motivation to brush your teeth" ~676K. Quitter's Day = second Friday of January (Strava data).
+
+## Metadata templates (Winter Arc example)
+Instagram: hook line + rules list + "Comment 'ARC' if..." + "Save this..." + exactly 5 hashtags
+(#winterarc #discipline #selfimprovement #habits #lockedin). Cover = title frame. Add alt text. Post 18:00-20:00 Istanbul.
+YouTube Shorts: title < 70 chars + #Shorts; description with hook, rules, "Follow for part 2", 3 hashtags; tags list;
+Category People & Blogs; not made for kids; **Altered or synthetic content: Yes** (AI voice).
+
+## Tools/accounts connected to Claude
+ElevenLabs (voice, transcription), vidIQ (outliers, watch videos, trends), Google Drive, Figma, HyperFrames,
+PostFast (Instagram scheduling - needs a paid plan / re-auth; 7-day free trial existed). The user's PC has CapCut,
+DaVinci Resolve, Audacity installers, and many stock clips in Downloads.
