@@ -6,6 +6,7 @@ Reply to the user in Persian (Farsi), short and precise. All reel text and voice
 - Start by reading `skills/reel-studio/SKILL.md` and `skills/reel-studio/references/project.md`.
 - Engine code: `skills/reel-studio/scripts/` (copy `winter.py` as the template for a new reel).
 - Style copying from a link: `skills/reel-style-cloner/SKILL.md`.
+- Honest audience-eye critique of a rendered reel: `skills/reel-critic/SKILL.md`.
 
 ## Keep this repo up to date (the user asked for it - do not wait to be told)
 Whenever a reel is finished, a decision or preference changes, a topic is done, or the engine is improved:
