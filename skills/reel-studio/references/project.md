@@ -1,4 +1,4 @@
-# Project memory (as of 2026-12-07)
+# Project memory (as of 2026-12-07, after reel 2)
 
 ## User
 - Persian speaker in Eskisehir, Turkey; edits video himself (basic-intermediate), works on phone and a Windows PC
@@ -21,12 +21,14 @@
 3. "Pixel Reel Habit Building" (17 scenes, no voice).
 4. "Pixel Story The 66 Day Mission" (story format, no voice; brief for an illustrated version in Story Reel Brief.md).
 5. **"Winter Arc Reel v2"** - topic 1, with ElevenLabs voice (Declan Sage), fine pixels. Final. Publish 8 Dec.
+6. **"Locked In: Your Next 6 Months"** - topic 2, `scripts/lockedin.py` + `lockedin_timing.json`, 66 s, 18 scenes,
+   HUD shows MONTH x/6 + 3-digit streak. Ends "Follow for part three". Made 7 Dec. Publish 11 Dec.
 
 ## 10-topic plan (in order)
 | # | Title | Story angle | Publish |
 |---|---|---|---|
 | 1 | The Winter Arc: 24 Days Left | everyone waits for January, you start now | 8 Dec - DONE |
-| 2 | Locked In: Your Next 6 Months | month-by-month, HUD changes, a different you | 11 Dec |
+| 2 | Locked In: Your Next 6 Months | month-by-month, HUD changes, a different you | 11 Dec - DONE |
 | 3 | Motivation vs Discipline vs Obsession | 3 pixel characters dig for treasure; motivation quits | 15 Dec |
 | 4 | 7 Days in Monk Mode | phone away, day by day: itch, silence, focus | 18 Dec |
 | 5 | The Comeback | you fell off for weeks, you come back | 22 Dec |
@@ -44,6 +46,13 @@ Instagram: hook line + rules list + "Comment 'ARC' if..." + "Save this..." + exa
 (#winterarc #discipline #selfimprovement #habits #lockedin). Cover = title frame. Add alt text. Post 18:00-20:00 Istanbul.
 YouTube Shorts: title < 70 chars + #Shorts; description with hook, rules, "Follow for part 2", 3 hashtags; tags list;
 Category People & Blogs; not made for kids; **Altered or synthetic content: Yes** (AI voice).
+
+## Workflow notes (cloud Claude Code session)
+- A personal cloud environment "reel-studio" allows elevenlabsusercontent.com, so the voice MP3 downloads directly with curl
+  (no manual upload needed). Word timestamps: `creative_transcribe_audio` (scribe, 0 credits) with connect_from = the speech
+  node on the same flow; drop the `[tag]` words, then build `<reel>_timing.json` (starts = first word - 0.12 s).
+- Render: copy scripts to the scratchpad, `seq 0 17 | xargs -P4 -I{} python3 <reel>.py scene {}`, `python3 <reel>.py audio`,
+  concat, `mix.sh`. Takes about 1 minute.
 
 ## Tools/accounts connected to Claude
 ElevenLabs (voice, transcription), vidIQ (outliers, watch videos, trends), Google Drive, Figma, HyperFrames,
