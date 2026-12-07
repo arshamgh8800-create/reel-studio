@@ -149,7 +149,8 @@ def mascot(frame, x, y, t, shirt=(255, 149, 0), scale=11, walk=False, k=1.0, sha
 
 # ---------- captions ----------
 NUM = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "eight": "8",
-       "nine": "9", "ten": "10", "ninety": "90", "first": "1ST"}
+       "nine": "9", "ten": "10", "twelve": "12", "twenty": "20", "thirty": "30", "forty": "40",
+       "fifty": "50", "sixty": "60", "ninety": "90", "hundred": "100", "first": "1ST"}
 NUM_KEEP = {"zero"}
 
 def disp(w, prev=None):

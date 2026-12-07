@@ -1,9 +1,9 @@
-# Project memory (as of 2026-12-07, after reel 2)
+# Project memory (as of 2026-12-07, after reel 4)
 
 ## START HERE (state at end of session, 7 Dec 2026)
-- Done: reel 1 Winter Arc (pixel), reel 2 Locked In (pixel), reel 3 Motivation vs Discipline vs Obsession
-  (new UI-explainer style, final, with cover + metadata given). Next: **topic 4 "7 Days in Monk Mode"** (publish 18 Dec)
-  in the UI-explainer style: copy `scripts/reel3.py`, follow the checklist in `SKILL.md`.
+- Done: reel 1 Winter Arc (pixel), reel 2 Locked In (pixel), reel 3 Motivation vs Discipline vs Obsession,
+  reel 4 7 Days in Monk Mode (both UI-explainer style, with cover + metadata). Next: **topic 5 "The Comeback"**
+  (publish 22 Dec): copy `scripts/reel4.py` (newest template), follow the checklist in `SKILL.md`.
 - Finished files are in `media/` (final mp4, narrator mp3, cover). The style reference reel is described in
   `references/style-ui-explainer.md` (the video itself is not stored here).
 - Cloud environment "reel-studio" (personal) allows elevenlabsusercontent.com, so voice files download with curl.
@@ -47,6 +47,13 @@
 7. **"Motivation vs Discipline vs Obsession"** - topic 3, FIRST reel in the NEW "UI explainer" style
    (`scripts/ui.py` engine + `scripts/reel3.py` + `reel3_timing.json`), 60 s, 16 scenes. Made 7 Dec. Publish 15 Dec.
    Ending changed to "Be honest. Are you Mo, Dee, or Ob?" (last line re-voiced and spliced at 54.88 s).
+8. **"7 Days in Monk Mode"** - topic 4, UI-explainer style, `scripts/reel4.py` + `reel4_timing.json` + cover `thumb4.py`,
+   66.6 s, 16 scenes: phone locked in a box, DAY n/7 badge per day (screen time 7h, 50 reaches, boredom clock,
+   noise meter -> own thoughts, 60 pages, week of work by noon, "focus wasn't broken, it was stolen", walk with no
+   music, box opens: 142 notifications cleared in 4 min, 0 important, "never the reward, it was the leak"),
+   3 rules (phone in another room / 1 hour deep work first / messages twice a day). Ends "Be honest. Could you last
+   7 days? Yes or no?" with YES/NO buttons + channel card (~2 s silent). Voice prompt `[confident, conversational]`,
+   one take, 896 credits. Made 7 Dec. Publish 18 Dec. Files in `media/reel4/`.
 
 ## 10-topic plan (in order)
 | # | Title | Story angle | Publish |
@@ -54,7 +61,7 @@
 | 1 | The Winter Arc: 24 Days Left | everyone waits for January, you start now | 8 Dec - DONE |
 | 2 | Locked In: Your Next 6 Months | month-by-month, HUD changes, a different you | 11 Dec - DONE |
 | 3 | Motivation vs Discipline vs Obsession | 3 people (Mo/Dee/Ob) start Jan 1; UI cards | 15 Dec - DONE |
-| 4 | 7 Days in Monk Mode | phone away, day by day: itch, silence, focus | 18 Dec |
+| 4 | 7 Days in Monk Mode | phone away, day by day: itch, silence, focus | 18 Dec - DONE |
 | 5 | The Comeback | you fell off for weeks, you come back | 22 Dec |
 | 6 | Don't Make Resolutions. Build a System. | resolution guy vs tiny-system guy through January | 29 Dec |
 | 7 | 365 Days. 365 Chances. | one button / one X per day, the year fills up | 1 Jan |
@@ -75,6 +82,9 @@ Category People & Blogs; not made for kids; **Altered or synthetic content: Yes*
 - A personal cloud environment "reel-studio" allows elevenlabsusercontent.com, so the voice MP3 downloads directly with curl
   (no manual upload needed). Word timestamps: `creative_transcribe_audio` (scribe, 0 credits) with connect_from = the speech
   node on the same flow; drop the `[tag]` words, then build `<reel>_timing.json` (starts = first word - 0.12 s).
+- Word timings: `words_download_url` of the transcript can be curled directly; merge spoken numbers
+  ("A hundred forty-two" -> one token "142") before building the timing JSON. `ui.NUM` now also maps
+  twelve/twenty/thirty/forty/fifty/sixty/hundred to digits.
 - Render: copy scripts to the scratchpad, `seq 0 17 | xargs -P4 -I{} python3 <reel>.py scene {}`, `python3 <reel>.py audio`,
   concat, `mix.sh`. Takes about 1 minute.
 
