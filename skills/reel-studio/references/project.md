@@ -11,7 +11,8 @@
 - Pixel-art animated story reels (he chose to continue "the pixel videos").
 - Many short scenes (~2-3 s), fast pace, so eyes don't get tired.
 - Tell the topic as an exciting second-person story; end with a very fast recap, then "Follow for part 2".
-- Deep male American English narrator, casual and fluent.
+- Narrator is FIXED for every reel: ElevenLabs **Declan Sage** (`kqVT88a5QfII1HNAEPTJ`, model `eleven_v4`,
+  prompt starts `[serious, low]`). Used in reels 1 and 2. Never change it unless the user asks.
 - Background music/SFX quieter than the voice.
 - Smaller pixels (fine renderer), numbers as digits in captions, one sentence at a time in captions, motion on captions.
 

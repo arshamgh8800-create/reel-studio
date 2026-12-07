@@ -16,7 +16,8 @@ voice settings, caption templates and what has been made so far.
 1. **Script**: second-person thriller story ("You..."), 16-18 short lines, about 60 s, ends with a very fast recap
    (5 items) and "Follow for part two." Hook line in the first 2 seconds.
 2. **Voice** (ElevenLabs connector): `creative_generate_speech`, model `eleven_v4`, voice **Declan Sage**
-   `kqVT88a5QfII1HNAEPTJ` (deep, American), `generations_count: 1`, prompt starts with `[serious, low]`,
+   `kqVT88a5QfII1HNAEPTJ` (deep, American). **FIXED - the user wants this same narrator in every reel, always.
+   Never switch, test or suggest another voice unless the user explicitly asks.** `generations_count: 1`, prompt starts with `[serious, low]`,
    one line per paragraph, `[faster]` before the recap. Costs about 845 credits per 60 s.
    Then call `creative_get_flow_run_status` once it finishes: the result has **word timestamps** (`words`) - use them
    for scene cuts (scene starts 0.12 s before its first word) and word-by-word captions. See `scripts/winter_timing.json`
