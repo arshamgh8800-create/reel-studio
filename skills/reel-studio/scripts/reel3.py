@@ -243,14 +243,8 @@ def s15(fr, t, sc):
         place(fr, pill("MOTIVATION  →  STARTS IT", True, dot=C_MOT, size=44), W / 2, 850, k_in(t, at(sc, 'motivation')))
         place(fr, pill("DISCIPLINE  →  FINISHES IT", True, dot=C_DIS, size=44), W / 2, 1050, k_in(t, at(sc, 'discipline')))
     else:
-        c = Card(820, 330, True)
-        c.rect(40, 40, 200, 200, lerp(C_DIS, (0, 0, 0), 0.55), r=100)
-        c.paste(ui.mascot_img(C_DIS, 'idle', 9), 120 - 31, 62)
-        c.text(240, 70, "Discipline Reels", 'b', 46); c.text(240, 130, "Part 4 coming next", 'r', 30, fill=MUTED_D)
-        fol = t > tf + 0.75
-        c.rect(40, 230, 780, 300, (40, 41, 48) if fol else BLUE, r=35)
-        c.text(410, 265, "Following" if fol else "Follow", 'b', 36, fill=WHITE, anchor='mm')
-        place(fr, c.im, W / 2, 950, k_in(t, tf - 0.1))
+        c = ui.channel_card("Part 4 next", following=t > tf + 0.75)
+        place(fr, c, W / 2, 950, k_in(t, tf - 0.1))
         k = ease((t - tf) / 0.5)
         cursor(fr, int(900 - 420 * k), int(1500 - 395 * k), click=max(0, min(1, (t - tf - 0.6) / 0.4)) if t > tf + 0.6 else 0)
         mascot(fr, 540, 1560, t, C_DIS, scale=16, k=k_in(t, tf + 0.2))

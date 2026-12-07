@@ -1,6 +1,8 @@
 # Project memory (as of 2026-12-07, after reel 2)
 
 ## User
+- **Channel:** Instagram `@voidmind_srd`, YouTube `Voidmind_SRD`. Profile picture (white "VM" on black, same on both):
+  `assets/profile.png`. Every end card uses the REAL channel via `ui.channel_card()` - never a made-up profile.
 - Persian speaker in Eskisehir, Turkey; edits video himself (basic-intermediate), works on phone and a Windows PC
   (device name "arsham", user folder C:\Users\arsha).
 - Wants precise answers, no filler, in Persian. Gets frustrated by manual steps: do as much as possible yourself,

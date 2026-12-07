@@ -296,3 +296,27 @@ def build_audio(total, starts, sections, sfx, out, bright_from, seed=4):
     import wave
     with wave.open(out, 'w') as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes((mix * 32767).astype(np.int16).tobytes())
+
+# ---------- the user's own channel (assets/profile.png, same on Instagram and YouTube) ----------
+CHANNEL_NAME, CHANNEL_HANDLE = "Voidmind_SRD", "@voidmind_srd"
+
+@functools.lru_cache(None)
+def avatar(size=160):
+    import os
+    im = Image.open(os.path.join(os.path.dirname(__file__), '..', 'assets', 'profile.png')).convert('RGBA')
+    im = im.resize((size, size), Image.LANCZOS)
+    m = Image.new('L', (size * 4, size * 4), 0); ImageDraw.Draw(m).ellipse([0, 0, size * 4 - 1, size * 4 - 1], fill=255)
+    im.putalpha(m.resize((size, size), Image.LANCZOS))
+    ring = Image.new('RGBA', (size + 8, size + 8), (0, 0, 0, 0))
+    ImageDraw.Draw(ring).ellipse([0, 0, size + 7, size + 7], fill=(70, 71, 80, 255))
+    ring.alpha_composite(im, (4, 4))
+    return ring
+
+def channel_card(sub, following=False, dark=True):
+    """Follow card with the real channel: avatar, name, handle line, Follow/Following button."""
+    c = Card(820, 330, dark)
+    c.paste(avatar(160), 36, 36)
+    c.text(240, 62, CHANNEL_NAME, 'b', 48); c.text(240, 126, f"{CHANNEL_HANDLE}  ·  {sub}", 'r', 30, fill=MUTED_D)
+    c.rect(40, 230, 780, 300, (40, 41, 48) if following else BLUE, r=35)
+    c.text(410, 265, "Following" if following else "Follow", 'b', 36, fill=WHITE, anchor='mm')
+    return c.im
