@@ -6,5 +6,8 @@
   "enabledPlugins": {
     "ponytail@ponytail": true,
     "egm@egm": true
+  },
+  "permissions": {
+    "allow": ["mcp__claude-code-remote__add_repo"]
   }
 }
