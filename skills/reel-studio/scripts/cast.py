@@ -1,146 +1,269 @@
 """THE CAST - 4 fixed pixel characters for every reel / Short / long video (card: references/cast.md).
 Mo = Motivation (orange), Dee = Discipline (blue), Ob = Obsession (red), Lu = Lust / cheap dopamine (purple).
-Guests (Ego, Anger, Talent, Born Rich...) reuse a base body with their own colour + accessory: guest(...).
+Guests (Ego, Rage, Tal, Rich) only when a topic needs them.
+
+Look (v2, 8 Dec, user's reference): tall "people" sprites ~2.5 heads high, 18x38 grid, eyes with whites + pupils,
+brows, real clothes (hoodie / jacket / tank / shirt / suit), coloured (not black) outlines, light-left/dark-right shading.
 
     import cast
-    cast.draw(frame, 'dee', x, y_feet, t, pose='walk', scale=14, label=True)
+    cast.draw(frame, 'dee', x, y_feet, t, pose='walk', scale=6, label=True)
     cast.card('lu', dark=True)            -> RGBA "character card" for place()
     python3 cast.py sheet out.png         -> preview of everyone in every pose
 
-Poses: idle, walk, run (faster walk), cheer (arms up), down (sat down / quit), tired (slumped, sweat).
+Poses: idle, walk, run, cheer (arms up), tired (slumped, sweat), down (sat on the floor = quit).
+scale = screen pixels per sprite pixel (6 -> ~240 px tall; 4 small crowd; 9-10 hero close-up).
 """
 import sys, math, functools
 from PIL import Image, ImageDraw
 import ui
 
-SKIN, EYE, SHOE, TEETH = (255, 204, 170), (20, 20, 24), (245, 245, 245), (250, 250, 250)
+GW, GH = 18, 38
+SKIN = (240, 190, 150)
+WHITE, BLACK = (250, 250, 250), (22, 22, 28)
 
-# 9 wide. Letters: h hair, b band/cap, s skin, k eye, m mouth, g teeth, p heart-eye, o shirt, d pants, w shoe,
-# a accessory (watch / phone glow), q phone body.  '.' = empty.
+def dk(c, f=0.75): return tuple(int(v * f) for v in c[:3])
+def lt(c, f=0.25): return tuple(int(v + (255 - v) * f) for v in c[:3])
+
 CAST = {
- 'mo': dict(name='Mo', role='MOTIVATION', col=ui.ORANGE,
-            pal={'h': (255, 196, 40), 'o': ui.ORANGE, 'd': (60, 64, 90), 'm': (150, 40, 40)},
-            head=[".h.h.h.h.", ".hhhhhhh.", ".hsksksh.", "..ssmss.."],
-            trait="Starts fastest, loudest. Quits the moment the feeling is gone.",
-            line="LET'S GOOO!"),
- 'dee': dict(name='Dee', role='DISCIPLINE', col=ui.BLUE,
-             pal={'h': (60, 40, 28), 'b': (22, 24, 34), 'o': ui.BLUE, 'd': (36, 40, 60), 'a': (240, 240, 240)},
-             head=["..bbbbb..", ".bbbbbbbb", ".hsksksh.", "..sssss.."],
-             watch=True,
-             trait="Slow, boring, same pace every day. Never stops. Usually wins.",
-             line="Same time tomorrow."),
- 'ob': dict(name='Ob', role='OBSESSION', col=ui.RED,
-            pal={'h': (40, 20, 20), 'b': (255, 255, 255), 'o': ui.RED, 'd': (30, 30, 34)},
-            head=[".hhhhhhh.", "hbbbbbbbh", "hhskskshh", ".hsgggsh."],
-            trait="Doesn't eat, doesn't sleep, can't stop. Wins big or burns out.",
-            line="Again."),
- 'lu': dict(name='Lu', role='LUST', col=(175, 82, 222),
-            pal={'h': (90, 30, 120), 'o': (175, 82, 222), 'd': (40, 30, 56), 'p': (255, 90, 160),
-                 'a': (120, 230, 255), 'q': (20, 20, 26), 'm': (150, 40, 80)},
-            head=["...hhhh..", "..hhhhhh.", "..spspsh.", "..sssms.."],
-            phone=True,
-            trait="Cheap dopamine. Always one scroll away. Tempts the others off the road.",
+ 'mo': dict(name='Mo', role='MOTIVATION', col=ui.ORANGE, hair='messy', hc=(250, 200, 70), top='hoodie',
+            tc=ui.ORANGE, pc=(80, 86, 110), sc=(245, 245, 245), mouth='grin',
+            trait="Starts fastest, loudest. Quits the moment the feeling is gone.", line="LET'S GOOO!"),
+ 'dee': dict(name='Dee', role='DISCIPLINE', col=ui.BLUE, hair='cap', hc=(60, 42, 30), cap=(28, 30, 40),
+             top='jacket', tc=ui.BLUE, pc=(40, 44, 62), sc=(30, 30, 36), mouth='flat', watch=True,
+             trait="Slow, boring, same pace every day. Never stops. Usually wins.", line="Same time tomorrow."),
+ 'ob': dict(name='Ob', role='OBSESSION', col=ui.RED, hair='band', hc=(40, 26, 24), band=(245, 245, 245),
+            top='tank', tc=ui.RED, pc=(34, 34, 40), sc=(200, 40, 40), mouth='teeth', bags=True,
+            trait="Doesn't eat, doesn't sleep, can't stop. Wins big or burns out.", line="Again."),
+ 'lu': dict(name='Lu', role='LUST', col=(175, 82, 222), hair='slick', hc=(70, 30, 90), top='shirt',
+            tc=(175, 82, 222), pc=(36, 30, 50), sc=(20, 20, 24), mouth='smirk', eye=(255, 80, 150), phone=True,
+            chain=True, trait="Cheap dopamine. Always one scroll away. Tempts the others off the road.",
             line="Just one more..."),
+ # guests
+ 'ego': dict(name='Ego', role='EGO', col=(255, 214, 10), hair='crown', hc=(80, 50, 30), top='suit',
+             tc=(36, 36, 44), tie=(255, 214, 10), pc=(36, 36, 44), sc=(20, 20, 24), mouth='smirk', guest=True,
+             trait="Needs to look good. Quits when nobody watches.", line="Watch me."),
+ 'anger': dict(name='Rage', role='ANGER', col=(200, 30, 30), hair='spiky', hc=(30, 14, 14), top='tshirt',
+               tc=(200, 30, 30), pc=(40, 30, 30), sc=(30, 30, 30), mouth='teeth', angry=True, guest=True,
+               trait="Explodes fast, burns out faster.", line="ARGH!"),
+ 'talent': dict(name='Tal', role='TALENT', col=ui.GREEN, hair='short', hc=(90, 60, 36), top='tshirt',
+                tc=ui.GREEN, pc=(60, 70, 100), sc=(245, 245, 245), mouth='flat', guest=True,
+                trait="Gifted. Skips practice. Gets passed.", line="Easy."),
+ 'rich': dict(name='Rich', role='BORN RICH', col=(230, 190, 90), hair='swept', hc=(245, 215, 130), top='suit',
+              tc=(225, 205, 160), tie=(150, 30, 40), pc=(225, 205, 160), sc=(120, 70, 40), mouth='smirk',
+              shades=True, guest=True, trait="Started at the finish line. The joke ending.", line="Oh, a race?"),
 }
-# Guests: same body, own look. Use only when a topic needs a 5th+ mindset; the 4 above stay the main cast.
-CAST.update({
- 'ego': dict(name='Ego', role='EGO', col=(255, 214, 10), guest=True,
-             pal={'h': (60, 40, 28), 'b': (255, 214, 10), 'o': (34, 34, 40), 'd': (34, 34, 40)},
-             head=[".b.b.b.b.", ".bbbbbbb.", ".hsksksh.", "..ssmss.."], trait="Needs to look good. Quits when nobody watches.", line="Watch me."),
- 'anger': dict(name='Rage', role='ANGER', col=(200, 30, 30), guest=True,
-               pal={'h': (20, 10, 10), 'o': (200, 30, 30), 'd': (30, 20, 20)},
-               head=["h.h.h.h.h", ".hhhhhhh.", ".hkskskh.", "..sgggs.."], trait="Explodes fast, burns out faster.", line="ARGH!"),
- 'talent': dict(name='Tal', role='TALENT', col=ui.GREEN, guest=True,
-                pal={'h': (60, 40, 28), 'o': ui.GREEN, 'd': (30, 50, 40)},
-                head=["..hhhhh..", ".hhhhhhh.", ".hsksksh.", "..ssmss.."], trait="Gifted. Skips practice. Gets passed.", line="Easy."),
- 'rich': dict(name='Rich', role='BORN RICH', col=(230, 190, 90), guest=True,
-              pal={'h': (240, 220, 160), 'q': (15, 15, 15), 'o': (230, 190, 90), 'd': (40, 40, 40)},
-              head=["..hhhhh..", ".hhhhhhh.", ".hqqqqqh.", "..ssmss.."], trait="Started at the finish line. The joke ending.", line="Oh, a race?"),
-})
+ORDER = ['mo', 'dee', 'ob', 'lu']
 
-BODY = ["...ooo...", ".ooooooo.", ".s.ooo.s.", "...ddd..."]
-LEGS = {'idle': ["...d.d...", "..ww.ww.."], 'w1': ["..d...d..", ".ww...ww."], 'w2': ["....d....", "...ww...."]}
+class G:
+    def __init__(s): s.p = {}
+    def px(s, x, y, c):
+        if 0 <= x < GW and 0 <= y < GH: s.p[(x, y)] = c
+    def rect(s, x0, y0, x1, y1, c):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1): s.px(x, y, c)
 
-def _rows(key, pose):
-    c = CAST[key]
-    head = [list(r) for r in c['head']]
-    body = [list(r) for r in BODY]
-    legs = [list(r) for r in LEGS['idle' if pose in ('idle', 'cheer', 'tired') else pose if pose in LEGS else 'idle']]
-    if pose == 'cheer':                                   # arms up, open mouth
-        body[2][1] = body[2][7] = '.'
-        body[1][1] = body[1][7] = '.'
-        head[3] = list(head[3]); head[3][4] = 'm'
-        rows = [list("s.......s"), list("o.......o")] + head + body + legs
-        rows[2][0] = 'o'; rows[2][8] = 'o'; rows[3][0] = 'o'; rows[3][8] = 'o'
-        rows[4][0] = '.'; rows[4][8] = '.'
-        rows[6][1] = 'o'; rows[6][7] = 'o'
-        return rows
-    if pose == 'down':                                    # sat on the floor, eyes shut
-        head[2] = [ch if ch not in 'kp' else 's' for ch in head[2]]
-        head[2] = list("".join(head[2]))
-        head[3] = list("..smmms..") if key != 'ob' else head[3]
-        return [list(".........")] * 2 + head + body[:3] + [list(".dddddddd"), list(".ww....ww")]
-    if pose == 'tired':                                   # slumped: head one row down, sweat drop
-        rows = [list(".........")] + head + body + legs
-        rows[1][8] = 'a' if key != 'lu' else rows[1][8]
-        return rows
-    rows = head + body + legs
-    if c.get('watch'): rows[6][7] = 'a'
-    if c.get('phone'): rows[5][8] = 'q'; rows[6][8] = 'a'
-    return rows
+def _hair(g, c, oy):
+    h, H2 = c['hc'], lt(c['hc'], 0.2)
+    st = c['hair']
+    if st == 'messy':
+        g.rect(4, 2 + oy, 13, 5 + oy, h)
+        for x in (4, 7, 10, 13): g.px(x, 1 + oy, h)
+        for x in (5, 8, 11): g.px(x, 0 + oy, H2); g.px(x, 1 + oy, H2)
+        for x in (4, 5, 6, 10, 11, 13): g.px(x, 6 + oy, h)
+        g.px(4, 7 + oy, h); g.px(13, 7 + oy, h)
+    elif st == 'cap':
+        cap = c['cap']
+        g.rect(4, 4 + oy, 13, 7 + oy, h); g.rect(5, 1 + oy, 12, 4 + oy, cap); g.rect(4, 2 + oy, 13, 4 + oy, cap)
+        g.rect(3, 5 + oy, 14, 5 + oy, dk(cap, 0.7)); g.px(8, 2 + oy, lt(cap, 0.3)); g.px(9, 2 + oy, lt(cap, 0.3))
+        g.rect(5, 6 + oy, 12, 6 + oy, SKIN)
+    elif st == 'band':
+        g.rect(4, 1 + oy, 13, 4 + oy, h)
+        for x in (5, 9, 12): g.px(x, 0 + oy, h)
+        g.rect(3, 5 + oy, 4, 11 + oy, h); g.rect(13, 5 + oy, 14, 11 + oy, h)
+        g.rect(4, 5 + oy, 13, 5 + oy, c['band'])
+    elif st == 'slick':
+        g.rect(4, 2 + oy, 13, 5 + oy, h); g.rect(6, 1 + oy, 13, 1 + oy, h)
+        g.px(5, 6 + oy, h); g.px(6, 6 + oy, h); g.px(4, 6 + oy, h); g.px(4, 7 + oy, h); g.px(13, 6 + oy, h)
+        g.rect(7, 2 + oy, 11, 2 + oy, lt(h, 0.35))
+    elif st == 'crown':
+        g.rect(4, 3 + oy, 13, 5 + oy, h); g.px(4, 6 + oy, h); g.px(13, 6 + oy, h)
+        gold = (255, 214, 10)
+        g.rect(5, 1 + oy, 12, 2 + oy, gold)
+        for x in (5, 8, 9, 12): g.px(x, 0 + oy, gold)
+        g.px(8, 1 + oy, (232, 60, 60)); g.px(9, 1 + oy, (232, 60, 60))
+    elif st == 'spiky':
+        g.rect(4, 2 + oy, 13, 5 + oy, h)
+        for x in range(3, 15, 2): g.px(x, 1 + oy, h)
+        for x in (4, 8, 12): g.px(x, 0 + oy, h)
+        g.px(3, 4 + oy, h); g.px(14, 4 + oy, h); g.px(4, 6 + oy, h); g.px(13, 6 + oy, h)
+    elif st == 'short':
+        g.rect(4, 2 + oy, 13, 5 + oy, h); g.rect(5, 1 + oy, 12, 1 + oy, h)
+        for x in (5, 6, 7): g.px(x, 6 + oy, h)
+        g.px(4, 6 + oy, h); g.px(13, 6 + oy, h)
+    elif st == 'swept':
+        g.rect(4, 2 + oy, 13, 5 + oy, h); g.rect(7, 1 + oy, 14, 2 + oy, h); g.px(14, 3 + oy, h)
+        g.px(4, 6 + oy, h); g.px(13, 6 + oy, h); g.rect(8, 1 + oy, 12, 1 + oy, lt(h, 0.35))
+
+def _head(g, c, oy, pose):
+    g.rect(5, 3 + oy, 12, 13 + oy, SKIN); g.rect(4, 5 + oy, 13, 11 + oy, SKIN)
+    g.px(3, 8 + oy, SKIN); g.px(14, 8 + oy, SKIN); g.px(3, 9 + oy, dk(SKIN, 0.9)); g.px(14, 9 + oy, dk(SKIN, 0.9))
+    br = dk(c['hc'], 0.8) if c['hair'] != 'band' else c['hc']
+    eye = c.get('eye', BLACK)
+    if pose == 'down':                                     # eyes shut
+        g.rect(6, 9 + oy, 7, 9 + oy, dk(SKIN, 0.55)); g.rect(10, 9 + oy, 11, 9 + oy, dk(SKIN, 0.55))
+    elif c.get('shades'):
+        g.rect(5, 8 + oy, 12, 9 + oy, BLACK); g.px(6, 8 + oy, (120, 120, 130)); g.px(10, 8 + oy, (120, 120, 130))
+    else:
+        low = 1 if pose == 'tired' else 0
+        for ex, px_ in ((6, 7), (11, 10)):
+            g.px(ex, 8 + oy + low, WHITE); g.px(ex, 9 + oy, WHITE)
+            g.px(px_, 8 + oy + low, eye); g.px(px_, 9 + oy, eye)
+        if low: g.rect(6, 8 + oy, 7, 8 + oy, dk(SKIN, 0.8)); g.rect(10, 8 + oy, 11, 8 + oy, dk(SKIN, 0.8))
+    if c.get('angry'):
+        g.px(6, 6 + oy, br); g.px(7, 7 + oy, br); g.px(11, 6 + oy, br); g.px(10, 7 + oy, br)
+    elif not c.get('shades'):
+        g.rect(6, 7 + oy, 7, 7 + oy, br); g.rect(10, 7 + oy, 11, 7 + oy, br)
+    if c.get('bags') and pose != 'down':
+        g.rect(6, 10 + oy, 7, 10 + oy, dk(SKIN, 0.82)); g.rect(10, 10 + oy, 11, 10 + oy, dk(SKIN, 0.82))
+    g.px(9, 10 + oy, dk(SKIN, 0.85))                        # nose
+    m, lip = c['mouth'], (160, 60, 60)
+    if pose == 'cheer':
+        g.rect(7, 11 + oy, 10, 12 + oy, lip); g.rect(8, 11 + oy, 9, 11 + oy, WHITE)
+    elif pose in ('down', 'tired'):
+        g.rect(8, 12 + oy, 9, 12 + oy, lip); g.px(7, 13 + oy, dk(SKIN, 0.8)); g.px(10, 13 + oy, dk(SKIN, 0.8))
+    elif m == 'grin':
+        g.rect(7, 11 + oy, 10, 12 + oy, lip); g.rect(7, 11 + oy, 10, 11 + oy, WHITE)
+    elif m == 'teeth':
+        g.rect(7, 12 + oy, 10, 12 + oy, WHITE); g.px(6, 12 + oy, lip); g.px(11, 12 + oy, lip)
+    elif m == 'smirk':
+        g.rect(8, 12 + oy, 10, 12 + oy, lip); g.px(11, 11 + oy, lip)
+    else:
+        g.rect(8, 12 + oy, 9, 12 + oy, lip)
+    if pose == 'tired': g.px(14, 5 + oy, (140, 210, 255)); g.px(14, 6 + oy, (140, 210, 255))
+
+def _body(g, c, oy, pose, arm_l=0, arm_r=0):
+    tc, top = c['tc'], c['top']
+    g.rect(7, 14 + oy, 10, 14 + oy, dk(SKIN, 0.85))       # neck
+    g.rect(4, 15 + oy, 13, 26 + oy, tc); g.rect(5, 14 + oy, 12, 15 + oy, tc)
+    sleeve = SKIN if top == 'tank' else tc
+    if pose == 'cheer':
+        for x0, x1 in ((2, 3), (14, 15)):
+            g.rect(x0, 5 + oy, x1, 15 + oy, SKIN if top in ('tshirt', 'tank') else sleeve)
+            g.rect(x0, 3 + oy, x1, 4 + oy, SKIN)
+            if top == 'tshirt': g.rect(x0, 13 + oy, x1, 15 + oy, tc)
+    else:
+        for x0, x1, d in ((2, 3, arm_l), (14, 15, arm_r)):
+            g.rect(x0, 15 + oy + d, x1, 24 + oy + d, sleeve)
+            if top == 'tshirt': g.rect(x0, 19 + oy + d, x1, 24 + oy + d, SKIN)
+            g.rect(x0, 25 + oy + d, x1, 26 + oy + d, SKIN)
+        if c.get('watch'): g.rect(2, 24 + oy + arm_l, 3, 24 + oy + arm_l, (230, 230, 235))
+        if c.get('phone') and pose != 'down':
+            ph = 25 + oy + arm_r
+            g.rect(15, ph - 3, 16, ph + 1, BLACK); g.rect(16, ph - 2, 16, ph, (120, 230, 255))
+    if top == 'hoodie':
+        g.rect(5, 14 + oy, 12, 15 + oy, dk(tc, 0.8))
+        for x in (7, 10): g.rect(x, 16 + oy, x, 19 + oy, WHITE)
+        g.rect(6, 21 + oy, 11, 24 + oy, dk(tc, 0.88))
+    elif top == 'jacket':
+        g.rect(9, 15 + oy, 9, 26 + oy, lt(tc, 0.45)); g.rect(6, 14 + oy, 11, 14 + oy, dk(tc, 0.75))
+        g.px(6, 20 + oy, dk(tc, 0.7)); g.px(12, 20 + oy, dk(tc, 0.7))
+    elif top == 'tank':
+        g.rect(4, 15 + oy, 5, 17 + oy, SKIN); g.rect(12, 15 + oy, 13, 17 + oy, SKIN); g.rect(7, 15 + oy, 10, 16 + oy, SKIN)
+    elif top == 'tshirt':
+        g.rect(7, 15 + oy, 10, 15 + oy, dk(tc, 0.8))
+    elif top == 'shirt':
+        g.rect(8, 15 + oy, 9, 17 + oy, SKIN); g.px(7, 15 + oy, lt(tc, 0.4)); g.px(10, 15 + oy, lt(tc, 0.4))
+        for y in (19, 22, 25): g.px(9, y + oy, dk(tc, 0.7))
+        if c.get('chain'): g.px(8, 17 + oy, (255, 214, 10)); g.px(9, 18 + oy, (255, 214, 10))
+    elif top == 'suit':
+        g.rect(7, 15 + oy, 10, 20 + oy, WHITE); g.rect(8, 16 + oy, 9, 21 + oy, c['tie'])
+        g.px(6, 16 + oy, dk(tc, 0.7)); g.px(11, 16 + oy, dk(tc, 0.7))
+        for y in (22, 24): g.px(9, y + oy, lt(tc, 0.5))
+
+def _legs(g, c, pose):
+    pc, sc = c['pc'], c['sc']
+    sole = dk(sc, 0.65) if sum(sc) > 200 else lt(sc, 0.25)
+    if pose == 'down':
+        g.rect(3, 30, 14, 33, pc); g.rect(3, 30, 14, 30, dk(pc, 0.8))
+        g.rect(1, 31, 3, 34, sc); g.rect(14, 31, 16, 34, sc); g.rect(1, 34, 3, 34, sole); g.rect(14, 34, 16, 34, sole)
+        return
+    g.rect(5, 27, 12, 28, pc); g.rect(5, 27, 12, 27, dk(pc, 0.7))
+    lift = {'w1': (1, 0), 'w2': (0, 1)}.get(pose, (0, 0))
+    for (x0, x1), up in (((5, 8), lift[0]), ((9, 12), lift[1])):
+        g.rect(x0, 29, x1, 34 - up, pc)
+        sx0, sx1 = x0 - (1 if x0 == 5 else 0), x1 + (1 if x1 == 12 else 0)
+        g.rect(sx0, 35 - up, sx1, 36 - up, sc); g.rect(sx0, 36 - up, sx1, 36 - up, sole)
+    g.rect(9, 30, 9, 34, dk(pc, 0.75))
+
+def _shade(img):
+    """Volume: light left / dark right edge of colour runs, then a coloured outline (darker shade of the edge)."""
+    px = img.load(); w, h = img.size
+    sp = img.copy().load()
+    for y in range(h):
+        x = 0
+        while x < w:
+            c = sp[x, y]
+            if c[3] == 0: x += 1; continue
+            x2 = x
+            while x2 + 1 < w and sp[x2 + 1, y] == c: x2 += 1
+            if x2 - x >= 2 and c[:3] not in (WHITE, BLACK):
+                px[x2, y] = dk(c, 0.84) + (255,); px[x, y] = lt(c, 0.10) + (255,)
+            x = x2 + 1
+    out = Image.new('RGBA', (w + 2, h + 2), (0, 0, 0, 0)); out.alpha_composite(img, (1, 1))
+    op = out.load(); bp = out.copy().load()
+    for y in range(h + 2):
+        for x in range(w + 2):
+            if bp[x, y][3]: continue
+            nb = [bp[x + dx, y + dy] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                  if 0 <= x + dx < w + 2 and 0 <= y + dy < h + 2 and bp[x + dx, y + dy][3]]
+            if nb: op[x, y] = dk(nb[0], 0.38) + (255,)
+    return out
 
 @functools.lru_cache(None)
-def sprite(key, pose='idle', scale=14):
-    c = CAST[key]
-    pal = {'s': SKIN, 'k': EYE, 'w': SHOE, 'g': TEETH, 'm': (110, 40, 40), 'a': (140, 210, 255), 'b': (30, 30, 30)}
-    pal.update(c['pal'])
-    rows = _rows(key, pose)
-    h, w = len(rows), 9
-    im = Image.new('RGBA', (w + 2, h + 2), (0, 0, 0, 0)); px = im.load()
-    for r, row in enumerate(rows):
-        for col, ch in enumerate(row):
-            if ch != '.': px[col + 1, r + 1] = pal[ch] + (255,)
-    # 1-px dark outline so the cast reads on both dark and cream backgrounds
-    a = im.getchannel('A'); out = Image.new('RGBA', im.size, (0, 0, 0, 0)); op = out.load(); ap = a.load()
-    for y in range(im.size[1]):
-        for x in range(im.size[0]):
-            if ap[x, y] == 0 and any(0 <= x + dx < im.size[0] and 0 <= y + dy < im.size[1] and ap[x + dx, y + dy]
-                                     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                op[x, y] = (14, 14, 18, 255)
-    out.alpha_composite(im)
-    return out.resize((out.size[0] * scale, out.size[1] * scale), Image.NEAREST)
+def sprite(key, pose='idle', scale=6):
+    c = CAST[key]; g = G()
+    oy = {'down': 6, 'tired': 1}.get(pose, 0)
+    arm = {'w1': (1, -1), 'w2': (-1, 1)}.get(pose, (0, 0))
+    _body(g, c, oy, pose, *arm)
+    _legs(g, c, pose)
+    ho = oy + (1 if pose == 'tired' else 0)
+    _head(g, c, ho, pose)
+    _hair(g, c, ho)
+    im = Image.new('RGBA', (GW, GH), (0, 0, 0, 0)); p = im.load()
+    for (x, y), col in g.p.items(): p[x, y] = col + (255,)
+    im = _shade(im)
+    return im.resize((im.size[0] * scale, im.size[1] * scale), Image.NEAREST)
 
 def tag(key, size=30, dark=True):
     c = CAST[key]
     return ui.pill(c['name'].upper(), dark=dark, dot=c['col'], size=size)
 
-def draw(frame, key, x, y, t, pose='idle', scale=14, k=1.0, label=False, dark=True, flip=False, shadow=True):
-    """x, y = feet centre. pose 'walk'/'run' animate legs; others bob."""
+def draw(frame, key, x, y, t, pose='idle', scale=6, k=1.0, label=False, dark=True, flip=False, shadow=True):
+    """x, y = feet centre. 'walk'/'run' animate legs + arms; others breathe."""
     if k <= 0: return
     if pose in ('walk', 'run'):
-        fr = ['w1', 'idle', 'w2', 'idle'][int(t * (10 if pose == 'walk' else 16)) % 4]
-        bob = 0
+        fr = ['w1', 'idle', 'w2', 'idle'][int(t * (8 if pose == 'walk' else 14)) % 4]; bob = 0
     else:
-        fr = pose; bob = int(3 * math.sin(t * (4 if pose != 'tired' else 2)))
+        fr = pose; bob = int(round(scale * 0.4 * math.sin(t * (3 if pose != 'tired' else 1.5))))
     im = sprite(key, fr, scale)
     if flip: im = im.transpose(Image.FLIP_LEFT_RIGHT)
-    if pose == 'cheer': bob = -abs(int(18 * math.sin(t * 7)))
+    if pose == 'cheer': bob = -abs(int(scale * 3 * math.sin(t * 7)))
     if shadow:
         d = ImageDraw.Draw(frame); sw = im.size[0] * 0.42
-        d.ellipse([x - sw, y - 8, x + sw, y + 8], fill=(0, 0, 0, 80))
+        d.ellipse([x - sw, y - scale, x + sw, y + scale], fill=(0, 0, 0, 80))
     a = im if k >= 1 else im.copy()
     if k < 1: a.putalpha(a.getchannel('A').point(lambda v: int(v * k)))
-    top = int(y - im.size[1] + bob + 30 * (1 - k) + scale)
+    top = int(y - im.size[1] + bob + 30 * (1 - k) + scale * 2)
     frame.alpha_composite(a, (int(x - im.size[0] / 2), top))
     if label:
-        ui.place(frame, tag(key, max(22, scale * 2), dark), x, top - scale * 2.2, k)
+        ui.place(frame, tag(key, max(22, int(scale * 4.5)), dark), x, top - scale * 6, k)
 
 def card(key, dark=True, w=760, h=300):
-    """Character intro card: big sprite left, NAME / ROLE / trait right."""
+    """Character intro card: sprite left, NAME / ROLE / trait right."""
     c = CAST[key]; cd = ui.Card(w, h, dark)
-    sp = sprite(key, 'idle', 16)
+    sp = sprite(key, 'idle', 6)
     cd.rect(24, 24, 24 + 230, h - 24, fill=ui.lerp(c['col'], (255, 255, 255) if not dark else (0, 0, 0), 0.75), r=24)
-    cd.paste(sp, 24 + 115 - sp.size[0] / 2, h - 30 - sp.size[1])
+    cd.paste(sp, 24 + 115 - sp.size[0] / 2, h - 30 - sp.size[1] + 6)
     cd.text(290, 40, c['name'], 'x', 72)
     cd.text(292, 128, c['role'], 's', 30, fill=c['col'])
     words, line, y = c['trait'].split(), '', 180
@@ -151,18 +274,16 @@ def card(key, dark=True, w=760, h=300):
     cd.text(292, y, line.strip(), 'r', 28, fill=ui.MUTED_D if dark else ui.MUTED_L)
     return cd.im
 
-ORDER = ['mo', 'dee', 'ob', 'lu']
-
 if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[1] == 'sheet':
     fr = ui.background('dark')
     ui.place(fr, ui.pill("THE CAST", dark=True, dot=ui.BLUE, size=44), ui.W / 2, 110, 1)
-    poses = ['idle', 'walk', 'cheer', 'tired', 'down']
+    poses = ['idle', 'w1', 'cheer', 'tired', 'down']
     for i, key in enumerate(ORDER):
-        y = 330 + i * 300
+        y = 300 + i * 330
         for j, p in enumerate(poses):
-            draw(fr, key, 130 + j * 205, y + 120, 0.07 * j, p, scale=11, label=(j == 0))
-    for i, key in enumerate(ORDER[:2]):
-        ui.place(fr, card(key, True, 860, 300), ui.W / 2, 1560 + i * 0, 1) if i == 0 else None
+            draw(fr, key, 130 + j * 205, y + 250, 0.0, p, scale=6, label=(j == 0))
+    for i, key in enumerate(['ego', 'anger', 'talent', 'rich']):
+        draw(fr, key, 150 + i * 260, 1860, 0.0, 'idle', scale=5, label=True)
     fr2 = ui.background('light')
     for i, key in enumerate(ORDER):
         ui.place(fr2, card(key, False), ui.W / 2, 330 + i * 400, 1)
