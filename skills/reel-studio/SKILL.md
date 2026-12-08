@@ -9,6 +9,7 @@ Start: the "START HERE" block in `references/project.md` says which reel is next
 Long YouTube videos (16:9) use `skills/longform-studio/SKILL.md` instead.
 
 ## FIXED RULES (same for reels and long videos - never break, never re-ask)
+- **Request log (user, 8 Dec):** at the start of every session read `references/requests.md`. When the user asks for a video ("video 6", "the next video", "EP 2"...), add/update its row there and commit + push to `main` BEFORE working; update its Status at every step and mark DONE / POSTED at the end.
 **Talk:** Persian, short, no filler. Do every step yourself; if the user must act, give exactly ONE action.
 **Content language:** English (script, voice, on-screen text).
 **Narrator:** ElevenLabs `creative_generate_speech`, voice **Declan Sage `kqVT88a5QfII1HNAEPTJ`**, model `eleven_v4`,

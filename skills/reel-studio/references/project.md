@@ -1,6 +1,8 @@
-# Project memory (as of 2026-12-07, after reel 4)
+# Project memory (as of 2026-12-08, after video 5 = MINDSET RACE EP 1)
 
 ## START HERE (state at end of session, 8 Dec 2026)
+- **FIRST read `references/requests.md`** = numbered log of every video the user asked for ("video N" = row N).
+  Log a new request there (commit + push) BEFORE starting work. **Next = video 6** (see that file).
 - Long YouTube videos: skill `skills/longform-studio/SKILL.md`. 8 Dec: 16:9 SAMPLE made (`media/long1/`, 39.6 s,
   script `scripts/long1.py`, engine `scripts/lui.py`, thumbnail `scripts/thumb_long1.py`). Waiting for the user's
   approval of the look; then the full 8-10 min Monk Mode video. Stock footage needs videos.pexels.com in the
@@ -9,14 +11,13 @@
   Way in: a folder served from his PC via Claude desktop app (Settings > Claude Code > Remote Control), then
   `list_computer_folders` / `request_computer_folder`; fallback: he uploads the clips to Google Drive (connector on).
 - Done: reel 1 Winter Arc (pixel), reel 2 Locked In (pixel), reel 3 Motivation vs Discipline vs Obsession,
-  reel 4 7 Days in Monk Mode (both UI-explainer style, with cover + metadata). Next: **topic 5 "The Comeback"**
-  (publish 22 Dec): copy `scripts/reel4.py` (newest template), follow the checklist in `SKILL.md`.
+  reel 4 7 Days in Monk Mode (both UI-explainer style, with cover + metadata). Templates: `scripts/reel4.py`
+  (UI explainer), `scripts/race1.py` (cast / race).
 - **8 Dec: installed the Instagram agent pack** (`skills/instagram-agent/`, 13 `/ig-*` skills; voice.md filled).
   Hook score + beat timing now part of scenario-architect; captions go through ig-human + ig-caption.
   User posted 2 reels by 8 Dec.
 - **8 Dec: MINDSET RACE EP 1 "The Treasure" DONE** (`media/race1/`, `scripts/race1.py` + `race1_timing.json`, cover
-  `thumb_race1.py`, scenario `media/race1/scenario.md`), 58 s, 13 scenes, first reel with THE CAST. Next: EP 2 (new
-  challenge from formats.md #1) or topic 5 The Comeback.
+  `thumb_race1.py`, scenario `media/race1/scenario.md`), 58 s, 13 scenes, first reel with THE CAST. = video 5.
 - **8 Dec: every video is designed first with `scenario-architect`** (attention-psychology loop chain: hook ->
   body -> open loop -> ... -> payoff; filler, cliches, boring beats cut) critic-checked on text and on the rendered video; never ask the user to approve (8 Dec).
 - **8 Dec: THE CAST + format library.** 4 fixed characters Mo/Dee/Ob/Lu (`scripts/cast.py`, `references/cast.md`,

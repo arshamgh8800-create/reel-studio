@@ -10,6 +10,7 @@ Status (8 Dec 2026): 16:9 sample made (`media/long1/`, `scripts/long1.py` + `scr
 then the full video. `lui.caption_small()` = key-phrase captions, `lui.chapter_card()`, `lui.ken_burns()`. Suggested first topic: a deep version of "7 Days in Monk Mode" (cut Shorts from it later).
 
 ## FIXED RULES (same for reels and long videos - never break, never re-ask)
+- **Request log (user, 8 Dec):** at the start of every session read `skills/reel-studio/references/requests.md`. When the user asks for a video ("video 6", "the next video", "EP 2"...), add/update its row there and commit + push to `main` BEFORE working; update its Status at every step and mark DONE / POSTED at the end.
 **Talk:** Persian, short, no filler. Do every step yourself; if the user must act, give exactly ONE action.
 **Scenario first:** design every video with `skills/scenario-architect/SKILL.md` (chapters, each with its own
 loop chain inside the big loop; re-hook every 45-60 s) critic-check the text, build, critic-check the video (never ask the user to approve).

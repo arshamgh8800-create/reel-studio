@@ -3,6 +3,8 @@
 Source of truth for the user's Instagram/YouTube reel project (discipline / habit-building niche; UI-explainer reels with a pixel mascot since Dec 2026).
 Reply to the user in Persian (Farsi), short and precise. All reel text and voiceover in English.
 
+- **Video request log:** `skills/reel-studio/references/requests.md` - read it first; log every video the user asks
+  for ("video N" = row N) and commit + push BEFORE working; keep its Status current.
 - Reels / Shorts: read `skills/reel-studio/SKILL.md` (fixed rules inside) + the START HERE block of `skills/reel-studio/references/project.md`.
 - Long YouTube videos: read `skills/longform-studio/SKILL.md` (same fixed rules + long-video rules).
 - Save tokens: read only what the task needs (see "Token-saving workflow" in the skills).

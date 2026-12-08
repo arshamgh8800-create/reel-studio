@@ -1,0 +1,30 @@
+# Video request log (memory of what the user asked for)
+
+READ THIS at the start of every session, together with START HERE in `project.md`.
+Rule (user, 8 Dec): the moment the user asks for a video ("make video 6", "the next video", "make EP 2",
+"a long video about X"...), add a row here FIRST, commit + push to `main`, then start work.
+Update the Status column at every step (requested -> scenario -> voiced -> rendered -> DONE -> POSTED).
+"Video N" = the N-th row of the numbered list below (the user's own count). "Next video" = the row marked NEXT,
+or if none, the next free topic in the 10-topic plan of `project.md` (or the next MINDSET RACE episode, alternating).
+
+## Numbered videos (the user's count)
+| # | Date asked | What the user asked (short) | Production | Status | Files |
+|---|---|---|---|---|---|
+| 1 | 6 Dec | Winter Arc reel with voice | topic 1 "The Winter Arc: 24 Days Left" (pixel) | DONE, POSTED | `media/` winter arc |
+| 2 | 7 Dec | next reel | topic 2 "Locked In: Your Next 6 Months" (pixel) | DONE, POSTED | `scripts/lockedin.py` |
+| 3 | 7 Dec | reel in the reference "UI explainer" style | topic 3 "Motivation vs Discipline vs Obsession" | DONE (publish 15 Dec) | `media/reel3/` |
+| 4 | 7 Dec | next reel | topic 4 "7 Days in Monk Mode" | DONE (publish 18 Dec) | `media/reel4/` |
+| 5 | 8 Dec | trend formats + 4 characters + scenario design, then a video | MINDSET RACE EP 1 "The Treasure" (cast, race) | DONE | `media/race1/` |
+| 6 | - | (not asked yet) | NEXT: MINDSET RACE EP 2 or topic 5 "The Comeback" - pick by hook score | NEXT | - |
+
+Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user says one was posted, mark it POSTED.
+
+## Long YouTube videos
+| # | Date asked | What the user asked | Production | Status | Files |
+|---|---|---|---|---|---|
+| L1 | 8 Dec | long 16:9 video, sample first | Monk Mode sample (39.6 s) | SAMPLE DONE, waits for the full 8-10 min video (use the user's own stock footage) | `media/long1/` |
+
+## Other requests (non-video) - newest last
+- 8 Dec: trend-scout skill + top-20 list; keep lust/NoFap topics; format library; 4 fixed characters (v2 look);
+  scenario-architect (attention loops, critic on text + video, never ask the user); Instagram agent pack. All DONE.
+- 8 Dec: this request log (so every new chat remembers what was asked). DONE.
