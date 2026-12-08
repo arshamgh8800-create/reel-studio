@@ -30,7 +30,9 @@ Answer in Persian, short and direct. No praise padding: lead with the problems t
   jargon, captions covering key visuals, anything outside the safe area (top 220 px, bottom 380 px of 1920).
 - **Pacing**: words per minute, longest scene, the moment energy drops (usually 40-70 % in), recap too slow/fast.
 - **Ending**: does it loop? Is the CTA earned or generic? Is there a reason to comment or share?
-- **Sound**: music too loud/quiet, no SFX on key reveals, abrupt cut at the end.
+- **Sound**: music must be clearly audible (bg level only ~3-5 dB under the voice, user 8 Dec), every on-screen motion
+  has its SFX (pop-in, zoom, shake, slide, counter, reveal), riser before reveals, no abrupt cut at the end.
+- **Editing**: punch zooms on key words, cut-ins, whips, shakes, glitches used (~1 every 2-3 s); no shot > 3 s with no change.
 
 ## 4. Output (keep this format)
 1. **Score** /10 for: hook, retention, originality, clarity, shareability, plus one-line verdict.

@@ -27,7 +27,7 @@ shadow, Inter font, key word in italic serif inside a blue selection box, pixel 
 cursor clicks, soft pops/whooshes. Palette = constants in `ui.py` (never invent new brand colours).
 **Captions:** sentence grows word by word at the top; no full stops; numbers as digits ("zero" stays a word);
 one sentence at a time; key words in the blue box. Everything inside the safe area.
-**Sound:** `scripts/mix.sh` - voice +6 dB, music+SFX 0.28 and ducked; background always quieter than the narrator.
+**Sound:** `scripts/mix.sh` - voice +6 dB, music+SFX `BGVOL` 0.6 and lightly ducked (music must be heard, user 8 Dec); SFX on every motion and the edit FX list (`ui.punch_zoom`, `whip`, `shake`...) as in reel-studio SKILL.md, calmer pace.
 **Ending:** real channel only (`ui.channel_card()`: Voidmind_SRD / @voidmind_srd / `assets/profile.png`), on screen
 ~2 s silent. NEVER "follow for part N". End on a strong story line or a one-word-answer question (YES/NO, Mo/Dee/Ob).
 **Cover/thumbnail:** adapt `scripts/thumb4.py`; never reveal the payoff; check the crop.

@@ -232,8 +232,75 @@ def section_flash(frame, t, d=0.28):
     fr.alpha_composite(white)
     return fr
 
+# ---------- editing FX (user, 8 Dec: use zooms, cuts, shakes... matched with SFX) ----------
+# All take a full RGBA frame and return a new frame. Pair each with the SFX named in brackets.
+def _scale_about(frame, z, cx=None, cy=None, dx=0, dy=0):
+    W, H = frame.size; cx = W / 2 if cx is None else cx; cy = H / 2 if cy is None else cy
+    if abs(z - 1) < 1e-3 and not dx and not dy: return frame
+    nw, nh = int(W * z), int(H * z)
+    big = frame.resize((nw, nh), Image.BICUBIC)
+    x0 = int(cx * z - cx - dx); y0 = int(cy * z - cy - dy)
+    x0 = max(0, min(nw - W, x0)) if z >= 1 else x0; y0 = max(0, min(nh - H, y0)) if z >= 1 else y0
+    out = Image.new('RGBA', (W, H), frame.getpixel((2, 2)))
+    out.alpha_composite(big.crop((x0, y0, x0 + W, y0 + H)) if z >= 1 else big, (0, 0) if z >= 1 else (-x0, -y0))
+    return out
+
+def punch_zoom(frame, t, t0, amt=0.12, d=0.35, cx=None, cy=None):
+    """Snap in on a key word / reveal at t0, settle back [snap / impact]."""
+    if t < t0 or t > t0 + d + 0.25: return frame
+    a = t - t0; z = 1 + amt * (ease(a / 0.08) if a < 0.08 else max(0, 1 - ease((a - 0.08) / d)) )
+    return _scale_about(frame, z, cx, cy)
+
+def hold_zoom(frame, t, t0, amt=0.15, d=0.25, cx=None, cy=None):
+    """Push in and STAY zoomed (cut-in to a detail) [whoosh]."""
+    if t < t0: return frame
+    return _scale_about(frame, 1 + amt * ease(min(1, (t - t0) / d)), cx, cy)
+
+def ken_burns(frame, t, dur, z0=1.0, z1=1.08, cx=None, cy=None):
+    """Slow push for calm / long shots so no frame is ever static."""
+    return _scale_about(frame, z0 + (z1 - z0) * min(1, max(0, t / max(dur, 0.01))), cx, cy)
+
+def shake(frame, t, t0, amp=14, d=0.3, seed=1):
+    """Camera shake on an impact / fail [thud / impact]."""
+    if t < t0 or t > t0 + d: return frame
+    k = 1 - (t - t0) / d; r = np.random.default_rng(int(t * 1000) + seed)
+    return _scale_about(frame, 1.03, dx=r.uniform(-amp, amp) * k, dy=r.uniform(-amp, amp) * k)
+
+def whip(frame, t, d=0.22, direction=1):
+    """Whip-pan into a new scene: motion blur + slide, use at t=0 of a scene [whip]."""
+    if t >= d: return frame
+    k = 1 - ease(t / d); W, H = frame.size
+    fr = frame.filter(ImageFilter.BoxBlur(int(30 * k) + 1)) if k > 0.05 else frame
+    out = Image.new('RGBA', (W, H), frame.getpixel((2, 2))); out.alpha_composite(fr, (int(direction * W * 0.25 * k), 0))
+    return out
+
+def glitch(frame, t, t0, d=0.25, seed=3):
+    """RGB split + slice jitter for 'wrong' moments, temptation, phone [glitch]."""
+    if t < t0 or t > t0 + d: return frame
+    r = np.random.default_rng(int(t * 997) + seed); a = np.array(frame.convert('RGB'))
+    o = int(r.integers(8, 22)); a[:, :, 0] = np.roll(a[:, :, 0], o, 1); a[:, :, 2] = np.roll(a[:, :, 2], -o, 1)
+    for _ in range(5):
+        y = int(r.integers(0, a.shape[0] - 40)); h = int(r.integers(10, 60))
+        a[y:y + h] = np.roll(a[y:y + h], int(r.integers(-60, 60)), 1)
+    return Image.fromarray(a).convert('RGBA')
+
+def flash(frame, t, t0, d=0.18, color=(255, 255, 255)):
+    """White flash cut on a reveal / payoff [impact / ding]."""
+    if t < t0 or t > t0 + d: return frame
+    fr = frame.copy(); fr.alpha_composite(Image.new('RGBA', frame.size, color + (int(200 * (1 - (t - t0) / d)),))); return fr
+
+def vignette(frame, k=0.55):
+    """Dark edges for tense / serious beats."""
+    W, H = frame.size
+    m = Image.new('L', (W // 8, H // 8), 0); ImageDraw.Draw(m).ellipse([-W // 40, -H // 60, W // 8 + W // 40, H // 8 + H // 60], fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(W // 50)).resize((W, H))
+    dark = Image.new('RGBA', (W, H), (0, 0, 0, int(255 * k))); dark.putalpha(Image.eval(m, lambda v: int((255 - v) * k)))
+    fr = frame.copy(); fr.alpha_composite(dark); return fr
+
 # ---------- audio ----------
-def build_audio(total, starts, sections, sfx, out, bright_from, seed=4):
+def build_audio(total, starts, sections, sfx, out, bright_from, seed=4, music=1.0, cut_fx=True):
+    """sfx: {scene_i: [(t_in_scene, kind)]}. kinds: pop click ding thud tick whoosh whip snap impact riser
+    glitch swipe type cash heartbeat. Put one on EVERY motion (pop-in, zoom, shake, slide, counter...)."""
     SR = 44100; N = int(total * SR); mus = np.zeros(N); fx = np.zeros(N); rng = np.random.default_rng(seed)
     mf = lambda m: 440 * 2 ** ((m - 69) / 12)
     def env(n, rel):
@@ -259,7 +326,7 @@ def build_audio(total, starts, sections, sfx, out, bright_from, seed=4):
         # pad chord (soft sines with slow attack)
         n = int(bar * SR); tt = np.arange(n) / SR; a = np.minimum(1, tt / 0.4) * np.exp(-tt * 0.4)
         pad = sum(np.sin(2 * np.pi * mf(m) * tt) + 0.3 * np.sin(2 * np.pi * mf(m + 12) * tt) for m in ch)
-        add(mus, t, pad * a, 0.035)
+        add(mus, t, pad * a, 0.05)
         # sub bass on root
         for k, off in enumerate([0, 1.5, 2.5]):
             add(mus, t + off * beat, sine(mf(ch[0] - 24), beat * 0.9) * env(int(beat * 0.9 * SR), 0.35), 0.32)
@@ -272,17 +339,20 @@ def build_audio(total, starts, sections, sfx, out, bright_from, seed=4):
         t += bar; b += 1
     add(mus, end, sum(sine(mf(m), 1.0) for m in [60, 64, 67]) * env(int(SR), 0.4), 0.05)
     for i, s in enumerate(starts):
+        if i and i not in sections and cut_fx:   # soft swish on every plain cut
+            n = int(0.18 * SR); w = rng.uniform(-1, 1, n) * np.sin(np.linspace(0, np.pi, n)) ** 2
+            add(fx, s - 0.08, np.convolve(w, np.ones(8) / 8, 'same'), 0.10)
         if i and i in sections:
             n = int(0.3 * SR); w = rng.uniform(-1, 1, n) * np.sin(np.linspace(0, np.pi, n)) ** 2
             add(fx, s - 0.12, np.convolve(w, np.ones(12) / 12, 'same'), 0.12)
         for t0, kind in sfx.get(i, []):
             a = s + t0
             if kind == 'pop':
-                add(fx, a, sine(1400, 0.05) * env(int(0.05 * SR), 0.012), 0.09); add(fx, a, noise(0.01, 0.003), 0.03)
+                add(fx, a, sine(1400, 0.05) * env(int(0.05 * SR), 0.012), 0.16); add(fx, a, noise(0.01, 0.003), 0.06)
             elif kind == 'click':
                 add(fx, a, noise(0.02, 0.004), 0.25)
             elif kind == 'ding':
-                add(fx, a, (sine(mf(84), 0.5) + 0.5 * sine(mf(91), 0.5)) * env(int(0.5 * SR), 0.15), 0.06)
+                add(fx, a, (sine(mf(84), 0.5) + 0.5 * sine(mf(91), 0.5)) * env(int(0.5 * SR), 0.15), 0.1)
             elif kind == 'thud':
                 n = int(0.4 * SR); tt = np.arange(n) / SR
                 add(fx, a, np.sin(2 * np.pi * (60 * np.exp(-tt * 8) + 30) * tt) * np.exp(-tt * 8), 0.5)
@@ -290,7 +360,30 @@ def build_audio(total, starts, sections, sfx, out, bright_from, seed=4):
                 for k in range(12): add(fx, a + k * 0.07, sine(2200, 0.015) * env(int(0.015 * SR), 0.004), 0.05)
             elif kind == 'whoosh':
                 n = int(0.35 * SR); w = rng.uniform(-1, 1, n) * np.sin(np.linspace(0, np.pi, n)) ** 2
-                add(fx, a, np.convolve(w, np.ones(10) / 10, 'same'), 0.12)
+                add(fx, a, np.convolve(w, np.ones(10) / 10, 'same'), 0.16)
+            elif kind == 'whip':
+                n = int(0.2 * SR); w = rng.uniform(-1, 1, n) * np.sin(np.linspace(0, np.pi, n)) ** 3
+                add(fx, a - 0.05, np.convolve(w, np.ones(5) / 5, 'same'), 0.2)
+            elif kind == 'snap':
+                add(fx, a, noise(0.03, 0.006), 0.35); add(fx, a, sine(180, 0.08) * env(int(0.08 * SR), 0.02), 0.3)
+            elif kind == 'impact':
+                add(fx, a, kick(), 0.9); add(fx, a, noise(0.6, 0.18), 0.12)
+            elif kind == 'riser':   # put it ~1 s BEFORE a reveal
+                n = int(1.0 * SR); tt = np.arange(n) / SR
+                r_ = rng.uniform(-1, 1, n) * (tt / 1.0) ** 2; r_ = np.convolve(r_, np.ones(6) / 6, 'same')
+                add(fx, a, r_ + 0.3 * np.sin(2 * np.pi * (200 + 900 * tt ** 2) * tt) * (tt / 1.0) ** 2, 0.12)
+            elif kind == 'glitch':
+                for k in range(6): add(fx, a + k * 0.035, sine(rng.uniform(300, 2500), 0.03) * env(int(0.03 * SR), 0.01), 0.12)
+                add(fx, a, noise(0.2, 0.05), 0.08)
+            elif kind == 'swipe':
+                n = int(0.12 * SR); w = rng.uniform(-1, 1, n) * np.linspace(1, 0, n); add(fx, a, np.diff(np.concatenate([[0], w])), 0.15)
+            elif kind == 'type':
+                for k in range(10): add(fx, a + k * 0.06 + rng.uniform(0, 0.02), noise(0.015, 0.003), 0.15)
+            elif kind == 'cash':
+                add(fx, a, (sine(mf(88), 0.4) + sine(mf(93), 0.4)) * env(int(0.4 * SR), 0.12), 0.08); add(fx, a, noise(0.05, 0.01), 0.1)
+            elif kind == 'heartbeat':
+                for k in (0, 0.22): add(fx, a + k, kick(), 0.5 if not k else 0.35)
+    mus *= music
     mix = mus + fx
     f = int(0.5 * SR); mix[-f:] *= np.linspace(1, 0, f)
     mix = np.tanh(mix * 1.2) * 0.8

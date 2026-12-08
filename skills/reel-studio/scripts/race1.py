@@ -373,18 +373,18 @@ def s12(fr, t, sc):
     ep_pill(fr, True)
 
 LINES = [
-    (s0, 'light', {'treasure', '100'}, [(0.05, 'pop'), (1.3, 'pop'), (2.2, 'whoosh'), (3.3, 'ding')]),
+    (s0, 'light', {'treasure', '100'}, [(0.05, 'pop'), (1.3, 'pop'), (1.2, 'riser'), (2.2, 'whoosh'), (2.25, 'impact'), (3.3, 'ding')]),
     (s1, 'light', {'one', 'never'}, [(0.1, 'whoosh'), (2.1, 'thud')]),
     (s2, 'light', {'ten', 'rains', 'home'}, [(0.4, 'pop'), (1.0, 'tick'), (1.4, 'tick'), (2.7, 'whoosh'), (4.7, 'thud')]),
     (s3, 'dark', {'leader', 'never'}, [(0.1, 'pop'), (0.22, 'pop'), (0.34, 'pop'), (0.46, 'pop'), (1.4, 'ding')]),
-    (s4, 'light', {'scrolls', 'swipe'}, [(0.1, 'pop'), (3.2, 'click'), (3.65, 'click'), (4.1, 'click'), (4.55, 'click')]),
+    (s4, 'light', {'scrolls', 'swipe'}, [(0.1, 'pop'), (3.2, 'swipe'), (3.65, 'swipe'), (4.1, 'swipe'), (4.55, 'glitch')]),
     (s5, 'dark', {'climb', 'stairs'}, [(0.8, 'thud'), (1.5, 'thud'), (2.6, 'pop')]),
     (s6, 'dark', {'scary', '97'}, [(0.1, 'whoosh'), (2.2, 'tick'), (2.6, 'tick'), (3.0, 'tick'), (3.4, 'tick'), (3.8, 'ding')]),
-    (s7, 'light', {'sleep', 'food', 'quit'}, [(0.3, 'pop'), (1.3, 'pop'), (2.2, 'whoosh'), (4.3, 'thud')]),
+    (s7, 'light', {'sleep', 'food', 'quit'}, [(0.3, 'pop'), (1.3, 'pop'), (2.2, 'whoosh'), (4.3, 'impact')]),
     (s8, 'light', {'dee', 'every'}, [(0.3, 'pop'), (2.7, 'tick'), (3.0, 'tick'), (3.3, 'tick'), (3.6, 'tick'), (4.4, 'tick')]),
     (s9, 'light', {'sick', 'bad', 'zero'}, [(0.1, 'pop'), (0.15, 'ding'), (1.75, 'ding'), (4.0, 'thud')]),
-    (s10, 'light', {'exact', 'quit'}, [(0.1, 'whoosh'), (2.1, 'thud')]),
-    (s11, 'dark', {'clink'}, [(0.05, 'tick'), (0.5, 'tick'), (0.95, 'tick'), (1.44, 'ding'), (1.5, 'whoosh')]),
+    (s10, 'light', {'exact', 'quit'}, [(0.1, 'whip'), (2.1, 'impact')]),
+    (s11, 'dark', {'clink'}, [(0.4, 'riser'), (0.05, 'tick'), (0.5, 'tick'), (0.95, 'tick'), (1.44, 'impact'), (1.44, 'cash'), (1.5, 'whoosh')]),
     (s12, 'dark', {'whose', 'now'}, [(0.05, 'pop'), (1.1, 'pop'), (1.45, 'pop'), (1.8, 'pop'), (2.15, 'pop')]),
 ]
 

@@ -70,8 +70,8 @@ the text yourself (step 5), fix it, then build. Voice costs credits, so the TEXT
    re-render only those scenes, check again. Then deliver with a 3-line note of what the critic changed.
 
 ## 5. Scenario table format
-| # | t (s) | Role | Voice line (EN) | Screen (cast + UI) | Loop | H/C/V |
-|---|---|---|---|---|---|---|
+| # | t (s) | Role | Voice line (EN) | Screen (cast + UI) | Edit + SFX (zoom/cut/shake... + sound) | Loop | H/C/V |
+|---|---|---|---|---|---|---|---|
 | 1 | 0-2 | HOOK | "4 people. 1 treasure. Only 1 gets it." | Mo/Dee/Ob/Lu at 4 holes, gold under the ground | opens L1 (who?) | 5/5/3 |
 | 2 | 2-5 | body | ... | ... | L1 | |
 | 4 | 9-11 | RE-HOOK | "Then Lu found something better than gold." | Lu's phone lights up | opens L2 | |

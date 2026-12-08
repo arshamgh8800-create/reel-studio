@@ -32,7 +32,16 @@ to approve the scenario (8 Dec) - decide, fix and deliver.
 explainer); topics + proof in `references/trends-2026-12.md`. Lust / NoFap topics are allowed (non-graphic).
 **Captions:** sentence grows word by word at the top; no full stops; numbers as digits ("zero" stays a word);
 one sentence at a time; key words in the blue box. Everything inside the safe area.
-**Sound:** `scripts/mix.sh` - voice +6 dB, music+SFX 0.28 and ducked; background always quieter than the narrator.
+**Sound (user, 8 Dec - music was inaudible):** `scripts/mix.sh` - voice +6 dB, music+SFX `BGVOL` 0.6 (default), light
+ducking (ratio 2.5). Music must be clearly heard but never cover a word. **SFX on every motion**: each pop-in, slide,
+zoom, shake, counter, reveal gets its own sound (`ui.build_audio` kinds: pop click ding thud tick whoosh whip snap
+impact riser glitch swipe type cash heartbeat; a soft swish is added on every cut automatically). Riser ~1 s before a
+reveal, impact on the reveal, glitch on temptation / phone, cash/ding on a win.
+**Editing (user, 8 Dec):** use real edit techniques, ~1 every 2-3 s, each paired with its SFX - `ui.punch_zoom`
+(key word / reveal, +snap/impact), `ui.hold_zoom` (cut-in to a detail, +whoosh), `ui.ken_burns` (no static shot ever),
+`ui.shake` (fail / impact), `ui.whip` (scene change, +whip), `ui.glitch` (temptation, +glitch), `ui.flash` (payoff),
+`ui.vignette` (tense beat), hard cuts on the beat, jump-cut zoom on repeated words. Scenario table lists the edit +
+SFX per beat; reel-critic checks there is no motion without sound and no shot over 3 s without a change.
 **Ending:** real channel only (`ui.channel_card()`: Voidmind_SRD / @voidmind_srd / `assets/profile.png`), on screen
 ~2 s silent. NEVER "follow for part N". End on a strong story line or a one-word-answer question (YES/NO, Mo/Dee/Ob).
 **Cover/thumbnail:** adapt `scripts/thumb4.py`; never reveal the payoff; check the crop.

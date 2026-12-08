@@ -14,7 +14,7 @@ or if none, the next free topic in the 10-topic plan of `project.md` (or the nex
 | 2 | 7 Dec | next reel | topic 2 "Locked In: Your Next 6 Months" (pixel) | DONE, POSTED | `scripts/lockedin.py` |
 | 3 | 7 Dec | reel in the reference "UI explainer" style | topic 3 "Motivation vs Discipline vs Obsession" | DONE (publish 15 Dec) | `media/reel3/` |
 | 4 | 7 Dec | next reel | topic 4 "7 Days in Monk Mode" | DONE (publish 18 Dec) | `media/reel4/` |
-| 5 | 8 Dec | trend formats + 4 characters + scenario design, then a video | MINDSET RACE EP 1 "The Treasure" (cast, race) | DONE | `media/race1/` |
+| 5 | 8 Dec | trend formats + 4 characters + scenario design, then a video | MINDSET RACE EP 1 "The Treasure" (cast, race) | DONE | `media/race1/` (v2 louder music + more SFX: `race1_v2_louder.mp4`) |
 | 6 | - | (not asked yet) | NEXT: MINDSET RACE EP 2 or topic 5 "The Comeback" - pick by hook score | NEXT | - |
 
 Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user says one was posted, mark it POSTED.
@@ -28,3 +28,5 @@ Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user say
 - 8 Dec: trend-scout skill + top-20 list; keep lust/NoFap topics; format library; 4 fixed characters (v2 look);
   scenario-architect (attention loops, critic on text + video, never ask the user); Instagram agent pack. All DONE.
 - 8 Dec: this request log (so every new chat remembers what was asked). DONE.
+- 8 Dec: music louder (was inaudible), SFX on every motion, edit techniques (zoom, cut, shake, whip, glitch...). DONE in
+  engine + rules (`ui.py`, `mix.sh`, SKILL.md, reel-critic, scenario-architect); video 5 re-mixed as a sample.
