@@ -5,6 +5,9 @@
   script `scripts/long1.py`, engine `scripts/lui.py`, thumbnail `scripts/thumb_long1.py`). Waiting for the user's
   approval of the look; then the full 8-10 min Monk Mode video. Stock footage needs videos.pexels.com in the
   environment (user declined adding it on 8 Dec -> sample is cards + mascot only; ask before proposing again).
+- **8 Dec: the user has his OWN stock footage on his PC hard drive** -> use it for the long videos (from the next one).
+  Way in: a folder served from his PC via Claude desktop app (Settings > Claude Code > Remote Control), then
+  `list_computer_folders` / `request_computer_folder`; fallback: he uploads the clips to Google Drive (connector on).
 - Done: reel 1 Winter Arc (pixel), reel 2 Locked In (pixel), reel 3 Motivation vs Discipline vs Obsession,
   reel 4 7 Days in Monk Mode (both UI-explainer style, with cover + metadata). Next: **topic 5 "The Comeback"**
   (publish 22 Dec): copy `scripts/reel4.py` (newest template), follow the checklist in `SKILL.md`.
