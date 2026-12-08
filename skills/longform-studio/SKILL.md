@@ -12,7 +12,7 @@ then the full video. `lui.caption_small()` = key-phrase captions, `lui.chapter_c
 ## FIXED RULES (same for reels and long videos - never break, never re-ask)
 **Talk:** Persian, short, no filler. Do every step yourself; if the user must act, give exactly ONE action.
 **Scenario first:** design every video with `skills/scenario-architect/SKILL.md` (chapters, each with its own
-loop chain inside the big loop; re-hook every 45-60 s) and get the user's approval before voice/render.
+loop chain inside the big loop; re-hook every 45-60 s) critic-check the text, build, critic-check the video (never ask the user to approve).
 **Content language:** English (script, voice, on-screen text).
 **Narrator:** ElevenLabs `creative_generate_speech`, voice **Declan Sage `kqVT88a5QfII1HNAEPTJ`**, model `eleven_v4`,
 `generations_count: 1`, prompt starts `[confident, conversational]`, `[faster]` before a list of steps. Never switch,

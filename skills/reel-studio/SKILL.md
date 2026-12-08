@@ -25,7 +25,8 @@ cursor clicks, soft pops/whooshes. Palette = constants in `ui.py` (never invent 
 least half of the scenes of every reel and on the cover; they keep their personalities; they never get a voice
 (speech-bubble text only). Dee = the viewer's avatar (replaces the old orange mascot).
 **Scenario:** every video is designed first with `scenario-architect` (attention psychology: hook, open loops,
-re-hooks, payoff; filler, cliches and boring beats cut) and approved by the user before any voice/render.
+re-hooks, payoff; filler, cliches and boring beats cut), critic-checked on the text, built, then critic-checked again on the rendered video. Never ask the user
+to approve the scenario (8 Dec) - decide, fix and deliver.
 **Formats:** choose the format first from `references/formats.md` (race, versus, fable, list, quote, experiment,
 explainer); topics + proof in `references/trends-2026-12.md`. Lust / NoFap topics are allowed (non-graphic).
 **Captions:** sentence grows word by word at the top; no full stops; numbers as digits ("zero" stays a word);
@@ -34,8 +35,8 @@ one sentence at a time; key words in the blue box. Everything inside the safe ar
 **Ending:** real channel only (`ui.channel_card()`: Voidmind_SRD / @voidmind_srd / `assets/profile.png`), on screen
 ~2 s silent. NEVER "follow for part N". End on a strong story line or a one-word-answer question (YES/NO, Mo/Dee/Ob).
 **Cover/thumbnail:** adapt `scripts/thumb4.py`; never reveal the payoff; check the crop.
-**Before delivering:** watch it yourself (contact sheet at 1 fps, ONE image) and fix layout bugs; run `reel-critic`
-only if the user asks (saves tokens).
+**Before delivering (mandatory):** run `reel-critic` on the rendered video (contact sheet, first 3 s, sound), fix
+weak / static / unreadable scenes, re-render those scenes, check again.
 **Deliver, ALWAYS, unasked, in one reply:** the video (SendUserFile) + cover + full posting text:
 Instagram caption (hook, 3-line story, numbered system, one-word question, "Save this for...", exactly 5 hashtags)
 + alt text; YouTube title + description + tags + settings (People & Blogs, not for kids, Altered content: **Yes**).
@@ -53,7 +54,7 @@ Also save it as `media/<name>/metadata.md`.
 
 ## Making the next reel (steps)
 1. **Scenario first (rule from 8 Dec, never skip):** run `skills/scenario-architect/SKILL.md` -> hook / loops /
-   re-hooks / payoff table, boredom + cliche pass, user approves. Only then voice it. The approved table = LINES
+   re-hooks / payoff table, boredom + cliche pass, critic pass on the text (no user approval). Only then voice it. The final table = LINES
    (one beat = one scene, 2-5 s).
 2. Voice + timings (rules above) -> `reelN_timing.json` (`starts`, `total` = last word + ~2.4 s, `words` per scene).
 3. Copy `scripts/reel4.py` -> `reelN.py` (LINES = (scene fn, 'dark'|'light', key words, sfx)). Work in the scratchpad:

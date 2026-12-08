@@ -12,7 +12,7 @@
   reel 4 7 Days in Monk Mode (both UI-explainer style, with cover + metadata). Next: **topic 5 "The Comeback"**
   (publish 22 Dec): copy `scripts/reel4.py` (newest template), follow the checklist in `SKILL.md`.
 - **8 Dec: every video is designed first with `scenario-architect`** (attention-psychology loop chain: hook ->
-  body -> open loop -> ... -> payoff; filler, cliches, boring beats cut) and approved by the user before voice.
+  body -> open loop -> ... -> payoff; filler, cliches, boring beats cut) critic-checked on text and on the rendered video; never ask the user to approve (8 Dec).
 - **8 Dec: THE CAST + format library.** 4 fixed characters Mo/Dee/Ob/Lu (`scripts/cast.py`, `references/cast.md`,
   preview `assets/cast_sheet.png`), used in half of every reel's scenes. Viral formats sorted in `references/formats.md`
   (race = new series "MINDSET RACE"). Lust / NoFap topics are wanted (user, 8 Dec) - never filter them out.

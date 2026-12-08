@@ -1,13 +1,13 @@
 ---
 name: scenario-architect
-description: Use BEFORE making any reel, Short or long video - designs the scenario (hook, body, open loops, re-hooks, payoffs, ending) on attention-psychology rules, cuts filler and cliches, and scores every beat for boredom. The video is only produced after this scenario passes and the user approves it.
+description: Use BEFORE making any reel, Short or long video - designs the scenario (hook, body, open loops, re-hooks, payoffs, ending) on attention-psychology rules, cuts filler and cliches, and scores every beat for boredom. The video is built only after the scenario passes its own critic pass, and the rendered video is critic-checked again before delivery.
 ---
 
 # Scenario architect: design the attention, then build the video
 
 Answer in Persian, short. Scenario text (lines, on-screen words) in English.
-Output = ONE scenario table + score, shown to the user for approval. No voice, no render before approval
-(voice costs credits; a bad script cannot be fixed in the edit).
+Output = ONE scenario table + score. **Never ask the user to approve it (user, 8 Dec).** Instead run the critic on
+the text yourself (step 5), fix it, then build. Voice costs credits, so the TEXT must be right before voicing.
 
 ## 1. Core: the loop chain (the user's structure)
 `HOOK -> body -> OPEN LOOP -> body -> close old loop + OPEN NEW LOOP -> body -> ... -> BIG PAYOFF -> END`
@@ -56,11 +56,14 @@ Output = ONE scenario table + score, shown to the user for approval. No voice, n
    own loop chain inside the big one.
 4. **Boredom pass** - score every beat 1-5 on: Hook/curiosity, Change (something new on screen), Value/emotion.
    Any beat with a total < 9 or any 1 -> rewrite or cut. Then the **cut pass** (section 3).
-5. **Cold-viewer read** - read the table as the scroller (would I stay at 0 s, 3 s, 10 s, 20 s?) and the skeptic
-   (anything heard before?). Fix.
-6. Show the user: promise, big loop, the table, total time, the 2-3 things you cut and why. Wait for approval.
-7. After approval, `reel-studio` / `longform-studio` builds exactly this table (LINES = beats).
-   After render, `reel-critic` checks the real video against this table only if the user asks.
+5. **Critic pass on the TEXT (mandatory)** - apply `skills/reel-critic/SKILL.md` section 2 (scroller, skeptic, fan)
+   to the table: would I stay at 0 s, 3 s, 10 s, 20 s? anything heard before? anything predictable? Every weak
+   beat is cut or replaced by a better line. Repeat until no beat scores < 9. Save as `media/<name>/scenario.md`
+   with a short "critic changes" list.
+6. Build it right away (`reel-studio` / `longform-studio`), LINES = beats. Do not ask the user.
+7. **Critic pass on the VIDEO (mandatory)** - after render run `reel-critic` on the real video (contact sheet,
+   first 3 s frame by frame, sound levels); fix every scene that is slow, unreadable, static or confusing,
+   re-render only those scenes, check again. Then deliver with a 3-line note of what the critic changed.
 
 ## 5. Scenario table format
 | # | t (s) | Role | Voice line (EN) | Screen (cast + UI) | Loop | H/C/V |
