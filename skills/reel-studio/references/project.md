@@ -1,7 +1,10 @@
 # Project memory (as of 2026-12-07, after reel 4)
 
 ## START HERE (state at end of session, 8 Dec 2026)
-- Long YouTube videos: new skill `skills/longform-studio/SKILL.md` (planned, not built; next = 45 s 16:9 sample).
+- Long YouTube videos: skill `skills/longform-studio/SKILL.md`. 8 Dec: 16:9 SAMPLE made (`media/long1/`, 39.6 s,
+  script `scripts/long1.py`, engine `scripts/lui.py`, thumbnail `scripts/thumb_long1.py`). Waiting for the user's
+  approval of the look; then the full 8-10 min Monk Mode video. Stock footage needs videos.pexels.com in the
+  environment (user declined adding it on 8 Dec -> sample is cards + mascot only; ask before proposing again).
 - Done: reel 1 Winter Arc (pixel), reel 2 Locked In (pixel), reel 3 Motivation vs Discipline vs Obsession,
   reel 4 7 Days in Monk Mode (both UI-explainer style, with cover + metadata). Next: **topic 5 "The Comeback"**
   (publish 22 Dec): copy `scripts/reel4.py` (newest template), follow the checklist in `SKILL.md`.

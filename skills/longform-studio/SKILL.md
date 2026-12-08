@@ -6,8 +6,8 @@ description: Use for the user's long YouTube videos (16:9, 2K, 6-12 min) on Void
 # Longform Studio: long YouTube videos (16:9, 2560x1440, 6-12 min)
 
 Same brand as the reels (rules below are shared with `skills/reel-studio/SKILL.md`), calmer pace for long watching.
-Status (8 Dec 2026): NOT built yet. Plan agreed: first a 45 s 16:9 sample for the user to approve the look, then
-the full video. Suggested first topic: a deep version of "7 Days in Monk Mode" (cut Shorts from it later).
+Status (8 Dec 2026): 16:9 sample made (`media/long1/`, `scripts/long1.py` + `scripts/lui.py`), waiting for approval;
+then the full video. `lui.caption_small()` = key-phrase captions, `lui.chapter_card()`, `lui.ken_burns()`. Suggested first topic: a deep version of "7 Days in Monk Mode" (cut Shorts from it later).
 
 ## FIXED RULES (same for reels and long videos - never break, never re-ask)
 **Talk:** Persian, short, no filler. Do every step yourself; if the user must act, give exactly ONE action.
