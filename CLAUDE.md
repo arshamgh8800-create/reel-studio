@@ -9,6 +9,7 @@ Reply to the user in Persian (Farsi), short and precise. All reel text and voice
 - Engine code: `skills/reel-studio/scripts/` (newest template `reel4.py`, engine `ui.py`).
 - Style copying from a link: `skills/reel-style-cloner/SKILL.md`.
 - Honest audience-eye critique of a rendered reel: `skills/reel-critic/SKILL.md`.
+- Slash commands (via `.claude/skills/` links): `/reel-studio`, `/longform-studio`, `/reel-critic`, `/reel-style-cloner`.
 
 ## Keep this repo up to date (the user asked for it - do not wait to be told)
 Whenever a reel is finished, a decision or preference changes, a topic is done, or the engine is improved:
