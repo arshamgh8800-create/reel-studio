@@ -72,10 +72,10 @@ the text yourself (step 5), fix it, then build. Voice costs credits, so the TEXT
 ## 5. Scenario table format
 | # | t (s) | Role | Voice line (EN) | Screen (cast + UI) | Edit + SFX (zoom/cut/shake... + sound) | Loop | H/C/V |
 |---|---|---|---|---|---|---|---|
-| 1 | 0-2 | HOOK | "4 people. 1 treasure. Only 1 gets it." | Mo/Dee/Ob/Lu at 4 holes, gold under the ground | opens L1 (who?) | 5/5/3 |
-| 2 | 2-5 | body | ... | ... | L1 | |
-| 4 | 9-11 | RE-HOOK | "Then Lu found something better than gold." | Lu's phone lights up | opens L2 | |
-| ... | | PAYOFF | ... | ... | closes L1 | |
-| last | | END | "Be honest. Who are you?" | 4 tags light up + channel card | loop back | |
+| 1 | 0-2 | HOOK | "4 people. 1 treasure. Only 1 gets it." | Mo/Dee/Ob/Lu at 4 holes, gold under the ground | punch zoom on "treasure" + riser -> impact | opens L1 (who?) | 5/5/3 |
+| 2 | 2-5 | body | ... | ... | ... | L1 | |
+| 4 | 9-11 | RE-HOOK | "Then Lu found something better than gold." | Lu's phone lights up | ... | opens L2 | |
+| ... | | PAYOFF | ... | ... | ... | closes L1 | |
+| last | | END | "Be honest. Who are you?" | 4 tags light up + channel card | ... | loop back | |
 Roles: HOOK, body, OPEN LOOP, RE-HOOK, TWIST, PAYOFF, VALUE (the usable lesson / system), END.
 Every reel needs: 1 HOOK, >= 2 RE-HOOKs, >= 1 TWIST, 1 PAYOFF, 1 VALUE beat (the thing worth saving).
