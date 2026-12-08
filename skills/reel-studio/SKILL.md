@@ -24,6 +24,8 @@ cursor clicks, soft pops/whooshes. Palette = constants in `ui.py` (never invent 
 **Cast (8 Dec):** 4 fixed characters Mo / Dee / Ob / Lu (`scripts/cast.py`, card `references/cast.md`) appear in at
 least half of the scenes of every reel and on the cover; they keep their personalities; they never get a voice
 (speech-bubble text only). Dee = the viewer's avatar (replaces the old orange mascot).
+**Scenario:** every video is designed first with `scenario-architect` (attention psychology: hook, open loops,
+re-hooks, payoff; filler, cliches and boring beats cut) and approved by the user before any voice/render.
 **Formats:** choose the format first from `references/formats.md` (race, versus, fable, list, quote, experiment,
 explainer); topics + proof in `references/trends-2026-12.md`. Lust / NoFap topics are allowed (non-graphic).
 **Captions:** sentence grows word by word at the top; no full stops; numbers as digits ("zero" stays a word);
@@ -50,8 +52,9 @@ Also save it as `media/<name>/metadata.md`.
 - Never repeat paid generations; poll status with few calls.
 
 ## Making the next reel (steps)
-1. Pick a format (`references/formats.md`) + topic. Script: second-person story (or the format's beats) ("You..."), 15-17 short lines, ~60 s, hook in the first 2 s, a 3-step system
-   near the end, one-word-answer question last. One line = one scene (2-5 s).
+1. **Scenario first (rule from 8 Dec, never skip):** run `skills/scenario-architect/SKILL.md` -> hook / loops /
+   re-hooks / payoff table, boredom + cliche pass, user approves. Only then voice it. The approved table = LINES
+   (one beat = one scene, 2-5 s).
 2. Voice + timings (rules above) -> `reelN_timing.json` (`starts`, `total` = last word + ~2.4 s, `words` per scene).
 3. Copy `scripts/reel4.py` -> `reelN.py` (LINES = (scene fn, 'dark'|'light', key words, sfx)). Work in the scratchpad:
    copy `scripts/*.py`, `mix.sh`, and `assets/` to `<scratch>/assets` next to it.

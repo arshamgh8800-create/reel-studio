@@ -11,6 +11,8 @@
 - Done: reel 1 Winter Arc (pixel), reel 2 Locked In (pixel), reel 3 Motivation vs Discipline vs Obsession,
   reel 4 7 Days in Monk Mode (both UI-explainer style, with cover + metadata). Next: **topic 5 "The Comeback"**
   (publish 22 Dec): copy `scripts/reel4.py` (newest template), follow the checklist in `SKILL.md`.
+- **8 Dec: every video is designed first with `scenario-architect`** (attention-psychology loop chain: hook ->
+  body -> open loop -> ... -> payoff; filler, cliches, boring beats cut) and approved by the user before voice.
 - **8 Dec: THE CAST + format library.** 4 fixed characters Mo/Dee/Ob/Lu (`scripts/cast.py`, `references/cast.md`,
   preview `assets/cast_sheet.png`), used in half of every reel's scenes. Viral formats sorted in `references/formats.md`
   (race = new series "MINDSET RACE"). Lust / NoFap topics are wanted (user, 8 Dec) - never filter them out.
