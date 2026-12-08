@@ -58,7 +58,7 @@ Also save it as `media/<name>/metadata.md`. Before delivering, run the caption t
 ## Token-saving workflow (the user asked for it)
 - Read only this SKILL.md + the "START HERE" block and plan table of `reel-studio/references/project.md`. Open other
   files (ui.py, the last reel script) only when you edit them; use `grep`/`sed -n` for parts, not whole files.
-- Copy the newest reel script as the template and change only scenes/LINES; do not re-read the engine.
+- Write the reel as `reels/<name>.yaml` for `scripts/reelkit.py` (block table in `references/reelkit.md`); do not re-read the engine.
 - Check stills with ONE tiled contact sheet (small tiles), not many images. Re-render only the scenes you fixed.
 - No long explanations to the user: result + one line of what changed + the posting text.
 - Never repeat paid generations; poll status with few calls.
@@ -67,12 +67,12 @@ Also save it as `media/<name>/metadata.md`. Before delivering, run the caption t
 1. **Scenario first (rule from 8 Dec, never skip):** run `skills/scenario-architect/SKILL.md` -> hook / loops /
    re-hooks / payoff table, boredom + cliche pass, critic pass on the text (no user approval). Only then voice it. The final table = LINES
    (one beat = one scene, 2-5 s).
-2. Voice + timings (rules above) -> `reelN_timing.json` (`starts`, `total` = last word + ~2.4 s, `words` per scene).
-3. Copy `scripts/reel4.py` -> `reelN.py` (LINES = (scene fn, 'dark'|'light', key words, sfx)). Work in the scratchpad:
-   copy `scripts/*.py`, `mix.sh`, and `assets/` to `<scratch>/assets` next to it.
-4. `python3 reelN.py stills 0@1.0 ...` -> one contact sheet -> fix.
-5. Render: `seq 0 15 | xargs -P4 -I{} python3 reelN.py scene {}`, `python3 reelN.py audio`, concat (ffmpeg concat
-   list), `bash mix.sh video.mp4 voice.mp3 reelN_bg.wav out.mp4 <total>`. About 2 minutes.
+2. **Build with REELKIT (since 8 Dec, saves ~2/3 of the tokens):** write the table as `reels/<name>.yaml`
+   (blocks + fx, see `references/reelkit.md`, example `reels/_demo.yaml`). Never copy a 400-line reel script again.
+3. `reelkit.py SPEC timing --fake` + `stills` -> one contact sheet -> fix (free, before the voice).
+4. `reelkit.py SPEC script` -> voice (rules above, one take) -> words json -> `reelkit.py SPEC timing words.json`.
+5. `reelkit.py SPEC render --work <scratch>` (~40 s, video + SFX + music + mix) -> critic pass -> fix single scenes
+   with `scene N` + `render --reuse`.
 6. Cover (`thumbN.py`), metadata, deliver, update project.md, commit + push `main`.
 
 ## Other skills / references

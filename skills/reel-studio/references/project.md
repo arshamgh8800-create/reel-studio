@@ -8,6 +8,9 @@
   / `request_computer_folder`. First time: build a catalog `references/assets.md` (file, length, what it shows / sounds
   like, tags) ONCE, so later videos pick from the catalog without re-scanning (saves tokens). Trim / crop to 9:16 /
   re-encode on his PC with ffmpeg if needed; copy only the clips used into the work folder; never commit raw media.
+- **8 Dec: REELKIT** - every new reel is ONE YAML file (`reels/<name>.yaml`) rendered by `scripts/reelkit.py`
+  (15 blocks, auto SFX on every motion, auto edit FX, fake-timing preview before paying for voice, ~40 s render).
+  Guide `references/reelkit.md`, demo `reels/_demo.yaml`. Old per-reel scripts stay only as archive.
 - Long YouTube videos: skill `skills/longform-studio/SKILL.md`. 8 Dec: 16:9 SAMPLE made (`media/long1/`, 39.6 s,
   script `scripts/long1.py`, engine `scripts/lui.py`, thumbnail `scripts/thumb_long1.py`). Waiting for the user's
   approval of the look; then the full 8-10 min Monk Mode video. Stock footage needs videos.pexels.com in the

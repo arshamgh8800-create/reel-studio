@@ -8,7 +8,7 @@ Reply to the user in Persian (Farsi), short and precise. All reel text and voice
 - Reels / Shorts: read `skills/reel-studio/SKILL.md` (fixed rules inside) + the START HERE block of `skills/reel-studio/references/project.md`.
 - Long YouTube videos: read `skills/longform-studio/SKILL.md` (same fixed rules + long-video rules).
 - Save tokens: read only what the task needs (see "Token-saving workflow" in the skills).
-- Engine code: `skills/reel-studio/scripts/` (newest template `reel4.py`, engine `ui.py`).
+- Engine code: `skills/reel-studio/scripts/`. New reels = ONE YAML file `skills/reel-studio/reels/<name>.yaml` built by `reelkit.py` (guide `references/reelkit.md`); engine `ui.py` + `cast.py`.
 - BEFORE making any video: design the scenario with `skills/scenario-architect/SKILL.md` (hook, open loops, re-hooks,
   payoff; cut filler / cliches / boring beats) critic-check text + rendered video yourself; never ask the user to approve.
 - Viral format library + the 4 fixed characters: `skills/reel-studio/references/formats.md`, `references/cast.md` (`scripts/cast.py`).

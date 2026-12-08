@@ -1,0 +1,94 @@
+# DEMO of every reelkit block (not a real reel). Preview: python3 reelkit.py ../reels/_demo.yaml timing --fake
+name: _demo
+series: "MINDSET RACE · DEMO"
+voice: _demo_voice.mp3        # missing -> silent preview
+bright_from: 9
+scenes:
+  - say: "Four people. One goal. Only one gets there."
+    bg: light
+    keys: [goal, one]
+    block: cast_row
+    args:
+      who: [mo, dee, ob, lu]
+      bubbles: [{who: mo, text: "LET'S GOOO!", at: "goal"}]
+      focus: {who: dee, at: "only"}
+  - say: "Meet Dee. Boring. Slow. Never misses."
+    bg: light
+    keys: [never]
+    block: hero
+    args: {who: dee, card: true, card_at: "dee", bubble: "Same time tomorrow.", bubble_at: "never"}
+  - say: "Here is what Lu does instead. Scroll. Scroll. Scroll."
+    bg: dark
+    keys: [scroll]
+    block: phone
+    args: {who: lu, feed: {start: "scroll", end: "end-0.3"}, notif: [["instead", 3], ["scroll#3", 99]]}
+    fx: [[glitch, "scroll#3"]]
+  - say: "Mo starts with three big promises."
+    bg: dark
+    keys: [promises]
+    block: cards
+    args:
+      items:
+        - {title: "Gym every day", who: mo, at: "starts"}
+        - {title: "Wake up at 5", who: mo, at: "three", strike: "promises"}
+        - {title: "Read 50 pages", who: mo, at: "big", strike: "promises+0.3"}
+  - say: "Dee does one thing. Two minutes a day."
+    bg: light
+    keys: [one, two]
+    block: cards
+    args:
+      items:
+        - {title: "2 minutes", sub: "every single day", who: dee, at: "one", check: "day"}
+  - say: "After 100 days, the gap is huge."
+    bg: dark
+    keys: [huge]
+    block: bars
+    args:
+      items: [{label: Mo, value: 12, who: mo, at: "after"}, {label: Dee, value: 100, who: dee, at: "100"}, {label: Lu, value: 3, who: lu, at: "gap"}]
+      unit: " d"
+    fx: [[shake, "huge"]]
+  - say: "100 days. Not one zero."
+    bg: dark
+    keys: [zero]
+    block: grid
+    args: {n: 100, cols: 10, start: "100", end: "zero", label: "DAY {n}"}
+  - say: "Three rules Dee never breaks."
+    bg: light
+    keys: [rules]
+    block: list
+    args:
+      title: "DEE'S RULES"
+      items: [{text: "Never two zeros", at: "three"}, {text: "Same time, same place", at: "dee"}, {text: "Small beats big", at: "breaks"}]
+  - say: "Motivation versus discipline."
+    bg: dark
+    keys: [versus]
+    block: versus
+    args:
+      vs_at: "versus"
+      left: {who: mo, title: MOTIVATION, lines: [{text: "fast start", at: "motivation"}, {text: "gone in a week", good: false, at: "versus"}]}
+      right: {who: dee, title: DISCIPLINE, lines: [{text: "slow start", at: "discipline"}, {text: "never stops", at: "end-0.5"}]}
+  - say: "And then the race begins."
+    bg: light
+    keys: [race]
+    block: race
+    args:
+      track:
+        mo: [[0, 0, run], ["race", 0.6, tired], ["end-0.4", 0.6, down]]
+        dee: [[0, 0, run], ["end-0.3", 1.0, cheer]]
+        ob: [[0, 0, run], ["begins", 0.85, tired]]
+  - say: "Your progress is not slow. It is invisible."
+    bg: light
+    keys: [invisible]
+    block: progress
+    args: {label: "Habit loading", to: 87, start: "progress", end: "invisible", badge: "DAY 87 / 100"}
+  - say: "Motivation starts it. Discipline finishes it."
+    bg: dark
+    keys: [finishes]
+    block: quote
+    args: {lines: ["Motivation starts it.", "Discipline finishes it."], at: ["motivation", "discipline"], hi: [finishes], who: dee}
+    fx: [[flash, "discipline"]]
+  - say: "Be honest. Are you Mo or Dee?"
+    bg: dark
+    keys: [honest]
+    block: end
+    args: {question: "Are you Mo or Dee?", options: [MO, DEE], at: "are", follow_at: "dee+0.4"}
