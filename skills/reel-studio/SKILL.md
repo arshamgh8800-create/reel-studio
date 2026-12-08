@@ -33,7 +33,7 @@ explainer); topics + proof in `references/trends-2026-12.md`. Lust / NoFap topic
 **Captions:** sentence grows word by word at the top; no full stops; numbers as digits ("zero" stays a word);
 one sentence at a time; key words in the blue box. Everything inside the safe area.
 **Sound (user, 8 Dec - music was inaudible):** `scripts/mix.sh` - voice +6 dB, music+SFX `BGVOL` 0.6 (default), light
-ducking (ratio 2.5). Music must be clearly heard but never cover a word. **SFX on every motion**: each pop-in, slide,
+ducking (ratio 2.5). SFX +6 dB on top (`build_audio(sfx_gain=2.0)`, user 8 Dec: SFX must be clearly heard). Music must be clearly heard but never cover a word. **SFX on every motion**: each pop-in, slide,
 zoom, shake, counter, reveal gets its own sound (`ui.build_audio` kinds: pop click ding thud tick whoosh whip snap
 impact riser glitch swipe type cash heartbeat; a soft swish is added on every cut automatically). Riser ~1 s before a
 reveal, impact on the reveal, glitch on temptation / phone, cash/ding on a win.

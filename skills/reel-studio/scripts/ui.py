@@ -298,7 +298,7 @@ def vignette(frame, k=0.55):
     fr = frame.copy(); fr.alpha_composite(dark); return fr
 
 # ---------- audio ----------
-def build_audio(total, starts, sections, sfx, out, bright_from, seed=4, music=1.0, cut_fx=True):
+def build_audio(total, starts, sections, sfx, out, bright_from, seed=4, music=1.0, cut_fx=True, sfx_gain=2.0):
     """sfx: {scene_i: [(t_in_scene, kind)]}. kinds: pop click ding thud tick whoosh whip snap impact riser
     glitch swipe type cash heartbeat. Put one on EVERY motion (pop-in, zoom, shake, slide, counter...)."""
     SR = 44100; N = int(total * SR); mus = np.zeros(N); fx = np.zeros(N); rng = np.random.default_rng(seed)
@@ -383,7 +383,7 @@ def build_audio(total, starts, sections, sfx, out, bright_from, seed=4, music=1.
                 add(fx, a, (sine(mf(88), 0.4) + sine(mf(93), 0.4)) * env(int(0.4 * SR), 0.12), 0.08); add(fx, a, noise(0.05, 0.01), 0.1)
             elif kind == 'heartbeat':
                 for k in (0, 0.22): add(fx, a + k, kick(), 0.5 if not k else 0.35)
-    mus *= music
+    mus *= music; fx *= sfx_gain   # sfx_gain 2.0 = +6 dB (user, 8 Dec: SFX still too quiet)
     mix = mus + fx
     f = int(0.5 * SR); mix[-f:] *= np.linspace(1, 0, f)
     mix = np.tanh(mix * 1.2) * 0.8
