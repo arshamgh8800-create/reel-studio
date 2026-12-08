@@ -43,6 +43,8 @@
 - Page niche: discipline, order, habit building. Instagram + YouTube Shorts. English content.
 
 ## Style decisions he made
+- **Sound levels APPROVED (8 Dec, "عالی بود"):** music `BGVOL=0.6` in `mix.sh`, SFX `sfx_gain=2.0` (+6 dB) in
+  `ui.build_audio`, light ducking. Keep these as the default for every video; sample = `media/race1/race1_v2_louder.mp4`.
 - **7 Dec: switched the whole look to the "UI explainer" style** (from a reference reel he uploaded):
   see `references/style-ui-explainer.md`. Engine `scripts/ui.py`; template `scripts/reel3.py`. The pixel hero stays
   as a small mascot. Older pixel-engine notes below still apply to captions-numbers and voice.
