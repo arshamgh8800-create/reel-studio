@@ -28,3 +28,7 @@ Answer in Persian, short. Topics/reel text stay in English. Costs 5 vidIQ credit
   (race of labelled mindsets, split-screen "X vs Y", story / metaphor animation, before-after). Group results by format.
 - For each topic give: proven views + example link, our angle in the UI-explainer style with the mascot, and a hook line.
 - Save the run as `skills/reel-studio/references/trends-YYYY-MM.md`, update the plan in `project.md`, commit + push.
+
+## After a run
+- File new formats / topics into `reel-studio/references/formats.md` under the right format (do not just append
+  a list), and keep proof links in the dated trends file.

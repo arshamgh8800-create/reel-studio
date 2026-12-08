@@ -20,7 +20,7 @@ test or suggest another voice. Never re-run a generation to retry (it charges ag
 `words_download_url`. Drop `[tag]` words, merge spoken numbers into one token ("a hundred forty-two" -> "142").
 Scene start = first word - 0.12 s.
 **Look (UI-explainer, `scripts/ui.py`):** dark / cream grid backgrounds switched per section, rounded cards with soft
-shadow, Inter font, key word in italic serif inside a blue selection box, small pixel mascot, counters/bars/pills,
+shadow, Inter font, key word in italic serif inside a blue selection box, pixel cast Mo/Dee/Ob/Lu (`reel-studio/scripts/cast.py`, `references/cast.md`), counters/bars/pills,
 cursor clicks, soft pops/whooshes. Palette = constants in `ui.py` (never invent new brand colours).
 **Captions:** sentence grows word by word at the top; no full stops; numbers as digits ("zero" stays a word);
 one sentence at a time; key words in the blue box. Everything inside the safe area.
@@ -51,7 +51,7 @@ Also save it as `media/<name>/metadata.md`.
   overrides sizes/positions; scale fonts x1.33). Same cards, colours, mascot, caption box.
 - **Pace (eyes must not tire):** one visual per 4-8 s, slow motion only (Ken Burns zoom 1.0->1.1, gentle slide-ins);
   only the number / key word animates. Alternate 3 scene types: real footage with a small card on it -> clean static
-  card or chart -> mascot story moment. Never 3 of the same type in a row.
+  card or chart -> cast story moment. Never 3 of the same type in a row.
 - **Structure:** hook + promise in the first 10 s, intro under 30 s, chapters of 2-3 min, each opens with a chapter
   card and a dark/light background switch; a mini-recap and a reason to keep watching before each new chapter;
   ending = strong line + question + channel card. Chapters with timestamps go in the description.
@@ -61,6 +61,6 @@ Also save it as `media/<name>/metadata.md`.
 - **Optional tools:** Remotion plugin (installed) for React-based motion; vidIQ `youtube_video_idea`,
   `keyword_research`, `score_title`, `generate_video_chapters`, `generate_thumbnail`, `score_thumbnail`.
 - **Cost check before voicing:** ~890 ElevenLabs credits per minute (10 min ~ 9,000). Get the 45 s sample approved first.
-- **Thumbnail:** 1280x720 (export from a 2560x1440 render), 3-4 big words, mascot or one object, no payoff.
+- **Thumbnail:** 1280x720 (export from a 2560x1440 render), 3-4 big words, a cast character or one object, no payoff.
 - **Posting text:** YouTube title (< 60 chars, no #Shorts), description (hook, chapters with timestamps, system,
   question, footage credits, 3 hashtags), tags, settings as above; plus an Instagram teaser caption for a cut Short.

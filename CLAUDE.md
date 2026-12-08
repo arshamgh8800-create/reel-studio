@@ -7,6 +7,7 @@ Reply to the user in Persian (Farsi), short and precise. All reel text and voice
 - Long YouTube videos: read `skills/longform-studio/SKILL.md` (same fixed rules + long-video rules).
 - Save tokens: read only what the task needs (see "Token-saving workflow" in the skills).
 - Engine code: `skills/reel-studio/scripts/` (newest template `reel4.py`, engine `ui.py`).
+- Viral format library + the 4 fixed characters: `skills/reel-studio/references/formats.md`, `references/cast.md` (`scripts/cast.py`).
 - Trending topics in the niche (top viral list): `skills/trend-scout/SKILL.md` (last run: `skills/reel-studio/references/trends-2026-12.md`).
 - Style copying from a link: `skills/reel-style-cloner/SKILL.md`.
 - Honest audience-eye critique of a rendered reel: `skills/reel-critic/SKILL.md`.

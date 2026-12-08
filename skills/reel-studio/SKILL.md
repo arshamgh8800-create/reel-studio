@@ -19,8 +19,13 @@ test or suggest another voice. Never re-run a generation to retry (it charges ag
 `words_download_url`. Drop `[tag]` words, merge spoken numbers into one token ("a hundred forty-two" -> "142").
 Scene start = first word - 0.12 s.
 **Look (UI-explainer, `scripts/ui.py`):** dark / cream grid backgrounds switched per section, rounded cards with soft
-shadow, Inter font, key word in italic serif inside a blue selection box, small pixel mascot, counters/bars/pills,
+shadow, Inter font, key word in italic serif inside a blue selection box, pixel cast (Mo/Dee/Ob/Lu), counters/bars/pills,
 cursor clicks, soft pops/whooshes. Palette = constants in `ui.py` (never invent new brand colours).
+**Cast (8 Dec):** 4 fixed characters Mo / Dee / Ob / Lu (`scripts/cast.py`, card `references/cast.md`) appear in at
+least half of the scenes of every reel and on the cover; they keep their personalities; they never get a voice
+(speech-bubble text only). Dee = the viewer's avatar (replaces the old orange mascot).
+**Formats:** choose the format first from `references/formats.md` (race, versus, fable, list, quote, experiment,
+explainer); topics + proof in `references/trends-2026-12.md`. Lust / NoFap topics are allowed (non-graphic).
 **Captions:** sentence grows word by word at the top; no full stops; numbers as digits ("zero" stays a word);
 one sentence at a time; key words in the blue box. Everything inside the safe area.
 **Sound:** `scripts/mix.sh` - voice +6 dB, music+SFX 0.28 and ducked; background always quieter than the narrator.
@@ -45,7 +50,7 @@ Also save it as `media/<name>/metadata.md`.
 - Never repeat paid generations; poll status with few calls.
 
 ## Making the next reel (steps)
-1. Script: second-person story ("You..."), 15-17 short lines, ~60 s, hook in the first 2 s, a 3-step system
+1. Pick a format (`references/formats.md`) + topic. Script: second-person story (or the format's beats) ("You..."), 15-17 short lines, ~60 s, hook in the first 2 s, a 3-step system
    near the end, one-word-answer question last. One line = one scene (2-5 s).
 2. Voice + timings (rules above) -> `reelN_timing.json` (`starts`, `total` = last word + ~2.4 s, `words` per scene).
 3. Copy `scripts/reel4.py` -> `reelN.py` (LINES = (scene fn, 'dark'|'light', key words, sfx)). Work in the scratchpad:
@@ -56,5 +61,6 @@ Also save it as `media/<name>/metadata.md`.
 6. Cover (`thumbN.py`), metadata, deliver, update project.md, commit + push `main`.
 
 ## Other skills / references
+- `references/formats.md` - viral format library. `references/cast.md` - the 4 characters.
 - `references/style-ui-explainer.md` - the style card. `references/pixel-pipeline.md` - old pixel style (reels 1-2).
 - `skills/reel-style-cloner` - copy a style from a link. `skills/reel-critic` - honest viewer critique.
