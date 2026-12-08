@@ -40,7 +40,8 @@ weak / static / unreadable scenes, re-render those scenes, check again.
 **Deliver, ALWAYS, unasked, in one reply:** the video (SendUserFile) + cover + full posting text:
 Instagram caption (hook, 3-line story, numbered system, one-word question, "Save this for...", exactly 5 hashtags)
 + alt text; YouTube title + description + tags + settings (People & Blogs, not for kids, Altered content: **Yes**).
-Also save it as `media/<name>/metadata.md`.
+Also save it as `media/<name>/metadata.md`. Before delivering, run the caption through `instagram-agent/ig-human`
+(humanize.py + detect.py) and `ig-caption/caption.py` (first 125 chars must carry the hook; fix every FAIL).
 **Repo:** finished files in `media/<name>/`, scripts in `skills/reel-studio/scripts/`; update
 `reel-studio/references/project.md` (START HERE, Made so far, plan table); commit + push to `main` without asking.
 

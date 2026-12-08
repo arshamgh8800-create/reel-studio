@@ -11,6 +11,9 @@ Reply to the user in Persian (Farsi), short and precise. All reel text and voice
   payoff; cut filler / cliches / boring beats) critic-check text + rendered video yourself; never ask the user to approve.
 - Viral format library + the 4 fixed characters: `skills/reel-studio/references/formats.md`, `references/cast.md` (`scripts/cast.py`).
 - Trending topics in the niche (top viral list): `skills/trend-scout/SKILL.md` (last run: `skills/reel-studio/references/trends-2026-12.md`).
+- Instagram agent pack (13 skills, `/ig-reel`, `/ig-viral`, `/ig-caption`, `/ig-human`, `/ig-plan`...): `skills/instagram-agent/`
+  (upstream MIT, see UPSTREAM.txt). At session start copy `skills/instagram-agent/voice.md` to `~/.claude/instagram/voice.md`.
+  Our fixed rules (reel-studio SKILL.md) win over the pack where they differ.
 - Style copying from a link: `skills/reel-style-cloner/SKILL.md`.
 - Honest audience-eye critique of a rendered reel: `skills/reel-critic/SKILL.md`.
 - Slash commands (via `.claude/skills/` links): `/reel-studio`, `/longform-studio`, `/reel-critic`, `/reel-style-cloner`, `/trend-scout`, `/scenario-architect`.

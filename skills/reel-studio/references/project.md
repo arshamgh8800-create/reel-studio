@@ -11,6 +11,9 @@
 - Done: reel 1 Winter Arc (pixel), reel 2 Locked In (pixel), reel 3 Motivation vs Discipline vs Obsession,
   reel 4 7 Days in Monk Mode (both UI-explainer style, with cover + metadata). Next: **topic 5 "The Comeback"**
   (publish 22 Dec): copy `scripts/reel4.py` (newest template), follow the checklist in `SKILL.md`.
+- **8 Dec: installed the Instagram agent pack** (`skills/instagram-agent/`, 13 `/ig-*` skills; voice.md filled).
+  Hook score + beat timing now part of scenario-architect; captions go through ig-human + ig-caption.
+  User posted 2 reels by 8 Dec.
 - **8 Dec: MINDSET RACE EP 1 "The Treasure" DONE** (`media/race1/`, `scripts/race1.py` + `race1_timing.json`, cover
   `thumb_race1.py`, scenario `media/race1/scenario.md`), 58 s, 13 scenes, first reel with THE CAST. Next: EP 2 (new
   challenge from formats.md #1) or topic 5 The Comeback.
