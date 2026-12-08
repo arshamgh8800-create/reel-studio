@@ -11,6 +11,9 @@
 - Done: reel 1 Winter Arc (pixel), reel 2 Locked In (pixel), reel 3 Motivation vs Discipline vs Obsession,
   reel 4 7 Days in Monk Mode (both UI-explainer style, with cover + metadata). Next: **topic 5 "The Comeback"**
   (publish 22 Dec): copy `scripts/reel4.py` (newest template), follow the checklist in `SKILL.md`.
+- **8 Dec: MINDSET RACE EP 1 "The Treasure" DONE** (`media/race1/`, `scripts/race1.py` + `race1_timing.json`, cover
+  `thumb_race1.py`, scenario `media/race1/scenario.md`), 58 s, 13 scenes, first reel with THE CAST. Next: EP 2 (new
+  challenge from formats.md #1) or topic 5 The Comeback.
 - **8 Dec: every video is designed first with `scenario-architect`** (attention-psychology loop chain: hook ->
   body -> open loop -> ... -> payoff; filler, cliches, boring beats cut) critic-checked on text and on the rendered video; never ask the user to approve (8 Dec).
 - **8 Dec: THE CAST + format library.** 4 fixed characters Mo/Dee/Ob/Lu (`scripts/cast.py`, `references/cast.md`,
@@ -50,6 +53,9 @@
 - Smaller pixels (fine renderer), numbers as digits in captions, one sentence at a time in captions, motion on captions.
 
 ## Made so far
+- **MINDSET RACE EP 1 "The Treasure"** (8 Dec): race format, Mo/Dee/Ob/Lu dig for gold 100 m down; Lu stuck in a
+  scroll hole, Ob burns out 3 m short, Dee wins on day 100 with "never a zero day". Critic fixes: hook opens close and
+  snaps back to reveal the gold; Dee scene became a close-up (3 wide shots in a row before).
 1. "Reel 5 Discipline Rules" (Persian text, no voice) - early test.
 2. "Pixel Reel 1 Percent Rule" (no voice).
 3. "Pixel Reel Habit Building" (17 scenes, no voice).
