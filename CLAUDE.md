@@ -3,8 +3,10 @@
 Source of truth for the user's Instagram/YouTube reel project (discipline / habit-building niche; UI-explainer reels with a pixel mascot since Dec 2026).
 Reply to the user in Persian (Farsi), short and precise. All reel text and voiceover in English.
 
-- Start by reading `skills/reel-studio/SKILL.md` and `skills/reel-studio/references/project.md`.
-- Engine code: `skills/reel-studio/scripts/` (copy `reel3.py` + `ui.py` engine for a new reel; `winter.py` = old pixel style).
+- Reels / Shorts: read `skills/reel-studio/SKILL.md` (fixed rules inside) + the START HERE block of `skills/reel-studio/references/project.md`.
+- Long YouTube videos: read `skills/longform-studio/SKILL.md` (same fixed rules + long-video rules).
+- Save tokens: read only what the task needs (see "Token-saving workflow" in the skills).
+- Engine code: `skills/reel-studio/scripts/` (newest template `reel4.py`, engine `ui.py`).
 - Style copying from a link: `skills/reel-style-cloner/SKILL.md`.
 - Honest audience-eye critique of a rendered reel: `skills/reel-critic/SKILL.md`.
 

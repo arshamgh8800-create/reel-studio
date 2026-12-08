@@ -1,6 +1,7 @@
 # Project memory (as of 2026-12-07, after reel 4)
 
-## START HERE (state at end of session, 7 Dec 2026)
+## START HERE (state at end of session, 8 Dec 2026)
+- Long YouTube videos: new skill `skills/longform-studio/SKILL.md` (planned, not built; next = 45 s 16:9 sample).
 - Done: reel 1 Winter Arc (pixel), reel 2 Locked In (pixel), reel 3 Motivation vs Discipline vs Obsession,
   reel 4 7 Days in Monk Mode (both UI-explainer style, with cover + metadata). Next: **topic 5 "The Comeback"**
   (publish 22 Dec): copy `scripts/reel4.py` (newest template), follow the checklist in `SKILL.md`.

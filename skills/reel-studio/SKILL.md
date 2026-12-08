@@ -1,75 +1,60 @@
 ---
 name: reel-studio
-description: Use for the user's Instagram/YouTube discipline and habit-building reels - making the next pixel-art story reel with an ElevenLabs voice, writing captions/titles/tags, planning topics, or continuing the reel project from an earlier chat.
+description: Use for the user's Instagram reels / YouTube Shorts (discipline and habit-building niche, Voidmind_SRD) - making the next reel with the UI-explainer engine and the fixed ElevenLabs narrator, writing captions/titles/tags, planning topics, or continuing the project from an earlier chat.
 ---
 
-# Reel Studio: discipline & habit-building reels
+# Reel Studio: vertical reels (9:16, 1080x1920, ~60 s)
 
-This skill carries the full context of the reel project so a new chat can continue without re-explaining.
-Talk to the user in Persian (Farsi), short and precise, no filler. All on-screen text and voiceover are in English.
+Start: the "START HERE" block in `references/project.md` says which reel is next and its publish date.
+Long YouTube videos (16:9) use `skills/longform-studio/SKILL.md` instead.
 
-Read `references/project.md` first: it holds the user's preferences, decisions, the 10-topic plan with dates,
-voice settings, caption templates and what has been made so far.
+## FIXED RULES (same for reels and long videos - never break, never re-ask)
+**Talk:** Persian, short, no filler. Do every step yourself; if the user must act, give exactly ONE action.
+**Content language:** English (script, voice, on-screen text).
+**Narrator:** ElevenLabs `creative_generate_speech`, voice **Declan Sage `kqVT88a5QfII1HNAEPTJ`**, model `eleven_v4`,
+`generations_count: 1`, prompt starts `[confident, conversational]`, `[faster]` before a list of steps. Never switch,
+test or suggest another voice. Never re-run a generation to retry (it charges again). ~890 credits per 60 s.
+**Voice file + timings:** curl the `content_url` (env allows elevenlabsusercontent.com). Word timings:
+`creative_transcribe_audio` (scribe, free) with `connect_from` = the speech node on the same flow, then curl
+`words_download_url`. Drop `[tag]` words, merge spoken numbers into one token ("a hundred forty-two" -> "142").
+Scene start = first word - 0.12 s.
+**Look (UI-explainer, `scripts/ui.py`):** dark / cream grid backgrounds switched per section, rounded cards with soft
+shadow, Inter font, key word in italic serif inside a blue selection box, small pixel mascot, counters/bars/pills,
+cursor clicks, soft pops/whooshes. Palette = constants in `ui.py` (never invent new brand colours).
+**Captions:** sentence grows word by word at the top; no full stops; numbers as digits ("zero" stays a word);
+one sentence at a time; key words in the blue box. Everything inside the safe area.
+**Sound:** `scripts/mix.sh` - voice +6 dB, music+SFX 0.28 and ducked; background always quieter than the narrator.
+**Ending:** real channel only (`ui.channel_card()`: Voidmind_SRD / @voidmind_srd / `assets/profile.png`), on screen
+~2 s silent. NEVER "follow for part N". End on a strong story line or a one-word-answer question (YES/NO, Mo/Dee/Ob).
+**Cover/thumbnail:** adapt `scripts/thumb4.py`; never reveal the payoff; check the crop.
+**Before delivering:** watch it yourself (contact sheet at 1 fps, ONE image) and fix layout bugs; run `reel-critic`
+only if the user asks (saves tokens).
+**Deliver, ALWAYS, unasked, in one reply:** the video (SendUserFile) + cover + full posting text:
+Instagram caption (hook, 3-line story, numbered system, one-word question, "Save this for...", exactly 5 hashtags)
++ alt text; YouTube title + description + tags + settings (People & Blogs, not for kids, Altered content: **Yes**).
+Also save it as `media/<name>/metadata.md`.
+**Repo:** finished files in `media/<name>/`, scripts in `skills/reel-studio/scripts/`; update
+`reel-studio/references/project.md` (START HERE, Made so far, plan table); commit + push to `main` without asking.
 
-## Current style (since 7 Dec 2026)
-New reels use the **UI-explainer style**: `references/style-ui-explainer.md`, engine `scripts/ui.py`, copy
-`scripts/reel3.py` as the template (LINES = (scene fn, 'dark'|'light' background, key words, sfx)). Voice prompt tag
-`[confident, conversational]`, `[faster]` before the steps. Render: `seq 0 N | xargs -P4 -I{} python3 reelX.py scene {}`,
-`python3 reelX.py audio`, concat, `mix.sh`. The pixel pipeline below is kept for reference.
+## Token-saving workflow (the user asked for it)
+- Read only this SKILL.md + the "START HERE" block and plan table of `reel-studio/references/project.md`. Open other
+  files (ui.py, the last reel script) only when you edit them; use `grep`/`sed -n` for parts, not whole files.
+- Copy the newest reel script as the template and change only scenes/LINES; do not re-read the engine.
+- Check stills with ONE tiled contact sheet (small tiles), not many images. Re-render only the scenes you fixed.
+- No long explanations to the user: result + one line of what changed + the posting text.
+- Never repeat paid generations; poll status with few calls.
 
-Every new reel, check:
-- End card = the real channel (`ui.channel_card()`, Voidmind_SRD / @voidmind_srd, `assets/profile.png`).
-- Never end with "Follow for part N": end on a strong story line or a one-word-answer question (e.g. "Are you Mo, Dee, or Ob?").
-- Captions: no full stops, numbers as digits, one sentence at a time.
-- Cover: adapt `scripts/thumb.py` (9:16 + 3:4 grid check; never reveal the payoff on the cover).
-- **ALWAYS deliver the posting text with the reel, unasked** (the user had to ask twice): Instagram caption + alt text,
-  YouTube title + description + tags + settings, saved as `media/reelN/metadata.md` and pasted in the reply.
-- Before delivering, run the `reel-critic` skill (`skills/reel-critic/SKILL.md`).
+## Making the next reel (steps)
+1. Script: second-person story ("You..."), 15-17 short lines, ~60 s, hook in the first 2 s, a 3-step system
+   near the end, one-word-answer question last. One line = one scene (2-5 s).
+2. Voice + timings (rules above) -> `reelN_timing.json` (`starts`, `total` = last word + ~2.4 s, `words` per scene).
+3. Copy `scripts/reel4.py` -> `reelN.py` (LINES = (scene fn, 'dark'|'light', key words, sfx)). Work in the scratchpad:
+   copy `scripts/*.py`, `mix.sh`, and `assets/` to `<scratch>/assets` next to it.
+4. `python3 reelN.py stills 0@1.0 ...` -> one contact sheet -> fix.
+5. Render: `seq 0 15 | xargs -P4 -I{} python3 reelN.py scene {}`, `python3 reelN.py audio`, concat (ffmpeg concat
+   list), `bash mix.sh video.mp4 voice.mp3 reelN_bg.wav out.mp4 <total>`. About 2 minutes.
+6. Cover (`thumbN.py`), metadata, deliver, update project.md, commit + push `main`.
 
-## The pipeline (what worked)
-
-1. **Script**: second-person thriller story ("You..."), 16-18 short lines, about 60 s, ends with a very fast recap
-   (5 items) and "Follow for part two." Hook line in the first 2 seconds.
-2. **Voice** (ElevenLabs connector): `creative_generate_speech`, model `eleven_v4`, voice **Declan Sage**
-   `kqVT88a5QfII1HNAEPTJ` (deep, American). **FIXED - the user wants this same narrator in every reel, always.
-   Never switch, test or suggest another voice unless the user explicitly asks.** `generations_count: 1`, prompt starts with `[serious, low]`,
-   one line per paragraph, `[faster]` before the recap. Costs about 845 credits per 60 s.
-   Then call `creative_get_flow_run_status` once it finishes: the result has **word timestamps** (`words`) - use them
-   for scene cuts (scene starts 0.12 s before its first word) and word-by-word captions. See `scripts/winter_timing.json`
-   for the format and `winter.py` for how it is used.
-3. **Getting the MP3 into the workspace**: the sandbox cannot reach elevenlabsusercontent.com, and the Claude desktop
-   browser pane will not save downloads. Give the user the generation's `url` (valid ~2 h) and ask them to open it on
-   the phone and upload the MP3 into the chat (this worked). If their computer is linked and they download it into
-   ~/Downloads, stage it from there with `device_stage_files`.
-4. **Picture**: `scripts/` holds the pixel engine. Logical layout 180x320; `fine.py` renders it on a 360x640 canvas
-   (x3 to 1080x1920) with a crisp DejaVu Sans Mono Bold pixel font and EPX-smoothed sprites - the user asked for
-   these smaller pixels; keep them. Copy `winter.py` as the template for a new reel: change `LINES` (voice line, draw
-   function, HUD values), `SFX`, `RECAP`, and the timing JSON. Render scenes in parallel
-   (`python3 winter.py scene N`), concat with ffmpeg, `python3 winter.py audio` for music+SFX.
-5. **Mix**: `scripts/mix.sh` - voice +6 dB, music+SFX at 0.28 and sidechain-ducked under the voice (voice ~16 dB above
-   the bed). The user explicitly wants the background quiet so the narrator is clear.
-6. Deliver with SendUserFile; if the computer is linked, also `device_commit_files` to `C:\Users\arsha\Claude\reel\`.
-7. Write Instagram + YouTube Shorts metadata (templates in `references/project.md`).
-
-## Caption rules (user's corrections - must keep)
-- No full stops (.) in on-screen captions; keep ? ! , and : where they help.
-- Numbers the narrator says appear as digits (24, 5 AM, DAY 6, 10, 31ST, RULE 1, PART 2); "zero" in "no zero days" stays a word.
-- One sentence at a time: a sentence ends, then the next appears; never join the end of one sentence to the start of the next.
-- Motion: each sentence chunk slides up, the word being spoken is yellow and pops; max 3 words per chunk.
-- Keep all text inside Instagram's safe area (main content y 30-245 of 320; captions at y 240).
-
-## Visual language of the reels
-Stats HUD at top (DAY / STREAK / WILL bar / clock), comic sound words with shake (BEEP BEEP, BZZT, CRACK),
-black RULE cards, cream info cards, speech bubbles, slam-in titles, pixel dissolve cuts every 2-3 s, 8-bit chiptune
-(tense minor section, bright major from the turning point), whoosh on every cut.
-
-## Related skill
-`reel-style-cloner`: when the user pastes a YouTube/Instagram link, watch it with vidIQ
-(`vidiq_watch_shortform_content`, 10 credits) and copy only its editing/sound style.
-
-## Limits to remember
-- No image generator in the sandbox. The user liked an AI-illustrated sample (Nano Banana style); that needs Gemini
-  sign-in (user must sign in themselves) or Claude Code on their PC. Claude never solves CAPTCHAs or types passwords.
-- Sandbox has no internet and no package installs; the PC's Linux VM (device_bash) is also blocked from most hosts.
-- Claude Code on the user's Windows PC (folder `C:\Users\arsha\Claude\reel`, has `CLAUDE.md` and `Story Reel Brief.md`)
-  has internet and the Kokoro voice; use it for anything needing downloads.
+## Other skills / references
+- `references/style-ui-explainer.md` - the style card. `references/pixel-pipeline.md` - old pixel style (reels 1-2).
+- `skills/reel-style-cloner` - copy a style from a link. `skills/reel-critic` - honest viewer critique.
