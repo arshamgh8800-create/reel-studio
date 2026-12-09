@@ -8,6 +8,24 @@ description: Use for the user's Instagram reels / YouTube Shorts (discipline and
 Start: the "START HERE" block in `references/project.md` says which reel is next and its publish date.
 Long YouTube videos (16:9) use `skills/longform-studio/SKILL.md` instead.
 
+## AUTOPILOT (new chat = do this without asking the user anything)
+1. `bash skills/reel-studio/scripts/setup.sh` (installs scenedetect + rembg, copies voice.md; the user declined an
+   environment setup script on 9 Dec, so run it by hand once per session, ~20 s).
+2. Read `references/requests.md` (what was asked, what is NEXT) + START HERE of `references/project.md`.
+3. Today's job = the row for today in `references/roadmap.md` (reel at 03:00 Istanbul, Short cuts 16:00/21:00,
+   long Sun 18:00 / Thu 22:00). Log the request -> commit + push `main` -> work.
+4. Reel: scenario-architect (hook score, originality.py PASS vs 3-5 source transcripts from vidIQ, critic on text)
+   -> reelkit YAML -> fake-timing stills -> voice (Declan Sage, 1 take) -> render -> critic on video -> cover.
+   Long: same, with longform-studio rules; footage via `scripts/footage_catalog.py` (once per new folder).
+5. Text: ig-human -> humanizer -> ig-caption. Titles / thumbnails: marketing-psychology (no fake urgency).
+6. Deliver in ONE reply: mp4 + cover + IG caption + alt text + YT title/description/tags/settings + publish time.
+   Plans and roadmaps for the user = Persian (`roadmap_fa.py`).
+7. Update requests.md / project.md / roadmap, commit + push `main`.
+Tools: `scripts/originality.py` (copy check), `scripts/footage_catalog.py` (shots -> `references/assets.md`),
+`scripts/cutout.py` (background removal), `scripts/roadmap.py` + `roadmap_fa.py` (plan pages).
+PC-only (needs the user's PC attached via Remote Control + a GPU; ask once): ACE-Step music, Real-ESRGAN upscale,
+RIFE slow-mo, DaVinci Resolve (see longform-studio).
+
 ## FIXED RULES (same for reels and long videos - never break, never re-ask)
 - **Request log (user, 8 Dec):** at the start of every session read `references/requests.md`. When the user asks for a video ("video 6", "the next video", "EP 2"...), add/update its row there and commit + push to `main` BEFORE working; update its Status at every step and mark DONE / POSTED at the end.
 **Talk:** Persian, short, no filler. Do every step yourself; if the user must act, give exactly ONE action.

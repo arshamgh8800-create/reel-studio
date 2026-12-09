@@ -67,3 +67,14 @@ Also save it as `media/<name>/metadata.md`.
 - **Thumbnail:** 1280x720 (export from a 2560x1440 render), 3-4 big words, a cast character or one object, no payoff.
 - **Posting text:** YouTube title (< 60 chars, no #Shorts), description (hook, chapters with timestamps, system,
   question, footage credits, 3 hashtags), tags, settings as above; plus an Instagram teaser caption for a cut Short.
+
+## DaVinci Resolve (the user has it on his PC) - decision 9 Dec 2026
+- MCP options checked: `samuelgursky/davinci-resolve-mcp` (MIT) needs Resolve **Studio** for external scripting;
+  `flamexnreal/davinci-resolve-ai-bridge-mcp` (MIT) works with **Free 21.1+** via a Lua bridge, but is live-tested on
+  macOS only (Windows unverified). Both run on the user's PC, so they only reach this cloud session through
+  Remote Control (folder attach) - fragile, and they add nothing our engine cannot render.
+- Decision: no MCP for now. If the user wants to hand-tune a long video, deliver a **DaVinci-ready package**:
+  rendered card/cast scenes as separate clips + voice + music + SFX stems + an FCPXML/EDL timeline that places
+  them and his footage (works in Free, any OS). He opens it, tweaks colour / cuts, exports.
+- Revisit the MCP only if: he has Studio (or Free 21.1+ on a Mac) AND wants Claude to drive Resolve live.
+  Ask once: Windows or Mac? Free or Studio? Resolve version?
