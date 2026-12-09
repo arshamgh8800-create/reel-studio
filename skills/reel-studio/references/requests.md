@@ -27,6 +27,7 @@ Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user say
 | # | Date asked | What the user asked | Production | Status | Files |
 |---|---|---|---|---|---|
 | L1 | 8 Dec | long 16:9 video, sample first | Monk Mode sample (39.6 s) | SAMPLE DONE, waits for the full 8-10 min video (use the user's own stock footage) | `media/long1/` |
+| L1 full | 9 Dec | "اولین ویدیوی بلند: موضوع + متن ~10 دقیقه + چند عکس از استایل" | "What 7 Days of Monk Mode Does to Your Brain" (Mo does it, day by day, ~10 min) | SCENARIO + style frames (not voiced yet) | `media/long1/scenario_full.md`, `media/long1/style/` |
 
 ## Other requests (non-video) - newest last
 - 8 Dec: trend-scout skill + top-20 list; keep lust/NoFap topics; format library; 4 fixed characters (v2 look);
