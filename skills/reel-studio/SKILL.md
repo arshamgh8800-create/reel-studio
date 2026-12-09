@@ -56,7 +56,7 @@ Log the trend video(s) used as inspiration + the fact source in `media/<name>/sc
 **YouTube monetization safety (research 9 Dec, YPP "inauthentic content" policy, clarified July 2026):** AI voice /
 animation / faceless are allowed; what gets channels demonetized is content that feels generic, repetitive, templated,
 mass-produced, off-putting, or AI "experts" on health / finance / legal. So: every video = a NEW story + new visual
-idea (never the same format 2 videos in a row, never re-skinned scripts); max ~3 reels a week; facts only with a real
+idea (never the same format 2 videos in a row, never re-skinned scripts); the user posts ~2 videos a DAY (9 Dec) - so variety matters even more: rotate the 7 formats, new story + new visual each time, never two videos that feel interchangeable; facts only with a real
 source named (no invented studies, no fake doctors / experts); no reused clips of other creators; lust topics stay
 non-graphic (else limited ads); only our own synthesized music or properly licensed tracks. Altered-content toggle:
 our pixel animation is not realistic, so disclosure is not required - keep "Yes" only as a harmless safety habit

@@ -19,7 +19,7 @@ or if none, the next free topic in the 10-topic plan of `project.md` (or the nex
 
 Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user says one was posted, mark it POSTED.
 
-| 7 | - | (not asked yet) | NEXT: topic 6 "Don't Make Resolutions. Build a System." (versus format, Mo vs Dee) or MINDSET RACE EP 3 | NEXT | - |
+| 7 | 9 Dec | "ویدیو 7 رو بساز" (user posts ~2 videos a day) | topic 6 "Don't Make Resolutions. Build a System." (versus format, Mo vs Dee) | IN PROGRESS: scenario | - |
 
 ## Long YouTube videos
 | # | Date asked | What the user asked | Production | Status | Files |
