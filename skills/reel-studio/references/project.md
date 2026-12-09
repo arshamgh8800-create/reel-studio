@@ -2,7 +2,7 @@
 
 ## START HERE (state at end of session, 8 Dec 2026)
 - **FIRST read `references/requests.md`** = numbered log of every video the user asked for ("video N" = row N).
-  Log a new request there (commit + push) BEFORE starting work. **Next = video 6** (see that file).
+  Log a new request there (commit + push) BEFORE starting work. **Next = video 7** (see that file).
 - **8 Dec: user will put his OWN footage + SFX library on his PC** (folder `reel-assets` with `footage/` and `sfx/`).
   Way in: Claude desktop app > Settings > Claude Code > Remote Control (share that folder), then `list_computer_folders`
   / `request_computer_folder`. First time: build a catalog `references/assets.md` (file, length, what it shows / sounds
@@ -67,6 +67,11 @@
 - Smaller pixels (fine renderer), numbers as digits in captions, one sentence at a time in captions, motion on captions.
 
 ## Made so far
+- **Video 6 = MINDSET RACE EP 2 "The Fall"** (9 Dec, topic 5 The Comeback in race format): 365-day race, all 4 fall;
+  Lu scrolls, Mo restarts "Monday / January / next year", Ob 18 h/day burns out day 70, Dee sick 2 weeks, takes 1 step
+  the day he can stand, only finisher. Value: missing 1 day barely slows a habit (UCL study), the restart date kills it.
+  Hook score 100. First reel built with REELKIT (`reels/race2.yaml`, 18 scenes, 66 s, 118 auto SFX). Voice 701 credits.
+  Critic fixes: empty first second in 3 scenes, push-in on Dee at the payoff, end buttons coloured (Monday red).
 - **MINDSET RACE EP 1 "The Treasure"** (8 Dec): race format, Mo/Dee/Ob/Lu dig for gold 100 m down; Lu stuck in a
   scroll hole, Ob burns out 3 m short, Dee wins on day 100 with "never a zero day". Critic fixes: hook opens close and
   snaps back to reveal the gold; Dee scene became a close-up (3 wide shots in a row before).
@@ -95,7 +100,7 @@
 | 2 | Locked In: Your Next 6 Months | month-by-month, HUD changes, a different you | 11 Dec - DONE |
 | 3 | Motivation vs Discipline vs Obsession | 3 people (Mo/Dee/Ob) start Jan 1; UI cards | 15 Dec - DONE |
 | 4 | 7 Days in Monk Mode | phone away, day by day: itch, silence, focus | 18 Dec - DONE |
-| 5 | The Comeback | you fell off for weeks, you come back | 22 Dec |
+| 5 | The Comeback | you fell off for weeks, you come back | 22 Dec - DONE (as MINDSET RACE EP 2) |
 | 6 | Don't Make Resolutions. Build a System. | resolution guy vs tiny-system guy through January | 29 Dec |
 | 7 | 365 Days. 365 Chances. | one button / one X per day, the year fills up | 1 Jan |
 | 8 | Quitter's Day: Why You'll Quit on January 8 | Jan 1 gym packed, second Friday empty, you stay | 5 Jan |

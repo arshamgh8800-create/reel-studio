@@ -1,0 +1,162 @@
+# Video 6 - MINDSET RACE EP 2 "The Fall" (scenario: media/race2/scenario.md)
+name: race2
+series: "MINDSET RACE · EP 2"
+voice: ../../../media/race2/race2_voice.mp3
+bright_from: 12
+scenes:
+  - say: "Missing 1 day didn't kill your habit."
+    bg: dark
+    keys: [habit]
+    blocks:
+      - {block: grid, n: 30, cols: 6, start: 0, end: 0.7, miss: [9], cell: 110, y0: 600}
+      - {block: hero, who: mo, pose: down, scale: 8, y: 1800}
+    fx: [[shake, "kill"]]
+  - say: "What you did next did."
+    bg: dark
+    keys: [next]
+    cut: none
+    kb: false
+    blocks:
+      - {block: grid, n: 30, cols: 6, start: 0, end: 0.01, miss: [9], cell: 110, y0: 600}
+      - {block: hero, who: mo, pose: down, scale: 8, y: 1800}
+    fx: [[hold, 0.1, {amt: 0.9, cx: 481, cy: 773, d: 1.2}]]
+    sfx: [[0, riser]]
+    no_sfx: [tick, ding, thud, pop]
+  - say: "4 people. A 365-day race."
+    bg: light
+    keys: [race]
+    blocks:
+      - {block: counter, to: 365, start: "a", end: "race", label: "DAYS", y: 820, size: 260}
+      - {block: cast_row, who: [mo, dee, ob, lu], y: 1620, scale: 7}
+  - say: "All 4 will fall. Only 1 gets back up."
+    bg: light
+    keys: [fall, back]
+    block: cast_row
+    args:
+      who: [mo, dee, ob, lu]
+      y: 1380
+      scale: 8
+      enter: 0
+      poses:
+        mo: [[0, idle], ["fall", down]]
+        dee: [[0, idle], ["fall+0.15", down]]
+        ob: [[0, idle], ["fall+0.3", down]]
+        lu: [[0, idle], ["fall+0.45", down]]
+      bubbles:
+        - {who: mo, text: "?", at: "back"}
+        - {who: dee, text: "?", at: "back+0.1"}
+        - {who: ob, text: "?", at: "back+0.2"}
+        - {who: lu, text: "?", at: "back+0.3"}
+    fx: [[shake, "fall+0.2"]]
+  - say: "Day 1. Mo sprints. Lu stops for 1 video."
+    bg: light
+    keys: [sprints, stops]
+    pill: "DAY 1"
+    block: race
+    args:
+      track:
+        mo: [[0, 0, idle], ["sprints", 0, run], ["sprints+0.8", 0.55, run], ["end", 0.6]]
+        dee: [[0, 0, idle], ["sprints", 0, walk], ["end", 0.15, walk]]
+        ob: [[0, 0, idle], ["sprints", 0, run], ["end", 0.35, run]]
+        lu: [[0, 0, idle], ["stops", 0, idle]]
+  - say: "That was 3 hours ago."
+    bg: dark
+    keys: [hours]
+    pill: "3:47 AM"
+    pill_color: red
+    block: phone
+    args: {who: lu, feed: {start: 0, end: "end"}, notif: [[0.2, 12], ["hours", 99]]}
+    fx: [[glitch, "hours"]]
+  - say: "Day 9. Mo misses 1 workout."
+    bg: dark
+    keys: [misses]
+    pill: "DAY 9"
+    block: hero
+    args: {who: mo, pose: [[0, tired], ["misses", down]], bubble: "Just today.", bubble_at: "workout", y: 1700}
+    fx: [[shake, "misses"]]
+  - say: "He says: I'll restart Monday. Then January. Then next year."
+    bg: dark
+    keys: [monday, january, year]
+    block: cards
+    args:
+      y0: 700
+      items:
+        - {title: "Restart Monday", who: mo, at: "monday", strike: "january"}
+        - {title: "Restart January 1", who: mo, at: "january", strike: "next"}
+        - {title: "Restart next year", who: mo, at: "next", strike: "end-0.3"}
+  - say: "Day 40. Dee falls. Hard."
+    bg: light
+    keys: [hard]
+    pill: "DAY 40"
+    block: hero
+    args: {who: dee, pose: [[0, run], ["falls", down]], y: 1700}
+    fx: [[shake, "falls", {amp: 26}], [punch, "hard", {amt: 0.14}], [vignette, {k: 0.35}]]
+  - say: "Sick. 2 weeks in bed. His streak? Gone."
+    bg: light
+    keys: [streak, gone]
+    block: grid
+    args: {n: 54, cols: 9, start: "sick", end: "streak", miss: [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54], color: blue, cell: 88, y0: 640, label: "DAY {n}"}
+    no_sfx: [thud]
+    sfx: [["weeks", thud], ["gone", impact]]
+    fx: [[shake, "gone"]]
+  - say: "Ob never misses. 18 hours a day."
+    bg: dark
+    keys: [never, hours]
+    blocks:
+      - {block: counter, to: 18, start: "never", end: "hours", suffix: " h", label: "OB · EVERY DAY", color: red, y: 850}
+      - {block: hero, who: ob, pose: run, scale: 9, y: 1760}
+  - say: "Day 70. Ob burns out. He never comes back."
+    bg: dark
+    keys: [burns, never]
+    pill: "DAY 70"
+    block: hero
+    args: {who: ob, pose: [[0, tired], ["burns", down]], bubble: "I'm done.", bubble_at: "never", y: 1700}
+    fx: [[shake, "burns"], [vignette, {k: 0.45}]]
+  - say: "And Dee? The day he can stand, he takes 1 step."
+    bg: light
+    keys: [stand, step]
+    block: hero
+    args: {who: dee, pose: [[0, down], ["stand", idle], ["step", walk]], bubble: "1 step.", bubble_at: "step", y: 1700}
+    fx: [[punch, "step", {amt: 0.1}]]
+  - say: "Not Monday. That day."
+    bg: light
+    keys: [day]
+    block: cards
+    args:
+      y0: 800
+      items:
+        - {title: "Monday", sub: "the restart date", color: red, at: "not", strike: "monday+0.2"}
+        - {title: "Today", sub: "1 step, however small", who: dee, at: "that", check: "day"}
+  - say: "Studies show missing 1 day barely slows a habit."
+    bg: dark
+    keys: [barely]
+    block: cards
+    args:
+      y0: 820
+      items:
+        - {title: "Missed 1 day", sub: "habit barely slowed", color: green, at: 0.05, check: "barely"}
+        - {title: "UCL habit study", sub: "96 people, 12 weeks", color: blue, at: "missing"}
+  - say: "What kills it is the restart date."
+    bg: dark
+    keys: [restart]
+    block: quote
+    args: {lines: ["THE RESTART", "DATE."], at: [0.05, "restart"], hi: [restart], size: 120, y: 1050}
+    fx: [[shake, "date"]]
+  - say: "Day 365. 1 person finishes. The 1 who fell the hardest."
+    bg: light
+    keys: [finishes, hardest]
+    pill: "DAY 365"
+    block: race
+    args:
+      track:
+        mo: [[0, 0.1, down]]
+        lu: [[0, 0.02, down]]
+        ob: [[0, 0.3, down]]
+        dee: [[0, 0.55, run], ["finishes", 1.0, cheer]]
+    sfx: [["day-0.1", riser]]
+    fx: [[flash, "hardest"], [hold, "fell", {amt: 0.45, cx: 900, cy: 1450, d: 0.5}]]
+  - say: "Be honest. You missed a day. Monday, or today?"
+    bg: dark
+    keys: [honest, today]
+    block: end
+    args: {question: "Monday or today?", options: [MONDAY, TODAY], at: 0.05, follow_at: "today+0.3", sub: "answer below", colors: [red, green]}

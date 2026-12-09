@@ -115,7 +115,7 @@ def b_cast_row(fr, t, sc, who=('mo', 'dee', 'ob', 'lu'), y=1560, scale=6, poses=
                   label=labels, dark=dark)
     for b in bubbles:
         i = list(who).index(b['who']); bt = T(sc, b.get('at'), 0.3)
-        pop(fr, sc, bubble_layer(b['text'], not dark, b.get('size', 38)), xs[i], y - scale * 38 - 120, t, bt,
+        pop(fr, sc, bubble_layer(b['text'], not dark, b.get('size', 38)), xs[i], y - scale * 38 - 150, t, bt,
             out=T(sc, b['until']) if b.get('until') is not None else None)
 
 def b_hero(fr, t, sc, who='dee', pose='idle', scale=11, y=1720, x=W / 2, bubble=None, bubble_at=None, card=False,
@@ -304,14 +304,14 @@ def b_progress(fr, t, sc, label='', frm=0, to=100, start=0.2, end=None, color='b
     pop(fr, sc, c.im, W / 2, y, t, t0 - 0.15)
     if badge: pop(fr, sc, pill(badge, dark, dot=col(color), size=44), W / 2, y - 260, t, 0.05)
 
-def b_end(fr, t, sc, question='', options=('YES', 'NO'), at=0.1, follow_at=None, sub='follow for EP 2', **_):
+def b_end(fr, t, sc, question='', options=('YES', 'NO'), at=0.1, follow_at=None, sub='discipline & habits', colors=None, **_):
     """Ending: question + answer buttons, then the REAL channel card with a cursor click on Follow."""
     dark = sc['bg'] == 'dark'; t0 = T(sc, at)
     if question: pop(fr, sc, text_layer(question, 74, fill=WHITE if dark else INK), W / 2, 760, t, t0, sfx='snap')
     n = len(options)
     for i, o in enumerate(options):
         c = Card(380 if n == 2 else 260, 130, dark, radius=65); c.text((380 if n == 2 else 260) / 2, 65, o, 'x', 56, anchor='mm',
-                                                                      fill=[GREEN, RED, BLUE, ORANGE][i % 4])
+                                                                      fill=col(colors[i]) if colors else [GREEN, RED, BLUE, ORANGE][i % 4])
         pop(fr, sc, c.im, W / 2 + (i - (n - 1) / 2) * (420 if n == 2 else 300), 1000, t, t0 + 0.3 + 0.15 * i)
     if follow_at is not None:
         ft = T(sc, follow_at); ev(sc, ft, 'whoosh'); ev(sc, ft + 0.9, 'click')
