@@ -9,15 +9,24 @@ Start: the "START HERE" block in `references/project.md` says which reel is next
 Long YouTube videos (16:9) use `skills/longform-studio/SKILL.md` instead.
 
 ## AUTOPILOT (new chat = do this without asking the user anything)
+Token rules: ONE chat per video / task (a long chat re-sends everything every turn - the biggest cost). Read files
+with `sed -n` / `grep`, never whole big files; stills = ONE small contact sheet; never re-vet listed tools.
 1. `bash skills/reel-studio/scripts/setup.sh` (installs scenedetect + rembg, copies voice.md; the user declined an
    environment setup script on 9 Dec, so run it by hand once per session, ~20 s).
-2. Read `references/requests.md` (what was asked, what is NEXT) + START HERE of `references/project.md`.
-3. Today's job = the row for today in `references/roadmap.md` (reel at 03:00 Istanbul, Short cuts 16:00/21:00,
-   long Sun 18:00 / Thu 22:00). Log the request -> commit + push `main` -> work.
+2. Read `references/requests.md` (what was asked, what is NEXT) + ONLY the START HERE block of `references/project.md`
+   (`sed -n '/START HERE/,/^## /p'`).
+3. Today's job = ONE row: `grep "$(date +'%a %d %b')" references/roadmap.md` (never read the whole roadmap).
+   Times: reel 03:00 Istanbul, Short cuts 16:00/21:00, long Sun 18:00 / Thu 22:00. Log the request -> commit + push -> work.
 4. Reel: scenario-architect (hook score, originality.py PASS vs 3-5 source transcripts from vidIQ, critic on text)
    -> reelkit YAML -> fake-timing stills -> voice (Declan Sage, 1 take) -> render -> critic on video -> cover.
    Long: same, with longform-studio rules; footage via `scripts/footage_catalog.py` (once per new folder).
-5. Text: ig-human -> humanizer -> ig-caption. Titles / thumbnails: marketing-psychology (no fake urgency).
+5. Text: `python3 skills/instagram-agent/ig-human/humanize.py` (script, cheap) -> the HUMANIZER-LITE list below ->
+   ig-caption. Load the full `/humanizer` (5.4k words) only for long-video descriptions. Titles / thumbnails: use the
+   bias list in `skills/marketing-psychology/SKILL.md` via `grep -A4 '### <Bias>'`, never the whole file.
+   HUMANIZER-LITE (fix on sight): not-X-but-Y used only for weight; one-line closer repeating the point; row of
+   fragments; "the real question / at its core"; "let's dive in / here's the thing"; forced triads; em dashes;
+   delve, crucial, pivotal, testament, landscape, robust, showcase, underscore; chatbot leftovers; fake first-person claims.
+   Spoken punch lines that correct a real belief may stay ("Not willpower. Distance.").
 6. Deliver in ONE reply: mp4 + cover + IG caption + alt text + YT title/description/tags/settings + publish time.
    Plans and roadmaps for the user = Persian (`roadmap_fa.py`).
 7. Update requests.md / project.md / roadmap, commit + push `main`.
@@ -118,43 +127,5 @@ Also save it as `media/<name>/metadata.md`. Before delivering, run the caption t
 - `skills/reel-style-cloner` - copy a style from a link. `skills/reel-critic` - honest viewer critique.
 - `references/brand-style.md` - 7 signatures (>= 5 per video), banned look, originality check (`scripts/originality.py`).
 - `references/roadmap.md` + `media/roadmap/roadmap_fa.html` (Persian, send this one to the user) - 59-day plan.
-
-## External skills: checked 9 Dec 2026 (the "10 skills" carousel by @thesanskaarsingh)
-Installed (vetted: MIT, Markdown only, no network; folders in `skills/`, slash commands via `.claude/skills/`):
-- **humanizer** (blader/humanizer) - removes STRUCTURAL AI tells (not-X-but-Y, one-line closers, triads, fake-deep
-  sayings). Use on every caption / YT description / script AFTER `ig-human` (word level). Spoken punch lines that
-  correct a real belief may stay.
-- **marketing-psychology** (coreyhaines31/marketingskills) - 70+ biases and mental models. Use for titles, thumbnails,
-  hooks (loss aversion, curiosity gap, framing, peak-end, goal-gradient) and as the BRAIN LAB topic bank (Zeigarnik,
-  sunk cost, hyperbolic discounting, IKEA effect...). Never fake scarcity / urgency / social proof.
-Not installed (reason):
-- copywriting - landing / pricing page copy for products; we sell nothing yet (re-check when a product launches).
-- social - B2B / brand organic posting; hooks and calendar are covered better by the instagram-agent pack + roadmap.
-- content-strategy - B2B SEO + buyer-stage keywords; our plan = trend-scout + roadmap.
-- remotion - already installed as a plugin; our engine (PIL reelkit) is faster for our look.
-- canvas-design (art posters), theme-factory (slide / doc themes), frontend-design (web UI) - not our output.
-- skill-creator - already installed.
-
-## External tools: checked 9 Dec 2026 ("60 video tools" carousel by @shwetacreates, #16-60, + "9 things to study")
-Facts: this cloud box has NO GPU and youtube.com is blocked (yt-dlp fails); transcripts come from vidIQ (5 credits).
-Use:
-- **PySceneDetect** (`pip install scenedetect opencv-python-headless`, BSD) - split the user's stock footage into
-  shots when building `references/assets.md` (one row per shot, not per file). Tested: installs and imports here.
-- **ACE-Step** (Apache-2.0, open music model) - later, on the user's PC if it has a GPU: own music beds per series
-  (brand-style signature 5), no licence risk. NOT MusicGen (weights non-commercial).
-- **Real-ESRGAN / RIFE** - only on the user's PC with a GPU, only if a footage clip is < 1440p or needs slow-mo.
-- **rembg** (MIT, CPU ok) - cut-outs for thumbnails if we ever use a photo.
-Skip (reason):
-- TTS / voice clones (Kokoro, Coqui, Bark, CosyVoice, Fish Speech) - fixed narrator Declan Sage (never switch).
-- Lip sync / AI faces / local video models (LatentSync, LivePortrait, Wan 2.2, FramePack, ComfyUI, Comfy Pilot) -
-  need a GPU, and AI faces are banned in brand-style.md.
-- Whisper / WhisperX / whisper.cpp / YouTube transcript MCPs - ElevenLabs scribe (free) gives our word timings;
-  vidIQ gives transcripts. Keep WhisperX as a fallback only.
-- Editors (ffmpeg-skill, auto-editor, editly, MoviePy, Revideo, Motion Canvas, OpenMontage, FrameJam,
-  HyperFrames) - reelkit already does this in our look; TTS has no silences to cut.
-- App MCPs (DaVinci, After Effects, Premiere, VectCut/CapCut, OBS, Blender, Manim, TouchDesigner, Nakkas) - we
-  render in code, not in desktop apps. VectCut (CapCut drafts) only if the user wants to hand-edit in CapCut.
-"9 things to study" (storytelling, hook psychology, editing rhythm, pattern interrupts, curiosity gaps, emotional
-triggers, open loops, captions): all already enforced by scenario-architect + hookscore + reelkit FX + ig-caption.
-Lesson from both carousels: comment-KEYWORD -> auto-DM (2,680 / 17.8K comments). Plan: a free "Dee's 3 rules"
-checklist sent by DM for a keyword (needs the user to set up ManyChat, free tier) - offer it with L1.
+- `references/external-tools.md` - verdicts on every outside skill / tool already checked (read only when the user
+  sends a new tool or asks about one; never re-vet what is listed there).

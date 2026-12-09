@@ -30,6 +30,10 @@ fast recap -> "Save this". Bank: 7 Japanese habits (kaizen, ikigai...), my 12 da
 for the next 90 days disappear, how to systematically lock in, the devil uses 4 things to destroy a man,
 control your M's, 10 "toxic" habits every man should have, night habits, morning rule of the 1%.
 
+- **Rapid-fire variant (seen 9 Dec, IG DfEpwT9SRHe, pastel UI + pixel mascot like ours):** 20-27 one-line items,
+  ~2 s each, a persistent counter "01/27" (retention bar in the head), clicks/pops per item, ends on a comment-KEYWORD
+  lead magnet. For us: "27 rules Dee follows" / "27 things Lu does to your brain" (RULES / LU FILES days).
+
 ## 5. QUOTE / CONFESSION - short loop, 8-20 s (15M, 9M, 3.5M)
 One strong line, slow, dark, music only or short narration, made to loop and be shared.
 Bank: "Sex and sleep are the only two things that make a man forget his goals"; "The curse of discipline: every day

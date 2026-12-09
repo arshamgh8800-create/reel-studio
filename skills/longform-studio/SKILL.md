@@ -76,5 +76,9 @@ Also save it as `media/<name>/metadata.md`.
 - Decision: no MCP for now. If the user wants to hand-tune a long video, deliver a **DaVinci-ready package**:
   rendered card/cast scenes as separate clips + voice + music + SFX stems + an FCPXML/EDL timeline that places
   them and his footage (works in Free, any OS). He opens it, tweaks colour / cuts, exports.
-- Revisit the MCP only if: he has Studio (or Free 21.1+ on a Mac) AND wants Claude to drive Resolve live.
-  Ask once: Windows or Mac? Free or Studio? Resolve version?
+- 9 Dec: the user HAS **Resolve Studio** -> live control is possible. Best path (no extra MCP): attach his PC folder
+  via Remote Control, then run Python on his PC (`_host`) against Resolve's own scripting API
+  (Preferences > General > External scripting using: Local). `samuelgursky/davinci-resolve-mcp` (MIT) is the
+  ready-made version of the same API if he prefers Claude Desktop on the PC. Use it for LONG videos only: build the
+  timeline from his footage on disk (no upload), apply one LUT/grade, render on his GPU. Reels stay in reelkit.
+  Still to ask once when the first long video with footage starts: Windows or Mac.

@@ -46,3 +46,4 @@ Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user say
   installed scenedetect + rembg (+ `setup.sh`, `footage_catalog.py`, `cutout.py`), AUTOPILOT block at the top of
   reel-studio SKILL.md; environment setup script declined by the user (setup.sh runs per session instead);
   DaVinci: no MCP now, DaVinci-ready package instead (longform-studio SKILL.md). DONE.
+- 9 Dec: token saving + DaVinci is Studio + check IG reel DfEpwT9SRHe -> SKILL.md slimmed (external verdicts moved to references/external-tools.md, HUMANIZER-LITE, grep-only reads, one chat per task); DaVinci Studio path saved in longform SKILL; reel = rapid-fire list format, saved in formats.md. DONE.
