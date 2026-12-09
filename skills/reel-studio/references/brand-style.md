@@ -1,0 +1,36 @@
+# VOIDMIND brand style bible (9 Dec 2026) - what makes our videos ours and hard to copy
+
+Everyone can copy a CapCut preset. Nobody can copy a cast with a history, a code engine, and a habit of showing receipts.
+Rule: every reel / long video must carry at least 5 of the 7 signatures below. reel-critic checks it.
+
+## The 7 signatures
+1. **The cast with canon (main moat).** Mo / Dee / Ob / Lu keep their personality AND their history: callbacks to earlier
+   episodes ("Remember Mo's day 4?"), running jokes (Lu's phone never dies, Dee's watch), numbered series. A copier can
+   draw 4 characters; he cannot copy 60 episodes of shared story the audience already knows.
+2. **Receipt card.** Every number on screen gets a tiny source tag in the corner (study + year, e.g. "Wilson et al. 2014").
+   Trust signature; the cheap channels never do it.
+3. **Two worlds = two backgrounds.** Cream grid = INSIDE your head (brain, science, "Brain Lab"); dark grid = the OUTSIDE
+   world (phone, night, temptation). Viewers learn the code; every switch means something, not decoration.
+4. **Footage never raw (long videos + some reels).** Real footage always sits INSIDE a UI window (rounded card, thin
+   frame, small top bar with a label like "DAY 4 · 02:13 AM"), with our grade: -25% saturation, cool shadows, 4% grain,
+   slow Ken Burns. Never full-screen stock. Footage = the world, cards = the brain, the cast = the story.
+   Never the same clip in two videos (keep a used-clips list in `assets.md`).
+5. **One sound family.** 3-note sting on every chapter card / series opener, the same click-pop UI sounds, one music bed
+   per series (Race = drums, Brain Lab = soft synth, Lu Files = dark lo-fi). Sound = recognised with eyes closed.
+6. **Only 2 transitions.** Grid wipe (the background grid sweeps across) and the cursor-click cut. Plus our FX set
+   (punch zoom, shake on a number, glitch only for Lu). No random swipes, spins, film burns.
+7. **Weekly show grid.** Mon RACE · Tue BRAIN LAB · Wed VERSUS · Thu LU FILES · Fri RULES · Sat FABLE · Sun EXPERIMENT.
+   The audience knows what day brings what; every series has its own pill top-left ("BRAIN LAB · 04").
+
+## Banned (the look everyone has)
+Full-screen stock + big white subtitles + epic piano; wolves / lions / chess / Patrick Bateman / gym montage at 5 AM;
+"discipline beats motivation" as a plain quote; random CapCut transitions; AI faces talking to camera.
+
+## Originality of the TEXT (how we stay "inspired", never "copied")
+1. From a viral video take ONLY: topic, format, angle (write them as 1 line). Never write while its transcript is open.
+2. Facts come from the ORIGINAL source (study, book), named in the description, not from the video.
+3. Story = our cast, our numbers, our twist. Ideas are free; wording, structure and visuals are not.
+4. Before voicing: `python3 scripts/originality.py media/<name>/scenario.md refs/*.txt` against the transcripts of the
+   3-5 videos that inspired it (vidIQ `vidiq_video_transcript`, 5 credits each). Must be PASS (< 3% shared 5-word
+   chunks, no shared run of 8+ words). REVIEW/FAIL -> rewrite the listed lines.
+   First run (9 Dec): L1 vs Dan Koe "Dopamine Detox Protocol" -> PASS, 0.0%, longest run 0.

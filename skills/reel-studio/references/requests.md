@@ -36,4 +36,4 @@ Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user say
 - 8 Dec: music louder (was inaudible), SFX on every motion, edit techniques (zoom, cut, shake, whip, glitch...). DONE in
   engine + rules (`ui.py`, `mix.sh`, SKILL.md, reel-critic, scenario-architect); video 5 re-mixed as a sample.
 - 8 Dec: REELKIT (one YAML per reel, block library, auto SFX + edit FX) to cut tokens. DONE, demo rendered.
-- 9 Dec: own editing style (hard to copy, incl. footage in long videos) + how to be sure a script is not copied + a 59-day tree roadmap (Shorts/Reels/long) of made + planned videos. IN PROGRESS -> `references/brand-style.md`, `scripts/originality.py`, `references/roadmap.md`, `media/roadmap/roadmap.html`.
+- 9 Dec: own editing style (hard to copy, incl. footage in long videos) + how to be sure a script is not copied + a 59-day tree roadmap (Shorts/Reels/long) of made + planned videos. DONE -> `references/brand-style.md`, `scripts/originality.py`, `references/roadmap.md`, `media/roadmap/roadmap.html`.
