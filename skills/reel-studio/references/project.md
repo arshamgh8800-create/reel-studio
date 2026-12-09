@@ -42,6 +42,8 @@
   description, tags, People & Blogs, not for kids, Altered content: Yes.
 
 ## User
+- **9 Dec: user opened a TikTok account** (keep it Personal = creator account; don't switch to Business: Business loses the
+  trending sound library + Creator Rewards). Post the same reels there (videos are > 1 min, good for Creator Rewards).
 - **Channel:** Instagram `@voidmind_srd`, YouTube `Voidmind_SRD`. Profile picture (white "VM" on black, same on both):
   `assets/profile.png`. Every end card uses the REAL channel via `ui.channel_card()` - never a made-up profile.
 - Persian speaker in Eskisehir, Turkey; edits video himself (basic-intermediate), works on phone and a Windows PC
