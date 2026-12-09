@@ -16,6 +16,7 @@ Reply to the user in Persian (Farsi), short and precise. All reel text and voice
 - Instagram agent pack (13 skills, `/ig-reel`, `/ig-viral`, `/ig-caption`, `/ig-human`, `/ig-plan`...): `skills/instagram-agent/`
   (upstream MIT, see UPSTREAM.txt). At session start copy `skills/instagram-agent/voice.md` to `~/.claude/instagram/voice.md`.
   Our fixed rules (reel-studio SKILL.md) win over the pack where they differ.
+- Humanizer (structural AI tells in captions / descriptions / scripts, upstream MIT): `skills/humanizer/` (`/humanizer`), run after ig-human.
 - Style copying from a link: `skills/reel-style-cloner/SKILL.md`.
 - Honest audience-eye critique of a rendered reel: `skills/reel-critic/SKILL.md`.
 - Slash commands (via `.claude/skills/` links): `/reel-studio`, `/longform-studio`, `/reel-critic`, `/reel-style-cloner`, `/trend-scout`, `/scenario-architect`.

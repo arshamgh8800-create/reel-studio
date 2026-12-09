@@ -1,0 +1,4 @@
+Upstream: https://github.com/blader/humanizer @ a32f244 (MIT, v4.0.0+). Installed 9 Dec 2026. Only SKILL.md + LICENSE copied (vetted: pure Markdown, no scripts, no network).
+Our use: structural AI tells (not-X-but-Y, one-line closers, triads, fake-deep sayings) in captions, YouTube descriptions,
+community posts and the narration script. Run AFTER ig-human (word-level: slop words, dashes, invisible chars).
+Voiceover exception: short spoken punch lines that correct a real belief ("Not willpower. Distance.") stay - see its §1 and 'When not to act'.

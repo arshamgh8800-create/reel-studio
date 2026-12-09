@@ -34,15 +34,12 @@ Category People & Blogs; Not made for kids; Altered content: Yes.
 long1_thumbnail_1280x720.jpg ("7 DAYS / NO PHONE / What happened?" + mascot)
 
 ## Instagram teaser (for a Short cut from it)
-I checked my phone 96 times a day. Then I locked it away for 7 days.
+The average person checks their phone 96 times a day. Mo locked his in a drawer for 7 days.
 
-Day 1: I reached for it 50 times.
-Not because I needed it.
-Because my brain was trained to want it.
+Day 1 he reached for it 50 times, with nothing to check.
+Day 4 he quit. Dee kept going, and willpower had nothing to do with it.
 
-The full 7-day breakdown is on YouTube:
-1. What happens to your brain, day by day
-2. The exact system to copy tonight
+The full 7 days are on YouTube, day by day, with the 3 rules Dee used.
 
 Could you last 7 days? YES or NO 👇
 
