@@ -19,6 +19,8 @@
   (order: 1 shock fact, 2 cast story, 3 'you' moment, 4 the system; never the big payoff; link each Short to its long
   with YouTube 'Related video'), cuts 16:00, new reel daily 03:00 scheduled. Audience = US English: Istanbul = New York + 8 h
   (+7 h after 14 Mar 2027). Credits: ~104k/month -> ElevenLabs Creator (100k) is not enough, needs Pro.
+  9 Dec: user asked whether to change the voice after upgrading -> answer: KEEP Declan Sage (brand recognition, 7 videos
+  already); the paid plan gives 192 kbps audio + commercial licence. Decision stays: never switch the narrator.
   Originality check before voicing: `scripts/originality.py scenario.md refs/*.txt` must PASS.
 - **9 Dec: ElevenLabs account is on the FREE tier** (10k credits/month, 4,397 left, resets 7 Jan; free = no commercial
   licence + attribution required). The plan (1 reel/day + 2 long/month ~ 50k/month) needs the Creator plan; L1 (~9k) cannot
