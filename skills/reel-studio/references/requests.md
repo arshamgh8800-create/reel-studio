@@ -15,7 +15,7 @@ or if none, the next free topic in the 10-topic plan of `project.md` (or the nex
 | 3 | 7 Dec | reel in the reference "UI explainer" style | topic 3 "Motivation vs Discipline vs Obsession" | DONE (publish 15 Dec) | `media/reel3/` |
 | 4 | 7 Dec | next reel | topic 4 "7 Days in Monk Mode" | DONE (publish 18 Dec) | `media/reel4/` |
 | 5 | 8 Dec | trend formats + 4 characters + scenario design, then a video | MINDSET RACE EP 1 "The Treasure" (cast, race) | DONE | `media/race1/` (v2 louder music + more SFX: `race1_v2_louder.mp4`) |
-| 6 | - | (not asked yet) | NEXT: MINDSET RACE EP 2 or topic 5 "The Comeback" - pick by hook score | NEXT | - |
+| 6 | 9 Dec | "ویدیو ۶ رو بساز" (make video 6) | MINDSET RACE EP 2 or topic 5 "The Comeback" - pick by hook score; first reel built with REELKIT | IN PROGRESS: scenario | - |
 
 Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user says one was posted, mark it POSTED.
 
