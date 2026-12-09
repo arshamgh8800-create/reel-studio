@@ -15,6 +15,8 @@ Long YouTube videos (16:9) use `skills/longform-studio/SKILL.md` instead.
 **Narrator:** ElevenLabs `creative_generate_speech`, voice **Declan Sage `kqVT88a5QfII1HNAEPTJ`**, model `eleven_v4`,
 `generations_count: 1`, prompt starts `[confident, conversational]`, `[faster]` before a list of steps. Never switch,
 test or suggest another voice. Never re-run a generation to retry (it charges again). ~890 credits per 60 s.
+**Pace (user, 9 Dec):** narration x1.08 faster (reelkit `speed: 1.08` default: ffmpeg atempo on the voice, pitch kept,
+all word times / scenes scaled, end card length kept). No new paid voice needed to change it.
 **Voice file + timings:** curl the `content_url` (env allows elevenlabsusercontent.com). Word timings:
 `creative_transcribe_audio` (scribe, free) with `connect_from` = the speech node on the same flow, then curl
 `words_download_url`. Drop `[tag]` words, merge spoken numbers into one token ("a hundred forty-two" -> "142").

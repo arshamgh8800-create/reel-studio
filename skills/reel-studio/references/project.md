@@ -72,7 +72,7 @@
 - **Video 6 = MINDSET RACE EP 2 "The Fall"** (9 Dec, topic 5 The Comeback in race format): 365-day race, all 4 fall;
   Lu scrolls, Mo restarts "Monday / January / next year", Ob 18 h/day burns out day 70, Dee sick 2 weeks, takes 1 step
   the day he can stand, only finisher. Value: missing 1 day barely slows a habit (UCL study), the restart date kills it.
-  Hook score 100. First reel built with REELKIT (`reels/race2.yaml`, 18 scenes, 66 s, 118 auto SFX). Voice 701 credits.
+  Hook score 100. First reel built with REELKIT (`reels/race2.yaml`, 18 scenes, 61.6 s after the x1.08 pace fix, 118 auto SFX). Voice 701 credits.
   Critic fixes: empty first second in 3 scenes, push-in on Dee at the payoff, end buttons coloured (Monday red).
 - **MINDSET RACE EP 1 "The Treasure"** (8 Dec): race format, Mo/Dee/Ob/Lu dig for gold 100 m down; Lu stuck in a
   scroll hole, Ob burns out 3 m short, Dee wins on day 100 with "never a zero day". Critic fixes: hook opens close and

@@ -15,7 +15,7 @@ Engine: `scripts/reelkit.py` (on top of `ui.py` + `cast.py`). Spec: `reels/<name
    `reelkit.py SPEC scene N --work <scratch>` then `render --reuse` (only concat + audio + mix).
 
 ## Spec keys
-Top: `name`, `series` (pill on scene 0), `voice`, `bright_from` (scene index where music brightens), `tail` (s of end
+Top: `name`, `series` (pill on scene 0), `voice`, `bright_from` (scene index where music brightens), `speed` (voice + video tempo, default 1.08), `tail` (s of end
 silence, 2.4), `voice_prompt` (default `[confident, conversational]`), `auto_punch` / `auto_whip` / `kb` (default on).
 Scene: `say` (voice text; `[faster]` tags allowed), `bg` dark|light (change = section flash), `keys` (caption words in
 the blue box), `block` + `args` (or `blocks: [{block: ..., ...}, ...]` to stack), `pill`, `fx`, `sfx`, `no_sfx`,

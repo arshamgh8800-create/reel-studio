@@ -1,4 +1,4 @@
-# MINDSET RACE EP 2 - The Fall (video 6, 66 s)
+# MINDSET RACE EP 2 - The Fall (video 6, 61.6 s)
 
 ## Instagram caption
 You missed 1 day. That's not what kills a habit.

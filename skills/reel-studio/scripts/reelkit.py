@@ -374,8 +374,16 @@ def load(path):
 
 def timing_path(): return os.path.join(SPEC_DIR, SPEC.get('timing', f'{NAME}_timing.json'))
 
+SPEED_DEFAULT = 1.08   # user, 9 Dec: narration a bit faster, whole video in proportion (atempo, pitch kept)
+def speed(): return float(SPEC.get('speed', SPEED_DEFAULT))
+
 def scenes():
-    tm = json.load(open(timing_path())); st, total = tm['starts'], tm['total']; out = []
+    tm = json.load(open(timing_path())); sp = speed()
+    if sp != 1:   # voice is sped up with atempo -> every time scales by 1/sp; the end card keeps its length
+        tail = 3.0; last = tm['total'] - tail
+        tm = dict(tm, starts=[round(x / sp, 3) for x in tm['starts']], total=round(last / sp + tail, 3),
+                  words=[[[w, round(t / sp, 3)] for w, t in sc] for sc in tm['words']])
+    st, total = tm['starts'], tm['total']; out = []
     S = SPEC['scenes']
     for i, s in enumerate(S):
         e = st[i + 1] if i + 1 < len(st) else total
@@ -509,6 +517,10 @@ def cmd_render(reuse=False):
     if not vp or not os.path.exists(vp):   # preview without a voice yet
         vp = os.path.join(WORK, 'silence.mp3')
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', str(total), vp], check=True)
+    elif speed() != 1:
+        fast = os.path.join(WORK, f'{NAME}_voice_x{speed():g}.mp3')
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', vp, '-filter:a', f'atempo={speed()}', '-b:a', '192k', fast], check=True)
+        vp = fast
     out = os.path.join(WORK, f'{NAME}.mp4')
     subprocess.run(['bash', os.path.join(HERE, 'mix.sh'), vid, vp, bg, out, str(total)], check=True, cwd=WORK)
     print(out, f'{total} s, {len(S)} scenes, sfx events: {sum(len(v) for v in sfx.values())}')
