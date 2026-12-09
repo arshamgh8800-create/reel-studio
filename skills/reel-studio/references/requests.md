@@ -41,3 +41,4 @@ Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user say
 - 9 Dec: roadmap in Persian (the user does not read English well) -> `media/roadmap/roadmap_fa.html`. DONE.
 - 9 Dec: "what is the Humanizer skill (blader/humanizer), install it if useful" -> vetted (MIT, Markdown only), installed as `skills/humanizer/` + `/humanizer`; L1 IG teaser rewritten with it. DONE.
 - 9 Dec: check the other 9 skills of the carousel -> installed marketing-psychology; verdicts saved in reel-studio SKILL.md (External skills). DONE.
+- 9 Dec: check "60 video tools" + "9 things to study" carousels -> verdicts in reel-studio SKILL.md (External tools). Use PySceneDetect (footage catalog); others skipped or GPU/PC-only. DONE.
