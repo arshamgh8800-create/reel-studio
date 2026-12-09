@@ -21,7 +21,7 @@ with `sed -n` / `grep`, never whole big files; stills = ONE small contact sheet;
    -> reelkit YAML -> fake-timing stills -> voice (Declan Sage, 1 take) -> render -> critic on video -> cover.
    Long: same, with longform-studio rules; footage via `scripts/footage_catalog.py` (once per new folder).
 5. Text: `python3 skills/instagram-agent/ig-human/humanize.py` (script, cheap) -> the HUMANIZER-LITE list below ->
-   ig-caption. Load the full `/humanizer` (5.4k words) only for long-video descriptions. Titles / thumbnails: use the
+   ig-caption. Comment ask = ONE per video from `references/comment-playbook.md` (series default). Load the full `/humanizer` (5.4k words) only for long-video descriptions. Titles / thumbnails: use the
    bias list in `skills/marketing-psychology/SKILL.md` via `grep -A4 '### <Bias>'`, never the whole file.
    HUMANIZER-LITE (fix on sight): not-X-but-Y used only for weight; one-line closer repeating the point; row of
    fragments; "the real question / at its core"; "let's dive in / here's the thing"; forced triads; em dashes;
