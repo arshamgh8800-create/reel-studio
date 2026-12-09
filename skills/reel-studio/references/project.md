@@ -2,7 +2,7 @@
 
 ## START HERE (state at end of session, 8 Dec 2026)
 - **FIRST read `references/requests.md`** = numbered log of every video the user asked for ("video N" = row N).
-  Log a new request there (commit + push) BEFORE starting work. **Next = video 7** (see that file).
+  Log a new request there (commit + push) BEFORE starting work. **Next = video 8** (see that file).
 - **8 Dec: user will put his OWN footage + SFX library on his PC** (folder `reel-assets` with `footage/` and `sfx/`).
   Way in: Claude desktop app > Settings > Claude Code > Remote Control (share that folder), then `list_computer_folders`
   / `request_computer_folder`. First time: build a catalog `references/assets.md` (file, length, what it shows / sounds
@@ -69,6 +69,10 @@
 - Smaller pixels (fine renderer), numbers as digits in captions, one sentence at a time in captions, motion on captions.
 
 ## Made so far
+- **Video 7 = "Your 2027 Resolution Is Already Dead"** (9 Dec, topic 6, VERSUS format): Mo 3 resolutions vs Dee 1 line
+  (after coffee walk 10 min); Jan 9 snooze -> pass/fail trap -> Mo quits; Oscarsson 2020 do 59% vs stop 47%; June Dee
+  -8 kg with no weight goal; system = after what / do what / smallest version. Hook score 83. `reels/resolution.yaml`,
+  22 scenes, 75.4 s (x1.08), voice 934 credits. Critic fix: hook got Mo cheering -> drops on "dead".
 - **Video 6 = MINDSET RACE EP 2 "The Fall"** (9 Dec, topic 5 The Comeback in race format): 365-day race, all 4 fall;
   Lu scrolls, Mo restarts "Monday / January / next year", Ob 18 h/day burns out day 70, Dee sick 2 weeks, takes 1 step
   the day he can stand, only finisher. Value: missing 1 day barely slows a habit (UCL study), the restart date kills it.
@@ -103,7 +107,7 @@
 | 3 | Motivation vs Discipline vs Obsession | 3 people (Mo/Dee/Ob) start Jan 1; UI cards | 15 Dec - DONE |
 | 4 | 7 Days in Monk Mode | phone away, day by day: itch, silence, focus | 18 Dec - DONE |
 | 5 | The Comeback | you fell off for weeks, you come back | 22 Dec - DONE (as MINDSET RACE EP 2) |
-| 6 | Don't Make Resolutions. Build a System. | resolution guy vs tiny-system guy through January | 29 Dec |
+| 6 | Don't Make Resolutions. Build a System. | resolution guy vs tiny-system guy through January | 29 Dec - DONE (video 7) |
 | 7 | 365 Days. 365 Chances. | one button / one X per day, the year fills up | 1 Jan |
 | 8 | Quitter's Day: Why You'll Quit on January 8 | Jan 1 gym packed, second Friday empty, you stay | 5 Jan |
 | 9 | What Happens If You Do 20 Push-Ups Every Day | week 1, month 1, month 6 progress | 12 Jan |

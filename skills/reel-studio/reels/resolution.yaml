@@ -1,0 +1,164 @@
+# Video 7 - "Your 2027 Resolution Is Already Dead" (scenario: media/resolution/scenario.md) - versus format
+name: resolution
+voice: ../../../media/resolution/resolution_voice.mp3
+bright_from: 16
+scenes:
+  - say: "Your 2027 resolution is already dead."
+    bg: dark
+    keys: [dead]
+    blocks:
+      - {block: cards, y0: 700, items: [{title: "2027 RESOLUTIONS", sub: "stop sugar · lose 10 kg · read 50 books", who: mo, at: 0, strike: "dead"}]}
+      - {block: hero, who: mo, pose: [[0, cheer], ["dead", down]], scale: 10, y: 1760}
+    fx: [[shake, "dead"], [glitch, "dead+0.1"]]
+  - say: "You just don't know it yet."
+    bg: dark
+    keys: [yet]
+    block: hero
+    args: {who: mo, pose: cheer, bubble: "2027 is MY year!", bubble_at: 0.1, y: 1700}
+  - say: "Same goal. Same January 1st."
+    bg: light
+    keys: [same]
+    pill: "JAN 1"
+    block: versus
+    args:
+      vs_at: "january"
+      left: {who: mo, title: "MO", at: 0.05, lines: [{text: "goal: get fit", at: "goal"}]}
+      right: {who: dee, title: "DEE", at: 0.2, lines: [{text: "goal: get fit", at: "goal+0.2"}]}
+  - say: "Mo makes resolutions. Dee builds a system."
+    bg: light
+    keys: [resolutions, system]
+    block: versus
+    args:
+      vs_at: "dee"
+      left: {who: mo, title: "RESOLUTION", at: "mo", lines: [{text: "a promise", at: "resolutions"}]}
+      right: {who: dee, title: "SYSTEM", at: "dee", lines: [{text: "a routine", at: "system"}]}
+  - say: "Mo writes: Stop sugar. Stop scrolling. Lose 10 kilos."
+    bg: dark
+    keys: [stop, lose]
+    block: cards
+    args:
+      y0: 700
+      items:
+        - {title: "Stop sugar", who: mo, at: "writes"}
+        - {title: "Stop scrolling", who: mo, at: "scrolling"}
+        - {title: "Lose 10 kg", who: mo, at: "lose"}
+  - say: "Dee writes: After coffee, walk 10 minutes."
+    bg: light
+    keys: [coffee, walk]
+    block: cards
+    args:
+      y0: 860
+      items:
+        - {title: "After coffee → walk 10 min", sub: "that's the whole plan", who: dee, at: "writes"}
+    fx: [[punch, "walk", {amt: 0.1}]]
+  - say: "Mo laughs."
+    bg: light
+    keys: [laughs]
+    block: hero
+    args: {who: mo, pose: cheer, bubble: "That's your whole year?", bubble_at: 0.05, y: 1700}
+  - say: "Day 1. Mo is a machine."
+    bg: dark
+    keys: [machine]
+    pill: "DAY 1"
+    block: cards
+    args:
+      y0: 740
+      items:
+        - {title: "Gym", who: mo, at: 0.05, check: 0.35}
+        - {title: "Salad", who: mo, at: 0.3, check: 0.65}
+        - {title: "No phone", who: mo, at: 0.55, check: "machine"}
+  - say: "Dee walks. It feels like nothing."
+    bg: light
+    keys: [nothing]
+    pill: "DAY 1"
+    blocks:
+      - {block: progress, label: "Dee · progress", frm: 0, to: 1, start: "walks", end: "nothing", color: blue, y: 880}
+      - {block: hero, who: dee, pose: walk, scale: 9, y: 1760}
+  - say: "January 9. 5 AM. Mo hits snooze. Just once."
+    bg: dark
+    keys: [snooze]
+    pill: "JAN 9"
+    pill_color: red
+    block: phone
+    args: {text: "5:00", who: mo, notif: [["snooze", 1]]}
+    fx: [[glitch, "snooze"], [shake, "once"]]
+  - say: "The trap? A resolution is pass or fail."
+    bg: dark
+    keys: [trap, fail]
+    block: quote
+    args: {lines: ["PASS", "or FAIL."], at: ["trap", "fail"], hi: [fail], size: 150, y: 1050}
+  - say: "1 bad morning, the whole year failed."
+    bg: dark
+    keys: [year, failed]
+    block: grid
+    args: {n: 365, cols: 19, cell: 40, start: "morning", end: "failed", color: red, y0: 640, label: "2027: FAILED"}
+    fx: [[shake, "failed"]]
+  - say: "So he quits. I'll try again in 2028."
+    bg: dark
+    keys: [quits]
+    block: hero
+    args: {who: mo, pose: [[0, tired], ["quits", down]], bubble: "2028...", bubble_at: "again", y: 1700}
+  - say: "Dee's line can't fail. Tired? Still 10 minutes."
+    bg: light
+    keys: [fail, still]
+    pill: "10 MIN"
+    pill_color: green
+    block: hero
+    args: {who: dee, pose: [[0, idle], ["tired", tired], ["still", walk]], bubble: "Still 10.", bubble_at: "still", y: 1700}
+  - say: "A study of 1,000 resolutions: stop goals worked 47 percent of the time."
+    bg: dark
+    keys: [stop]
+    pill: "Oscarsson et al., PLOS ONE 2020"
+    block: bars
+    args:
+      items: [{label: "STOP ...", value: 47, color: red, at: "stop"}]
+      unit: "%"
+  - say: "Do goals, 59."
+    bg: dark
+    keys: [do]
+    pill: "Oscarsson et al., PLOS ONE 2020"
+    block: bars
+    args:
+      items: [{label: "STOP ...", value: 47, color: red, at: -1}, {label: "DO ...", value: 59, color: green, at: "do"}]
+      unit: "%"
+    no_sfx: [pop]
+    sfx: [["59", ding]]
+  - say: "Then Dee's 10 minutes become 20. Then a run."
+    bg: light
+    keys: [run]
+    blocks:
+      - {block: counter, frm: 10, to: 20, start: "become", end: "20", suffix: " min", label: "DEE · EVERY DAY", color: blue, y: 820}
+      - {block: hero, who: dee, pose: [[0, walk], ["run", run]], scale: 9, y: 1760}
+  - say: "June. Mo is back at the start."
+    bg: dark
+    keys: [start]
+    pill: "JUNE"
+    blocks:
+      - {block: progress, label: "Mo · lose 10 kg", frm: 0, to: 0, start: "back", end: "start", color: red, y: 880}
+      - {block: hero, who: mo, pose: idle, scale: 9, y: 1760}
+  - say: "Dee is 8 kilos lighter. He never set a weight goal."
+    bg: light
+    keys: [lighter, never]
+    pill: "JUNE"
+    blocks:
+      - {block: counter, frm: 0, to: -8, start: "8", end: "lighter", suffix: " kg", label: "DEE", color: green, y: 820}
+      - {block: hero, who: dee, pose: [[0, idle], ["lighter", cheer]], scale: 9, y: 1760}
+    sfx: [[0, riser]]
+    fx: [[flash, "lighter"], [punch, "never", {amt: 0.1}]]
+  - say: "A resolution is a wish. A system is what you do tomorrow at 7."
+    bg: dark
+    keys: [wish, tomorrow]
+    block: quote
+    args: {lines: ["Resolution = a wish.", "System = tomorrow, 7:00."], at: ["resolution", "system"], hi: [wish, "7:00."], size: 76, y: 1050}
+  - say: "Build yours: after what, do what, smallest version."
+    bg: light
+    keys: [smallest]
+    block: list
+    args:
+      title: "YOUR SYSTEM"
+      items: [{text: "After ___  (coffee)", at: "after"}, {text: "Do ___  (walk)", at: "do"}, {text: "Smallest version  (10 min)", at: "smallest"}]
+  - say: "Be honest. What did you write for 2027? A resolution, or a system?"
+    bg: dark
+    keys: [honest, system]
+    block: end
+    args: {question: "Resolution or system?", options: [RESOLUTION, SYSTEM], colors: [red, green], at: 0.05, follow_at: "system+0.3", sub: "answer below"}
