@@ -42,6 +42,12 @@ reveal, impact on the reveal, glitch on temptation / phone, cash/ding on a win.
 `ui.shake` (fail / impact), `ui.whip` (scene change, +whip), `ui.glitch` (temptation, +glitch), `ui.flash` (payoff),
 `ui.vignette` (tense beat), hard cuts on the beat, jump-cut zoom on repeated words. Scenario table lists the edit +
 SFX per beat; reel-critic checks there is no motion without sound and no shot over 3 s without a change.
+**Source pipeline (user rule, 9 Dec):** every video starts from TRENDING videos (`trend-scout` / vidIQ outliers) ->
+take only the TOPIC + FORMAT + the angle that made it work (never their script, lines, story or visuals - rewriting a
+competitor's script line by line = "reused content", demonetization risk) -> get the facts from the ORIGINAL source
+(the study / book / data the trend points to, named in the video or caption) -> write a NEW script in the channel's own
+voice (`skills/instagram-agent/voice.md`) with THE CAST and our own story -> scenario-architect -> build.
+Log the trend video(s) used as inspiration + the fact source in `media/<name>/scenario.md`.
 **YouTube monetization safety (research 9 Dec, YPP "inauthentic content" policy, clarified July 2026):** AI voice /
 animation / faceless are allowed; what gets channels demonetized is content that feels generic, repetitive, templated,
 mass-produced, off-putting, or AI "experts" on health / finance / legal. So: every video = a NEW story + new visual
