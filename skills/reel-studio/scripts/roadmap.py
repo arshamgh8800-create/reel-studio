@@ -46,22 +46,44 @@ OVERRIDE = {  # date -> (series key, title, status, note)
     dt.date(2026, 12, 13): ('race', "Video 6: MINDSET RACE EP 2 The Fall", 'done', 'publish'),
     dt.date(2026, 12, 14): ('vs', "Video 7: Your 2027 Resolution Is Already Dead", 'done', 'publish'),
     dt.date(2026, 12, 15): ('lab', "Video 8: The 4 types who never finish (psychology)", 'next', ''),
-    dt.date(2026, 12, 27): ('exp', "Become unrecognizable by 2027 (identity shift)", 'plan', 'timely: before 1 Jan'),
     dt.date(2026, 12, 31): ('lu', "New Year's Eve: Lu's biggest night (the quiet advantage)", 'plan', 'timely: New Year\'s Eve'),
     dt.date(2027, 1, 1): ('rules', "365 Days. 365 Chances: one X a day", 'plan', 'timely: 1 Jan'),
     dt.date(2027, 1, 8): ('race', "Quitter's Day: why you quit TODAY", 'plan', 'timely: Quitter\'s Day (2nd Friday)'),
 }
 DONE_POSTED = ["Video 1: The Winter Arc: 24 Days Left (posted)", "Video 2: Locked In: Your Next 6 Months (posted)"]
-LONG = [  # (date, title, status, cuts)
+LONG = [  # (date, title, status, cuts in publish order: 1 shock fact, 2 cast story, 3 'you' moment, 4 the system)
     (dt.date(2026, 12, 20), "L1 What 7 Days of Monk Mode Actually Does to Your Brain", 'next',
-     ["The 96 reaches", "People chose the shock", "Lu's slot machine", "Not willpower. Distance."]),
-    (dt.date(2027, 1, 3), "L2 Why You'll Quit on January 8 (and the 3 people who don't)", 'plan',
-     ["The empty gym", "The 2nd-Friday curve", "Mo's January", "The 1-line resolution"]),
-    (dt.date(2027, 1, 17), "L3 Cheap Dopamine vs Earned Dopamine: 30 Days to Rewire", 'plan',
-     ["The seesaw", "Lu's 3 tricks", "Earned dopamine list", "Day 14 is the wall"]),
-    (dt.date(2027, 1, 31), "L4 4 Minds, 365 Days: The MINDSET RACE Movie", 'plan',
-     ["Who falls first", "Ob burns out", "Lu's offer", "Who wins"]),
+     ['People chose the shock over silence', "Lu's slot machine: Mo quits on day 4", 'You reach for it 96 times a day', "Dee's 3 rules"]),
+    (dt.date(2026, 12, 24), "L2 Why You Can't Stop Scrolling: Lu's 3 Tricks Explained", 'plan',
+     ['The slot-machine refresh', 'Lu at 2 AM', 'Your thumb moves before you decide', 'How Dee breaks the loop']),
+    (dt.date(2026, 12, 27), "L3 Become Unrecognizable by 2027: The Identity Shift", 'plan',
+     ["You don't rise to your goals", 'Mo vs Dee on Jan 1', 'Who you say you are', 'The 1-sentence identity']),
+    (dt.date(2026, 12, 31), "L4 Why You'll Quit on January 8 (and How Not To)", 'plan',
+     ['The 2nd-Friday collapse', 'The empty gym on Jan 8', "Your resolution's real enemy", 'The 1-line resolution']),
+    (dt.date(2027, 1, 3), "L5 Cheap Dopamine vs Earned Dopamine: 30 Days to Rewire", 'plan',
+     ['The seesaw', "Lu's cheap hits", 'Day 14 is the wall', 'Earned-dopamine list']),
+    (dt.date(2027, 1, 7), "L6 What Porn Does to Your Brain in 30 Days (the Science)", 'plan',
+     ['The Coolidge effect', "Lu's endless new", 'Day 7: the flatline', 'The 3-step urge plan']),
+    (dt.date(2027, 1, 10), "L7 4 Minds, 365 Days: The MINDSET RACE Movie", 'plan',
+     ['Who falls first', 'Ob burns out', "Lu's offer", 'Who wins']),
+    (dt.date(2027, 1, 14), "L8 The Psychology of Discipline: Make Your Brain Crave Hard Things", 'plan',
+     ['Dopamine comes BEFORE the reward', "Dee's boring secret", 'Why hard feels good after day 21', 'The craving recipe']),
+    (dt.date(2027, 1, 17), "L9 Stop Adding Habits: Remove One a Week for 8 Weeks", 'plan',
+     ['Subtraction beats addition', 'Mo adds 10 habits', 'The 1 habit to remove first', 'The 8-week list']),
+    (dt.date(2027, 1, 21), "L10 The 2 Things That Quietly Erase Your Goals: Sleep and Comfort", 'plan',
+     ['1 bad night = 1 lost day', 'The warm-bed trap', 'Your 11 PM self', 'The 3 sleep rules']),
+    (dt.date(2027, 1, 24), "L11 The Curse of Discipline: Why Every Day Looks the Same", 'plan',
+     ['Boring is the price', "Dee's 100 identical days", 'When nothing seems to change', 'How to see progress']),
+    (dt.date(2027, 1, 28), "L12 How to Lock In for 90 Days: The Full System", 'plan',
+     ['Day 1 vs day 90', 'The drop-off at day 21', 'What to cut first', 'The 90-day board']),
+    (dt.date(2027, 1, 31), "L13 Boredom Is a Superpower: 30 Days Without Stimulation", 'plan',
+     ['The default network', 'Dee stares at a wall', 'Your best ideas need empty time', 'The boredom block']),
+    (dt.date(2027, 2, 4), "L14 Why Smart People Can't Focus Anymore (47 Seconds)", 'plan',
+     ['2:30 to 47 seconds', '23 minutes lost', 'Tabs open in your head', 'The single-task hour']),
 ]
+# Istanbul times (UTC+3; US Eastern = Istanbul - 8 h until 14 Mar 2027, then - 7 h)
+T_REEL, T_CUT, T_CUT2 = '03:00', '16:00', '21:00'
+T_LONG = {6: '18:00', 3: '22:00'}  # Sun 10 AM ET, Thu 2 PM ET
 ICON = {'done': '✅', 'next': '▶', 'plan': '○'}
 
 def build():
@@ -69,7 +91,11 @@ def build():
     long_by_day = {d: l for d, *l in LONG}
     cuts = {}
     for d, t, s, cl in LONG:
-        for i, c in enumerate(cl): cuts[d + dt.timedelta(days=i + 1)] = f"Short cut from {t.split()[0]}: {c}"
+        for i, c in enumerate(cl):
+            day = d + dt.timedelta(days=i + 1)
+            cuts.setdefault(day, []).append((i, f"{t.split()[0]} cut {i + 1}: {c}"))
+    for day, lst in cuts.items():  # a fresh long's cut 1 gets the 16:00 slot, an older cut moves to 21:00
+        cuts[day] = [(T_CUT if n == 0 else T_CUT2, c) for n, (_, c) in enumerate(sorted(lst, key=lambda x: x[0] != 0))]
     for i in range(DAYS):
         d = START + dt.timedelta(days=i)
         if d in OVERRIDE:
@@ -87,8 +113,8 @@ def colour(k): return next(v[2] for v in SERIES.values() if v[0] == k)
 
 def md(days):
     out = ["# 59-day roadmap (10 Dec 2026 - 6 Feb 2027)", "Generated by `scripts/roadmap.py` (edit the data there).",
-           "Slot A 18:00 = 1 new reel/Short every day (IG + YT Shorts + TikTok). Slot B 12:00 = Short cut from a long video",
-           "(4 days after each long). Long video every 2nd Sunday. ✅ done  ▶ next  ○ planned", "", "## Tree", "```",
+           "Istanbul times. New reel every day 03:00 (scheduled; = 7 PM New York). LONG Sun 18:00 + Thu 22:00.",
+           "4 Short cuts after every long at 16:00 (= 8 AM New York; a 2nd one that day at 21:00). ✅ done  ▶ next  ○ planned", "", "## Tree", "```",
            "Voidmind_SRD", "├── DONE (posted)"]
     for x in DONE_POSTED: out.append(f"│   ├── ✅ {x}")
     out.append("├── LONG YOUTUBE (16:9, ~10 min)")
@@ -101,9 +127,9 @@ def md(days):
         out.append(f"{'└' if last else '├'}── {name(k)} ({next(v[3] for v in SERIES.values() if v[0] == k)})")
         for x in [x for x in days if x['key'] == k]:
             out.append(f"{' ' if last else '│'}   ├── {ICON[x['status']]} {x['date']:%d %b} {x['title']}" + (f"  [{x['note']}]" if x['note'] else ''))
-    out += ["```", "", "## Calendar", "| Date | Slot A (18:00) | Slot B (12:00) / long |", "|---|---|---|"]
+    out += ["```", "", "## Calendar", "| Date | New reel 03:00 | Long / cuts |", "|---|---|---|"]
     for x in days:
-        b = (f"**LONG:** {x['long'][0]}" if x['long'] else '') or (x['cut'] or '')
+        b = " · ".join(([f"**LONG {T_LONG[x['date'].weekday()]}:** {x['long'][0]}"] if x['long'] else []) + [f"{tm} {c}" for tm, c in (x['cut'] or [])])
         out.append(f"| {x['date']:%a %d %b} | {ICON[x['status']]} {name(x['key'])}: {x['title']} | {b} |")
     return "\n".join(out) + "\n"
 
@@ -113,7 +139,7 @@ def page(days):
     tree = ['<details open><summary><b>DONE · posted</b> <em>2</em></summary><ul>'] + [li('done', e(x)) for x in DONE_POSTED] + ['</ul></details>']
     tree.append(f'<details open><summary><span class="dot" style="background:#fff"></span><b>LONG YOUTUBE</b> <em>{len(LONG)}</em></summary><ul>')
     for d, t, s, cl in LONG:
-        tree.append(li(s, f'<b>{d:%d %b}</b> {e(t)}', '<ul class="cuts">' + ''.join(f'<li>↳ Short cut: {e(c)}</li>' for c in cl) + '</ul>'))
+        tree.append(li(s, f'<b>{d:%a %d %b} {T_LONG[d.weekday()]}</b> {e(t)}', '<ul class="cuts">' + ''.join(f'<li>↳ {(d + dt.timedelta(days=i + 1)):%a} · Short {i + 1}: {e(c)}</li>' for i, c in enumerate(cl)) + '</ul>'))
     tree.append('</ul></details>')
     for v in SERIES.values():
         k = v[0]; items = [x for x in days if x['key'] == k]
@@ -123,7 +149,7 @@ def page(days):
         tree.append('</ul></details>')
     cal = []
     for x in days:
-        b = (f'<span class="lg">LONG · {e(x["long"][0])}</span>' if x['long'] else '') or (f'<span class="ct">{e(x["cut"])}</span>' if x['cut'] else '')
+        b = (f'<span class="lg">{T_LONG[x["date"].weekday()]} LONG · {e(x["long"][0])}</span><br>' if x['long'] else '') + ''.join(f'<span class="ct">{tm} · {e(c)}</span><br>' for tm, c in (x['cut'] or []))
         cal.append(f'<tr class="{x["status"]}"><td>{x["date"]:%a %d %b}</td><td><span class="dot" style="background:{colour(x["key"])}"></span>'
                    f'{ICON[x["status"]]} <small>{name(x["key"])}</small><br>{e(x["title"])}</td><td>{b}</td></tr>')
     n_done = sum(x['status'] == 'done' for x in days) + len(DONE_POSTED)
@@ -142,9 +168,9 @@ table{{width:100%;border-collapse:collapse;background:#18191e;border-radius:16px
 td:first-child{{white-space:nowrap;color:#9a9aa2;width:96px}} td small{{color:#9a9aa2}} tr.next td{{background:#5082ff22}} tr.done td{{opacity:.6}}
 .lg{{background:#5082FF;color:#fff;border-radius:8px;padding:2px 8px;font-weight:600}} .ct{{color:#9a9aa2;font-size:13px}}
 </style></head><body><main>
-<h1>Voidmind_SRD · 59-day roadmap</h1><div class="sub">10 Dec 2026 → 6 Feb 2027 · 1 new reel every day 18:00 · long video every 2nd Sunday + 4 Short cuts after it · ✅ done ▶ next ○ planned</div>
+<h1>Voidmind_SRD · 59-day roadmap</h1><div class="sub">10 Dec 2026 → 6 Feb 2027 · Istanbul times · new reel daily 03:00 (scheduled) · LONG Sun 18:00 + Thu 22:00 · 4 Short cuts after each long at 16:00 · ✅ done ▶ next ○ planned</div>
 <div class="kpi"><div><b>{n_done}</b>done</div><div><b>{DAYS}</b>daily reels</div><div><b>{len(LONG)}</b>long videos</div><div><b>{4 * len(LONG)}</b>Short cuts</div><div><b>7</b>series</div></div>
-<h2>Tree (tap a branch)</h2>{''.join(tree)}
+<h2>Publish times (Istanbul → New York)</h2><table><tr><td>LONG</td><td>Sun 18:00 → 10 AM · Thu 22:00 → 2 PM</td><td></td></tr><tr><td>Short cuts</td><td>16:00 → 8 AM (2nd cut same day 21:00 → 1 PM)</td><td></td></tr><tr><td>New reel</td><td>03:00 (scheduled) → 7 PM prime time</td><td></td></tr></table><h2>Tree (tap a branch)</h2>{''.join(tree)}
 <h2>Calendar</h2><table>{''.join(cal)}</table></main></body></html>"""
 
 if __name__ == '__main__':
