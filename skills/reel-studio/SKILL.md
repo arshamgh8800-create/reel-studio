@@ -15,6 +15,9 @@ Long YouTube videos (16:9) use `skills/longform-studio/SKILL.md` instead.
 **Narrator:** ElevenLabs `creative_generate_speech`, voice **Declan Sage `kqVT88a5QfII1HNAEPTJ`**, model `eleven_v4`,
 `generations_count: 1`, prompt starts `[confident, conversational]`, `[faster]` before a list of steps. Never switch,
 test or suggest another voice. Never re-run a generation to retry (it charges again). ~890 credits per 60 s.
+**Length (user, 9 Dec):** every reel / Short is AT LEAST 65 s (final mp4, after the x1.08 pace) - plan scripts for
+68-75 s (`beats.py --target 70 --wpm 162`, about 185-200 words). Never reach 65 s with padding or silence: add a real beat
+(re-hook, twist, value). reelkit warns when a render is < 65 s.
 **Pace (user, 9 Dec):** narration x1.08 faster (reelkit `speed: 1.08` default: ffmpeg atempo on the voice, pitch kept,
 all word times / scenes scaled, end card length kept). No new paid voice needed to change it.
 **Voice file + timings:** curl the `content_url` (env allows elevenlabsusercontent.com). Word timings:

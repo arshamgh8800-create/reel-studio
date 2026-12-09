@@ -52,13 +52,13 @@ the text yourself (step 5), fix it, then build. Voice costs credits, so the TEXT
 ## 4. Workflow
 1. Read the topic + format (`reel-studio/references/formats.md`) and the cast (`references/cast.md`).
 2. Write the ONE-LINE PROMISE (what the viewer gets) and the BIG LOOP (the question the hook opens).
-3. Draft the beat table (format below). Reels: 30-60 s, 10-17 beats. Long: chapters of 60-120 s, each with its
+3. Draft the beat table (format below). Reels: 65-75 s (never under 65 s, user 9 Dec), 16-22 beats. Long: chapters of 60-120 s, each with its
    own loop chain inside the big one.
 4. **Boredom pass** - score every beat 1-5 on: Hook/curiosity, Change (something new on screen), Value/emotion.
    Any beat with a total < 9 or any 1 -> rewrite or cut. Then the **cut pass** (section 3).
 4b. **Tool checks (instagram-agent pack, `skills/instagram-agent/`)** - write 3 hook options and rank them with
    `python3 skills/instagram-agent/ig-reel/hookscore.py hooks.txt` (keep the best; aim >= 70, never < 50);
-   time the script with `ig-reel/beats.py script.txt --target 45 --wpm 150` and fix its flags (hook > 3 s,
+   time the script with `ig-reel/beats.py script.txt --target 70 --wpm 162` (reels must be >= 65 s, user 9 Dec) and fix its flags (hook > 3 s,
    beat > 4 s without a screen change, no loop back to the hook).
 5. **Critic pass on the TEXT (mandatory)** - apply `skills/reel-critic/SKILL.md` section 2 (scroller, skeptic, fan)
    to the table: would I stay at 0 s, 3 s, 10 s, 20 s? anything heard before? anything predictable? Every weak

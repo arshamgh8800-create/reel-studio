@@ -524,6 +524,7 @@ def cmd_render(reuse=False):
     out = os.path.join(WORK, f'{NAME}.mp4')
     subprocess.run(['bash', os.path.join(HERE, 'mix.sh'), vid, vp, bg, out, str(total)], check=True, cwd=WORK)
     print(out, f'{total} s, {len(S)} scenes, sfx events: {sum(len(v) for v in sfx.values())}')
+    if total < 65: print(f'WARNING: {total} s < 65 s minimum (user rule 9 Dec) - add a real beat, never padding')
 
 if __name__ == '__main__':
     args = sys.argv[1:]
