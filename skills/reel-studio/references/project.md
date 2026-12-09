@@ -1,6 +1,19 @@
-# Project memory (as of 2026-12-08, after video 5 = MINDSET RACE EP 1)
+# Project memory (as of 2026-12-09, after video 7)
 
-## START HERE (state at end of session, 8 Dec 2026)
+## START HERE (state at end of session, 9 Dec 2026)
+- **9 Dec summary of the rules now in force** (details in `SKILL.md` FIXED RULES):
+  1. Log every video request in `requests.md` first (commit + push), mark DONE at the end.
+  2. Source pipeline: trending video -> only topic/format/angle -> facts from the ORIGINAL source (named) -> new script
+     in our voice + THE CAST -> scenario-architect (hook score, critic on text) -> build -> critic on video.
+  3. Build with REELKIT (`reels/<name>.yaml`); never a new per-reel Python script.
+  4. Length >= 65 s (plan 68-75 s, ~170 words); voice pace x1.08 (reelkit `speed`), whole video scaled.
+  5. Sound: music BGVOL 0.6, SFX +6 dB, SFX on every motion; edit FX (punch zoom, whip, shake, glitch...) every 2-3 s.
+  6. Monetization safety: user posts ~2 videos/DAY -> never the same format twice in a row, new story + visual every
+     time, real named sources only, no fake experts, no reused clips.
+  7. Always deliver mp4 + cover + IG caption + alt text + YT title/description/tags/settings, without being asked.
+  8. Never ask the user to approve a scenario; never re-run a paid voice; never switch the narrator voice.
+- Platforms: Instagram @voidmind_srd, YouTube Voidmind_SRD, TikTok (new, 9 Dec; Personal account; Creator Rewards not
+  available in Turkey -> reach + funnel only).
 - **FIRST read `references/requests.md`** = numbered log of every video the user asked for ("video N" = row N).
   Log a new request there (commit + push) BEFORE starting work. **Next = video 8** (see that file).
 - **8 Dec: user will put his OWN footage + SFX library on his PC** (folder `reel-assets` with `footage/` and `sfx/`).
