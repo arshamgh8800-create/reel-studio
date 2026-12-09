@@ -48,3 +48,4 @@ Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user say
   DaVinci: no MCP now, DaVinci-ready package instead (longform-studio SKILL.md). DONE.
 - 9 Dec: token saving + DaVinci is Studio + check IG reel DfEpwT9SRHe -> SKILL.md slimmed (external verdicts moved to references/external-tools.md, HUMANIZER-LITE, grep-only reads, one chat per task); DaVinci Studio path saved in longform SKILL; reel = rapid-fire list format, saved in formats.md. DONE.
 - 9 Dec: research how viral videos force comments (all formats) -> techniques list. DONE -> `references/comment-playbook.md`.
+- 9 Dec: keyword-for-every-IG-reel? -> decision: yes on 4 of 7 series, video stays complete, keyword = the tool. DONE (comment-playbook.md).

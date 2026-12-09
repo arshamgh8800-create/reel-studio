@@ -33,3 +33,15 @@ The answer must cost under 3 seconds to type (one word / one number / one emoji)
 - First 60 min: reply to every comment with a question back (doubles the count, pushes reach).
 - Banned: "let me know your thoughts", 2+ asks, "comment below" with no reason, engagement bait like "comment YES for luck".
 - YouTube Shorts: no auto-DM - use pick-a-side / your number; pin the answer comment.
+
+## Decision 9 Dec: keyword scenario on Instagram (user asked)
+- Use KEYWORD -> DM on 4 of 7 series: RULES (Fri), EXPERIMENT (Sun), BRAIN LAB (Tue), LU FILES (Thu).
+  Mon RACE / Wed VERSUS / Sat FABLE keep the one-word ask (pick a side / your number / finish the line) so the feed
+  does not feel like bait every day.
+- Scenario rule: the reel delivers the FULL answer on its own (retention + shares). The keyword gets the TOOL to use it
+  (checklist, tracker, 7-day plan, wallpaper). Never hide the payoff behind the keyword.
+- Scenario beat: open loop in the hook -> payoff -> "the tool is ready" beat in the last 3 s: Dee holds the KEYWORD sign.
+- One KEYWORD per magnet, reused (RULES, DAY1, RESET, LU). Magnet library: Dee's 3 rules PDF, 66-day tracker,
+  7-day phone reset plan, Lu trigger list. Build each once (PIL, our palette), reuse forever.
+- ManyChat flow: public auto-reply to the comment + DM with the file + ask to follow (soft, not forced).
+- YouTube (no auto-DM): same tool goes in the pinned comment / description link; ask = pick a side.
