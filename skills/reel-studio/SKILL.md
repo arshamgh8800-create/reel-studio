@@ -98,3 +98,21 @@ Also save it as `media/<name>/metadata.md`. Before delivering, run the caption t
 - `references/formats.md` - viral format library. `references/cast.md` - the 4 characters.
 - `references/style-ui-explainer.md` - the style card. `references/pixel-pipeline.md` - old pixel style (reels 1-2).
 - `skills/reel-style-cloner` - copy a style from a link. `skills/reel-critic` - honest viewer critique.
+- `references/brand-style.md` - 7 signatures (>= 5 per video), banned look, originality check (`scripts/originality.py`).
+- `references/roadmap.md` + `media/roadmap/roadmap_fa.html` (Persian, send this one to the user) - 59-day plan.
+
+## External skills: checked 9 Dec 2026 (the "10 skills" carousel by @thesanskaarsingh)
+Installed (vetted: MIT, Markdown only, no network; folders in `skills/`, slash commands via `.claude/skills/`):
+- **humanizer** (blader/humanizer) - removes STRUCTURAL AI tells (not-X-but-Y, one-line closers, triads, fake-deep
+  sayings). Use on every caption / YT description / script AFTER `ig-human` (word level). Spoken punch lines that
+  correct a real belief may stay.
+- **marketing-psychology** (coreyhaines31/marketingskills) - 70+ biases and mental models. Use for titles, thumbnails,
+  hooks (loss aversion, curiosity gap, framing, peak-end, goal-gradient) and as the BRAIN LAB topic bank (Zeigarnik,
+  sunk cost, hyperbolic discounting, IKEA effect...). Never fake scarcity / urgency / social proof.
+Not installed (reason):
+- copywriting - landing / pricing page copy for products; we sell nothing yet (re-check when a product launches).
+- social - B2B / brand organic posting; hooks and calendar are covered better by the instagram-agent pack + roadmap.
+- content-strategy - B2B SEO + buyer-stage keywords; our plan = trend-scout + roadmap.
+- remotion - already installed as a plugin; our engine (PIL reelkit) is faster for our look.
+- canvas-design (art posters), theme-factory (slide / doc themes), frontend-design (web UI) - not our output.
+- skill-creator - already installed.

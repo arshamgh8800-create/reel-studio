@@ -1,0 +1,5 @@
+Upstream: https://github.com/coreyhaines31/marketingskills @ 911ac97 (MIT, v2.0.3), skills/marketing-psychology. Installed 9 Dec 2026.
+Vetted: one Markdown file, no scripts, no network. evals/ not copied.
+Our use: (1) titles, thumbnails, hooks, captions (loss aversion, curiosity, framing, peak-end, goal-gradient);
+(2) topic bank for BRAIN LAB reels (Zeigarnik, sunk cost, hyperbolic discounting, IKEA effect, status-quo bias...).
+Honesty rule: no fake scarcity / fake urgency / fake social proof (its own 'is it honest?' check).
