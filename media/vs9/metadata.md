@@ -23,7 +23,7 @@ Where are you right now? Comment day 8 or day 48 👇
 Pixel-art split screen: Dee on day 8 of a 20-minute reading habit (willpower bar at maximum) versus day 48 (almost no willpower needed). Mo skips day 5, thinks he broke the habit and quits on day 9. Cards show a UCL study: a habit took 66 days to feel automatic, not 21, and missing one day did not break it. A curve shows habit strength rising fastest at the start. Rules: same time same place, miss 1 day never 2, judge it on day 66.
 
 ## Pinned first comment
-I'm on day 12 of mine. Day 8 or day 48 for you?
+What's the habit you're on day 8 of right now?
 
 ## YouTube Shorts
 **Title:** Day 8 vs Day 48 of the Same Habit #Shorts
