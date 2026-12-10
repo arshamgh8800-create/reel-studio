@@ -56,4 +56,4 @@ Posted so far (user, 10 Dec): videos 1-8 ALL POSTED. When the user says one was 
 - 10 Dec: "video 8 today on all platforms, 15 Dec is too late" -> roadmap: video 8 = 10 Dec 21:00, video 3 moved to 15 Dec (swap; series never twice in a row). DONE.
 - 10 Dec: "poll on the IG reel?" -> no; poll in a Story the next day instead (comment-playbook.md). DONE.
 - 10 Dec: warn when ElevenLabs credits run out; L1 credits? voice L1 in 3-4 parts -> credit alarm rule (reel-studio SKILL.md), L1 = ~7,400 credits in 3 parts (longform SKILL.md). DONE.
-- 10 Dec: research "how to make the channel high-value (1 great video > 5 weak), what content + edit keeps attention to the end and solves a real problem" (ref: Khashayar Talks "do hard things": build what others have not built) -> in progress.
+- 10 Dec: research "how to make the channel high-value (1 great video > 5 weak), what content + edit keeps attention to the end and solves a real problem" (ref: Khashayar Talks "do hard things": build what others have not built) -> DONE: `references/value-strategy.md` + VALUE GATE in scenario-architect.

@@ -9,6 +9,10 @@ Answer in Persian, short. Scenario text (lines, on-screen words) in English.
 Output = ONE scenario table + score. **Never ask the user to approve it (user, 8 Dec).** Instead run the critic on
 the text yourself (step 5), fix it, then build. Voice costs credits, so the TEXT must be right before voicing.
 
+## 0. VALUE GATE first (user, 10 Dec: "1 high-value video > 5 weak ones")
+Before the hook, the idea must pass all 5 checks in `reel-studio/references/value-strategy.md` (PROBLEM, NEW, USE TODAY,
+SHARE, SERIES). Write the 5 answers at the top of `scenario.md`. Fails one -> change the idea, do not polish it.
+
 ## 1. Core: the loop chain (the user's structure)
 `HOOK -> body -> OPEN LOOP -> body -> close old loop + OPEN NEW LOOP -> body -> ... -> BIG PAYOFF -> END`
 - **Hook (0-2 s):** the first frame + first words must stop the thumb WITH SOUND OFF. Use one of: a strange visual
