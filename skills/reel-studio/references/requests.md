@@ -25,6 +25,8 @@ Posted so far (user, 10 Dec): videos 1-8 ALL POSTED. When the user says one was 
 
 | 9 | 10 Dec | "ویدیو ۹ امشب منتشر کنم یا فردا؟" (user: videos 1-8 all POSTED) | VERSUS "Perfectionist vs Action Taker", publish 11 Dec 03:00 Istanbul (= 7 PM NY), scheduled on all platforms | requested | `media/vs9/`, `reels/vs9.yaml` |
 
+| 10 | - | (not asked yet) | NEXT: roadmap Sat 12 Dec FABLE "Two wolves (the version nobody tells)" | NEXT | - |
+
 ## Long YouTube videos
 | # | Date asked | What the user asked | Production | Status | Files |
 |---|---|---|---|---|---|

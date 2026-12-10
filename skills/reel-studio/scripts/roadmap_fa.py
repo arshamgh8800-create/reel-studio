@@ -126,6 +126,7 @@ FA = {
  'The 3-rule morning': 'صبح با ۳ قانون',
  'Winter Arc: the last 30 days': 'آرک زمستانی: ۳۰ روز آخر',
  'Cold walk instead of the phone': 'پیاده‌روی در سرما به جای گوشی',
+ 'Video 9: Day 8 vs Day 48': 'ویدیو ۹: روز ۸ در برابر روز ۴۸',
  'Two wolves (the version nobody tells)': 'دو گرگ (روایتی که کسی نمی‌گوید)',
  'Video 1: The Winter Arc: 24 Days Left (posted)': 'ویدیو ۱: آرک زمستانی، ۲۴ روز مانده (منتشر شد)',
  'Video 2: Locked In: Your Next 6 Months (posted)': 'ویدیو ۲: لاکد این، ۶ ماه آینده‌ات (منتشر شد)',

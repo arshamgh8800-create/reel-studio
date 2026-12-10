@@ -354,6 +354,30 @@ def b_footage(fr, t, sc, path=None, start=0, dim=0.35, card=False, y=1150, speed
         fr.alpha_composite(im)
         if dim: fr.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, int(255 * dim))))
 
+def b_curve(fr, t, sc, label='', days=80, tau=22.0, start=0.1, end=None, marks=(), color='blue', y=1080, note='', **_):
+    """Habit-strength curve 1-exp(-day/tau) drawn left to right (shape only, no fake numbers).
+    marks: [{day, text, at, color}] = dot + label on the curve, popping in at `at`."""
+    dark = sc['bg'] == 'dark'; t0 = T(sc, start); t1 = T(sc, end, t0 + 1.6); ev(sc, t0, 'whoosh')
+    cw, ch = 940, 700; c = Card(cw, ch, dark); fg = WHITE if dark else INK; grid = (60, 61, 70) if dark else (215, 210, 198)
+    x0, y0, x1, y1 = 90, ch - 110, cw - 50, 120
+    c.line([(x0, y1 - 20), (x0, y0), (x1, y0)], fill=grid, width=5)
+    c.text(50, 40, label, 'b', 44, fill=fg)
+    c.text(x1, y0 + 30, f"DAY {days}", 'b', 32, fill=fg, anchor='ra'); c.text(x0, y0 + 30, "DAY 1", 'b', 32, fill=fg)
+    if note: c.text(cw / 2, ch - 40, note, 'm', 28, fill=(150, 150, 160), anchor='mm')
+    P = lambda d: (x0 + (x1 - x0) * d / days, y0 - (y0 - y1) * (1 - math.exp(-d / tau)))
+    k = ease((t - t0) / max(0.01, t1 - t0)) if t >= t0 else 0
+    if k > 0:
+        pts = [P(days * k * i / 60) for i in range(61)]; c.line(pts, fill=col(color), width=12)
+    for m in marks:
+        ta = T(sc, m.get('at', 0))
+        if t >= ta:
+            if abs(t - ta) < 1 / FPS: pass
+            px, py = P(m['day']); mc = col(m.get('color'), col(color))
+            r = 18 * min(1, (t - ta) / 0.2 + 0.2); c.ellipse(px - r, py - r, px + r, py + r, fill=mc, outline=WHITE, width=4)
+            c.text(px, py - 40 if py > y1 + 80 else py + 50, m.get('text', ''), 'x', 40, fill=mc, anchor='mm')
+    for m in marks: ev(sc, T(sc, m.get('at', 0)), 'pop')
+    pop(fr, sc, c.im, W / 2, y, t, t0 - 0.2)
+
 def b_custom(fr, t, sc, fn=None, **args):
     """One-off scene: def <fn>(fr, t, sc, **args) in <spec name>_custom.py next to the spec (use ev() for sounds)."""
     getattr(CUSTOM, fn)(fr, t, sc, **args)

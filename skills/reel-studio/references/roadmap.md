@@ -106,8 +106,8 @@ Voidmind_SRD
 │   ├── ○ 26 Jan Why unfinished tasks haunt you (Zeigarnik)
 │   ├── ○ 02 Feb The 66-day myth and truth
 ├── VERSUS (split screen, Mo vs Dee)
-│   ├── ▶ 11 Dec Video 9: Perfectionist vs Action Taker  [03:00 = 7 PM New York]
-│   ├── ○ 16 Dec Day 8 vs Day 48
+│   ├── ✅ 11 Dec Video 9: Day 8 vs Day 48  [03:00 = 7 PM New York]
+│   ├── ○ 16 Dec Perfectionist vs Action Taker
 │   ├── ○ 23 Dec "I have to win" vs "I need to win"
 │   ├── ○ 30 Dec Busy vs Productive
 │   ├── ○ 06 Jan Same 2 boys, 2 habit sets: 2027 vs 2032
@@ -158,12 +158,12 @@ Voidmind_SRD
 | Date | New reel 03:00 | Long / cuts |
 |---|---|---|
 | Thu 10 Dec | ✅ BRAIN LAB: Video 8: The 4 types who never finish (psychology) |  |
-| Fri 11 Dec | ▶ VERSUS: Video 9: Perfectionist vs Action Taker |  |
+| Fri 11 Dec | ✅ VERSUS: Video 9: Day 8 vs Day 48 |  |
 | Sat 12 Dec | ○ FABLE: Two wolves (the version nobody tells) |  |
 | Sun 13 Dec | ○ EXPERIMENT: Wall-staring 30 min a day for 7 days |  |
 | Mon 14 Dec | ○ MINDSET RACE: EP 3 The Bar: who hangs on longest (+ Rage) |  |
 | Tue 15 Dec | ○ BRAIN LAB: Why your brain quits on day 3 |  |
-| Wed 16 Dec | ○ VERSUS: Day 8 vs Day 48 |  |
+| Wed 16 Dec | ○ VERSUS: Perfectionist vs Action Taker |  |
 | Thu 17 Dec | ○ LU FILES: Lu's 3 tricks (variable reward) |  |
 | Fri 18 Dec | ○ RULES: My 12 daily rules (day 59 checklist) |  |
 | Sat 19 Dec | ○ FABLE: The farmer who checked the seed every hour |  |

@@ -22,7 +22,7 @@ TOPICS = {
     'lab': ["Why your brain quits on day 3", "Cheap dopamine vs earned dopamine", "The 47-second attention span",
             "The 2 things that erase your goals (sleep + comfort)", "Why you crave junk after a bad day",
             "The 20-second rule (friction)", "Why unfinished tasks haunt you (Zeigarnik)", "The 66-day myth and truth"],
-    'vs': ["Day 8 vs Day 48", "\"I have to win\" vs \"I need to win\"",
+    'vs': ["Perfectionist vs Action Taker", "\"I have to win\" vs \"I need to win\"",
            "Busy vs Productive", "Same 2 boys, 2 habit sets: 2027 vs 2032", "Talent vs Dee", "Planner vs Starter",
            "Tired-day Mo vs tired-day Dee", "Phone on the desk vs phone in the kitchen"],
     'lu': ["Lu's 3 tricks (variable reward)", "Why 2 AM scrolling feels good", "Day 1 of quitting porn: your brain",
@@ -41,7 +41,7 @@ TOPICS = {
 }
 OVERRIDE = {  # date -> (series key, title, status, note)   (user 10 Dec: videos 1-8 all POSTED)
     dt.date(2026, 12, 10): ('lab', "Video 8: The 4 types who never finish (psychology)", 'done', 'posted 10 Dec'),
-    dt.date(2026, 12, 11): ('vs', "Video 9: Perfectionist vs Action Taker", 'next', '03:00 = 7 PM New York'),
+    dt.date(2026, 12, 11): ('vs', "Video 9: Day 8 vs Day 48", 'done', '03:00 = 7 PM New York'),
 }
 DONE_POSTED = ["Video 1: The Winter Arc", "Video 2: Locked In", "Video 3: Motivation vs Discipline vs Obsession", "Video 4: 7 Days in Monk Mode", "Video 5: MINDSET RACE EP 1 The Treasure", "Video 6: MINDSET RACE EP 2 The Fall", "Video 7: Your 2027 Resolution Is Already Dead", "Video 8: The 4 types who never finish"]
 LONG = [  # (date, title, status, cuts in publish order: 1 shock fact, 2 cast story, 3 'you' moment, 4 the system)

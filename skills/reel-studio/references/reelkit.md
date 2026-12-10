@@ -41,5 +41,6 @@ fx: `[punch, word, {amt}]`, `[hold, word, {amt, cx, cy}]`, `[shake, word]`, `[gl
 | progress | bar with % | label, frm, to, start, end, color, badge |
 | end | question + buttons + real channel card | question, options, at, follow_at, sub |
 | footage | user's own clip / photo | path, start, dim, card, speed |
+| curve | habit-strength curve (shape only, no fake numbers) | label, days, tau, start, end, marks [{day, text, at, color}], note, color, y |
 | custom | one-off Python scene | fn + any args |
 New reusable block = add `b_<name>` to reelkit.py (register sounds with `ev(sc, time, kind)` / `pop()`), document here.

@@ -1,0 +1,138 @@
+# Video 9 - VERSUS "Day 8 vs Day 48" (scenario: media/vs9/scenario.md)
+name: vs9
+series: "VERSUS"
+voice: ../../../media/vs9/vs9_voice.mp3
+bright_from: 15
+scenes:
+  - say: "You quit your habit on day 9. Here's what day 48 feels like."
+    bg: dark
+    keys: [quit, "48"]
+    blocks:
+      - {block: versus, vs_at: "here's", left: {who: mo, title: "DAY 9", color: red, pose: down, at: 0.05, lines: []}, right: {who: dee, title: "DAY 48", color: green, pose: idle, at: "48", lines: []}}
+      - {block: quote, lines: ["YOU QUIT.", "DAY 48 = ?"], at: [0.0, "48"], hi: ["48"], size: 110, y: 980}
+    sfx: [["quit", impact]]
+    fx: [[shake, "quit"], [punch, "48", {amt: 0.1}]]
+  - say: "Meet Dee. Same 20 minutes of reading a day."
+    bg: light
+    keys: [dee, "20"]
+    block: hero
+    args: {who: dee, pose: idle, scale: 10, card: true, card_at: "dee", bubble: "20 min.", bubble_at: "20", y: 1720}
+  - say: "Day 8. Every page is a fight."
+    bg: dark
+    keys: [fight]
+    pill: "DAY 8"
+    pill_color: red
+    blocks:
+      - {block: progress, label: "willpower needed", frm: 0, to: 95, start: "every", end: "fight", color: red, y: 820}
+      - {block: hero, who: dee, pose: tired, bubble: "ugh. page 3.", bubble_at: "page", scale: 9, y: 1760}
+    fx: [[shake, "fight"]]
+  - say: "Day 48. No decision. He just sits down."
+    bg: light
+    keys: [just]
+    pill: "DAY 48"
+    pill_color: green
+    blocks:
+      - {block: progress, label: "willpower needed", frm: 95, to: 10, start: "no", end: "sits", color: green, y: 820}
+      - {block: hero, who: dee, pose: [[0, walk], ["sits", idle]], scale: 9, y: 1760}
+  - say: "The book didn't change. His brain did. Most people quit right before that."
+    bg: dark
+    keys: [brain, before]
+    block: quote
+    args: {lines: ["The book: same.", "The brain: not."], at: [0.05, "brain"], hi: ["not."], size: 96, y: 1000}
+    fx: [[punch, "brain", {amt: 0.1}], [vignette]]
+  - say: "Meet Mo. Same habit, same start."
+    bg: light
+    keys: [mo]
+    block: hero
+    args: {who: mo, pose: cheer, scale: 10, card: true, card_at: "mo", bubble: "LET'S GOOO!", bubble_at: "same", y: 1720}
+  - say: "Day 1, Mo reads 2 hours. Posts it."
+    bg: light
+    keys: ["2", posts]
+    pill: "DAY 1"
+    block: phone
+    args: {who: mo, text: "2 HOURS", notif: [["posts", 34]]}
+    sfx: [["posts", cash]]
+  - say: "Day 5, he skips once."
+    bg: dark
+    keys: [skips]
+    block: grid
+    args: {n: 66, cols: 11, cell: 66, fill_to: 5, start: 0.1, end: "skips", miss: [5], color: orange, y0: 700, label: "MO · DAY {n}"}
+  - say: "Day 6: I broke it."
+    bg: dark
+    keys: [broke]
+    pill: "DAY 6"
+    pill_color: red
+    block: hero
+    args: {who: mo, pose: tired, bubble: "I broke it.", bubble_at: "broke", scale: 10, y: 1720}
+    fx: [[glitch, "broke"]]
+  - say: "Day 9, Mo quits."
+    bg: dark
+    keys: [quits]
+    pill: "DAY 9"
+    pill_color: red
+    block: hero
+    args: {who: mo, pose: [[0, tired], ["quits", down]], scale: 10, y: 1720}
+    fx: [[shake, "quits"]]
+  - say: "A London study tracked 96 people building 1 new habit."
+    bg: light
+    keys: ["96"]
+    pill: "Lally et al., UCL, 2010"
+    block: counter
+    args: {frm: 0, to: 96, start: "tracked", end: "96", label: "PEOPLE · 1 NEW HABIT EACH", color: blue}
+  - say: "Typically: 66 days to feel automatic. Not 21."
+    bg: light
+    keys: ["66", "21"]
+    pill: "Lally et al., UCL, 2010"
+    blocks:
+      - {block: cards, y0: 700, items: [{title: "21 days", sub: "the myth", at: "not", strike: "21+0.2"}, {title: "66 days", sub: "typical time to automatic", at: "66", color: green, check: "automatic"}]}
+    fx: [[punch, "66", {amt: 0.12}]]
+  - say: "And the part nobody quotes: missing 1 day didn't break it."
+    bg: dark
+    keys: [nobody, didn't]
+    pill: "Lally et al., UCL, 2010"
+    block: quote
+    args: {lines: ["Miss 1 day?", "Habit still builds."], at: ["missing", "break"], hi: ["still"], size: 100, y: 1000}
+    sfx: [[0, riser]]
+    fx: [[flash, "break"]]
+  - say: "Mo didn't lose it on day 5. He lost it on day 9, when he believed he had."
+    bg: dark
+    keys: [believed]
+    blocks:
+      - {block: cards, y0: 640, items: [{title: "Day 5: skipped", sub: "not the end", who: mo, at: 0.1}, {title: "Day 9: \"I broke it\"", sub: "the real end", who: mo, at: "lost", strike: "believed"}]}
+      - {block: hero, who: mo, pose: down, scale: 7, y: 1780}
+  - say: "So what happens between 8 and 48?"
+    bg: light
+    keys: ["8", "48"]
+    block: curve
+    args: {label: "HABIT STRENGTH", start: 0.1, end: "end-0.1", marks: [{day: 8, text: "DAY 8", at: "8", color: red}, {day: 48, text: "DAY 48", at: "48", color: green}], note: "curve shape from Lally et al. 2010"}
+  - say: "The habit climbs fastest at the start. It just doesn't feel like it yet."
+    bg: light
+    keys: [fastest, feel]
+    blocks:
+      - {block: curve, label: "HABIT STRENGTH", start: 0, end: 0.05, marks: [{day: 8, text: "DAY 8", at: 0, color: red}, {day: 48, text: "DAY 48", at: 0, color: green}], y: 900}
+      - {block: hero, who: dee, pose: tired, bubble: "feels like nothing", bubble_at: "feel", scale: 7, y: 1740}
+    fx: [[hold, "fastest", {amt: 0.07, cx: 0.4, cy: 0.45}]]
+  - say: "Day 8 is the most expensive day. Day 48 is almost free."
+    bg: dark
+    keys: [expensive, free]
+    blocks:
+      - {block: versus, vs_at: "day#2", left: {who: dee, title: "DAY 8", color: red, pose: tired, at: 0.05, lines: [{text: "costs everything", at: "expensive"}]}, right: {who: dee, title: "DAY 48", color: green, pose: cheer, at: "day#2", lines: [{text: "almost free", at: "free", good: true}]}}
+    sfx: [["free", cash]]
+  - say: "Dee didn't get stronger. The habit got cheaper."
+    bg: dark
+    keys: [stronger, cheaper]
+    block: quote
+    args: {lines: ["Not stronger.", "Cheaper."], at: [0.05, "cheaper"], hi: ["Cheaper."], size: 140, y: 1000}
+    fx: [[punch, "cheaper", {amt: 0.14}]]
+  - say: "Same time, same place. Miss 1 day, never 2. Judge it on day 66, not day 8."
+    bg: light
+    keys: [never, "66"]
+    block: list
+    args:
+      title: "DAY 8 → DAY 66"
+      items: [{text: "Same time, same place", at: "same"}, {text: "Miss 1 day, never 2", at: "miss"}, {text: "Judge it on day 66, not day 8", at: "judge"}]
+  - say: "So be honest. Are you on day 8, or day 48?"
+    bg: dark
+    keys: [honest, "48"]
+    block: end
+    args: {question: "Day 8 or day 48?", options: [DAY 8, DAY 48], colors: [red, green], at: 0.05, follow_at: "end-0.3", sub: "answer below"}
