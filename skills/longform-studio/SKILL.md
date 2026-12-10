@@ -25,12 +25,12 @@ Scene start = first word - 0.12 s.
 **Look (UI-explainer, `scripts/ui.py`):** dark / cream grid backgrounds switched per section, rounded cards with soft
 shadow, Inter font, key word in italic serif inside a blue selection box, pixel cast Mo/Dee/Ob/Lu (`reel-studio/scripts/cast.py`, `references/cast.md`), counters/bars/pills,
 cursor clicks, soft pops/whooshes. Palette = constants in `ui.py` (never invent new brand colours).
-**Captions (10 Dec):** the WHOLE sentence fades in once (`ui.CAPTION_MODE = "sentence"`), static, no word-by-word animation; no full stops; numbers as digits ("zero" stays a word);
+**Captions (changed AGAIN 10 Dec, user: "from now on like this" - ref instagram.com/reel/DfnkYAoBJgR):** `ui.CAPTION_MODE = "karaoke"` (default, shorts AND long): short phrase of 2-6 words (1-2 lines) sits STILL at the top (~y 300), clean Inter SemiBold, sentence case, no box, no outline, soft shadow only; all words ~40% opacity, the word being spoken snaps to 100% white + bold. Text never moves (keeps the calm rule). Older modes kept: `sentence`, `grow`. No full stops; numbers as digits ("forty eight" -> 48; "zero" stays a word);
 one sentence at a time; key words in the blue box. Everything inside the safe area.
 **Sound:** `scripts/mix.sh` - voice +6 dB, music+SFX `BGVOL` 0.6 and lightly ducked (music must be heard, user 8 Dec).
 **CALM LONG STYLE (user, 10 Dec - ref youtu.be/80Xk-RqnDJA, Day One Films; details `reel-studio/references/brand-style.md`):**
 the user said fast edits + fast captions make the eye chase text and miss the content. For LONG videos:
-1. Captions = whole sentence + fade (above).  2. Voice `speed: 1.0` (not 1.08), ~130-140 wpm, real pauses (`...` / short
+1. Captions = karaoke phrase (above; text never moves).  2. Voice `speed: 1.0` (not 1.08), ~130-140 wpm, real pauses (`...` / short
 lines) before the key line; fewer words per minute = tighter script.  3. Shots 3-5 s with holds and slow pans; punch zoom
 ONLY on the 1-2 key moments of a chapter, no FX every 2-3 s.  4. SFX = diegetic/ambient (clock, rain, steps, door, room
 tone), NOT a pop on every motion; silence (music drops) right before the realisation.  5. Music = slow ambient piano that

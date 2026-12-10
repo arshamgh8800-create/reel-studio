@@ -190,12 +190,72 @@ def layout_line(items, size):
         x += pad; res.append((x, wdt, f)); x += wdt + pad + size * 0.28
     return x - size * 0.28, res
 
-CAPTION_MODE = 'sentence'  # user 10 Dec: word-by-word captions pull the eye away -> whole sentence, calm fade
+CAPTION_MODE = 'karaoke'  # user 10 Dec (ref IG reel DfnkYAoBJgR): short phrase stays still, spoken word lights up
+# ('sentence' = older calm mode: whole sentence fades in once; 'grow' = oldest, sentence grows word by word)
+
+def phrases(words, maxw=5):
+    """Split into short phrases (2-6 words): break at . ? ! , : ; or after maxw words; never leave 1 word alone."""
+    out, cur = [], []
+    for w, t in words:
+        cur.append((w, t))
+        if w.endswith(('.', '?', '!', ',', ':', ';')) and len(cur) >= 2 or len(cur) >= maxw:
+            out.append(cur); cur = []
+    if cur:
+        if len(cur) == 1 and out and len(out[-1]) < 6: out[-1] += cur
+        else: out.append(cur)
+    return out
+
+def karaoke(frame, t, words, dark, y=300, size=54, maxw=5):
+    """Reference style: clean Inter sans, sentence case, NO box / NO outline, soft shadow only, top ~15% of frame,
+    1-2 lines of 2-6 words. Whole phrase sits still at ~40% opacity, the word being spoken snaps to 100% + bold."""
+    TENS = {'twenty': 20, 'thirty': 30, 'forty': 40, 'fifty': 50, 'sixty': 60, 'seventy': 70, 'eighty': 80, 'ninety': 90}
+    UNITS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9}
+    mw = []
+    for w, wt in words:   # "forty eight" -> "48" (one token)
+        c = w.rstrip('.,:?!;').lower()
+        if mw and c in UNITS and mw[-1][0].lower() in TENS:
+            mw[-1] = [str(TENS[mw[-1][0].lower()] + UNITS[c]) + w[len(c):], mw[-1][1]]
+        else: mw.append([w, wt])
+    ph = phrases(mw, maxw); cur = None
+    for p_ in ph:
+        if t >= p_[0][1] - 0.02: cur = p_
+    if cur is None: return
+    nxt = ph.index(cur) + 1
+    end = ph[nxt][0][1] if nxt < len(ph) else cur[-1][1] + 1.2
+    if t > end + 0.05 and nxt >= len(ph): return
+    toks = []; prev = None
+    for w, wt in cur: toks.append((disp(w, prev), wt)); prev = w
+    fs, fb = font('s', size), font('b', size)
+    sp = size * 0.28; lines, ln, lw = [], [], 0
+    for tok in toks:
+        wd = fb.getlength(tok[0])
+        if ln and lw + sp + wd > 880: lines.append(ln); ln, lw = [], 0
+        lw += (sp if ln else 0) + wd; ln.append(tok)
+    if ln: lines.append(ln)
+    active = max((i for i, (_, wt) in enumerate(toks) if t >= wt - 0.02), default=0)
+    base = (255, 255, 255) if dark else INK
+    k_in = ease((t - cur[0][1] + 0.02) / 0.12)
+    ov = Image.new('RGBA', frame.size, (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+    sh = Image.new('RGBA', frame.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+    i = 0
+    for li, ln in enumerate(lines):
+        tw = sum(fb.getlength(s_) for s_, _ in ln) + sp * (len(ln) - 1)
+        x = (W - tw) / 2; yy = y + li * size * 1.3
+        for s_, wt in ln:
+            on = i == active; f = fb if on else fs
+            a = int(255 * k_in) if on else int((110 if i < active else 95) * k_in)
+            wd = fb.getlength(s_); cx = x + (wd - f.getlength(s_)) / 2
+            od.text((cx, yy), s_, font=f, fill=base + (a,), anchor='lm')
+            if dark: sd.text((cx, yy + 3), s_, font=f, fill=(0, 0, 0, int(a * 0.55)), anchor='lm')
+            x += wd + sp; i += 1
+    if dark: frame.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)))
+    frame.alpha_composite(ov)
 
 def caption(frame, t, words, keys, dark, y=300, size=62, mode=None):
     """mode 'sentence' (default since 10 Dec): the whole sentence fades in once when it starts, no word-by-word
     movement; key words italic serif in a static blue box. mode 'grow': old style, sentence grows word by word."""
     mode = mode or CAPTION_MODE
+    if mode == 'karaoke': return karaoke(frame, t, words, dark, y, int(size * 0.87))
     sents = sentences(words)
     cur = None
     for s in sents:

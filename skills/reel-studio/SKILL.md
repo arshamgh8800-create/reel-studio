@@ -74,7 +74,7 @@ trap, 0.5-0.8 s montage cuts in the grind, 3-5 s hold at the payoff), first shot
 Story gate is HARDER than for narrated reels: a hook paradox, >= 2 twists the viewer cannot predict, 1 real study as the
 mechanism, 1 tool for today. If the story is not that strong, make a narrated format instead. Still >= 65 s.
 Narrated Shorts keep the rules below (pace 1.08, FX every 2-3 s); the calm long-video style is in longform-studio.
-**Captions (changed 10 Dec, user: word-by-word pulls the eye away from the content):** the WHOLE sentence fades in once at the top (`ui.CAPTION_MODE = "sentence"`, old `grow` mode kept); key words in a static blue box (max 1-2 per sentence); no full stops; numbers as digits ("zero" stays a word);
+**Captions (changed AGAIN 10 Dec, user: "from now on like this" - ref instagram.com/reel/DfnkYAoBJgR):** `ui.CAPTION_MODE = "karaoke"` (default, shorts AND long): short phrase of 2-6 words (1-2 lines) sits STILL at the top (~y 300), clean Inter SemiBold, sentence case, no box, no outline, soft shadow only; all words ~40% opacity, the word being spoken snaps to 100% white + bold. Text never moves (keeps the calm rule). Older modes kept: `sentence`, `grow`. No full stops; numbers as digits ("forty eight" -> 48; "zero" stays a word);
 one sentence at a time. Everything inside the safe area.
 **Sound (user, 8 Dec - music was inaudible):** `scripts/mix.sh` - voice +6 dB, music+SFX `BGVOL` 0.6 (default), light
 ducking (ratio 2.5). SFX +6 dB on top (`build_audio(sfx_gain=2.0)`, user 8 Dec: SFX must be clearly heard). Music must be clearly heard but never cover a word. **SFX on every motion**: each pop-in, slide,
