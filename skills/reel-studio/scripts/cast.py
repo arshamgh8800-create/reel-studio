@@ -219,8 +219,14 @@ def _shade(img):
             if nb: op[x, y] = dk(nb[0], 0.38) + (255,)
     return out
 
-@functools.lru_cache(None)
+STYLE = 'smooth'   # default since 10 Dec; 'pixel' = old look; = cast2.py (user 10 Dec: clearer faces / emotions)
 def sprite(key, pose='idle', scale=6):
+    if STYLE == 'smooth':
+        import cast2; return cast2.render(key, pose, scale)
+    return pixel_sprite(key, pose, scale)
+
+@functools.lru_cache(None)
+def pixel_sprite(key, pose='idle', scale=6):
     c = CAST[key]; g = G()
     oy = {'down': 6, 'tired': 1}.get(pose, 0)
     arm = {'w1': (1, -1), 'w2': (-1, 1)}.get(pose, (0, 0))

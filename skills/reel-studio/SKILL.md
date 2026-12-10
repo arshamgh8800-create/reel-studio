@@ -54,6 +54,7 @@ Scene start = first word - 0.12 s.
 **Look (UI-explainer, `scripts/ui.py`):** dark / cream grid backgrounds switched per section, rounded cards with soft
 shadow, Inter font, key word in italic serif inside a blue selection box, pixel cast (Mo/Dee/Ob/Lu), counters/bars/pills,
 cursor clicks, soft pops/whooshes. Palette = constants in `ui.py` (never invent new brand colours).
+**Cast look (user 10 Dec: pixel faces too small, emotions did not read):** smooth 2D style (`scripts/cast2.py`, `cast.STYLE = "smooth"` default, old `pixel` kept): big head, big eyes, brows + mouth carry the feeling. Use the mood poses in every beat with an emotion: happy sad angry shock determined smirk scared calm think (+ idle w1 w2 walk run cheer tired down). Sheet `assets/cast_sheet_v2.png`.
 **Cast (8 Dec):** 4 fixed characters Mo / Dee / Ob / Lu (`scripts/cast.py`, card `references/cast.md`) appear in at
 least half of the scenes of every reel and on the cover; they keep their personalities; they never get a voice
 (speech-bubble text only). Dee = the viewer's avatar (replaces the old orange mascot).
