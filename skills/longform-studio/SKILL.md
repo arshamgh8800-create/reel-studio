@@ -82,3 +82,10 @@ Also save it as `media/<name>/metadata.md`.
   ready-made version of the same API if he prefers Claude Desktop on the PC. Use it for LONG videos only: build the
   timeline from his footage on disk (no upload), apply one LUT/grade, render on his GPU. Reels stay in reelkit.
   Still to ask once when the first long video with footage starts: Windows or Mac.
+
+## Voice in parts (user, 10 Dec)
+Long videos are voiced in 3 parts, split at chapter boundaries (never mid-chapter): same voice, same model, same
+`[confident, conversational]` prompt start, `generations_count: 1`. After download: loudness-match the parts
+(ffmpeg loudnorm, same target), join with a 0.4 s gap; the chapter change (bg switch + whoosh) hides any tone change.
+L1 "7 Days of Monk Mode" (~6,960 spoken chars, ~7,400 credits): P1 = hook + ch 1-2 (~2,600), P2 = ch 3-4 (~2,300),
+P3 = ch 5 + 3 rules + end (~2,100). Check credits before each part (credit alarm in reel-studio SKILL.md).

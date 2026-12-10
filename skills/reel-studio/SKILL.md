@@ -41,7 +41,7 @@ RIFE slow-mo, DaVinci Resolve (see longform-studio).
 **Content language:** English (script, voice, on-screen text).
 **Narrator:** ElevenLabs `creative_generate_speech`, voice **Declan Sage `kqVT88a5QfII1HNAEPTJ`**, model `eleven_v4`,
 `generations_count: 1`, prompt starts `[confident, conversational]`, `[faster]` before a list of steps. Never switch,
-test or suggest another voice. Never re-run a generation to retry (it charges again). ~890 credits per 60 s.
+test or suggest another voice. Never re-run a generation to retry (it charges again). ~890 credits per 60 s (~1.07 credits per character). **Credit alarm (user, 10 Dec):** before every voice call run `account_get_usage`; if what is left will not cover the job (reel ~1,150, long-video part ~2,100-2,600), STOP and tell the user in ONE line: "credits are out, refresh the ElevenLabs account" (+ left / needed).
 **Length (user, 9 Dec):** every reel / Short is AT LEAST 65 s (final mp4, after the x1.08 pace) - plan scripts for
 68-75 s (`beats.py --target 70 --wpm 162`, about 185-200 words). Never reach 65 s with padding or silence: add a real beat
 (re-hook, twist, value). reelkit warns when a render is < 65 s.

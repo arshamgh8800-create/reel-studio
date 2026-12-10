@@ -53,3 +53,4 @@ Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user say
 - 9 Dec: keyword-for-every-IG-reel? -> decision: yes on 4 of 7 series, video stays complete, keyword = the tool. DONE (comment-playbook.md).
 - 10 Dec: "video 8 today on all platforms, 15 Dec is too late" -> roadmap: video 8 = 10 Dec 21:00, video 3 moved to 15 Dec (swap; series never twice in a row). DONE.
 - 10 Dec: "poll on the IG reel?" -> no; poll in a Story the next day instead (comment-playbook.md). DONE.
+- 10 Dec: warn when ElevenLabs credits run out; L1 credits? voice L1 in 3-4 parts -> credit alarm rule (reel-studio SKILL.md), L1 = ~7,400 credits in 3 parts (longform SKILL.md). DONE.
