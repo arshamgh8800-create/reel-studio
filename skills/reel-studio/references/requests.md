@@ -23,7 +23,7 @@ Posted so far (user, 10 Dec): videos 1-8 ALL POSTED. When the user says one was 
 
 | 8 | 10 Dec | "بریم سراغ ویدیو بعدی" (next video) | BRAIN LAB "The 4 types who never finish" (psychology explainer: Ego/Mo/Ob/Lu, 3 real studies), 83.1 s | DONE, POSTED 10 Dec | `media/brain8/`, `reels/brain8.yaml` |
 
-| 9 | 10 Dec | "ویدیو ۹ امشب منتشر کنم یا فردا؟" (user: videos 1-8 all POSTED) | VERSUS "Perfectionist vs Action Taker", publish 11 Dec 03:00 Istanbul (= 7 PM NY), scheduled on all platforms | requested | `media/vs9/`, `reels/vs9.yaml` |
+| 9 | 10 Dec | "ویدیو ۹ امشب منتشر کنم یا فردا؟" (user: videos 1-8 all POSTED) | VERSUS "Day 8 vs Day 48" (Perfectionist topic dropped: too close to video 8 Ob), Lally 2010 UCL study, 72.9 s, publish 11 Dec 03:00 Istanbul (= 7 PM NY) | DONE | `media/vs9/`, `reels/vs9.yaml` |
 
 | 10 | - | (not asked yet) | NEXT: roadmap Sat 12 Dec FABLE "Two wolves (the version nobody tells)" | NEXT | - |
 
