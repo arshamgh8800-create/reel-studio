@@ -478,22 +478,57 @@ def room_bg(fr, lamp=1.0):
         g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([-250, 500, 1000, 1700], fill=(255, 190, 110, int(70 * lamp)))
         fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(160)))
 
-def draw_phone(fr, x, y, t, face='down', eyes=0.0, light=0.0, s=1.0):
-    """Phone on a surface (x, y = bottom centre). eyes 0-1 = Lu's red eyes on the back; light = screen glow (face up)."""
-    d = ImageDraw.Draw(fr); w, h = int(150 * s), int(26 * s)
-    if light > 0:
-        g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([x - 220 * s, y - 200 * s, x + 220 * s, y + 60 * s], fill=(120, 200, 255, int(90 * light)))
-        fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(50)))
-    d.rounded_rectangle([x - w / 2, y - h, x + w / 2, y], 10, fill=(30, 30, 36), outline=(70, 70, 80), width=3)
-    if face == 'up' and light > 0:
-        d.rounded_rectangle([x - w / 2 + 8, y - h + 5, x + w / 2 - 8, y - 5], 6, fill=ui.lerp((30, 30, 36), (170, 225, 255), light))
-    if eyes > 0:
+def draw_phone(fr, x, y, t, face='down', eyes=0.0, light=0.0, s=1.0, buzz=0.0):
+    """Phone lying flat on the desk, seen from above at an angle so it READS as a phone (user 10 Dec: the old
+    thin bar was unclear): rounded body, camera bump with 3 lenses, logo dot. x, y = bottom centre.
+    eyes 0-1 = Lu's red eyes on the back; light = screen glow (face up); buzz 0-1 = vibrating + notification light
+    leaking from under the edges + buzz arcs."""
+    bx = math.sin(t * 90) * 5 * buzz
+    w, h = 190 * s, 58 * s; x0, y0 = x - w / 2 + bx, y - h
+    if light > 0 or buzz > 0:
         g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
-        for ex in (x - 22 * s, x + 22 * s):
-            gd.ellipse([ex - 22 * s, y - h / 2 - 22 * s, ex + 22 * s, y - h / 2 + 22 * s], fill=REDGLOW + (int(160 * eyes),))
+        gd.ellipse([x - w * 0.8, y - h * 1.6, x + w * 0.8, y + h * 0.6], fill=(150, 210, 255, int(150 * max(light, buzz))))
+        fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(28)))
+    d = ImageDraw.Draw(fr)
+    k = 18 * s   # perspective: top edge narrower
+    body = [(x0 + k, y0), (x0 + w - k, y0), (x0 + w, y), (x0, y)]
+    d.polygon([(px, py + 10 * s) for px, py in body], fill=(14, 14, 18))                      # thickness
+    d.polygon(body, fill=(40, 42, 52) if face == 'down' else (22, 22, 28), outline=(105, 108, 125))
+    d.line([(x0 + k + 6, y0 + 4), (x0 + w - k - 6, y0 + 4)], fill=(130, 134, 150), width=max(2, int(2 * s)))   # edge highlight
+    if face == 'down':
+        cx, cy = x0 + k + 34 * s, y0 + 20 * s                                                   # camera bump
+        d.rounded_rectangle([cx - 24 * s, cy - 14 * s, cx + 24 * s, cy + 14 * s], int(8 * s), fill=(26, 27, 34), outline=(90, 92, 108), width=2)
+        for lx, ly in ((-11, -5), (11, -5), (0, 6)):
+            d.ellipse([cx + (lx - 6) * s, cy + (ly - 5) * s, cx + (lx + 6) * s, cy + (ly + 5) * s], fill=(8, 8, 12), outline=(120, 124, 140))
+        d.ellipse([x + bx - 8 * s, y0 + 24 * s, x + bx + 8 * s, y0 + 36 * s], fill=(70, 72, 86))   # logo
+    elif light > 0:
+        d.polygon([(x0 + k + 8, y0 + 6), (x0 + w - k - 8, y0 + 6), (x0 + w - 10, y - 6), (x0 + 10, y - 6)], fill=ui.lerp((22, 22, 28), (170, 225, 255), light))
+    if buzz > 0:
+        for side in (-1, 1):
+            for i in (1, 2):
+                r = (w / 2 + 16 * i * s)
+                d.arc([x - r, y - h / 2 - 30 * s * i, x + r, y - h / 2 + 30 * s * i], 330 if side > 0 else 150, 30 if side > 0 else 210,
+                      fill=(200, 230, 255, int(255 * buzz)), width=max(3, int(4 * s)))
+    if eyes > 0:
+        ey = y0 + h * 0.6
+        g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+        for ex in (x + bx + 10 * s, x + bx + 50 * s):
+            gd.ellipse([ex - 22 * s, ey - 18 * s, ex + 22 * s, ey + 18 * s], fill=REDGLOW + (int(160 * eyes),))
         fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(14)))
-        for ex in (x - 22 * s, x + 22 * s):
-            d.rectangle([ex - 7 * s, y - h / 2 - 5 * s, ex + 7 * s, y - h / 2 + 5 * s], fill=ui.lerp((30, 30, 36), (255, 80, 70), eyes))
+        for ex in (x + bx + 10 * s, x + bx + 50 * s):
+            d.rectangle([ex - 8 * s, ey - 5 * s, ex + 8 * s, ey + 5 * s], fill=ui.lerp((40, 42, 52), (255, 80, 70), eyes))
+
+def thought_phone(fr, x, y, k, size=1.0):
+    """Thought bubble with a phone + red notification dot: 'his mind is on the phone' (k = 0..1 in)."""
+    if k <= 0: return
+    im = Image.new('RGBA', (300, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for cx, cy, r in ((40, 270, 12), (70, 236, 20)): d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(240, 240, 245))
+    d.ellipse([70, 30, 290, 220], fill=(240, 240, 245))
+    d.rounded_rectangle([145, 55, 215, 195], 14, fill=(30, 30, 36)); d.rounded_rectangle([152, 66, 208, 182], 8, fill=(110, 190, 255))
+    for i in range(3): d.rounded_rectangle([158, 76 + i * 30, 202, 96 + i * 30], 5, fill=(240, 248, 255))
+    d.ellipse([196, 42, 228, 74], fill=(240, 60, 60)); d.text((212, 58), '3', font=ui.font('b', 22), fill=WHITE, anchor='mm')
+    sc_ = (0.4 + 0.6 * ease(k)) * size; im = im.resize((int(300 * sc_), int(300 * sc_)))
+    fr.alpha_composite(alpha(im, min(1, k * 1.5)), (int(x), int(y - im.size[1])))
 
 def blink(t, t0, period=2.6):
     """0 before t0, then 1 with a short blink every period s."""
@@ -502,7 +537,7 @@ def blink(t, t0, period=2.6):
     return k * (0.0 if period - 0.12 < ph < period else 1.0)
 
 def b_room(fr, t, sc, phone='desk', eyes_at=None, eyes_k=None, shadow=0.0, shadow_scale=30, lu_shadow=None, pose='idle',
-           dee=True, timer=None, work=None, link=None, lamp=1.0, glance=(), dee_x=540, **_):
+           dee=True, timer=None, work=None, link=None, lamp=1.0, glance=(), dee_x=540, buzz=(), think=None, typing=True, **_):
     """Dee at the desk at night. phone desk|none; eyes_at (Lu's eyes open); shadow 0-1 (Dee's wolf shadow on the wall,
     or [[t, a]...]); lu_shadow [[t, scale]] (red-eyed wolf rising from the phone); timer {frm, to, start, end, at}
     ("90:00" -> "61:00" in minutes); work {frm, to, start, end, label}; link {at, drain_to} = red line phone -> head + a
@@ -518,11 +553,18 @@ def b_room(fr, t, sc, phone='desk', eyes_at=None, eyes_k=None, shadow=0.0, shado
             wi = wolf_img((40, 8, 12, 235), REDGLOW + (255,), max(2, int(round(ls))), flip=True, glow=True)
             fr.alpha_composite(wi, (int(860 - wi.size[0] / 2), int(DESK_Y - wi.size[1] - 10)))
     if dee:
-        look = any(T(sc, g) <= t < T(sc, g) + 0.7 for g in glance)
-        im = cast.sprite('dee', pose, 12)
-        if look: im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        # glance = eyes + head lean toward the phone for ~1 s (eases in/out); typing = small fast bob between glances
+        gk = 0.0
+        for g in glance:
+            g0 = T(sc, g); gk = max(gk, ease((t - g0) / 0.2) * (1 - ease((t - g0 - 0.8) / 0.25)) if t >= g0 else 0)
+        bz = [T(sc, b) for b in buzz]
+        for b0 in bz:   # a buzz pulls his eyes after 0.25 s
+            if t >= b0 + 0.25: gk = max(gk, ease((t - b0 - 0.25) / 0.2) * (1 - ease((t - b0 - 1.3) / 0.25)))
+        im = cast.sprite('dee', f'{pose}:dr' if gk > 0.4 else pose, 12)
+        if gk > 0.01: im = im.rotate(-7 * gk, resample=Image.BICUBIC, center=(im.size[0] / 2, im.size[1]))
         bob = int(round(4 * math.sin(t * 1.6)))
-        fr.alpha_composite(im, (int(dee_x - im.size[0] / 2), DESK_Y - 300 + bob))
+        if typing and gk < 0.1 and pose in ('idle', 'determined', 'calm', 'think', 'tired', 'sad'): bob += int(round(2.5 * abs(math.sin(t * 11))))
+        fr.alpha_composite(im, (int(dee_x + 22 * gk - im.size[0] / 2), DESK_Y - 300 + bob))
     d = ImageDraw.Draw(fr)
     # laptop (back side) + desk
     d.rounded_rectangle([250, DESK_Y - 175, 470, DESK_Y - 8], 10, fill=(58, 60, 70), outline=(85, 88, 100), width=4)
@@ -537,12 +579,21 @@ def b_room(fr, t, sc, phone='desk', eyes_at=None, eyes_k=None, shadow=0.0, shado
     if phone == 'desk':
         e = eyes_k if eyes_k is not None else (blink(t, T(sc, eyes_at)) if eyes_at is not None else 0)
         if isinstance(e, list): e = kf_val(sc, e, t)
-        draw_phone(fr, 800, DESK_Y, t, 'down', e, s=1.3)
+        bk = 0.0
+        for b in buzz:
+            b0 = T(sc, b)
+            if b0 <= t < b0 + 0.9: bk = max(bk, 1 - (t - b0) / 0.9); ev(sc, b0, 'notif')
+        draw_phone(fr, 830, DESK_Y, t, 'down', e, s=1.45, buzz=bk)
         if eyes_at is not None: ev(sc, T(sc, eyes_at), 'heartbeat')
+    if think is not None:
+        t0, t1 = (think if isinstance(think, list) else [think, 99])
+        tk = ease((t - T(sc, t0)) / 0.35) * (1 - ease((t - T(sc, t1)) / 0.3)) if t >= T(sc, t0) else 0
+        thought_phone(fr, dee_x + 120, DESK_Y - 105, tk * 0.999, size=0.72)
+        if t >= T(sc, t0): ev(sc, T(sc, t0), 'pop')
     if link:
         lt = T(sc, link.get('at', 0)); k = ease((t - lt) / 0.8) if t > lt else 0
         if k > 0:
-            hx, hy = dee_x + 10, DESK_Y - 240; px_, py_ = 800, DESK_Y - 14
+            hx, hy = dee_x + 10, DESK_Y - 240; px_, py_ = 830, DESK_Y - 40
             pts = [(nl(px_, hx, i / 30), nl(py_, hy, i / 30) - math.sin(math.pi * i / 30) * 160) for i in range(int(30 * k) + 1)]
             pulse = 0.6 + 0.4 * math.sin(t * 7)
             g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).line(pts, fill=REDGLOW + (int(200 * pulse),), width=18)

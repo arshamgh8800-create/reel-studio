@@ -74,3 +74,8 @@ x_stranger1 x_stranger2. Leads stay Mo / Dee / Ob / Lu forever.
 - dur: 4
   blocks: [{place: {place: dining, time: night, people: [{who: x_dad, x: 230, pose: happy}, {who: dee, x: 640, pose: sad}]}}]
 ```
+
+## room block additions (10 Dec)
+`buzz: [t...]` phone vibrates + light + arcs + notif sfx, Dee's eyes follow after 0.25 s; `glance: [t...]` eyes + lean to the
+phone for ~1 s; `think: [t0, t1]` thought bubble with a phone (red 3); `typing: true` small typing bob. Any sprite pose can end in
+`:r :l :dr :dl :d :u` = gaze direction (cast2.GAZES).

@@ -101,9 +101,9 @@ def _head(p, c, pose, face):
         if eyes in ('open', 'wide', 'narrow'):
             rx, ry = {'open': (17, 21), 'wide': (20, 25), 'narrow': (18, 11)}[eyes]
             p.el((cx - rx, ey - ry, cx + rx, ey + ry), WHITE, lc=dk(SKIN_D, 0.7))
-            pr = 11 if eyes != 'wide' else 8
-            p.el((cx - pr + 2, ey - pr + 2, cx + pr + 2, ey + pr + 2), eye, line=False)
-            p.el((cx + 1, ey - 3, cx + 6, ey + 2), WHITE, line=False)
+            pr = 11 if eyes != 'wide' else 8; gx, gy = GAZE
+            p.el((cx - pr + 2 + gx, ey - pr + 2 + gy, cx + pr + 2 + gx, ey + pr + 2 + gy), eye, line=False)
+            p.el((cx + 1 + gx, ey - 3 + gy, cx + 6 + gx, ey + 2 + gy), WHITE, line=False)
         elif eyes == 'half':
             p.el((cx - 15, ey - 10, cx + 15, ey + 14), WHITE, lc=dk(SKIN_D, 0.7)); p.el((cx - 7, ey - 2, cx + 9, ey + 12), eye, line=False)
             p.d.chord(p.b((cx - 16, ey - 20, cx + 16, ey + 12)), 180, 360, fill=SKIN_D)   # heavy lid
@@ -163,9 +163,15 @@ def _hair_front(p, c, oy):
         for cx in (62, 118): p.rr((cx - 22, 104 + oy, cx + 22, 132 + oy), 8, INK)
         p.ln([(84, 112 + oy), (96, 112 + oy)], INK, 4)
 
+GAZE = (0, 0)
+GAZES = {'r': (7, 1), 'l': (-7, 1), 'dr': (6, 7), 'dl': (-6, 7), 'd': (0, 8), 'u': (0, -7)}
+
 @functools.lru_cache(512)
 def render(key, pose='idle', scale=6):
+    """pose may end in ':r' ':l' ':dr' ':dl' ':d' ':u' = where the pupils look (e.g. 'think:dr' = eyes on the phone)."""
+    global GAZE
     import cast
+    pose, _, g = pose.partition(':'); GAZE = GAZES.get(g, (0, 0))
     c = cast.CAST[key]; face = FACE.get(pose) or DEFAULT_FACE.get(c['mouth'], ('open', 'flat', 'flat'))
     if c.get('angry') and pose in ('idle', 'w1', 'w2', 'walk', 'run'): face = ('narrow', 'down', 'teeth')
     body_pose = pose if pose in ('w1', 'w2', 'cheer', 'tired', 'down') else 'idle'
