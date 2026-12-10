@@ -59,8 +59,23 @@ def pop(fr, sc, layer, x, y, t, t0, sfx='pop', d=0.25, out=None):
     o = 0.0 if out is None else max(0.0, min(1.0, (t - out) / 0.25))
     place(fr, layer, x, y, k_in(t, t0, d), o)
 
+def tr(s):
+    """Translate a fixed UI label with the spec's `tr` map (Persian versions)."""
+    return (SPEC.get('tr') or {}).get(s, s) if SPEC else s
+
 def text_layer(s, size=64, kind='x', fill=WHITE, maxw=940, align='mm', hi=(), hi_col=YELLOW):
-    """Multi-line text on a transparent layer; words in hi get hi_col."""
+    """Multi-line text on a transparent layer; words in hi get hi_col. Persian = right-to-left lines (raqm)."""
+    if ui.is_fa(s):
+        f = ui.fa_font(kind, size); L = lambda x: f.getlength(x, **ui.RTL); lines, cur = [], ''
+        for w in s.split():
+            if cur and L(cur + ' ' + w) > maxw: lines.append(cur); cur = w
+            else: cur = (cur + ' ' + w).strip()
+        lines.append(cur); lh = int(size * 1.55)
+        im = Image.new('RGBA', (maxw + 40, lh * len(lines) + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for i, ln in enumerate(lines):
+            x = (im.size[0] - L(ln)) / 2; y = 10 + i * lh
+            d.text((x + 3, y + 4), ln, font=f, fill=(0, 0, 0, 90), **ui.RTL); d.text((x, y), ln, font=f, fill=fill, **ui.RTL)
+        return im
     f = font(kind, size); words = s.split(); lines, cur = [], ''
     for w in words:
         if cur and f.getlength(cur + ' ' + w) > maxw: lines.append(cur); cur = w
@@ -519,20 +534,20 @@ def b_room(fr, t, sc, phone='desk', eyes_at=None, eyes_k=None, shadow=0.0, shado
     if timer:
         ta = T(sc, timer.get('at', 0)); k = ease((t - T(sc, timer.get('start', 0))) / max(0.1, T(sc, timer.get('end', 1)) - T(sc, timer.get('start', 0))))
         m = nl(timer.get('frm', 90), timer.get('to', 90), max(0, min(1, k))); done = timer.get('to', 90) == 0 and k >= 1
-        c = Card(420, 130, True, radius=40); c.text(40, 65, 'FOCUS', 's', 34, fill=ui.MUTED_D, anchor='lm')
+        c = Card(420, 130, True, radius=40); c.text(40, 65, tr('FOCUS'), 's', 34, fill=ui.MUTED_D, anchor='lm')
         c.text(380, 65, f"{int(m):02d}:{int((m % 1) * 60):02d}", 'x', 64, fill=GREEN if done else WHITE, anchor='rm')
         pop(fr, sc, c.im, W / 2, 860, t, ta, sfx=None)
         if done: ev(sc, T(sc, timer.get('end', 1)), 'ding')
     if work:
         ws = T(sc, work.get('start', 0)); we = T(sc, work.get('end', 1)); k = ease((t - ws) / max(0.1, we - ws)) if t > ws else 0
         v = nl(work.get('frm', 0), work.get('to', 10), k) / 100
-        c = Card(620, 110, True, radius=34); c.text(36, 55, work.get('label', 'WORK DONE'), 's', 30, fill=ui.MUTED_D, anchor='lm')
+        c = Card(620, 110, True, radius=34); c.text(36, 55, tr(work.get('label', 'WORK DONE')), 's', 30, fill=ui.MUTED_D, anchor='lm')
         c.rect(260, 42, 580, 68, fill=(50, 51, 60), r=13); c.rect(260, 42, 260 + max(26, 320 * v), 68, fill=col(work.get('color', 'blue')), r=13)
         pop(fr, sc, c.im, W / 2, 990, t, T(sc, work.get('at', 0)), sfx=None)
     if link and link.get('drain_to') is not None:
         lt = T(sc, link.get('at', 0)); k = ease((t - lt - 0.6) / 2.5) if t > lt + 0.6 else 0
         v = nl(1.0, link['drain_to'], k)
-        c = Card(620, 110, True, radius=34); c.text(36, 55, 'YOUR FOCUS', 's', 30, fill=ui.MUTED_D, anchor='lm')
+        c = Card(620, 110, True, radius=34); c.text(36, 55, tr('YOUR FOCUS'), 's', 30, fill=ui.MUTED_D, anchor='lm')
         c.rect(260, 42, 580, 68, fill=(50, 51, 60), r=13); c.rect(260, 42, 260 + 320 * v, 68, fill=ui.lerp(RED, BLUE, v), r=13)
         pop(fr, sc, c.im, W / 2, 860, t, lt + 0.3, sfx=None)
 
@@ -629,7 +644,7 @@ def b_places(fr, t, sc, items=(), y0=820, **_):
         at = T(sc, it.get('at', 0.2 + 0.6 * i)); c = Card(920, 200, True, radius=36); cc = col(it.get('color', 'blue'))
         c.text(40, 50, it['label'], 'x', 50, fill=WHITE); c.text(40, 118, it.get('sub', ''), 'r', 30, fill=ui.MUTED_D)
         k = ease((t - at - 0.2) / 0.7) if t > at + 0.2 else 0
-        c.text(560, 50, 'FOCUS LEFT', 's', 26, fill=ui.MUTED_D)
+        c.text(560, 50, tr('FOCUS LEFT'), 's', 26, fill=ui.MUTED_D)
         c.rect(560, 100, 880, 132, fill=(50, 51, 60), r=16); c.rect(560, 100, 560 + max(32, 320 * it.get('level', 0.5) * k), 132, fill=cc, r=16)
         pop(fr, sc, c.im, W / 2, y0 + i * 250, t, at)
 
@@ -662,7 +677,7 @@ def day_pill(fr, t, sc):
             if t >= T(sc, a): n = v
         for a, v in dd: ev(sc, T(sc, a), 'click')
     if n is None: return
-    p = pill(f"DAY {n}", True, dot=col(sc['spec'].get('day_color', 'red')), size=40)
+    p = pill(tr("DAY {n}").format(n=n), True, dot=col(sc['spec'].get('day_color', 'red')), size=40)
     fr.alpha_composite(p, (40, 190))
 
 def b_custom(fr, t, sc, fn=None, **args):

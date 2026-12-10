@@ -58,3 +58,6 @@ final mix loudnorm -16 LUFS. New SFX kinds: door, steps, clink, notif, clock.
 | hall | Dee walks to a door (kitchen) | path [[t, x, pose]], door_open [[t, k]], glow [[t, a]], phone_until (tossed through the door), hand_at |
 | kitchen | counter, phone face-up lights up, Dee walks past with water | notif_at, path |
 | places | ranked rows with a FOCUS bar each (no fake %) | items [{label, sub, level, at, color}], y0 |
+
+## Persian version (10 Dec)
+Any text with Persian letters is drawn right-to-left with Vazirmatn (Farsi digits, OFL, `assets/fonts`). Spec `tr: {"FOCUS": "...", "DAY {n}": "روز {n}"}` translates fixed UI labels. Example `reels/wolf10_fa.yaml`. Persian needs ~10% bigger sizes; check long lines do not wrap into the line below.

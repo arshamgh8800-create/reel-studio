@@ -14,6 +14,16 @@ ORANGE = (255, 149, 0); YELLOW = (255, 214, 10); CARD_D = (24, 25, 30); CARD_L =
 EDGE_D = (44, 45, 52); EDGE_L = (221, 216, 204)
 
 FONTS = {'r': 'Inter-Regular', 'm': 'Inter-Medium', 's': 'Inter-SemiBold', 'b': 'Inter-Bold', 'x': 'InterDisplay-ExtraBold'}
+FA_FONTS = {'r': 'Vazirmatn-FD-SemiBold', 'm': 'Vazirmatn-FD-SemiBold', 's': 'Vazirmatn-FD-SemiBold', 'b': 'Vazirmatn-FD-Bold',
+            'x': 'Vazirmatn-FD-ExtraBold', 'i': 'Vazirmatn-FD-Bold'}   # Persian versions (user 10 Dec), OFL font in assets/fonts
+def is_fa(s): return any('\u0600' <= c <= '\u06ff' for c in str(s))
+@functools.lru_cache(None)
+def fa_font(kind, size):
+    import os
+    return ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'fonts', f'{FA_FONTS.get(kind, FA_FONTS["b"])}.ttf'), size)
+def font_for(kind, size, s): return fa_font(kind, size) if is_fa(s) else font(kind, size)
+RTL = dict(direction='rtl', language='fa')
+
 @functools.lru_cache(None)
 def font(kind, size):
     if kind == 'i':
@@ -64,6 +74,7 @@ class Card:
         self.d = ImageDraw.Draw(self.im)
     def text(self, x, y, s, kind='m', size=40, fill=None, anchor='la'):
         fill = fill or (WHITE if self.dark else INK)
+        if is_fa(s): self.d.text((x + self.M, y + self.M), s, font=fa_font(kind, size), fill=fill, anchor=anchor, **RTL); return
         self.d.text((x + self.M, y + self.M), s, font=font(kind, size), fill=fill, anchor=anchor)
     def rect(self, x0, y0, x1, y1, fill, r=0, outline=None, width=1):
         self.d.rounded_rectangle([x0 + self.M, y0 + self.M, x1 + self.M, y1 + self.M], r, fill=fill, outline=outline, width=width)
@@ -91,7 +102,7 @@ def place(frame, layer, cx, cy, k, out=0.0):
     frame.alpha_composite(im, (int(cx - im.size[0] / 2), int(cy - im.size[1] / 2 + 40 * (1 - k))))
 
 def pill(text, dark=False, dot=RED, size=40, fill=None):
-    f = font('s', size); tw = f.getlength(text)
+    f = font_for('s', size, text); tw = f.getlength(text, **(RTL if is_fa(text) else {}))
     w, h = int(tw + size * 2.6), int(size * 2.1)
     c = Card(w, h, dark, radius=h // 2)
     c.ellipse(size * 0.55, h / 2 - size * 0.55, size * 1.65, h / 2 + size * 0.55, fill=lerp(dot, (255, 255, 255), 0.75))

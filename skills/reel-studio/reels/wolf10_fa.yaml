@@ -1,0 +1,501 @@
+# Persian version of video 10 (user 10 Dec: to show a friend; not for posting). Generated from wolf10.yaml, no enemy voice.
+name: wolf10_fa
+silent: true
+scenes:
+- dur: 5.2
+  act: drone
+  fade_in: 0.4
+  block: room
+  args:
+    shadow:
+    - - 0
+      - 0
+    - - 1.0
+      - 1
+    eyes_at: 3.0
+  text:
+  - s: دو گرگ توی اتاقت زندگی می‌کنن.
+    at: 0.15
+    size: 72
+  - s: تو فقط یکی‌شون رو می‌بینی.
+    at: 2.2
+    size: 72
+  sfx:
+  - - 0.1
+    - clock
+- dur: 4.2
+  day: 1
+  block: room
+  args:
+    shadow: 0.6
+    eyes_at: 0.0
+    timer:
+      frm: 90
+      to: 61
+      start: 0.4
+      end: 4.2
+      at: 0.2
+  text:
+  - s: اصلاً بهش دست نزد.
+    at: 1.0
+    size: 72
+  sfx:
+  - - 0.2
+    - clock
+- dur: 3.6
+  day: 1
+  block: room
+  args:
+    shadow: 0.6
+    eyes_at: 0.0
+    pose: tired
+    timer:
+      frm: 61
+      to: 61
+      at: 0
+    work:
+      frm: 0
+      to: 8
+      start: 0.6
+      end: 1.6
+      at: 0.4
+      color: red
+  text:
+  - s: ولی باز هم باخت.
+    at: 0.5
+    size: 108
+    y: 640
+  acts:
+  - - 0
+    - silence
+  - - 1.6
+    - drone
+  sfx:
+  - - 0.5
+    - thud
+- dur: 1.4
+  day: 4
+  block: room
+  args:
+    shadow: 0.5
+    eyes_at: 0.0
+    glance:
+    - 0.5
+    work:
+      frm: 8
+      to: 9
+      start: 0
+      end: 1.4
+      at: 0
+      color: red
+  sfx:
+  - - 0
+    - whoosh
+- dur: 1.4
+  day: 9
+  block: room
+  args:
+    shadow: 0.5
+    eyes_at: 0.0
+    glance:
+    - 0.3
+    pose: tired
+    work:
+      frm: 9
+      to: 10
+      start: 0
+      end: 1.4
+      at: 0
+      color: red
+  sfx:
+  - - 0
+    - whoosh
+- dur: 1.6
+  day: 13
+  block: room
+  args:
+    shadow: 0.5
+    eyes_at: 0.0
+    glance:
+    - 0.4
+    work:
+      frm: 10
+      to: 11
+      start: 0
+      end: 1.6
+      at: 0
+      color: red
+  sfx:
+  - - 0
+    - whoosh
+- dur: 4.4
+  day: 13
+  block: room
+  args:
+    shadow: 0.35
+    eyes_k:
+    - - 0
+      - 0.6
+    - - 1.0
+      - 1
+    pose: tired
+    lamp: 0.5
+  text:
+  - s: تو فقط تنبلی.
+    at: 1.0
+    red: true
+    size: 90
+    y: 660
+- dur: 5.4
+  act: piano
+  block: wolves
+  args:
+    push_at: 3.4
+  text:
+  - s: 'داستان قدیمی میگه:'
+    at: 0.4
+    size: 72
+  - s: به گرگ خوب غذا بده.
+    at: 1.6
+    size: 72
+  - s: پس اون یکی رو گرسنه نگه داشت.
+    at: 3.4
+    y: 800
+    size: 63
+- dur: 4.0
+  block: wolves
+  args:
+    push_at: 0
+    lu_scale:
+    - - 0
+      - 14
+    - - 1.2
+      - 14
+    - - 2.2
+      - 20
+    at: 0
+  text:
+  - s: من لازم ندارم تو بهم غذا بدی.
+    at: 1.2
+    red: true
+    size: 81
+    y: 640
+  sfx:
+  - - 2.2
+    - impact
+- dur: 6.2
+  block: room
+  args:
+    shadow: 0.35
+    eyes_at: 0.0
+    pose: tired
+    link:
+      at: 0.8
+      drain_to: 0.3
+  text:
+  - s: داشت از روی میز غذا می‌خورد.
+    at: 0.5
+    size: 72
+  - s: گوشی برعکس. بی‌صدا. دست‌نخورده.
+    at: 2.8
+    size: 52
+    y: 660
+- dur: 6.4
+  block: places
+  args:
+    y0: 860
+    items:
+    - label: روی میز
+      sub: برعکس، بی‌صدا
+      level: 0.35
+      color: red
+      at: 1.4
+    - label: توی جیب
+      sub: یا توی کیف
+      level: 0.62
+      color: orange
+      at: 2.6
+    - label: یک اتاق دیگه
+      sub: دور از چشم
+      level: 0.95
+      color: green
+      at: 3.8
+  text:
+  - s: یک تحقیق سال 2017، حدود 800 نفر.
+    at: 0.2
+    size: 63
+  - s: همون آزمون. فقط جای گوشی عوض شد.
+    at: 0.2
+    size: 49
+    y: 660
+- dur: 6.4
+  block: wolves
+  args:
+    bowl_out_at: 4.4
+  text:
+  - s: 'نسخه‌ای که کسی نمیگه:'
+    at: 0.3
+    size: 62
+    y: 600
+  - s: لازم نیست گرسنه‌اش نگه داری.
+    at: 2.0
+    size: 70
+    y: 720
+  - s: کاسه‌اش رو جابه‌جا کن.
+    at: 4.0
+    size: 92
+    y: 870
+  acts:
+  - - 0
+    - piano
+  - - 4.0
+    - silence
+- dur: 4.0
+  day: 1
+  day_color: green
+  acts:
+  - - 0
+    - silence
+  - - 2.3
+    - beat
+  block: hall
+  args:
+    path:
+    - - 0.2
+      - 300
+      - idle
+    - - 0.5
+      - 300
+    - - 1.9
+      - 640
+    - - 2.2
+      - 640
+      - idle
+    door_open:
+    - - 0
+      - 1
+    - - 2.0
+      - 1
+    - - 2.3
+      - 0
+    phone_until: 2.0
+  text:
+  - s: پس کاسه رو جابه‌جا کرد.
+    at: 0.4
+    size: 72
+- dur: 3.4
+  day: 1
+  day_color: green
+  block: hall
+  args:
+    glow:
+    - - 0
+      - 0
+    - - 0.6
+      - 1
+    path:
+    - - 0
+      - 500
+      - idle
+  text:
+  - s: برمی‌گردی.
+    at: 0.8
+    red: true
+    size: 74
+    y: 660
+- dur: 1.5
+  day: 3
+  day_color: green
+  block: room
+  args:
+    phone: none
+    shadow: 0.6
+    timer:
+      frm: 10
+      to: 0
+      start: 0
+      end: 1.0
+      at: 0
+    work:
+      frm: 12
+      to: 25
+      start: 0
+      end: 1.2
+      at: 0
+      color: green
+- dur: 1.5
+  day: 8
+  day_color: green
+  block: room
+  args:
+    phone: none
+    shadow: 0.7
+    timer:
+      frm: 10
+      to: 0
+      start: 0
+      end: 1.0
+      at: 0
+    work:
+      frm: 25
+      to: 45
+      start: 0
+      end: 1.2
+      at: 0
+      color: green
+  text:
+  - s: فقط یه نگاه؟
+    at: 0.3
+    red: true
+    size: 49
+    y: 660
+- dur: 1.5
+  day: 15
+  day_color: green
+  block: room
+  args:
+    phone: none
+    shadow: 0.8
+    timer:
+      frm: 10
+      to: 0
+      start: 0
+      end: 1.0
+      at: 0
+    work:
+      frm: 45
+      to: 68
+      start: 0
+      end: 1.2
+      at: 0
+      color: green
+- dur: 1.6
+  day: 22
+  day_color: green
+  block: room
+  args:
+    phone: none
+    shadow: 0.9
+    timer:
+      frm: 10
+      to: 0
+      start: 0
+      end: 1.0
+      at: 0
+    work:
+      frm: 68
+      to: 86
+      start: 0
+      end: 1.2
+      at: 0
+      color: green
+  text:
+  - s: '...هی'
+    at: 0.3
+    red: true
+    size: 34
+    y: 660
+- dur: 3.6
+  day: 23
+  day_color: green
+  acts:
+  - - 0
+    - silence
+  block: hall
+  args:
+    path:
+    - - 0
+      - 260
+      - idle
+    - - 0.3
+      - 260
+    - - 2.2
+      - 600
+    - - 2.4
+      - 600
+      - idle
+    hand_at: 2.4
+- dur: 4.2
+  day: 23
+  day_color: green
+  acts:
+  - - 1.0
+    - piano
+  block: kitchen
+  args:
+    notif_at: 1.6
+    path:
+    - - 0
+      - 300
+      - idle
+    - - 0.8
+      - 300
+    - - 3.6
+      - 60
+  text:
+  - s: '...آب.'
+    at: 0.4
+    size: 90
+  sfx:
+  - - 0.4
+    - clink
+- dur: 6.0
+  day: 66
+  day_color: green
+  act: swell
+  block: room
+  args:
+    phone: none
+    shadow: 1.0
+    timer:
+      frm: 0
+      to: 0
+      at: 0.2
+  text:
+  - s: اون قوی‌تر نشد.
+    at: 0.6
+    size: 72
+  - s: اتاق آسون‌تر شد.
+    at: 2.8
+    size: 94
+- dur: 5.0
+  acts:
+  - - 0
+    - swell
+  - - 4.2
+    - silence
+  block: quote
+  args:
+    lines: []
+    at: []
+  text:
+  - s: با گرگ نجنگ.
+    at: 0.3
+    size: 84
+    y: 800
+  - s: کاسه‌اش رو جابه‌جا کن.
+    at: 1.6
+    size: 92
+    y: 960
+  sfx:
+  - - 1.6
+    - impact
+- dur: 4.6
+  act: silence
+  block: end
+  args:
+    question: گوشیت الان کجاست؟
+    options:
+    - روی میز
+    - توی جیب
+    - اتاق دیگه
+    bw: 320
+    fsize: 44
+    at: 0.1
+    follow_at: 2.0
+tr:
+  FOCUS: تمرکز
+  WORK DONE: کار انجام‌شده
+  YOUR FOCUS: تمرکز تو
+  FOCUS LEFT: تمرکز باقی‌مونده
+  DAY {n}: روز {n}
