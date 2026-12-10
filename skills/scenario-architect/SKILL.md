@@ -73,6 +73,12 @@ SHARE, SERIES). Write the 5 answers at the top of `scenario.md`. Fails one -> ch
    first 3 s frame by frame, sound levels); fix every scene that is slow, unreadable, static or confusing,
    re-render only those scenes, check again. Then deliver with a 3-line note of what the critic changed.
 
+## 4c. Silent-story Shorts (no narrator, user 10 Dec)
+The "Voice line" column becomes "On-screen text" (white) / RED (enemy). Each line 1-6 words, read time 0.35 s/word
++ 0.6 s. Extra gate: hook = a paradox in <= 10 words, >= 2 unpredictable twists (one may be a fake-out), the mechanism
+from 1 real study shown as a picture, a DAY counter as the progress bar, first frame = last frame changed. A story that
+cannot be followed with the sound OFF fails. Weak story -> pick a narrated format.
+
 ## 5. Scenario table format
 | # | t (s) | Role | Voice line (EN) | Screen (cast + UI) | Edit + SFX (zoom/cut/shake... + sound) | Loop | H/C/V |
 |---|---|---|---|---|---|---|---|

@@ -49,6 +49,14 @@ Beats: myth -> brain mechanism with a simple diagram (dopamine bar) -> what to d
 (make your brain crave it), cheap vs earned dopamine (Lu vs Dee), NoFap might be fighting the wrong battle,
 doomscrolling, why the brain sees the black dot, the 66-day habit curve.
 
+## 8. SILENT STORY - no narrator, text + music + enemy voice (2.5M, Day One Films "Discipline", Oct 2026)
+Beats (65-90 s): black + one white line -> hero in the trap, DAY counter top-left -> enemy (Lu, red eyes) whispers RED
+lines -> montage of days, nothing changes -> rock bottom (piano) -> the mechanism (1 real study, shown not told) ->
+new DAY 1 (counter resets, beat drops) -> montage of progress, enemy's lines shrink -> fake-out twist -> DAY 66 payoff
+= first shot changed -> black card: 2-line rule + one-word question. Rules: SKILL.md "SILENT STORY Shorts".
+Bank: two wolves / move the bowl (video 10), the 2 AM bed (Lu under the blanket), the unfinished course (DAY 8 quit
+loop), the trader's revenge trade (tilt), the gym bag by the door.
+
 ## Topic bank: LUST / NOFAP / DOPAMINE (keep - the user wants these; has its own big audience)
 Real cost of lust; sex and sleep quote; devil's 4 things; control your M's; life without lust; "it hits different
 when you stop"; semen retention - truth or BS?; NoFap wrong battle; porn/envy/sloth = the 7 sins of the modern man;

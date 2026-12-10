@@ -39,7 +39,7 @@ RIFE slow-mo, DaVinci Resolve (see longform-studio).
 - **Request log (user, 8 Dec):** at the start of every session read `references/requests.md`. When the user asks for a video ("video 6", "the next video", "EP 2"...), add/update its row there and commit + push to `main` BEFORE working; update its Status at every step and mark DONE / POSTED at the end.
 **Talk:** Persian, short, no filler. Do every step yourself; if the user must act, give exactly ONE action.
 **Content language:** English (script, voice, on-screen text).
-**Narrator:** ElevenLabs `creative_generate_speech`, voice **Declan Sage `kqVT88a5QfII1HNAEPTJ`**, model `eleven_v4`,
+**Narrator (all formats except SILENT STORY):** ElevenLabs `creative_generate_speech`, voice **Declan Sage `kqVT88a5QfII1HNAEPTJ`**, model `eleven_v4`,
 `generations_count: 1`, prompt starts `[confident, conversational]`, `[faster]` before a list of steps. Never switch,
 test or suggest another voice. Never re-run a generation to retry (it charges again). ~890 credits per 60 s (~1.07 credits per character). **Credit alarm (user, 10 Dec):** before every voice call run `account_get_usage`; if what is left will not cover the job (reel ~1,150, long-video part ~2,100-2,600), STOP and tell the user in ONE line: "credits are out, refresh the ElevenLabs account" (+ left / needed).
 **Length (user, 9 Dec):** every reel / Short is AT LEAST 65 s (final mp4, after the x1.08 pace) - plan scripts for
@@ -62,8 +62,18 @@ re-hooks, payoff; filler, cliches and boring beats cut), critic-checked on the t
 to approve the scenario (8 Dec) - decide, fix and deliver.
 **Formats:** choose the format first from `references/formats.md` (race, versus, fable, list, quote, experiment,
 explainer); topics + proof in `references/trends-2026-12.md`. Lust / NoFap topics are allowed (non-graphic).
+**SILENT STORY Shorts (user, 10 Dec - "no narrator can be great, but the story must be VERY strong"; ref
+youtube.com/shorts/TLBR9uUSXXc, Day One Films, 2:39, 2.5M views; details `references/brand-style.md`, format 8 in
+`references/formats.md`):** a Short with NO narrator. Story told by short on-screen lines (1-6 words, near the subject,
+each held long enough to read: 0.35 s per word + 0.6 s, min 1.2 s), Lu / the enemy's lines in glowing RED with a slow
+deep whisper SFX, a `DAY n` counter top-left the whole video, 4-act music (drone stuck -> solo piano at rock bottom ->
+beat on the new DAY 1 -> warm swell at the payoff -> silence on the end card), pace changes on purpose (slow holds in the
+trap, 0.5-0.8 s montage cuts in the grind, 3-5 s hold at the payoff), first shot = last shot changed. Costs ~0 credits.
+Story gate is HARDER than for narrated reels: a hook paradox, >= 2 twists the viewer cannot predict, 1 real study as the
+mechanism, 1 tool for today. If the story is not that strong, make a narrated format instead. Still >= 65 s.
+Narrated Shorts keep the rules below (pace 1.08, FX every 2-3 s); the calm long-video style is in longform-studio.
 **Captions (changed 10 Dec, user: word-by-word pulls the eye away from the content):** the WHOLE sentence fades in once at the top (`ui.CAPTION_MODE = "sentence"`, old `grow` mode kept); key words in a static blue box (max 1-2 per sentence); no full stops; numbers as digits ("zero" stays a word);
-one sentence at a time; key words in the blue box. Everything inside the safe area.
+one sentence at a time. Everything inside the safe area.
 **Sound (user, 8 Dec - music was inaudible):** `scripts/mix.sh` - voice +6 dB, music+SFX `BGVOL` 0.6 (default), light
 ducking (ratio 2.5). SFX +6 dB on top (`build_audio(sfx_gain=2.0)`, user 8 Dec: SFX must be clearly heard). Music must be clearly heard but never cover a word. **SFX on every motion**: each pop-in, slide,
 zoom, shake, counter, reveal gets its own sound (`ui.build_audio` kinds: pop click ding thud tick whoosh whip snap

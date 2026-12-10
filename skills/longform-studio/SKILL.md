@@ -25,9 +25,17 @@ Scene start = first word - 0.12 s.
 **Look (UI-explainer, `scripts/ui.py`):** dark / cream grid backgrounds switched per section, rounded cards with soft
 shadow, Inter font, key word in italic serif inside a blue selection box, pixel cast Mo/Dee/Ob/Lu (`reel-studio/scripts/cast.py`, `references/cast.md`), counters/bars/pills,
 cursor clicks, soft pops/whooshes. Palette = constants in `ui.py` (never invent new brand colours).
-**Captions:** sentence grows word by word at the top; no full stops; numbers as digits ("zero" stays a word);
+**Captions (10 Dec):** the WHOLE sentence fades in once (`ui.CAPTION_MODE = "sentence"`), static, no word-by-word animation; no full stops; numbers as digits ("zero" stays a word);
 one sentence at a time; key words in the blue box. Everything inside the safe area.
-**Sound:** `scripts/mix.sh` - voice +6 dB, music+SFX `BGVOL` 0.6 and lightly ducked (music must be heard, user 8 Dec); SFX on every motion and the edit FX list (`ui.punch_zoom`, `whip`, `shake`...) as in reel-studio SKILL.md, calmer pace.
+**Sound:** `scripts/mix.sh` - voice +6 dB, music+SFX `BGVOL` 0.6 and lightly ducked (music must be heard, user 8 Dec).
+**CALM LONG STYLE (user, 10 Dec - ref youtu.be/80Xk-RqnDJA, Day One Films; details `reel-studio/references/brand-style.md`):**
+the user said fast edits + fast captions make the eye chase text and miss the content. For LONG videos:
+1. Captions = whole sentence + fade (above).  2. Voice `speed: 1.0` (not 1.08), ~130-140 wpm, real pauses (`...` / short
+lines) before the key line; fewer words per minute = tighter script.  3. Shots 3-5 s with holds and slow pans; punch zoom
+ONLY on the 1-2 key moments of a chapter, no FX every 2-3 s.  4. SFX = diegetic/ambient (clock, rain, steps, door, room
+tone), NOT a pop on every motion; silence (music drops) right before the realisation.  5. Music = slow ambient piano that
+swells warm at the resolution.  6. ONE running meter for the whole video (e.g. "FOCUS %", "DAY n/66") that moves with the
+story - the viewer stays to see its last value.
 **Ending:** real channel only (`ui.channel_card()`: Voidmind_SRD / @voidmind_srd / `assets/profile.png`), on screen
 ~2 s silent. NEVER "follow for part N". End on a strong story line or a one-word-answer question (YES/NO, Mo/Dee/Ob).
 **Cover/thumbnail:** adapt `scripts/thumb4.py`; never reveal the payoff; check the crop.
