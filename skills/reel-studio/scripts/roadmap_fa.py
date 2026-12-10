@@ -117,6 +117,8 @@ FA = {
  'Video 9: Perfectionist vs Action Taker': 'ویدیو ۹: کمال\u200cگرا در برابر اهل عمل',
  'posted 10 Dec': 'منتشر شد ۱۰ دسامبر',
  '03:00 = 7 PM New York': '۰۳:۰۰ = ۷ عصر نیویورک',
+ 'silent story, 03:00 = 7 PM New York': 'داستان بی‌گوینده، ۰۳:۰۰ = ۷ عصر نیویورک',
+ 'Video 10: Two wolves (the version nobody tells)': 'ویدیو ۱۰: دو گرگ (نسخه‌ای که کسی نمی‌گوید)',
  'Tired-day Mo vs tired-day Dee': 'روز خستگیِ مو در برابر روز خستگیِ دی',
  'Phone on the desk vs phone in the kitchen': 'گوشی روی میز در برابر گوشی در آشپزخانه',
  'The bridge built one plank a night': 'پلی که هر شب یک تخته ساخته شد',

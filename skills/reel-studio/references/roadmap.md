@@ -134,15 +134,15 @@ Voidmind_SRD
 │   ├── ○ 29 Jan The 3-rule morning
 │   ├── ○ 05 Feb Winter Arc: the last 30 days
 ├── FABLE (one image = one law of life)
-│   ├── ○ 12 Dec Two wolves (the version nobody tells)
-│   ├── ○ 19 Dec The farmer who checked the seed every hour
-│   ├── ○ 26 Dec Do you need motivation to brush your teeth?
-│   ├── ○ 02 Jan The curse of discipline: every day looks the same
-│   ├── ○ 09 Jan The boy who saved one brick a day
-│   ├── ○ 16 Jan The candle and the lighter
-│   ├── ○ 23 Jan The man who left on January 8
-│   ├── ○ 30 Jan The bridge built one plank a night
-│   ├── ○ 06 Feb The river and the rock
+│   ├── ✅ 12 Dec Video 10: Two wolves (the version nobody tells)  [silent story, 03:00 = 7 PM New York]
+│   ├── ○ 19 Dec Two wolves (the version nobody tells)
+│   ├── ○ 26 Dec The farmer who checked the seed every hour
+│   ├── ○ 02 Jan Do you need motivation to brush your teeth?
+│   ├── ○ 09 Jan The curse of discipline: every day looks the same
+│   ├── ○ 16 Jan The boy who saved one brick a day
+│   ├── ○ 23 Jan The candle and the lighter
+│   ├── ○ 30 Jan The man who left on January 8
+│   ├── ○ 06 Feb The bridge built one plank a night
 └── EXPERIMENT ("N days of X", day by day)
     ├── ○ 13 Dec Wall-staring 30 min a day for 7 days
     ├── ○ 20 Dec Become unrecognizable by 2027 (identity shift)
@@ -159,60 +159,60 @@ Voidmind_SRD
 |---|---|---|
 | Thu 10 Dec | ✅ BRAIN LAB: Video 8: The 4 types who never finish (psychology) |  |
 | Fri 11 Dec | ✅ VERSUS: Video 9: Day 8 vs Day 48 |  |
-| Sat 12 Dec | ○ FABLE: Two wolves (the version nobody tells) |  |
+| Sat 12 Dec | ✅ FABLE: Video 10: Two wolves (the version nobody tells) |  |
 | Sun 13 Dec | ○ EXPERIMENT: Wall-staring 30 min a day for 7 days |  |
 | Mon 14 Dec | ○ MINDSET RACE: EP 3 The Bar: who hangs on longest (+ Rage) |  |
 | Tue 15 Dec | ○ BRAIN LAB: Why your brain quits on day 3 |  |
 | Wed 16 Dec | ○ VERSUS: Perfectionist vs Action Taker |  |
 | Thu 17 Dec | ○ LU FILES: Lu's 3 tricks (variable reward) |  |
 | Fri 18 Dec | ○ RULES: My 12 daily rules (day 59 checklist) |  |
-| Sat 19 Dec | ○ FABLE: The farmer who checked the seed every hour |  |
+| Sat 19 Dec | ○ FABLE: Two wolves (the version nobody tells) |  |
 | Sun 20 Dec | ○ EXPERIMENT: Become unrecognizable by 2027 (identity shift) | **LONG 18:00:** L1 What 7 Days of Monk Mode Actually Does to Your Brain |
 | Mon 21 Dec | ○ MINDSET RACE: EP 4 The Escape Room: who gets out first | 16:00 L1 cut 1: People chose the shock over silence |
 | Tue 22 Dec | ○ BRAIN LAB: Cheap dopamine vs earned dopamine | 16:00 L1 cut 2: Lu's slot machine: Mo quits on day 4 |
 | Wed 23 Dec | ○ VERSUS: "I have to win" vs "I need to win" | 16:00 L1 cut 3: You reach for it 96 times a day |
 | Thu 24 Dec | ○ LU FILES: Why 2 AM scrolling feels good | **LONG 22:00:** L2 Why You Can't Stop Scrolling: Lu's 3 Tricks Explained · 16:00 L1 cut 4: Dee's 3 rules |
 | Fri 25 Dec | ○ RULES: How to lock in: a 5-step protocol | 16:00 L2 cut 1: The slot-machine refresh |
-| Sat 26 Dec | ○ FABLE: Do you need motivation to brush your teeth? | 16:00 L2 cut 2: Lu at 2 AM |
+| Sat 26 Dec | ○ FABLE: The farmer who checked the seed every hour | 16:00 L2 cut 2: Lu at 2 AM |
 | Sun 27 Dec | ○ EXPERIMENT: 20 push-ups every day: day 1 to day 180 | **LONG 18:00:** L3 Become Unrecognizable by 2027: The Identity Shift · 16:00 L2 cut 3: Your thumb moves before you decide |
 | Mon 28 Dec | ○ MINDSET RACE: EP 5 Born Rich: he starts at the finish line | 16:00 L3 cut 1: You don't rise to your goals · 21:00 L2 cut 4: How Dee breaks the loop |
 | Tue 29 Dec | ○ BRAIN LAB: The 47-second attention span | 16:00 L3 cut 2: Mo vs Dee on Jan 1 |
 | Wed 30 Dec | ○ VERSUS: Busy vs Productive | 16:00 L3 cut 3: Who you say you are |
 | Thu 31 Dec | ○ LU FILES: Day 1 of quitting porn: your brain | **LONG 22:00:** L4 Why You'll Quit on January 8 (and How Not To) · 16:00 L3 cut 4: The 1-sentence identity |
 | Fri 01 Jan | ○ RULES: 5 things to delete before 2027 | 16:00 L4 cut 1: The 2nd-Friday collapse |
-| Sat 02 Jan | ○ FABLE: The curse of discipline: every day looks the same | 16:00 L4 cut 2: The empty gym on Jan 8 |
+| Sat 02 Jan | ○ FABLE: Do you need motivation to brush your teeth? | 16:00 L4 cut 2: The empty gym on Jan 8 |
 | Sun 03 Jan | ○ EXPERIMENT: No sugar for 14 days | **LONG 18:00:** L5 Cheap Dopamine vs Earned Dopamine: 30 Days to Rewire · 16:00 L4 cut 3: Your resolution's real enemy |
 | Mon 04 Jan | ○ MINDSET RACE: EP 6 The Mountain: who reaches the top | 16:00 L5 cut 1: The seesaw · 21:00 L4 cut 4: The 1-line resolution |
 | Tue 05 Jan | ○ BRAIN LAB: The 2 things that erase your goals (sleep + comfort) | 16:00 L5 cut 2: Lu's cheap hits |
 | Wed 06 Jan | ○ VERSUS: Same 2 boys, 2 habit sets: 2027 vs 2032 | 16:00 L5 cut 3: Day 14 is the wall |
 | Thu 07 Jan | ○ LU FILES: Why streaks break on day 7 | **LONG 22:00:** L6 What Porn Does to Your Brain in 30 Days (the Science) · 16:00 L5 cut 4: Earned-dopamine list |
 | Fri 08 Jan | ○ RULES: For the next 90 days, disappear | 16:00 L6 cut 1: The Coolidge effect |
-| Sat 09 Jan | ○ FABLE: The boy who saved one brick a day | 16:00 L6 cut 2: Lu's endless new |
+| Sat 09 Jan | ○ FABLE: The curse of discipline: every day looks the same | 16:00 L6 cut 2: Lu's endless new |
 | Sun 10 Jan | ○ EXPERIMENT: Phone in the kitchen for 30 nights | **LONG 18:00:** L7 4 Minds, 365 Days: The MINDSET RACE Movie · 16:00 L6 cut 3: Day 7: the flatline |
 | Mon 11 Jan | ○ MINDSET RACE: EP 7 The Last One Awake (sleep vs scroll) | 16:00 L7 cut 1: Who falls first · 21:00 L6 cut 4: The 3-step urge plan |
 | Tue 12 Jan | ○ BRAIN LAB: Why you crave junk after a bad day | 16:00 L7 cut 2: Ob burns out |
 | Wed 13 Jan | ○ VERSUS: Talent vs Dee | 16:00 L7 cut 3: Lu's offer |
 | Thu 14 Jan | ○ LU FILES: Lu lives in your bed (phone at night) | **LONG 22:00:** L8 The Psychology of Discipline: Make Your Brain Crave Hard Things · 16:00 L7 cut 4: Who wins |
 | Fri 15 Jan | ○ RULES: Stop adding habits, remove 3 | 16:00 L8 cut 1: Dopamine comes BEFORE the reward |
-| Sat 16 Jan | ○ FABLE: The candle and the lighter | 16:00 L8 cut 2: Dee's boring secret |
+| Sat 16 Jan | ○ FABLE: The boy who saved one brick a day | 16:00 L8 cut 2: Dee's boring secret |
 | Sun 17 Jan | ○ EXPERIMENT: Fix your whole life in 1 night | **LONG 18:00:** L9 Stop Adding Habits: Remove One a Week for 8 Weeks · 16:00 L8 cut 3: Why hard feels good after day 21 |
 | Mon 18 Jan | ○ MINDSET RACE: EP 8 The 365-Day Rope | 16:00 L9 cut 1: Subtraction beats addition · 21:00 L8 cut 4: The craving recipe |
 | Tue 19 Jan | ○ BRAIN LAB: The 20-second rule (friction) | 16:00 L9 cut 2: Mo adds 10 habits |
 | Wed 20 Jan | ○ VERSUS: Planner vs Starter | 16:00 L9 cut 3: The 1 habit to remove first |
 | Thu 21 Jan | ○ LU FILES: Lu works for a company | **LONG 22:00:** L10 The 2 Things That Quietly Erase Your Goals: Sleep and Comfort · 16:00 L9 cut 4: The 8-week list |
 | Fri 22 Jan | ○ RULES: Dee's room: the night-before checklist | 16:00 L10 cut 1: 1 bad night = 1 lost day |
-| Sat 23 Jan | ○ FABLE: The man who left on January 8 | 16:00 L10 cut 2: The warm-bed trap |
+| Sat 23 Jan | ○ FABLE: The candle and the lighter | 16:00 L10 cut 2: The warm-bed trap |
 | Sun 24 Jan | ○ EXPERIMENT: 1 hour without a screen after waking, 21 days | **LONG 18:00:** L11 The Curse of Discipline: Why Every Day Looks the Same · 16:00 L10 cut 3: Your 11 PM self |
 | Mon 25 Jan | ○ MINDSET RACE: EP 9 Who Finishes the Book | 16:00 L11 cut 1: Boring is the price · 21:00 L10 cut 4: The 3 sleep rules |
 | Tue 26 Jan | ○ BRAIN LAB: Why unfinished tasks haunt you (Zeigarnik) | 16:00 L11 cut 2: Dee's 100 identical days |
 | Wed 27 Jan | ○ VERSUS: Tired-day Mo vs tired-day Dee | 16:00 L11 cut 3: When nothing seems to change |
 | Thu 28 Jan | ○ LU FILES: Lu vs boredom: who wins | **LONG 22:00:** L12 How to Lock In for 90 Days: The Full System · 16:00 L11 cut 4: How to see progress |
 | Fri 29 Jan | ○ RULES: The 3-rule morning | 16:00 L12 cut 1: Day 1 vs day 90 |
-| Sat 30 Jan | ○ FABLE: The bridge built one plank a night | 16:00 L12 cut 2: The drop-off at day 21 |
+| Sat 30 Jan | ○ FABLE: The man who left on January 8 | 16:00 L12 cut 2: The drop-off at day 21 |
 | Sun 31 Jan | ○ EXPERIMENT: Cold walk instead of the phone | **LONG 18:00:** L13 Boredom Is a Superpower: 30 Days Without Stimulation · 16:00 L12 cut 3: What to cut first |
 | Mon 01 Feb | ○ MINDSET RACE: EP 10 The Comeback Race | 16:00 L13 cut 1: The default network · 21:00 L12 cut 4: The 90-day board |
 | Tue 02 Feb | ○ BRAIN LAB: The 66-day myth and truth | 16:00 L13 cut 2: Dee stares at a wall |
 | Wed 03 Feb | ○ VERSUS: Phone on the desk vs phone in the kitchen | 16:00 L13 cut 3: Your best ideas need empty time |
 | Thu 04 Feb | ○ LU FILES: How Dee beats Lu without willpower | **LONG 22:00:** L14 Why Smart People Can't Focus Anymore (47 Seconds) · 16:00 L13 cut 4: The boredom block |
 | Fri 05 Feb | ○ RULES: Winter Arc: the last 30 days | 16:00 L14 cut 1: 2:30 to 47 seconds |
-| Sat 06 Feb | ○ FABLE: The river and the rock | 16:00 L14 cut 2: 23 minutes lost |
+| Sat 06 Feb | ○ FABLE: The bridge built one plank a night | 16:00 L14 cut 2: 23 minutes lost |

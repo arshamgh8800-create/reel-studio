@@ -311,7 +311,7 @@ def vignette(frame, k=0.55):
     fr = frame.copy(); fr.alpha_composite(dark); return fr
 
 # ---------- audio ----------
-def build_audio(total, starts, sections, sfx, out, bright_from, seed=4, music=1.0, cut_fx=True, sfx_gain=2.0):
+def build_audio(total, starts, sections, sfx, out, bright_from, seed=4, music=1.0, cut_fx=True, sfx_gain=2.0, acts=None):
     """sfx: {scene_i: [(t_in_scene, kind)]}. kinds: pop click ding thud tick whoosh whip snap impact riser
     glitch swipe type cash heartbeat. Put one on EVERY motion (pop-in, zoom, shake, slide, counter...)."""
     SR = 44100; N = int(total * SR); mus = np.zeros(N); fx = np.zeros(N); rng = np.random.default_rng(seed)
@@ -333,6 +333,9 @@ def build_audio(total, starts, sections, sfx, out, bright_from, seed=4, music=1.
     dark_prog = [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 55, 59]]   # Am F G Em
     bright_prog = [[53, 57, 60], [55, 59, 62], [57, 60, 64], [60, 64, 67]]  # F G Am C
     bpm = 96; beat = 60 / bpm; bar = beat * 4; t = 0.0; b = 0; end = total - 1.0
+    if acts:   # SILENT STORY score (user 10 Dec): drone -> piano -> beat -> swell -> silence, one act at a time
+        score_acts(mus, acts, total, SR, rng, mf, env, add, sine, kick, clap, hat)
+        end = -1
     while t < end:
         br = t >= bright_from
         ch = (bright_prog if br else dark_prog)[b % 4]
@@ -350,7 +353,7 @@ def build_audio(total, starts, sections, sfx, out, bright_from, seed=4, music=1.
             add(mus, tb, hat(), 0.09 if s % 2 else 0.05)
             if br and s % 2: add(mus, tb + beat / 4, hat(), 0.05)
         t += bar; b += 1
-    add(mus, end, sum(sine(mf(m), 1.0) for m in [60, 64, 67]) * env(int(SR), 0.4), 0.05)
+    if end > 0: add(mus, end, sum(sine(mf(m), 1.0) for m in [60, 64, 67]) * env(int(SR), 0.4), 0.05)
     for i, s in enumerate(starts):
         if i and i not in sections and cut_fx:   # soft swish on every plain cut
             n = int(0.18 * SR); w = rng.uniform(-1, 1, n) * np.sin(np.linspace(0, np.pi, n)) ** 2
@@ -394,6 +397,18 @@ def build_audio(total, starts, sections, sfx, out, bright_from, seed=4, music=1.
                 for k in range(10): add(fx, a + k * 0.06 + rng.uniform(0, 0.02), noise(0.015, 0.003), 0.15)
             elif kind == 'cash':
                 add(fx, a, (sine(mf(88), 0.4) + sine(mf(93), 0.4)) * env(int(0.4 * SR), 0.12), 0.08); add(fx, a, noise(0.05, 0.01), 0.1)
+            elif kind == 'door':      # latch click + low thud (door closing)
+                add(fx, a, noise(0.02, 0.004), 0.3); add(fx, a + 0.03, kick(), 0.45); add(fx, a + 0.03, noise(0.25, 0.06), 0.05)
+            elif kind == 'steps':     # 4 soft footsteps
+                for k in range(4):
+                    n = int(0.12 * SR); tt = np.arange(n) / SR
+                    add(fx, a + k * 0.42, np.sin(2 * np.pi * 90 * tt) * np.exp(-tt * 40) + 0.3 * rng.uniform(-1, 1, n) * np.exp(-tt * 60), 0.22)
+            elif kind == 'clink':     # glass
+                add(fx, a, (sine(2900, 0.6) + 0.6 * sine(4100, 0.6) + 0.3 * sine(5300, 0.6)) * env(int(0.6 * SR), 0.12), 0.05)
+            elif kind == 'notif':     # soft phone chime
+                add(fx, a, sine(mf(88), 0.25) * env(int(0.25 * SR), 0.08), 0.09); add(fx, a + 0.13, sine(mf(93), 0.35) * env(int(0.35 * SR), 0.1), 0.09)
+            elif kind == 'clock':     # wall clock, 4 slow ticks
+                for k in range(4): add(fx, a + k * 1.0, (noise(0.012, 0.003) + sine(3200, 0.012) * 0.5), 0.12 if k % 2 == 0 else 0.08)
             elif kind == 'heartbeat':
                 for k in (0, 0.22): add(fx, a + k, kick(), 0.5 if not k else 0.35)
     mus *= music; fx *= sfx_gain   # sfx_gain 2.0 = +6 dB (user, 8 Dec: SFX still too quiet)
@@ -403,6 +418,57 @@ def build_audio(total, starts, sections, sfx, out, bright_from, seed=4, music=1.
     import wave
     with wave.open(out, 'w') as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes((mix * 32767).astype(np.int16).tobytes())
+
+def score_acts(mus, acts, total, SR, rng, mf, env, add, sine, kick, clap, hat):
+    """acts: [(time, kind)] kinds drone | piano | beat | swell | silence. Each act lasts until the next one."""
+    acts = sorted(acts) + [(total - 0.3, 'end')]
+    def piano(m, d=1.6):
+        n = int(d * SR); tt = np.arange(n) / SR; f = mf(m)
+        return (np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(4 * np.pi * f * tt) + 0.15 * np.sin(6 * np.pi * f * tt)) * np.exp(-tt * 2.2) * np.minimum(1, tt / 0.004)
+    def fade_seg(t0, t1, sig_fn):
+        n = int((t1 - t0) * SR)
+        if n <= 0: return
+        x = sig_fn(n); f = min(n // 2, int(0.25 * SR))
+        if f: x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
+        add(mus, t0, x, 1.0)
+    for (t0, kind), (t1, _) in zip(acts, acts[1:]):
+        if kind == 'drone':   # low A + E, slow swell, air
+            def sig(n):
+                tt = np.arange(n) / SR; lfo = 0.75 + 0.25 * np.sin(2 * np.pi * 0.15 * tt)
+                x = (np.sin(2 * np.pi * mf(33) * tt) + 0.6 * np.sin(2 * np.pi * mf(40) * tt) + 0.25 * np.sin(2 * np.pi * mf(45) * tt * 1.002)) * lfo
+                air = np.convolve(rng.uniform(-1, 1, n), np.ones(40) / 40, 'same') * 0.6
+                return (x * 0.11 + air * 0.05)
+            fade_seg(t0, t1, sig)
+        elif kind in ('piano', 'swell'):
+            bright = kind == 'swell'
+            prog = [[57, 60, 64], [53, 57, 60], [60, 64, 67], [55, 59, 62]] if bright else [[57, 60, 64], [53, 57, 60], [52, 55, 59], [57, 60, 64]]
+            beat = 60 / (66 if not bright else 72); t = t0; i = 0
+            def pad(n, ch=None):
+                tt = np.arange(n) / SR; g = np.minimum(1, tt / 1.5) * (0.5 + 0.5 * np.minimum(1, tt / max(1, (t1 - t0))) if bright else 1)
+                return sum(np.sin(2 * np.pi * mf(m) * tt) for m in [45, 52, 57, 60, 64]) * g * (0.06 if bright else 0.04)
+            fade_seg(t0, t1, pad)
+            while t < t1 - 0.4:
+                ch = prog[(i // 4) % 4]; m = ch[[0, 1, 2, 1][i % 4]] + 12
+                add(mus, t, piano(m), 0.13 if not bright else 0.11)
+                if i % 4 == 0: add(mus, t, piano(ch[0] - 12, 2.5), 0.13)
+                if bright and i % 2 == 0: add(mus, t + beat / 2, piano(ch[2] + 12, 1.0), 0.06)
+                t += beat; i += 1
+        elif kind == 'beat':
+            bpm = 92; beat = 60 / bpm; bar = beat * 4; t = t0; b = 0
+            prog = [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 55, 59]]
+            while t < t1 - 0.05:
+                ch = prog[b % 4]; n = int(bar * SR); tt = np.arange(n) / SR; a = np.minimum(1, tt / 0.3) * np.exp(-tt * 0.4)
+                add(mus, t, sum(np.sin(2 * np.pi * mf(m) * tt) for m in ch) * a, 0.04)
+                for k, off in enumerate([0, 1.5, 2.5]):
+                    add(mus, t + off * beat, sine(mf(ch[0] - 24), beat * 0.9) * env(int(beat * 0.9 * SR), 0.35), 0.3)
+                for s8 in range(8):
+                    tb = t + s8 * beat / 2
+                    if tb >= t1: break
+                    if s8 in (0, 3, 4): add(mus, tb, kick(), 0.5)
+                    if s8 in (2, 6): add(mus, tb, clap(), 0.2)
+                    add(mus, tb, hat(), 0.08 if s8 % 2 else 0.045)
+                t += bar; b += 1
+        # 'silence' / 'end': nothing
 
 # ---------- the user's own channel (assets/profile.png, same on Instagram and YouTube) ----------
 CHANNEL_NAME, CHANNEL_HANDLE = "Voidmind_SRD", "@voidmind_srd"

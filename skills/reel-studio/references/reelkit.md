@@ -44,3 +44,17 @@ fx: `[punch, word, {amt}]`, `[hold, word, {amt, cx, cy}]`, `[shake, word]`, `[gl
 | curve | habit-strength curve (shape only, no fake numbers) | label, days, tau, start, end, marks [{day, text, at, color}], note, color, y |
 | custom | one-off Python scene | fn + any args |
 New reusable block = add `b_<name>` to reelkit.py (register sounds with `ev(sc, time, kind)` / `pop()`), document here.
+
+## SILENT mode (10 Dec, no narrator - rules in SKILL.md "SILENT STORY Shorts", example `reels/wolf10.yaml`)
+Top: `silent: true`, `enemy_dir` (folder of the enemy's whisper wavs, cut from ONE ElevenLabs take, pitched x0.8 + echo).
+Scene: `dur` (s, replaces `say`), `text: [{s, at, until, red, y, size}]` (white story lines, RED = enemy with glow),
+`day: n` or `[[t, n]]` + `day_color` (DAY pill top-left), `act: drone|piano|beat|swell|silence` or `acts: [[t, kind]]`
+(score in `ui.score_acts`), `enemy: [[t, clip.wav]]`, `fade_in`. No captions / auto punch / auto whip; light ken burns;
+final mix loudnorm -16 LUFS. New SFX kinds: door, steps, clink, notif, clock.
+| block | use | args |
+|---|---|---|
+| room | Dee at the desk at night, phone face-down (Lu's red eyes), wolf shadow on the wall | phone desk/none, eyes_at, eyes_k, shadow (0-1 or keys), lu_shadow, pose, timer {frm,to,start,end,at}, work {frm,to,start,end,at,color,label}, link {at, drain_to}, glance [t], lamp |
+| wolves | the fable: Dee's wolf vs Lu's wolf with bowls | push_at, bowl_out_at, lu_scale [[t, scale]], at |
+| hall | Dee walks to a door (kitchen) | path [[t, x, pose]], door_open [[t, k]], glow [[t, a]], phone_until (tossed through the door), hand_at |
+| kitchen | counter, phone face-up lights up, Dee walks past with water | notif_at, path |
+| places | ranked rows with a FOCUS bar each (no fake %) | items [{label, sub, level, at, color}], y0 |

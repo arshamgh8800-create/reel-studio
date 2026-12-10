@@ -18,7 +18,7 @@ import sys, os, re, json, math, subprocess, functools, difflib, importlib.util
 from multiprocessing import Pool
 import numpy as np
 import yaml
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import ui, cast
 from ui import W, H, FPS, Card, place, pill, font, k_in, ease, lerp, WHITE, INK, BLUE, RED, GREEN, ORANGE, YELLOW
@@ -304,16 +304,17 @@ def b_progress(fr, t, sc, label='', frm=0, to=100, start=0.2, end=None, color='b
     pop(fr, sc, c.im, W / 2, y, t, t0 - 0.15)
     if badge: pop(fr, sc, pill(badge, dark, dot=col(color), size=44), W / 2, y - 260, t, 0.05)
 
-def b_end(fr, t, sc, question='', options=('YES', 'NO'), at=0.1, follow_at=None, sub='discipline & habits', colors=None, **_):
+def b_end(fr, t, sc, question='', options=('YES', 'NO'), at=0.1, follow_at=None, sub='discipline & habits', colors=None,
+          bw=None, fsize=None, **_):
     """Ending: question + answer buttons, then the REAL channel card with a cursor click on Follow."""
     dark = sc['bg'] == 'dark'; t0 = T(sc, at)
     if question: pop(fr, sc, text_layer(question, 74, fill=WHITE if dark else INK), W / 2, 760, t, t0, sfx='snap')
     n = len(options)
     for i, o in enumerate(options):
-        bw = 380 if n == 2 else 260 if n == 3 else 220   # 4 options fit inside 1080
-        c = Card(bw, 130, dark, radius=65); c.text(bw / 2, 65, o, 'x', 56 if n < 4 else 50, anchor='mm',
+        bw_ = bw or (380 if n == 2 else 260 if n == 3 else 220)   # 4 options fit inside 1080
+        c = Card(bw_, 130, dark, radius=65); c.text(bw_ / 2, 65, o, 'x', fsize or (56 if n < 4 else 50), anchor='mm',
                                                   fill=col(colors[i]) if colors else [GREEN, RED, BLUE, ORANGE][i % 4])
-        pop(fr, sc, c.im, W / 2 + (i - (n - 1) / 2) * (bw + 40), 1000, t, t0 + 0.3 + 0.15 * i)
+        pop(fr, sc, c.im, W / 2 + (i - (n - 1) / 2) * (bw_ + 30), 1000, t, t0 + 0.3 + 0.15 * i)
     if follow_at is not None:
         ft = T(sc, follow_at); ev(sc, ft, 'whoosh'); ev(sc, ft + 0.9, 'click')
         pop(fr, sc, ui.channel_card(sub, following=t > ft + 0.9, dark=dark), W / 2, 1420, t, ft, sfx=None)
@@ -378,6 +379,292 @@ def b_curve(fr, t, sc, label='', days=80, tau=22.0, start=0.1, end=None, marks=(
     for m in marks: ev(sc, T(sc, m.get('at', 0)), 'pop')
     pop(fr, sc, c.im, W / 2, y, t, t0 - 0.2)
 
+# ---------------- SILENT STORY blocks (user, 10 Dec: Shorts without a narrator, ref Day One Films) ----------------
+# A dark room with Dee at a desk, the phone (Lu) on it, a wolf-shaped shadow on the wall, a door, two pixel wolves.
+def nl(a, b, k): return a + (b - a) * k
+
+WOLF = [   # sitting wolf, facing right. X body, E eye
+    ".............X.X........",
+    ".............XXX........",
+    "............XXXXX.......",
+    "............XXXXXX......",
+    "............XXEXXXXX....",
+    "...........XXXXXXXXXXX..",
+    "...........XXXXXXXXXX...",
+    "..........XXXXXXXX......",
+    "..........XXXXXXX.......",
+    ".........XXXXXXXX.......",
+    "........XXXXXXXXX.......",
+    ".......XXXXXXXXXX.......",
+    "......XXXXXXXXXXX.......",
+    ".....XXXXXXXXXXXX.......",
+    ".....XXXXXXXXXXXX.......",
+    "....XXXXXXXXXXXXX.......",
+    "...XXXXXXXXX.XXXX.......",
+    "..XXXXXXXXXX.XX.XX......",
+    ".XXXXXXXXXXX.XX.XX......",
+    "XXXX.XXXXXXX.XX.XX......",
+    "XXX..XXXXXXXXXXXXXX.....",
+]
+@functools.lru_cache(64)
+def wolf_img(body, eye, scale, flip=False, glow=False):
+    """Pixel wolf. body/eye = rgba tuples. glow = soft red glow around the eyes."""
+    h, w = len(WOLF), len(WOLF[0]); im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); p = im.load()
+    for y, row in enumerate(WOLF):
+        for x, ch in enumerate(row):
+            if ch == 'X': p[x, y] = body
+            elif ch == 'E': p[x, y] = eye
+    im = im.resize((w * scale, h * scale), Image.NEAREST)
+    if glow:
+        ex, ey = 14 * scale + scale // 2, 4 * scale + scale // 2
+        g = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([ex - 3 * scale, ey - 3 * scale, ex + 3 * scale, ey + 3 * scale], fill=eye[:3] + (150,))
+        im = Image.alpha_composite(g.filter(ImageFilter.GaussianBlur(scale * 1.5)), im)
+    return im.transpose(Image.FLIP_LEFT_RIGHT) if flip else im
+
+def alpha(im, a):
+    if a >= 1: return im
+    im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v: int(v * max(0, a)))); return im
+
+def kf_val(sc, keys, t, default=0.0):
+    """keys [[time, value], ...] -> value eased between keys (value may be a number)."""
+    if keys is None: return default
+    if isinstance(keys, (int, float)): return float(keys)
+    pts = [(T(sc, a), float(b)) for a, b in keys]
+    if t <= pts[0][0]: return pts[0][1]
+    for (t0, v0), (t1, v1) in zip(pts, pts[1:]):
+        if t <= t1: return nl(v0, v1, ease((t - t0) / max(0.01, t1 - t0)))
+    return pts[-1][1]
+
+REDGLOW = (255, 48, 48)
+FLOOR_Y = 1660; DESK_Y = 1360
+
+def room_bg(fr, lamp=1.0):
+    """Night room: dark wall, floor line, warm lamp glow upper left."""
+    d = ImageDraw.Draw(fr); d.rectangle([0, 0, W, H], fill=(14, 14, 19, 255))
+    d.rectangle([0, FLOOR_Y + 40, W, H], fill=(10, 10, 13, 255)); d.line([(0, FLOOR_Y + 40), (W, FLOOR_Y + 40)], fill=(32, 32, 40), width=4)
+    if lamp > 0:
+        g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([-250, 500, 1000, 1700], fill=(255, 190, 110, int(70 * lamp)))
+        fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(160)))
+
+def draw_phone(fr, x, y, t, face='down', eyes=0.0, light=0.0, s=1.0):
+    """Phone on a surface (x, y = bottom centre). eyes 0-1 = Lu's red eyes on the back; light = screen glow (face up)."""
+    d = ImageDraw.Draw(fr); w, h = int(150 * s), int(26 * s)
+    if light > 0:
+        g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([x - 220 * s, y - 200 * s, x + 220 * s, y + 60 * s], fill=(120, 200, 255, int(90 * light)))
+        fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(50)))
+    d.rounded_rectangle([x - w / 2, y - h, x + w / 2, y], 10, fill=(30, 30, 36), outline=(70, 70, 80), width=3)
+    if face == 'up' and light > 0:
+        d.rounded_rectangle([x - w / 2 + 8, y - h + 5, x + w / 2 - 8, y - 5], 6, fill=ui.lerp((30, 30, 36), (170, 225, 255), light))
+    if eyes > 0:
+        g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+        for ex in (x - 22 * s, x + 22 * s):
+            gd.ellipse([ex - 22 * s, y - h / 2 - 22 * s, ex + 22 * s, y - h / 2 + 22 * s], fill=REDGLOW + (int(160 * eyes),))
+        fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(14)))
+        for ex in (x - 22 * s, x + 22 * s):
+            d.rectangle([ex - 7 * s, y - h / 2 - 5 * s, ex + 7 * s, y - h / 2 + 5 * s], fill=ui.lerp((30, 30, 36), (255, 80, 70), eyes))
+
+def blink(t, t0, period=2.6):
+    """0 before t0, then 1 with a short blink every period s."""
+    if t < t0: return 0.0
+    k = min(1, (t - t0) / 0.35); ph = (t - t0) % period
+    return k * (0.0 if period - 0.12 < ph < period else 1.0)
+
+def b_room(fr, t, sc, phone='desk', eyes_at=None, eyes_k=None, shadow=0.0, shadow_scale=30, lu_shadow=None, pose='idle',
+           dee=True, timer=None, work=None, link=None, lamp=1.0, glance=(), dee_x=540, **_):
+    """Dee at the desk at night. phone desk|none; eyes_at (Lu's eyes open); shadow 0-1 (Dee's wolf shadow on the wall,
+    or [[t, a]...]); lu_shadow [[t, scale]] (red-eyed wolf rising from the phone); timer {frm, to, start, end, at}
+    ("90:00" -> "61:00" in minutes); work {frm, to, start, end, label}; link {at, drain_to} = red line phone -> head + a
+    draining FOCUS bar; glance [times] = Dee looks at the phone (flip)."""
+    room_bg(fr, lamp)
+    sa = kf_val(sc, shadow, t)
+    if sa > 0:
+        wi = alpha(wolf_img((4, 4, 8, 255), (4, 4, 8, 255), shadow_scale), sa * 0.9)
+        fr.alpha_composite(wi, (int(dee_x - wi.size[0] * 0.62), int(DESK_Y - wi.size[1] - 40)))
+    if lu_shadow is not None:
+        ls = kf_val(sc, lu_shadow, t)
+        if ls > 0.05:
+            wi = wolf_img((40, 8, 12, 235), REDGLOW + (255,), max(2, int(round(ls))), flip=True, glow=True)
+            fr.alpha_composite(wi, (int(860 - wi.size[0] / 2), int(DESK_Y - wi.size[1] - 10)))
+    if dee:
+        look = any(T(sc, g) <= t < T(sc, g) + 0.7 for g in glance)
+        im = cast.sprite('dee', pose, 12)
+        if look: im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        bob = int(round(4 * math.sin(t * 1.6)))
+        fr.alpha_composite(im, (int(dee_x - im.size[0] / 2), DESK_Y - 300 + bob))
+    d = ImageDraw.Draw(fr)
+    # laptop (back side) + desk
+    d.rounded_rectangle([250, DESK_Y - 175, 470, DESK_Y - 8], 10, fill=(58, 60, 70), outline=(85, 88, 100), width=4)
+    d.ellipse([350, DESK_Y - 102, 372, DESK_Y - 80], fill=(95, 98, 112))
+    g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([270, DESK_Y - 260, 450, DESK_Y - 120], fill=(150, 190, 255, 40))
+    fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(30)))
+    d.rectangle([60, DESK_Y, W - 60, DESK_Y + 34], fill=(92, 66, 48)); d.rectangle([60, DESK_Y + 34, W - 60, DESK_Y + 44], fill=(60, 42, 30))
+    d.rectangle([380, DESK_Y + 44, 700, DESK_Y + 230], fill=(48, 34, 26));
+    d.rectangle([90, DESK_Y + 44, 120, FLOOR_Y + 40], fill=(60, 42, 30)); d.rectangle([W - 120, DESK_Y + 44, W - 90, FLOOR_Y + 40], fill=(60, 42, 30))
+    # lamp
+    d.line([(150, DESK_Y), (150, DESK_Y - 260)], fill=(70, 70, 80), width=10); d.polygon([(90, DESK_Y - 250), (210, DESK_Y - 250), (180, DESK_Y - 330), (120, DESK_Y - 330)], fill=(230, 170, 90))
+    if phone == 'desk':
+        e = eyes_k if eyes_k is not None else (blink(t, T(sc, eyes_at)) if eyes_at is not None else 0)
+        if isinstance(e, list): e = kf_val(sc, e, t)
+        draw_phone(fr, 800, DESK_Y, t, 'down', e, s=1.3)
+        if eyes_at is not None: ev(sc, T(sc, eyes_at), 'heartbeat')
+    if link:
+        lt = T(sc, link.get('at', 0)); k = ease((t - lt) / 0.8) if t > lt else 0
+        if k > 0:
+            hx, hy = dee_x + 10, DESK_Y - 240; px_, py_ = 800, DESK_Y - 14
+            pts = [(nl(px_, hx, i / 30), nl(py_, hy, i / 30) - math.sin(math.pi * i / 30) * 160) for i in range(int(30 * k) + 1)]
+            pulse = 0.6 + 0.4 * math.sin(t * 7)
+            g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).line(pts, fill=REDGLOW + (int(200 * pulse),), width=18)
+            fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(8))); ImageDraw.Draw(fr).line(pts, fill=(255, 120, 110), width=5)
+            ev(sc, lt, 'riser')
+    if timer:
+        ta = T(sc, timer.get('at', 0)); k = ease((t - T(sc, timer.get('start', 0))) / max(0.1, T(sc, timer.get('end', 1)) - T(sc, timer.get('start', 0))))
+        m = nl(timer.get('frm', 90), timer.get('to', 90), max(0, min(1, k))); done = timer.get('to', 90) == 0 and k >= 1
+        c = Card(420, 130, True, radius=40); c.text(40, 65, 'FOCUS', 's', 34, fill=ui.MUTED_D, anchor='lm')
+        c.text(380, 65, f"{int(m):02d}:{int((m % 1) * 60):02d}", 'x', 64, fill=GREEN if done else WHITE, anchor='rm')
+        pop(fr, sc, c.im, W / 2, 860, t, ta, sfx=None)
+        if done: ev(sc, T(sc, timer.get('end', 1)), 'ding')
+    if work:
+        ws = T(sc, work.get('start', 0)); we = T(sc, work.get('end', 1)); k = ease((t - ws) / max(0.1, we - ws)) if t > ws else 0
+        v = nl(work.get('frm', 0), work.get('to', 10), k) / 100
+        c = Card(620, 110, True, radius=34); c.text(36, 55, work.get('label', 'WORK DONE'), 's', 30, fill=ui.MUTED_D, anchor='lm')
+        c.rect(260, 42, 580, 68, fill=(50, 51, 60), r=13); c.rect(260, 42, 260 + max(26, 320 * v), 68, fill=col(work.get('color', 'blue')), r=13)
+        pop(fr, sc, c.im, W / 2, 990, t, T(sc, work.get('at', 0)), sfx=None)
+    if link and link.get('drain_to') is not None:
+        lt = T(sc, link.get('at', 0)); k = ease((t - lt - 0.6) / 2.5) if t > lt + 0.6 else 0
+        v = nl(1.0, link['drain_to'], k)
+        c = Card(620, 110, True, radius=34); c.text(36, 55, 'YOUR FOCUS', 's', 30, fill=ui.MUTED_D, anchor='lm')
+        c.rect(260, 42, 580, 68, fill=(50, 51, 60), r=13); c.rect(260, 42, 260 + 320 * v, 68, fill=ui.lerp(RED, BLUE, v), r=13)
+        pop(fr, sc, c.im, W / 2, 860, t, lt + 0.3, sfx=None)
+
+def b_wolves(fr, t, sc, lu_scale=None, push_at=None, bowl_out_at=None, eyes=1.0, at=0.1, y=1420, **_):
+    """The fable: Dee's wolf (left) and Lu's wolf (right, red eyes), a bowl in front of each.
+    push_at = Lu's bowl slides a little away (starving it); bowl_out_at = Lu's bowl slides out of the frame;
+    lu_scale [[t, scale]] (it grows anyway)."""
+    room_bg(fr, 0.4); k = k_in(t, T(sc, at), 0.5); ev(sc, T(sc, at), 'whoosh')
+    d = ImageDraw.Draw(fr); d.ellipse([60, y + 10, 1020, y + 70], fill=(8, 8, 10))
+    a = wolf_img((150, 160, 185, 255), (20, 22, 30, 255), 16)
+    fr.alpha_composite(alpha(a, k), (int(300 - a.size[0] / 2), y - a.size[1] + 20))
+    ls = kf_val(sc, lu_scale, t, 16)
+    b = wolf_img((96, 52, 118, 255), REDGLOW + (255,), max(4, int(round(ls))), flip=True, glow=True)
+    fr.alpha_composite(alpha(b, k), (int(790 - b.size[0] / 2), y - b.size[1] + 20))
+    def bowl(x):
+        d.ellipse([x - 70, y + 30, x + 70, y + 60], fill=(60, 60, 70)); d.chord([x - 70, y - 10, x + 70, y + 60], 0, 180, fill=(110, 112, 125))
+    bowl(420)
+    bx = 660
+    if push_at is not None:
+        pt = T(sc, push_at); bx += 120 * ease((t - pt) / 0.5) if t > pt else 0; ev(sc, pt, 'swipe')
+    if bowl_out_at is not None:
+        bt = T(sc, bowl_out_at); bx += 900 * ease((t - bt) / 0.7) if t > bt else 0; ev(sc, bt, 'whoosh')
+    bowl(bx)
+    if lu_scale: ev(sc, T(sc, lu_scale[1][0]) if len(lu_scale) > 1 else 0, 'impact')
+
+def draw_door(fr, x, y_floor, open_k, glow=0.0):
+    """Door on the right wall. open_k 0 = closed, 1 = open (dark gap)."""
+    d = ImageDraw.Draw(fr); w, h = 300, 620; x0, y0 = x - w / 2, y_floor - h
+    d.rectangle([x0 - 16, y0 - 16, x0 + w + 16, y_floor], fill=(48, 40, 36))
+    d.rectangle([x0, y0, x0 + w, y_floor], fill=(4, 4, 6))
+    pw = w * (1 - 0.85 * open_k)
+    d.rectangle([x0, y0, x0 + pw, y_floor], fill=(84, 64, 50)); d.rectangle([x0 + 20, y0 + 30, x0 + pw - 20, y0 + h / 2 - 20], outline=(66, 50, 40), width=6)
+    d.rectangle([x0 + 20, y0 + h / 2 + 10, x0 + pw - 20, y_floor - 30], outline=(66, 50, 40), width=6)
+    if pw > 60: d.ellipse([x0 + pw - 50, y0 + h / 2 - 12, x0 + pw - 26, y0 + h / 2 + 12], fill=(210, 180, 90))
+    if glow > 0:
+        g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).rectangle([x0 - 40, y_floor - 14, x0 + w + 40, y_floor + 30], fill=REDGLOW + (int(220 * glow),))
+        fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(18)))
+        ImageDraw.Draw(fr).rectangle([x0, y_floor - 6, x0 + w, y_floor], fill=ui.lerp((84, 64, 50), (255, 90, 80), glow))
+
+def b_hall(fr, t, sc, path=None, door_open=None, glow=None, phone_until=None, hand_at=None, door_x=820, **_):
+    """Dee walking to the (kitchen) door. path [[t, x, pose], ...] (x eased, pose walk|idle); door_open [[t, k]];
+    phone_until = Dee carries the phone until then; glow [[t, a]] = Lu's red light under the closed door;
+    hand_at = Dee stops with his hand on the handle (tension)."""
+    room_bg(fr, 0.6); d = ImageDraw.Draw(fr)
+    ok = kf_val(sc, door_open, t, 0.0); gl = kf_val(sc, glow, t, 0.0)
+    draw_door(fr, door_x, FLOOR_Y + 40, ok, gl)
+    if door_open:
+        for a, b in zip(door_open, door_open[1:]):
+            if b[1] < a[1]: ev(sc, T(sc, b[0]), 'door')
+    if path:
+        pts = [(T(sc, p[0]), float(p[1]), p[2] if len(p) > 2 else 'idle') for p in path]
+        x, pose = pts[0][1], pts[0][2]
+        for (t0, x0, p0), (t1, x1, p1) in zip(pts, pts[1:]):
+            if t0 <= t < t1: x = nl(x0, x1, (t - t0) / max(0.01, t1 - t0)); pose = 'walk' if x1 != x0 else p0
+            elif t >= t1: x, pose = x1, p1
+        flip = any(b[1] < a[1] and a[0] <= t for a, b in zip(pts, pts[1:]) if b[0] > t)
+        if any(p[1] != q[1] for p, q in zip(pts, pts[1:])): ev(sc, pts[0][0], 'steps')
+        cast.draw(fr, 'dee', x, FLOOR_Y + 30, t, pose, scale=9, flip=flip)
+        if phone_until is not None and t < T(sc, phone_until):   # the phone (red eyes) in his hand, tossed into the room
+            pu = T(sc, phone_until); k = ease((t - (pu - 0.45)) / 0.45) if t > pu - 0.45 else 0
+            px_, py_ = nl(x + 70, door_x, k), nl(FLOOR_Y - 130, FLOOR_Y - 220, k) - 80 * math.sin(math.pi * k)
+            if k > 0.05: ev(sc, pu - 0.45, 'whoosh')
+            d.rounded_rectangle([px_ - 26, py_ - 46, px_ + 26, py_ + 46], 9, fill=(30, 30, 36), outline=(110, 110, 120), width=4)
+            for ex in (px_ - 10, px_ + 10): d.rectangle([ex - 5, py_ - 4, ex + 5, py_ + 4], fill=(255, 70, 60))
+        if hand_at is not None and t >= T(sc, hand_at):
+            ev(sc, T(sc, hand_at), 'thud')
+
+def b_kitchen(fr, t, sc, notif_at=None, path=None, glass=True, lu_text=None, **_):
+    """Kitchen counter: the phone face-up (lights up on notif_at), a glass; Dee walks past (path like b_hall)."""
+    room_bg(fr, 0.3); d = ImageDraw.Draw(fr)
+    d.rectangle([0, 1380, W, 1420], fill=(150, 150, 160)); d.rectangle([0, 1420, W, FLOOR_Y + 40], fill=(52, 54, 64))
+    for x in range(100, W, 300): d.rectangle([x, 1470, x + 240, 1690], outline=(70, 72, 84), width=5)
+    li = 0.0
+    if notif_at is not None:
+        nt = T(sc, notif_at); li = max(0, 1 - abs(t - nt - 0.6) / 0.9) if t > nt else 0; ev(sc, nt, 'notif')
+    draw_phone(fr, 760, 1380, t, 'up', 0, li, s=1.6)
+    if path:
+        b_hall_dee(fr, t, sc, path, glass)
+
+def b_hall_dee(fr, t, sc, path, glass):
+    pts = [(T(sc, p[0]), float(p[1]), p[2] if len(p) > 2 else 'idle') for p in path]
+    x, pose = pts[0][1], pts[0][2]
+    for (t0, x0, p0), (t1, x1, p1) in zip(pts, pts[1:]):
+        if t0 <= t < t1: x = nl(x0, x1, (t - t0) / max(0.01, t1 - t0)); pose = 'walk' if x1 != x0 else p0
+        elif t >= t1: x, pose = x1, p1
+    ev(sc, pts[0][0], 'steps')
+    cast.draw(fr, 'dee', x, FLOOR_Y + 30, t, pose, scale=9, flip=True)
+    if glass:
+        d = ImageDraw.Draw(fr); d.rectangle([x - 92, FLOOR_Y - 170, x - 56, FLOOR_Y - 100], fill=(170, 210, 240), outline=(230, 240, 250), width=3)
+
+def b_places(fr, t, sc, items=(), y0=820, **_):
+    """Ranked places (no fake %): items [{label, sub, level 0-1, at, color}] -> rows with a FOCUS bar each."""
+    for i, it in enumerate(items):
+        at = T(sc, it.get('at', 0.2 + 0.6 * i)); c = Card(920, 200, True, radius=36); cc = col(it.get('color', 'blue'))
+        c.text(40, 50, it['label'], 'x', 50, fill=WHITE); c.text(40, 118, it.get('sub', ''), 'r', 30, fill=ui.MUTED_D)
+        k = ease((t - at - 0.2) / 0.7) if t > at + 0.2 else 0
+        c.text(560, 50, 'FOCUS LEFT', 's', 26, fill=ui.MUTED_D)
+        c.rect(560, 100, 880, 132, fill=(50, 51, 60), r=16); c.rect(560, 100, 560 + max(32, 320 * it.get('level', 0.5) * k), 132, fill=cc, r=16)
+        pop(fr, sc, c.im, W / 2, y0 + i * 250, t, at)
+
+def story_text(fr, t, sc):
+    """SILENT mode text: scene `text: [{s, at, until, red, y, size, small}]`. White = story, RED = the enemy (glow + whisper)."""
+    items = sc['spec'].get('text', []); yy = 560
+    for it in items:
+        if isinstance(it, str): it = {'s': it}
+        at = T(sc, it.get('at', 0.15)); y = it.get('y', yy); yy = y + int(it.get('size', 64) * 1.45)
+        if t < at: continue
+        until = it.get('until'); out = max(0.0, min(1.0, (t - T(sc, until)) / 0.3)) if until is not None else 0
+        if out >= 1: continue
+        size = it.get('size', 64); red = it.get('red', False)
+        layer = text_layer(it['s'], size, 'b' if not red else 'x', fill=(255, 70, 60) if red else WHITE, maxw=980)
+        if red:
+            g = Image.new('RGBA', layer.size, (0, 0, 0, 0)); g.alpha_composite(text_layer(it['s'], size, 'x', fill=REDGLOW, maxw=980))
+            g = g.filter(ImageFilter.GaussianBlur(10)); g.alpha_composite(layer); layer = g
+        a = min(1.0, (t - at) / 0.45) * (1 - out)
+        jx = (math.sin(t * 31) * 2) if red else 0
+        ui.place(fr, alpha(layer, a), W / 2 + jx, y, 1.0)
+        if red: ev(sc, at, None)
+
+def day_pill(fr, t, sc):
+    """SILENT mode DAY counter top-left (scene `day: 3` or [[t, n], ...]); a click on every change."""
+    dd = sc['spec'].get('day')
+    if dd is None: return
+    n = dd if isinstance(dd, (int, str)) else None
+    if n is None:
+        for a, v in dd:
+            if t >= T(sc, a): n = v
+        for a, v in dd: ev(sc, T(sc, a), 'click')
+    if n is None: return
+    p = pill(f"DAY {n}", True, dot=col(sc['spec'].get('day_color', 'red')), size=40)
+    fr.alpha_composite(p, (40, 190))
+
 def b_custom(fr, t, sc, fn=None, **args):
     """One-off scene: def <fn>(fr, t, sc, **args) in <spec name>_custom.py next to the spec (use ev() for sounds)."""
     getattr(CUSTOM, fn)(fr, t, sc, **args)
@@ -400,10 +687,17 @@ def load(path):
 def timing_path(): return os.path.join(SPEC_DIR, SPEC.get('timing', f'{NAME}_timing.json'))
 
 SPEED_DEFAULT = 1.08   # user, 9 Dec: narration a bit faster, whole video in proportion (atempo, pitch kept)
-def speed(): return float(SPEC.get('speed', SPEED_DEFAULT))
+def speed(): return 1.0 if SPEC.get('silent') else float(SPEC.get('speed', SPEED_DEFAULT))
+def silent(): return bool(SPEC.get('silent'))
+
+def silent_timing():
+    """SILENT mode: scene lengths come from `dur` (no voice)."""
+    st, t = [], 0.0
+    for s in SPEC['scenes']: st.append(round(t, 3)); t += float(s['dur'])
+    return {'starts': st, 'total': round(t, 3), 'words': [[] for _ in SPEC['scenes']]}
 
 def scenes():
-    tm = json.load(open(timing_path())); sp = speed()
+    tm = silent_timing() if silent() else json.load(open(timing_path())); sp = speed()
     if sp != 1:   # voice is sped up with atempo -> every time scales by 1/sp; the end card keeps its length
         tail = 3.0; last = tm['total'] - tail
         tm = dict(tm, starts=[round(x / sp, 3) for x in tm['starts']], total=round(last / sp + tail, 3),
@@ -419,6 +713,7 @@ def scenes():
 
 def fx_list(sc):
     s = sc['spec']; fx = [list(f) if isinstance(f, (list, tuple)) else [f] for f in s.get('fx', [])]
+    if silent(): return fx
     if SPEC.get('auto_punch', True) and s.get('auto_punch', True) and sc['keys'] and not any(f[0] == 'punch' for f in fx):
         hits = [w for w, _ in sc['words'] if norm(w) in sc['keys']]
         if hits: fx.append(['punch', norm(hits[0]), {'amt': 0.06}])
@@ -438,7 +733,7 @@ def apply_fx(fr, t, sc):
         elif kind == 'whip': fr = ui.whip(fr, t, **o)
         elif kind == 'vignette': fr = ui.vignette(fr, **o)
     if sc['spec'].get('kb', SPEC.get('kb', True)):
-        fr = ui.ken_burns(fr, t, sc['dur'], 1.0, 1.0 + float(sc['spec'].get('kb_amt', 0.035)))
+        fr = ui.ken_burns(fr, t, sc['dur'], 1.0, 1.0 + float(sc['spec'].get('kb_amt', 0.02 if silent() else 0.035)))
     return fr
 
 def draw_content(fr, t, sc):
@@ -446,6 +741,7 @@ def draw_content(fr, t, sc):
     for b in blocks:
         b = dict(b); name = b.pop('block'); BLOCKS[name](fr, t, sc, **b)
     if s.get('pill'): pop(fr, sc, pill(s['pill'], sc['bg'] == 'dark', dot=col(s.get('pill_color')), size=40), W / 2, s.get('pill_y', 560), t, 0.05)
+    if silent(): story_text(fr, t, sc); day_pill(fr, t, sc)
     if sc['i'] == 0 and SPEC.get('series'):
         pop(fr, sc, pill(SPEC['series'], sc['bg'] == 'dark', dot=BLUE, size=36), W / 2, 150, t, 0.05, sfx=None)
 
@@ -453,8 +749,11 @@ def frame(sc, t):
     fr = ui.background(sc['bg']).copy()
     draw_content(fr, t, sc)
     fr = apply_fx(fr, t, sc)
-    ui.caption(fr, t, sc['words'], sc['keys'], sc['bg'] == 'dark')
-    if sc['section'] and sc['i']: fr = ui.section_flash(fr, t)
+    if not silent():
+        ui.caption(fr, t, sc['words'], sc['keys'], sc['bg'] == 'dark')
+        if sc['section'] and sc['i']: fr = ui.section_flash(fr, t)
+    elif sc['spec'].get('fade_in'):
+        k = min(1.0, t / float(sc['spec']['fade_in'])); fr = Image.blend(Image.new('RGBA', fr.size, (0, 0, 0, 255)), fr, k)
     return fr.convert('RGB')
 
 def sfx_of(sc):
@@ -470,6 +769,22 @@ def sfx_of(sc):
     return out
 
 # ---------------- commands ----------------
+def enemy_track(S, total):
+    """SILENT mode voice = only the enemy's whispers: scene `enemy: [[time, clip]]`, clip = wav name in SPEC `enemy_dir`
+    (cut from ONE ElevenLabs take, already pitched down). Returns a wav of the whole length (silence elsewhere)."""
+    import wave
+    SR = 44100; buf = np.zeros(int(total * SR)); ed = os.path.join(SPEC_DIR, SPEC.get('enemy_dir', '.'))
+    for sc in S:
+        for a, clip in sc['spec'].get('enemy', []):
+            p = os.path.join(ed, clip)
+            if not os.path.exists(p): print('missing enemy clip', p); continue
+            with wave.open(p) as wf: x = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).astype(np.float64) / 32768
+            i = int((sc['start'] + T(sc, a)) * SR); j = min(len(buf), i + len(x)); buf[i:j] += x[:j - i]
+    out = os.path.join(WORK, f'{NAME}_enemy.wav')
+    with wave.open(out, 'w') as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes((np.clip(buf, -1, 1) * 32767).astype(np.int16).tobytes())
+    return out
+
 def render_scene(i):
     S, total, tm = scenes(); sc = S[i]; out = os.path.join(WORK, f'{NAME}_s{i:02d}.mp4'); tmp = out + '.tmp.mp4'
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
@@ -536,18 +851,31 @@ def cmd_render(reuse=False):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', vid], check=True)
     bg = os.path.join(WORK, f'{NAME}_bg.wav'); sfx = {sc['i']: sfx_of(sc) for sc in S}
     sections = {sc['i'] for sc in S if sc['section']}
-    bf = SPEC.get('bright_from', int(len(S) * 0.7)); ui.build_audio(total, tm['starts'], sections, sfx, bg, bright_from=tm['starts'][bf],
-                                                                     cut_fx=not SPEC.get('auto_whip', True))
+    bf = SPEC.get('bright_from', int(len(S) * 0.7))
+    acts = None
+    if silent():
+        acts = []
+        for sc in S:
+            for a in sc['spec'].get('acts', []) or ([[0, sc['spec']['act']]] if sc['spec'].get('act') else []):
+                acts.append((sc['start'] + T(sc, a[0]), a[1]))
+        sections = set()
+    ui.build_audio(total, tm['starts'], sections, sfx, bg, bright_from=tm['starts'][bf],
+                   cut_fx=False if silent() else not SPEC.get('auto_whip', True), acts=acts)
     voice = SPEC.get('voice'); vp = os.path.join(SPEC_DIR, voice) if voice and not os.path.isabs(voice) else voice
+    if silent(): vp = enemy_track(S, total)
     if not vp or not os.path.exists(vp):   # preview without a voice yet
         vp = os.path.join(WORK, 'silence.mp3')
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', str(total), vp], check=True)
-    elif speed() != 1:
+    elif speed() != 1 and not silent():
         fast = os.path.join(WORK, f'{NAME}_voice_x{speed():g}.mp3')
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', vp, '-filter:a', f'atempo={speed()}', '-b:a', '192k', fast], check=True)
         vp = fast
     out = os.path.join(WORK, f'{NAME}.mp4')
     subprocess.run(['bash', os.path.join(HERE, 'mix.sh'), vid, vp, bg, out, str(total)], check=True, cwd=WORK)
+    if silent():   # no narrator -> the mix is quiet; bring it to the reels' level (~-16 LUFS)
+        tmp = out + '.ln.mp4'
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', out, '-c:v', 'copy', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
+                        '-ar', '44100', '-c:a', 'aac', '-b:a', '192k', tmp], check=True); os.replace(tmp, out)
     print(out, f'{total} s, {len(S)} scenes, sfx events: {sum(len(v) for v in sfx.values())}')
     if total < 65: print(f'WARNING: {total} s < 65 s minimum (user rule 9 Dec) - add a real beat, never padding')
 

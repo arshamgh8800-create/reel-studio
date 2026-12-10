@@ -42,6 +42,7 @@ TOPICS = {
 OVERRIDE = {  # date -> (series key, title, status, note)   (user 10 Dec: videos 1-8 all POSTED)
     dt.date(2026, 12, 10): ('lab', "Video 8: The 4 types who never finish (psychology)", 'done', 'posted 10 Dec'),
     dt.date(2026, 12, 11): ('vs', "Video 9: Day 8 vs Day 48", 'done', '03:00 = 7 PM New York'),
+    dt.date(2026, 12, 12): ('fable', "Video 10: Two wolves (the version nobody tells)", 'done', 'silent story, 03:00 = 7 PM New York'),
 }
 DONE_POSTED = ["Video 1: The Winter Arc", "Video 2: Locked In", "Video 3: Motivation vs Discipline vs Obsession", "Video 4: 7 Days in Monk Mode", "Video 5: MINDSET RACE EP 1 The Treasure", "Video 6: MINDSET RACE EP 2 The Fall", "Video 7: Your 2027 Resolution Is Already Dead", "Video 8: The 4 types who never finish"]
 LONG = [  # (date, title, status, cuts in publish order: 1 shock fact, 2 cast story, 3 'you' moment, 4 the system)
