@@ -28,6 +28,7 @@ Posted so far (user, 10 Dec): videos 1-8 ALL POSTED. When the user says one was 
 | 10 | 10 Dec | "بدون گوینده میتونه جالب باشه. اما داستان باید خیلی قوی باشه" + "همه چیو توی اسکیل ثبت کن، بعد ویدیو رو بساز دقیق" | FIRST SILENT-STORY Short "Two wolves (the version nobody tells)": move the bowl (Ward et al. 2017 Brain Drain), 87.1 s, only Lu whispers (176 credits), publish 12 Dec 03:00 Istanbul | DONE | `media/wolf10/`, `reels/wolf10.yaml` |
 | 10-FA | 10 Dec | "نسخه فارسی اینو برام بساز میخام به دوستم نشون بدم" | Persian on-screen text version of video 10 (for a friend, not for posting); no enemy voice, 0 credits; engine now renders Persian RTL (Vazirmatn font in assets/fonts, spec `tr` map) | DONE | `media/wolf10/wolf10_fa.mp4` |
 | CAST-2 | 10 Dec | "استایل پیکسلی کاراکترها رو عوض کنیم یا پیکسل‌ها کمتر بشه که واضح‌تر دیده بشه؛ حرکات صورت مشخص نیست و حس منتقل نمیشه" (also: Persian translation felt vague, English is clearer) | New smooth 2D cast (same 4 characters, colors, outfits), big heads + readable emotions; same API as cast.py; now the DEFAULT (`cast.STYLE='smooth'`), old pixel kept | DONE (waiting for user's verdict) | `scripts/cast2.py` |
+| 9+10 v2 | 10 Dec | "لکه‌های قهوه‌ای روی صورت رو بردار. ویدیو ۹ هم منتشر نکردم. ۹ و ۱۰ رو دوباره با ویرایش و اصلاح بده؛ دیسکریپشن و عنوان و کپشن فراموش نشه" | Re-render videos 9 + 10 with cast v2 (no cheek blush), mood poses, smooth wolves; same voice (0 credits) | IN PROGRESS | `media/vs9/`, `media/wolf10/` |
 | 11 | - | (not asked yet) | NEXT: roadmap 13 Dec | NEXT | - |
 
 ## Long YouTube videos
