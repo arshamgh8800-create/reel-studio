@@ -92,8 +92,8 @@ Voidmind_SRD
 │   ├── ○ 25 Jan EP 8 The 365-Day Rope
 │   ├── ○ 01 Feb EP 9 Who Finishes the Book
 ├── BRAIN LAB (psychology explainer + real study)
-│   ├── ✅ 10 Dec Video 3: Motivation vs Discipline vs Obsession  [publish]
-│   ├── ✅ 15 Dec Video 8: The 4 types who never finish (psychology)  [publish]
+│   ├── ✅ 10 Dec Video 8: The 4 types who never finish (psychology)  [publish today 21:00, user 10 Dec]
+│   ├── ✅ 15 Dec Video 3: Motivation vs Discipline vs Obsession  [publish]
 │   ├── ○ 22 Dec Why your brain quits on day 3
 │   ├── ○ 29 Dec Cheap dopamine vs earned dopamine
 │   ├── ○ 05 Jan The 47-second attention span
@@ -151,12 +151,12 @@ Voidmind_SRD
 ## Calendar
 | Date | New reel 03:00 | Long / cuts |
 |---|---|---|
-| Thu 10 Dec | ✅ BRAIN LAB: Video 3: Motivation vs Discipline vs Obsession |  |
+| Thu 10 Dec | ✅ BRAIN LAB: Video 8: The 4 types who never finish (psychology) |  |
 | Fri 11 Dec | ✅ MINDSET RACE: Video 5: MINDSET RACE EP 1 The Treasure |  |
 | Sat 12 Dec | ✅ EXPERIMENT: Video 4: 7 Days in Monk Mode |  |
 | Sun 13 Dec | ✅ MINDSET RACE: Video 6: MINDSET RACE EP 2 The Fall |  |
 | Mon 14 Dec | ✅ VERSUS: Video 7: Your 2027 Resolution Is Already Dead |  |
-| Tue 15 Dec | ✅ BRAIN LAB: Video 8: The 4 types who never finish (psychology) |  |
+| Tue 15 Dec | ✅ BRAIN LAB: Video 3: Motivation vs Discipline vs Obsession |  |
 | Wed 16 Dec | ○ VERSUS: Perfectionist vs Action Taker |  |
 | Thu 17 Dec | ○ LU FILES: Lu's 3 tricks (variable reward) |  |
 | Fri 18 Dec | ○ RULES: My 12 daily rules (day 59 checklist) |  |

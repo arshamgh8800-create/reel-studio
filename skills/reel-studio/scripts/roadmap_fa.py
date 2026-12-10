@@ -145,6 +145,7 @@ FA = {
  'saveable list / protocol': 'فهرست / پروتکل قابل ذخیره',
  'split screen, Mo vs Dee': 'صفحه‌ی دوتکه، Mo در برابر Dee',
  'publish': 'آماده‌ی انتشار',
+ 'publish today 21:00, user 10 Dec': 'انتشار امروز ساعت ۲۱:۰۰ در همه‌ی پلتفرم‌ها',
  'timely: 1 Jan': 'مناسبتی: ۱ ژانویه',
  "timely: New Year's Eve": 'مناسبتی: شب سال نو',
  "timely: Quitter's Day (2nd Friday)": 'مناسبتی: روز ول‌کردن (جمعه‌ی دوم ژانویه)',

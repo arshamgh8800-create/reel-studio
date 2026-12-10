@@ -12,7 +12,7 @@ or if none, the next free topic in the 10-topic plan of `project.md` (or the nex
 |---|---|---|---|---|---|
 | 1 | 6 Dec | Winter Arc reel with voice | topic 1 "The Winter Arc: 24 Days Left" (pixel) | DONE, POSTED | `media/` winter arc |
 | 2 | 7 Dec | next reel | topic 2 "Locked In: Your Next 6 Months" (pixel) | DONE, POSTED | `scripts/lockedin.py` |
-| 3 | 7 Dec | reel in the reference "UI explainer" style | topic 3 "Motivation vs Discipline vs Obsession" | DONE (publish 15 Dec) | `media/reel3/` |
+| 3 | 7 Dec | reel in the reference "UI explainer" style | topic 3 "Motivation vs Discipline vs Obsession" | DONE (publish 15 Dec, swapped with video 8 on 10 Dec) | `media/reel3/` |
 | 4 | 7 Dec | next reel | topic 4 "7 Days in Monk Mode" | DONE (publish 18 Dec) | `media/reel4/` |
 | 5 | 8 Dec | trend formats + 4 characters + scenario design, then a video | MINDSET RACE EP 1 "The Treasure" (cast, race) | DONE | `media/race1/` (v2 louder music + more SFX: `race1_v2_louder.mp4`) |
 | 6 | 9 Dec | "ویدیو ۶ رو بساز" (make video 6) | MINDSET RACE EP 2 "The Fall" (topic 5 The Comeback in race format), first REELKIT reel, 61.6 s (x1.08 pace) | DONE (publish 22 Dec) | `media/race2/`, `reels/race2.yaml` |
@@ -21,7 +21,7 @@ Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user say
 
 | 7 | 9 Dec | "ویدیو 7 رو بساز" (user posts ~2 videos a day) | topic 6 as "Your 2027 Resolution Is Already Dead" (versus format), 75.4 s | DONE | `media/resolution/`, `reels/resolution.yaml` |
 
-| 8 | 10 Dec | "بریم سراغ ویدیو بعدی" (next video) | BRAIN LAB "The 4 types who never finish" (psychology explainer: Ego/Mo/Ob/Lu, 3 real studies), 83.1 s | DONE (publish 15 Dec) | `media/brain8/`, `reels/brain8.yaml` |
+| 8 | 10 Dec | "بریم سراغ ویدیو بعدی" (next video) | BRAIN LAB "The 4 types who never finish" (psychology explainer: Ego/Mo/Ob/Lu, 3 real studies), 83.1 s | DONE (publish TODAY 10 Dec 21:00 Istanbul, IG + YT + TikTok; user 10 Dec) | `media/brain8/`, `reels/brain8.yaml` |
 
 | 9 | - | (not asked yet) | NEXT: roadmap Wed 16 Dec VERSUS "Perfectionist vs Action Taker" | NEXT | - |
 
@@ -51,3 +51,4 @@ Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user say
 - 9 Dec: token saving + DaVinci is Studio + check IG reel DfEpwT9SRHe -> SKILL.md slimmed (external verdicts moved to references/external-tools.md, HUMANIZER-LITE, grep-only reads, one chat per task); DaVinci Studio path saved in longform SKILL; reel = rapid-fire list format, saved in formats.md. DONE.
 - 9 Dec: research how viral videos force comments (all formats) -> techniques list. DONE -> `references/comment-playbook.md`.
 - 9 Dec: keyword-for-every-IG-reel? -> decision: yes on 4 of 7 series, video stays complete, keyword = the tool. DONE (comment-playbook.md).
+- 10 Dec: "video 8 today on all platforms, 15 Dec is too late" -> roadmap: video 8 = 10 Dec 21:00, video 3 moved to 15 Dec (swap; series never twice in a row). DONE.
