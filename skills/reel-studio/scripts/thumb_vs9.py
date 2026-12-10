@@ -14,7 +14,7 @@ def cover():
     d.text((W * 0.25, 650), "a fight", font=font('m', 64), fill=WHITE, anchor='mm')
     d.text((W * 0.75, 650), "?", font=font('x', 90), fill=WHITE, anchor='mm')
     cast.draw(fr, 'dee', W * 0.25, 1340, 0.0, 'tired', scale=10, label=False, dark=True)
-    cast.draw(fr, 'dee', W * 0.75, 1340, 0.0, 'idle', scale=10, label=False, dark=True)
+    cast.draw(fr, 'dee', W * 0.75, 1340, 0.0, 'calm', scale=10, label=False, dark=True)
     d = ImageDraw.Draw(fr); d.ellipse([W / 2 - 70, 900, W / 2 + 70, 1040], fill=RED, outline=WHITE, width=6)
     d.text((W / 2, 970), "VS", font=font('x', 60), fill=WHITE, anchor='mm')
     d.text((W / 2, 1520), "Same guy. Same habit.", font=font('m', 70), fill=WHITE, anchor='mm')

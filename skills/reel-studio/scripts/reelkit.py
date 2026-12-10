@@ -421,9 +421,26 @@ WOLF = [   # sitting wolf, facing right. X body, E eye
     "XXXX.XXXXXXX.XX.XX......",
     "XXX..XXXXXXXXXXXXXX.....",
 ]
+WOLF_POLY = [(1, 21), (0, 19.2), (1.4, 17.4), (3.4, 18.4), (5, 14.5), (7, 11.2), (9.4, 8.6), (11, 6.6), (11.8, 4.6),
+             (12.3, 2.4), (12.9, 0.2), (14.1, 2.3), (15.2, 0.5), (15.7, 3.2), (17.2, 4.2), (20.6, 5.0), (23.2, 5.7),
+             (22.7, 6.8), (19.2, 7.3), (17.2, 8.4), (16.8, 10.6), (17.4, 14.5), (17.6, 19.8), (18.6, 21)]
 @functools.lru_cache(64)
 def wolf_img(body, eye, scale, flip=False, glow=False):
-    """Pixel wolf. body/eye = rgba tuples. glow = soft red glow around the eyes."""
+    """Wolf, sitting, facing right (24 x 21 * scale). Smooth vector when cast.STYLE == 'smooth', else pixel.
+    body/eye = rgba tuples. glow = soft red glow around the eyes."""
+    if cast.STYLE == 'smooth':
+        ss = 3; u = scale * ss; im = Image.new('RGBA', (24 * u, 21 * u), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        out = tuple(int(v * 0.55) for v in body[:3]) + (body[3],)
+        d.polygon([(x * u, y * u) for x, y in WOLF_POLY], fill=body, outline=out, width=max(2, u // 3))
+        d.line([(15.4 * u, 15 * u), (15.2 * u, 21 * u)], fill=out, width=max(2, u // 3))      # front legs
+        d.line([(12.6 * u, 3.2 * u), (13.2 * u, 1.8 * u)], fill=out, width=max(1, u // 4))    # inner ear
+        if eye[:3] != body[:3]: d.ellipse([14.1 * u, 4.0 * u, 15.3 * u, 5.2 * u], fill=eye)
+        im = im.resize((24 * scale, 21 * scale), Image.LANCZOS)
+        if glow:
+            ex, ey = int(14.7 * scale), int(4.6 * scale)
+            g = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([ex - 3 * scale, ey - 3 * scale, ex + 3 * scale, ey + 3 * scale], fill=eye[:3] + (150,))
+            im = Image.alpha_composite(g.filter(ImageFilter.GaussianBlur(scale * 1.5)), im)
+        return im.transpose(Image.FLIP_LEFT_RIGHT) if flip else im
     h, w = len(WOLF), len(WOLF[0]); im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); p = im.load()
     for y, row in enumerate(WOLF):
         for x, ch in enumerate(row):

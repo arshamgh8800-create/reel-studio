@@ -8,7 +8,7 @@ scenes:
     bg: dark
     keys: [quit, "48"]
     blocks:
-      - {block: versus, vs_at: "here's", left: {who: mo, title: "DAY 9", color: red, pose: down, at: 0.05, lines: []}, right: {who: dee, title: "DAY 48", color: green, pose: idle, at: "48", lines: []}}
+      - {block: versus, vs_at: "here's", left: {who: mo, title: "DAY 9", color: red, pose: down, at: 0.05, lines: []}, right: {who: dee, title: "DAY 48", color: green, pose: calm, at: "48", lines: []}}
       - {block: quote, lines: ["YOU QUIT.", "DAY 48 = ?"], at: [0.0, "48"], hi: ["48"], size: 110, y: 980}
     sfx: [["quit", impact]]
     fx: [[shake, "quit"], [punch, "48", {amt: 0.1}]]
@@ -33,7 +33,7 @@ scenes:
     pill_color: green
     blocks:
       - {block: progress, label: "willpower needed", frm: 95, to: 10, start: "no", end: "sits", color: green, y: 820}
-      - {block: hero, who: dee, pose: [[0, walk], ["sits", idle]], scale: 9, y: 1760}
+      - {block: hero, who: dee, pose: [[0, walk], ["sits", calm]], scale: 9, y: 1760}
   - say: "The book didn't change. His brain did. Most people quit right before that."
     bg: dark
     keys: [brain, before]
@@ -63,7 +63,7 @@ scenes:
     pill: "DAY 6"
     pill_color: red
     block: hero
-    args: {who: mo, pose: tired, bubble: "I broke it.", bubble_at: "broke", scale: 10, y: 1720}
+    args: {who: mo, pose: sad, bubble: "I broke it.", bubble_at: "broke", scale: 10, y: 1720}
     fx: [[glitch, "broke"]]
   - say: "Day 9, Mo quits."
     bg: dark
@@ -110,7 +110,7 @@ scenes:
     keys: [fastest, feel]
     blocks:
       - {block: curve, label: "HABIT STRENGTH", start: 0, end: 0.05, marks: [{day: 8, text: "DAY 8", at: 0, color: red}, {day: 48, text: "DAY 48", at: 0, color: green}], y: 900}
-      - {block: hero, who: dee, pose: tired, bubble: "feels like nothing", bubble_at: "feel", scale: 7, y: 1740}
+      - {block: hero, who: dee, pose: think, bubble: "feels like nothing", bubble_at: "feel", scale: 7, y: 1740}
     fx: [[hold, "fastest", {amt: 0.07, cx: 0.4, cy: 0.45}]]
   - say: "Day 8 is the most expensive day. Day 48 is almost free."
     bg: dark

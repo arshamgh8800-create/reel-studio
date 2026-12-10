@@ -129,7 +129,6 @@ def _head(p, c, pose, face):
     elif mouth == 'smirk': p.ln([(78, my + 2), (98, my + 2), (108, my - 6)], lip, 5)
     elif mouth == 'o': p.el((80, my - 10, 100, my + 14), lip)
     elif mouth == 'wobble': p.ln([(74, my + 4), (82, my), (90, my + 4), (98, my), (106, my + 4)], lip, 4)
-    p.el((26, 144 + oy, 50, 158 + oy), (250, 172, 158), line=False); p.el((130, 144 + oy, 154, 158 + oy), (250, 172, 158), line=False)
     if pose == 'tired' or mouth == 'wobble': p.el((150, 70 + oy, 162, 90 + oy), (140, 210, 255))   # sweat drop
     if c.get('bags') and eyes not in ('closed', 'happy'):
         for cx in (L, R): p.arc((cx - 14, ey + 10, cx + 14, ey + 26), 20, 160, SKIN_D, 4)
