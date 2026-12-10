@@ -41,3 +41,14 @@ holds and slow pans (few zooms), diegetic SFX (clock, rain, steps) instead of a 
 that drops to silence on the realisation and swells warm at the resolution, ONE running meter for the whole video
 ("IN REAL LIFE %" 94 -> 4 -> up), dark muted palette + one accent colour for the enemy, one character arc.
 Taken so far: sentence captions. Proposed: voice 1.0 + pauses, fewer FX, ambient SFX, calmer music, one meter per video.
+
+## SHORTS reference (10 Dec): youtube.com/shorts/TLBR9uUSXXc "Discipline" (Day One Films, 2:39, 2.48M views, 8.3% engagement, outlier x176)
+User: the 2:30 calm study above is for LONG videos; this one is the model for Shorts.
+- NO narrator. Story told by short on-screen lines (1-6 words, 0.5-1.5 s each, centered near the subject) +
+  a pitch-shifted inner-enemy voice (very slow, long pauses). White = neutral text, glowing RED = the enemy's lines + final CTA.
+- Recurring devices: DAY X counter top-left the whole video; the 5:00 alarm as anchor (first scene = last scene, changed);
+  red-eyed shadow = the saboteur; a red headband = visual mark of the change.
+- Arc + music in 4 acts: drone (stuck, days 1->365 montage, 0.4-0.8 s cuts) -> solo piano at rock bottom ("lazy isn't who
+  you are, it's what you repeat") -> phonk/synth beat on the new DAY 1 (enemy's words shatter on punches) -> warm cinematic swell
+  at the summit -> black card "DISCIPLINE / Day one, or one day. / You decide." -> silence.
+- Pace changes on purpose: slow 2-3 s shots in the trap, fast montage in the grind, 3-5 s holds at the payoff.
