@@ -581,15 +581,14 @@ def b_room(fr, t, sc, phone='desk', eyes_at=None, eyes_k=None, shadow=0.0, shado
         if isinstance(e, list): e = kf_val(sc, e, t)
         bk = 0.0
         for b in buzz:
-            b0 = T(sc, b)
-            if b0 <= t < b0 + 0.9: bk = max(bk, 1 - (t - b0) / 0.9); ev(sc, b0, 'notif')
+            b0 = T(sc, b); ev(sc, b0, 'notif')
+            if b0 <= t < b0 + 0.9: bk = max(bk, 1 - (t - b0) / 0.9)
         draw_phone(fr, 830, DESK_Y, t, 'down', e, s=1.45, buzz=bk)
         if eyes_at is not None: ev(sc, T(sc, eyes_at), 'heartbeat')
     if think is not None:
         t0, t1 = (think if isinstance(think, list) else [think, 99])
         tk = ease((t - T(sc, t0)) / 0.35) * (1 - ease((t - T(sc, t1)) / 0.3)) if t >= T(sc, t0) else 0
-        thought_phone(fr, dee_x + 120, DESK_Y - 105, tk * 0.999, size=0.72)
-        if t >= T(sc, t0): ev(sc, T(sc, t0), 'pop')
+        thought_phone(fr, dee_x + 120, DESK_Y - 105, tk * 0.999, size=0.72); ev(sc, T(sc, t0), 'pop')
     if link:
         lt = T(sc, link.get('at', 0)); k = ease((t - lt) / 0.8) if t > lt else 0
         if k > 0:
