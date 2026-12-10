@@ -21,7 +21,7 @@ Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user say
 
 | 7 | 9 Dec | "ویدیو 7 رو بساز" (user posts ~2 videos a day) | topic 6 as "Your 2027 Resolution Is Already Dead" (versus format), 75.4 s | DONE | `media/resolution/`, `reels/resolution.yaml` |
 
-| 8 | - | (not asked yet) | NEXT: a format not used in videos 6-7 (fable / experiment / psychology explainer / lust topic), e.g. topic 7 "365 Days. 365 Chances." as a fable | NEXT | - |
+| 8 | 10 Dec | "بریم سراغ ویدیو بعدی" (next video) | a format not used in videos 6-7 (fable / experiment / psychology explainer / lust topic), e.g. topic 7 "365 Days. 365 Chances." as a fable | requested | - |
 
 ## Long YouTube videos
 | # | Date asked | What the user asked | Production | Status | Files |
