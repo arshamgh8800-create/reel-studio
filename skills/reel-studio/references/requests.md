@@ -25,7 +25,7 @@ Posted so far (user, 10 Dec): videos 1-8 ALL POSTED. When the user says one was 
 
 | 9 | 10 Dec | "ویدیو ۹ امشب منتشر کنم یا فردا؟" (user: videos 1-8 all POSTED) | VERSUS "Day 8 vs Day 48" (Perfectionist topic dropped: too close to video 8 Ob), Lally 2010 UCL study, 72.9 s, publish 11 Dec 03:00 Istanbul (= 7 PM NY) | DONE | `media/vs9/`, `reels/vs9.yaml` |
 
-| 10 | - | (not asked yet) | NEXT: roadmap Sat 12 Dec FABLE "Two wolves (the version nobody tells)" | NEXT | - |
+| 10 | 10 Dec | "بدون گوینده میتونه جالب باشه. اما داستان باید خیلی قوی باشه" | FIRST SILENT-STORY Short (no narrator; text + enemy voice + DAY counter + 4-act music). Topic = roadmap FABLE "Two wolves (the version nobody tells)" reversed: "move the bowl" (Ward 2017 phone-presence study) | IN PROGRESS | `media/wolf10/` |
 
 ## Long YouTube videos
 | # | Date asked | What the user asked | Production | Status | Files |
