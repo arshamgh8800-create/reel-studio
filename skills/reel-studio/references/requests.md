@@ -52,3 +52,4 @@ Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user say
 - 9 Dec: research how viral videos force comments (all formats) -> techniques list. DONE -> `references/comment-playbook.md`.
 - 9 Dec: keyword-for-every-IG-reel? -> decision: yes on 4 of 7 series, video stays complete, keyword = the tool. DONE (comment-playbook.md).
 - 10 Dec: "video 8 today on all platforms, 15 Dec is too late" -> roadmap: video 8 = 10 Dec 21:00, video 3 moved to 15 Dec (swap; series never twice in a row). DONE.
+- 10 Dec: "poll on the IG reel?" -> no; poll in a Story the next day instead (comment-playbook.md). DONE.

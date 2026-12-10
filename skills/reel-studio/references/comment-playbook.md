@@ -45,3 +45,4 @@ The answer must cost under 3 seconds to type (one word / one number / one emoji)
   7-day phone reset plan, Lu trigger list. Build each once (PIL, our palette), reuse forever.
 - ManyChat flow: public auto-reply to the comment + DM with the file + ask to follow (soft, not forced).
 - YouTube (no auto-DM): same tool goes in the pinned comment / description link; ask = pick a side.
+- 10 Dec decision: NO poll sticker on the reel itself (a tap replaces a comment = weaker signal, no replies). Comment ask stays on the reel; the poll goes in a STORY 12-24 h later with the reel shared + named options (e.g. Ego / Mo / Ob / Lu), so it drives views back to the reel.
