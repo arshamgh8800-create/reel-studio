@@ -13,4 +13,7 @@ Faceless: hands, desk, screens only. Voice stays Declan Sage; footage only insid
 6. One line (Persian OK): focus 1-10, urges (how many times he wanted the phone), one thing that happened
 Weekly extra: the bad moment (missed day, 2 AM scroll screen-recording, messy desk) = best story material.
 Settings: vertical 1080x1920, 30 fps, same angle every day (mark the phone stand spot) for clean before/after cuts.
-Storage: Google Drive folder `66days/D01, D02...` (Drive connector) or the PC folder via Remote Control.
+Storage (created 10 Dec, user CONFIRMED the habit): Google Drive folder `66days` (id 1Is2Kf47_RB66_f9YcbE3QFzsKDweGwC_)
+with the sheet `66-Day Log (90 min deep work)` (id 12JRjK3aJdbvwuZFp9clRygc2oBEyItph5CAQWsVU_Is; D01 = 11 Dec ... D66 = 14 Feb).
+Clips + screenshots go straight into `66days`, file names start with the day: `D01_phone.mp4`, `D01_screentime.jpg`.
+Read the sheet + list the folder with the Drive connector before each episode.
