@@ -22,9 +22,9 @@ TOPICS = {
     'lab': ["Why your brain quits on day 3", "Cheap dopamine vs earned dopamine", "The 47-second attention span",
             "The 2 things that erase your goals (sleep + comfort)", "Why you crave junk after a bad day",
             "The 20-second rule (friction)", "Why unfinished tasks haunt you (Zeigarnik)", "The 66-day myth and truth"],
-    'vs': ["Perfectionist vs Action Taker", "Day 8 vs Day 48", "\"I have to win\" vs \"I need to win\"",
+    'vs': ["Day 8 vs Day 48", "\"I have to win\" vs \"I need to win\"",
            "Busy vs Productive", "Same 2 boys, 2 habit sets: 2027 vs 2032", "Talent vs Dee", "Planner vs Starter",
-           "Loud goals vs Quiet goals"],
+           "Tired-day Mo vs tired-day Dee", "Phone on the desk vs phone in the kitchen"],
     'lu': ["Lu's 3 tricks (variable reward)", "Why 2 AM scrolling feels good", "Day 1 of quitting porn: your brain",
            "Why streaks break on day 7", "Lu lives in your bed (phone at night)", "Lu works for a company",
            "Lu vs boredom: who wins", "How Dee beats Lu without willpower"],
@@ -33,24 +33,17 @@ TOPICS = {
               "Dee's room: the night-before checklist", "The 3-rule morning", "Winter Arc: the last 30 days"],
     'fable': ["Two wolves (the version nobody tells)", "The farmer who checked the seed every hour",
               "Do you need motivation to brush your teeth?", "The curse of discipline: every day looks the same",
-              "The boy who saved one brick a day", "The candle and the lighter", "The man who left on January 8",
+              "The boy who saved one brick a day", "The candle and the lighter", "The man who left on January 8", "The bridge built one plank a night",
               "The river and the rock"],
     'exp': ["Wall-staring 30 min a day for 7 days", "Become unrecognizable by 2027 (identity shift)",
             "20 push-ups every day: day 1 to day 180", "No sugar for 14 days", "Phone in the kitchen for 30 nights",
             "Fix your whole life in 1 night", "1 hour without a screen after waking, 21 days", "Cold walk instead of the phone"],
 }
-OVERRIDE = {  # date -> (series key, title, status, note)
-    dt.date(2026, 12, 10): ('lab', "Video 8: The 4 types who never finish (psychology)", 'done', 'publish today 21:00, user 10 Dec'),
-    dt.date(2026, 12, 11): ('race', "Video 5: MINDSET RACE EP 1 The Treasure", 'done', 'publish'),
-    dt.date(2026, 12, 12): ('exp', "Video 4: 7 Days in Monk Mode", 'done', 'publish'),
-    dt.date(2026, 12, 13): ('race', "Video 6: MINDSET RACE EP 2 The Fall", 'done', 'publish'),
-    dt.date(2026, 12, 14): ('vs', "Video 7: Your 2027 Resolution Is Already Dead", 'done', 'publish'),
-    dt.date(2026, 12, 15): ('lab', "Video 3: Motivation vs Discipline vs Obsession", 'done', 'publish'),
-    dt.date(2026, 12, 31): ('lu', "New Year's Eve: Lu's biggest night (the quiet advantage)", 'plan', 'timely: New Year\'s Eve'),
-    dt.date(2027, 1, 1): ('rules', "365 Days. 365 Chances: one X a day", 'plan', 'timely: 1 Jan'),
-    dt.date(2027, 1, 8): ('race', "Quitter's Day: why you quit TODAY", 'plan', 'timely: Quitter\'s Day (2nd Friday)'),
+OVERRIDE = {  # date -> (series key, title, status, note)   (user 10 Dec: videos 1-8 all POSTED)
+    dt.date(2026, 12, 10): ('lab', "Video 8: The 4 types who never finish (psychology)", 'done', 'posted 10 Dec'),
+    dt.date(2026, 12, 11): ('vs', "Video 9: Perfectionist vs Action Taker", 'next', '03:00 = 7 PM New York'),
 }
-DONE_POSTED = ["Video 1: The Winter Arc: 24 Days Left (posted)", "Video 2: Locked In: Your Next 6 Months (posted)"]
+DONE_POSTED = ["Video 1: The Winter Arc", "Video 2: Locked In", "Video 3: Motivation vs Discipline vs Obsession", "Video 4: 7 Days in Monk Mode", "Video 5: MINDSET RACE EP 1 The Treasure", "Video 6: MINDSET RACE EP 2 The Fall", "Video 7: Your 2027 Resolution Is Already Dead", "Video 8: The 4 types who never finish"]
 LONG = [  # (date, title, status, cuts in publish order: 1 shock fact, 2 cast story, 3 'you' moment, 4 the system)
     (dt.date(2026, 12, 20), "L1 What 7 Days of Monk Mode Actually Does to Your Brain", 'next',
      ['People chose the shock over silence', "Lu's slot machine: Mo quits on day 4", 'You reach for it 96 times a day', "Dee's 3 rules"]),

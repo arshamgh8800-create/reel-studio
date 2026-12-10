@@ -12,18 +12,18 @@ or if none, the next free topic in the 10-topic plan of `project.md` (or the nex
 |---|---|---|---|---|---|
 | 1 | 6 Dec | Winter Arc reel with voice | topic 1 "The Winter Arc: 24 Days Left" (pixel) | DONE, POSTED | `media/` winter arc |
 | 2 | 7 Dec | next reel | topic 2 "Locked In: Your Next 6 Months" (pixel) | DONE, POSTED | `scripts/lockedin.py` |
-| 3 | 7 Dec | reel in the reference "UI explainer" style | topic 3 "Motivation vs Discipline vs Obsession" | DONE (publish 15 Dec, swapped with video 8 on 10 Dec) | `media/reel3/` |
-| 4 | 7 Dec | next reel | topic 4 "7 Days in Monk Mode" | DONE (publish 18 Dec) | `media/reel4/` |
-| 5 | 8 Dec | trend formats + 4 characters + scenario design, then a video | MINDSET RACE EP 1 "The Treasure" (cast, race) | DONE | `media/race1/` (v2 louder music + more SFX: `race1_v2_louder.mp4`) |
-| 6 | 9 Dec | "ویدیو ۶ رو بساز" (make video 6) | MINDSET RACE EP 2 "The Fall" (topic 5 The Comeback in race format), first REELKIT reel, 61.6 s (x1.08 pace) | DONE (publish 22 Dec) | `media/race2/`, `reels/race2.yaml` |
+| 3 | 7 Dec | reel in the reference "UI explainer" style | topic 3 "Motivation vs Discipline vs Obsession" | DONE, POSTED | `media/reel3/` |
+| 4 | 7 Dec | next reel | topic 4 "7 Days in Monk Mode" | DONE, POSTED | `media/reel4/` |
+| 5 | 8 Dec | trend formats + 4 characters + scenario design, then a video | MINDSET RACE EP 1 "The Treasure" (cast, race) | DONE, POSTED | `media/race1/` (v2 louder music + more SFX: `race1_v2_louder.mp4`) |
+| 6 | 9 Dec | "ویدیو ۶ رو بساز" (make video 6) | MINDSET RACE EP 2 "The Fall" (topic 5 The Comeback in race format), first REELKIT reel, 61.6 s (x1.08 pace) | DONE, POSTED | `media/race2/`, `reels/race2.yaml` |
 
-Posted so far (user, 8 Dec): 2 reels (videos 1 and 2 assumed). When the user says one was posted, mark it POSTED.
+Posted so far (user, 10 Dec): videos 1-8 ALL POSTED. When the user says one was posted, mark it POSTED.
 
-| 7 | 9 Dec | "ویدیو 7 رو بساز" (user posts ~2 videos a day) | topic 6 as "Your 2027 Resolution Is Already Dead" (versus format), 75.4 s | DONE | `media/resolution/`, `reels/resolution.yaml` |
+| 7 | 9 Dec | "ویدیو 7 رو بساز" (user posts ~2 videos a day) | topic 6 as "Your 2027 Resolution Is Already Dead" (versus format), 75.4 s | DONE, POSTED | `media/resolution/`, `reels/resolution.yaml` |
 
-| 8 | 10 Dec | "بریم سراغ ویدیو بعدی" (next video) | BRAIN LAB "The 4 types who never finish" (psychology explainer: Ego/Mo/Ob/Lu, 3 real studies), 83.1 s | DONE (publish TODAY 10 Dec 21:00 Istanbul, IG + YT + TikTok; user 10 Dec) | `media/brain8/`, `reels/brain8.yaml` |
+| 8 | 10 Dec | "بریم سراغ ویدیو بعدی" (next video) | BRAIN LAB "The 4 types who never finish" (psychology explainer: Ego/Mo/Ob/Lu, 3 real studies), 83.1 s | DONE, POSTED 10 Dec | `media/brain8/`, `reels/brain8.yaml` |
 
-| 9 | - | (not asked yet) | NEXT: roadmap Wed 16 Dec VERSUS "Perfectionist vs Action Taker" | NEXT | - |
+| 9 | 10 Dec | "ویدیو ۹ امشب منتشر کنم یا فردا؟" (user: videos 1-8 all POSTED) | VERSUS "Perfectionist vs Action Taker", publish 11 Dec 03:00 Istanbul (= 7 PM NY), scheduled on all platforms | requested | `media/vs9/`, `reels/vs9.yaml` |
 
 ## Long YouTube videos
 | # | Date asked | What the user asked | Production | Status | Files |
