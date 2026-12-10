@@ -53,6 +53,20 @@ CAST = {
               shades=True, guest=True, trait="Started at the finish line. The joke ending.", line="Oh, a race?"),
 }
 ORDER = ['mo', 'dee', 'ob', 'lu']
+# EXTRAS (user 10 Dec): family, coworkers, crowd. Never named, never leads - the 4 above stay fixed forever.
+_X = dict(guest=True, extra=True, trait='', line='', role='')
+CAST.update({
+ 'x_mom': dict(_X, name='Mom', col=(220, 120, 140), hair='long', hc=(90, 55, 40), top='tshirt', tc=(220, 120, 140), pc=(70, 80, 110), sc=(240, 240, 240), mouth='flat'),
+ 'x_dad': dict(_X, name='Dad', col=(90, 140, 110), hair='short', hc=(60, 50, 45), top='tshirt', tc=(90, 140, 110), pc=(60, 60, 70), sc=(80, 60, 50), mouth='flat'),
+ 'x_sis': dict(_X, name='Sis', col=(250, 190, 80), hair='long', hc=(40, 30, 30), top='hoodie', tc=(250, 190, 80), pc=(60, 70, 100), sc=(245, 245, 245), mouth='grin'),
+ 'x_grandpa': dict(_X, name='Grandpa', col=(150, 140, 130), hair='swept', hc=(225, 225, 225), top='shirt', tc=(150, 140, 130), pc=(90, 80, 70), sc=(60, 45, 35), mouth='flat'),
+ 'x_boss': dict(_X, name='Boss', col=(60, 64, 80), hair='short', hc=(40, 36, 34), top='suit', tc=(60, 64, 80), tie=(180, 40, 50), pc=(60, 64, 80), sc=(30, 30, 34), mouth='flat'),
+ 'x_coworker': dict(_X, name='Coworker', col=(120, 160, 200), hair='long', hc=(150, 90, 50), top='shirt', tc=(120, 160, 200), pc=(50, 55, 70), sc=(40, 40, 46), mouth='flat'),
+ 'x_friend': dict(_X, name='Friend', col=(110, 200, 190), hair='spiky', hc=(30, 30, 34), top='tshirt', tc=(110, 200, 190), pc=(60, 60, 80), sc=(240, 240, 240), mouth='grin'),
+ 'x_stranger1': dict(_X, name='', col=(160, 160, 170), hair='short', hc=(70, 50, 40), top='hoodie', tc=(150, 155, 165), pc=(70, 70, 80), sc=(60, 60, 66), mouth='flat'),
+ 'x_stranger2': dict(_X, name='', col=(190, 150, 120), hair='long', hc=(200, 160, 90), top='tshirt', tc=(190, 150, 120), pc=(80, 70, 90), sc=(240, 240, 240), mouth='flat'),
+})
+EXTRAS = [k for k in CAST if k.startswith('x_')]
 
 class G:
     def __init__(s): s.p = {}

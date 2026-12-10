@@ -697,6 +697,33 @@ def day_pill(fr, t, sc):
     p = pill(tr("DAY {n}").format(n=n), True, dot=col(sc['spec'].get('day_color', 'red')), size=40)
     fr.alpha_composite(p, (40, 190))
 
+def b_place(fr, t, sc, place='bedroom', time=None, people=(), crowd=0, seed=1, scale=9, **_):
+    """A real place from the backdrop library (scripts/scenes.py, user 10 Dec: vary the places).
+    place: bedroom kitchen office study living dining bathroom gym library cafe bus street park beach forest mountain
+    rooftop track classroom; time: morning|day|sunset|night; crowd: n extras small in the back (busy place);
+    people [{who, x, pose, scale, flip, enter, path [[t, x, pose]]}] - who = mo/dee/ob/lu or an extra (x_mom, x_dad, x_sis,
+    x_grandpa, x_boss, x_coworker, x_friend, x_stranger1/2)."""
+    import scenes
+    fr.alpha_composite(scenes.backdrop(place, time, seed))
+    rnd = __import__('random').Random(seed)
+    for i in range(crowd):   # background people, small and dimmed = a busy place
+        k = rnd.choice(cast.EXTRAS); x = rnd.randrange(60, W - 60); y = scenes.GROUND - 70 - rnd.randrange(0, 60)
+        im = alpha(cast.sprite(k, rnd.choice(['idle', 'w1', 'w2', 'calm', 'think']), 5), 0.75)
+        if rnd.random() < 0.5: im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        fr.alpha_composite(im, (int(x - im.size[0] / 2), int(y - im.size[1])))
+    for p in people:
+        x, pose = p.get('x', W / 2), p.get('pose', 'idle')
+        if p.get('path'):
+            pts = [(T(sc, a[0]), float(a[1]), a[2] if len(a) > 2 else 'idle') for a in p['path']]; x, pose = pts[0][1], pts[0][2]
+            for (t0, x0, p0), (t1, x1, p1) in zip(pts, pts[1:]):
+                if t0 <= t < t1: x = nl(x0, x1, (t - t0) / max(0.01, t1 - t0)); pose = 'walk' if x1 != x0 else p0
+                elif t >= t1: x, pose = x1, p1
+            ev(sc, pts[0][0], 'steps')
+        elif isinstance(pose, list): pose = pose_at(sc, {p['who']: pose}, p['who'], t)
+        t0 = T(sc, p.get('enter', 0.05)); ev(sc, t0, 'pop')
+        cast.draw(fr, p['who'], x, scenes.GROUND + 10, t, pose, scale=p.get('scale', scale), k=k_in(t, t0, 0.3), flip=p.get('flip', False),
+                  label=p.get('label', False))
+
 def b_custom(fr, t, sc, fn=None, **args):
     """One-off scene: def <fn>(fr, t, sc, **args) in <spec name>_custom.py next to the spec (use ev() for sounds)."""
     getattr(CUSTOM, fn)(fr, t, sc, **args)

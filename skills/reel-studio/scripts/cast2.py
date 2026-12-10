@@ -88,6 +88,7 @@ def _hair_back(p, c, oy):
     h = c['hc']; st = c['hair']
     if st == 'slick': p.el((14, 44 + oy, 166, 150 + oy), h)
     if st == 'band': p.el((16, 40 + oy, 164, 150 + oy), h)
+    if st == 'long': p.rr((8, 50 + oy, 172, 250 + oy), 60, h)
 
 def _head(p, c, pose, face):
     oy = {'down': 40, 'tired': 10}.get(pose, 0)
@@ -153,6 +154,9 @@ def _hair_front(p, c, oy):
         p.d.chord(p.b((14, 30 + oy, 166, 150 + oy)), 180, 360, fill=h); p.poly([(44, 40 + oy), (60, 4 + oy), (76, 30 + oy), (90, 0 + oy), (104, 30 + oy), (120, 4 + oy), (136, 40 + oy)], (255, 214, 10))
     elif st == 'spiky':
         p.poly([(x, y + oy) for x, y in [(14, 96), (24, 40), (50, 54), (64, 12), (90, 44), (110, 10), (126, 48), (156, 34), (166, 96)]], h)
+    elif st == 'long':
+        p.d.chord(p.b((10, 24 + oy, 170, 150 + oy)), 180, 360, fill=h, outline=dk(h, 0.5), width=p.ow)
+        p.poly([(x, y + oy) for x, y in [(30, 80), (90, 60), (150, 80), (160, 110), (110, 76), (60, 84), (22, 112)]], h, line=False)
     elif st in ('short', 'swept'):
         p.d.chord(p.b((14, 26 + oy, 166, 150 + oy)), 180, 360, fill=h, outline=dk(h, 0.5), width=p.ow)
     if c.get('shades'):

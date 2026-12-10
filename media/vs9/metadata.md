@@ -20,7 +20,7 @@ Where are you right now? Comment day 8 or day 48 👇
 #habits #discipline #selfimprovement #consistency #mindset
 
 ## Alt text
-Pixel-art split screen: Dee on day 8 of a 20-minute reading habit (willpower bar at maximum) versus day 48 (almost no willpower needed). Mo skips day 5, thinks he broke the habit and quits on day 9. Cards show a UCL study: a habit took 66 days to feel automatic, not 21, and missing one day did not break it. A curve shows habit strength rising fastest at the start. Rules: same time same place, miss 1 day never 2, judge it on day 66.
+Flat 2D cartoon split screen: Dee on day 8 of a 20-minute reading habit (willpower bar at maximum) versus day 48 (almost no willpower needed). Mo skips day 5, thinks he broke the habit and quits on day 9. Cards show a UCL study: a habit took 66 days to feel automatic, not 21, and missing one day did not break it. A curve shows habit strength rising fastest at the start. Rules: same time same place, miss 1 day never 2, judge it on day 66.
 
 ## Pinned first comment
 What's the habit you're on day 8 of right now?
@@ -34,7 +34,7 @@ Rules: same time, same place. Miss 1 day, never 2. Judge it on day 66, not day 8
 Source: Lally, van Jaarsveld, Potts & Wardle (2010), "How are habits formed", European Journal of Social Psychology.
 Day 8 or day 48? Comment one word.
 #Shorts #habits #discipline #consistency
-**Tags:** day 8 vs day 48, habits, 66 days habit, how long to form a habit, 21 day myth, discipline, consistency, self improvement, habit building, motivation vs discipline, animation, pixel art
+**Tags:** day 8 vs day 48, habits, 66 days habit, how long to form a habit, 21 day myth, discipline, consistency, self improvement, habit building, motivation vs discipline, animation, 2d animation
 **Settings:** Category People & Blogs · Not made for kids · Altered or synthetic content: Yes
 
 ## TikTok

@@ -57,7 +57,20 @@ final mix loudnorm -16 LUFS. New SFX kinds: door, steps, clink, notif, clock.
 | wolves | the fable: Dee's wolf vs Lu's wolf with bowls | push_at, bowl_out_at, lu_scale [[t, scale]], at |
 | hall | Dee walks to a door (kitchen) | path [[t, x, pose]], door_open [[t, k]], glow [[t, a]], phone_until (tossed through the door), hand_at |
 | kitchen | counter, phone face-up lights up, Dee walks past with water | notif_at, path |
+| place | a REAL PLACE backdrop from `scripts/scenes.py` (19 places x morning/day/sunset/night) + people | place, time, crowd (n small extras = busy), people [{who, x, pose, scale, flip, enter, path}], seed |
 | places | ranked rows with a FOCUS bar each (no fake %) | items [{label, sub, level, at, color}], y0 |
 
 ## Persian version (10 Dec)
 Any text with Persian letters is drawn right-to-left with Vazirmatn (Farsi digits, OFL, `assets/fonts`). Spec `tr: {"FOCUS": "...", "DAY {n}": "روز {n}"}` translates fixed UI labels. Example `reels/wolf10_fa.yaml`. Persian needs ~10% bigger sizes; check long lines do not wrap into the line below.
+
+## Places + extras (user 10 Dec)
+`scripts/scenes.py`: bedroom kitchen office study living dining bathroom gym library cafe bus street park beach forest
+mountain rooftop track classroom x morning|day|sunset|night (76 combos) + `crowd` (busy) + extras = 50+ situations.
+Sheet: `python3 scenes.py sheet OUT.png` (saved `assets/places_sheet.png`, demo `assets/places_demo.png`).
+Missing place for a story -> add a function to `scenes.PLACES` (same flat style, ground at `GROUND`).
+Extras (`cast.EXTRAS`, never named on screen, never lead): x_mom x_dad x_sis x_grandpa x_boss x_coworker x_friend
+x_stranger1 x_stranger2. Leads stay Mo / Dee / Ob / Lu forever.
+```yaml
+- dur: 4
+  blocks: [{place: {place: dining, time: night, people: [{who: x_dad, x: 230, pose: happy}, {who: dee, x: 640, pose: sad}]}}]
+```
