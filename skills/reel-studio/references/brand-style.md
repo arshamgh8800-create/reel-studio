@@ -34,3 +34,10 @@ Full-screen stock + big white subtitles + epic piano; wolves / lions / chess / P
    3-5 videos that inspired it (vidIQ `vidiq_video_transcript`, 5 credits each). Must be PASS (< 3% shared 5-word
    chunks, no shared run of 8+ words). REVIEW/FAIL -> rewrite the listed lines.
    First run (9 Dec): L1 vs Dan Koe "Dopamine Detox Protocol" -> PASS, 0.0%, longest run 0.
+
+## Calm style study (10 Dec, ref youtu.be/80Xk-RqnDJA "You Live More In Your Head", Day One Films, 13K views in 1 day)
+Seen: full sentence on screen (5-12 words, fade, no kinetic text), ~130 wpm narration with real pauses, shots 2-5 s with
+holds and slow pans (few zooms), diegetic SFX (clock, rain, steps) instead of a pop on every motion, slow ambient piano
+that drops to silence on the realisation and swells warm at the resolution, ONE running meter for the whole video
+("IN REAL LIFE %" 94 -> 4 -> up), dark muted palette + one accent colour for the enemy, one character arc.
+Taken so far: sentence captions. Proposed: voice 1.0 + pauses, fewer FX, ambient SFX, calmer music, one meter per video.

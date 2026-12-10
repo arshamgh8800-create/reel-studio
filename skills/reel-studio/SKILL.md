@@ -62,7 +62,7 @@ re-hooks, payoff; filler, cliches and boring beats cut), critic-checked on the t
 to approve the scenario (8 Dec) - decide, fix and deliver.
 **Formats:** choose the format first from `references/formats.md` (race, versus, fable, list, quote, experiment,
 explainer); topics + proof in `references/trends-2026-12.md`. Lust / NoFap topics are allowed (non-graphic).
-**Captions:** sentence grows word by word at the top; no full stops; numbers as digits ("zero" stays a word);
+**Captions (changed 10 Dec, user: word-by-word pulls the eye away from the content):** the WHOLE sentence fades in once at the top (`ui.CAPTION_MODE = "sentence"`, old `grow` mode kept); key words in a static blue box (max 1-2 per sentence); no full stops; numbers as digits ("zero" stays a word);
 one sentence at a time; key words in the blue box. Everything inside the safe area.
 **Sound (user, 8 Dec - music was inaudible):** `scripts/mix.sh` - voice +6 dB, music+SFX `BGVOL` 0.6 (default), light
 ducking (ratio 2.5). SFX +6 dB on top (`build_audio(sfx_gain=2.0)`, user 8 Dec: SFX must be clearly heard). Music must be clearly heard but never cover a word. **SFX on every motion**: each pop-in, slide,

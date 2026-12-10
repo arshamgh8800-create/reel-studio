@@ -179,13 +179,26 @@ def layout_line(items, size):
         x += pad; res.append((x, wdt, f)); x += wdt + pad + size * 0.28
     return x - size * 0.28, res
 
-def caption(frame, t, words, keys, dark, y=300, size=62):
-    """Sentence grows word by word at the top; key words italic serif in a blue selection box."""
+CAPTION_MODE = 'sentence'  # user 10 Dec: word-by-word captions pull the eye away -> whole sentence, calm fade
+
+def caption(frame, t, words, keys, dark, y=300, size=62, mode=None):
+    """mode 'sentence' (default since 10 Dec): the whole sentence fades in once when it starts, no word-by-word
+    movement; key words italic serif in a static blue box. mode 'grow': old style, sentence grows word by word."""
+    mode = mode or CAPTION_MODE
     sents = sentences(words)
     cur = None
     for s in sents:
         if t >= s[0][1] - 0.02: cur = s
     if cur is None: return
+    if mode == 'sentence':
+        t0 = cur[0][1]; fade = ease((t - t0 + 0.02) / 0.25)
+        cur = [(w, t0) for w, _ in cur]
+        if fade < 1:
+            ov = Image.new('RGBA', frame.size, (0, 0, 0, 0))
+            caption(ov, t0 + 1.0, [[w, t0] for w, _ in cur], keys, dark, y, size, mode='grow')
+            a = ov.split()[3].point(lambda v: int(v * fade)); ov.putalpha(a)
+            frame.alpha_composite(ov); return
+        return caption(frame, t0 + 1.0, [[w, t0] for w, _ in cur], keys, dark, y, size, mode='grow')
     shown = [(w, wt) for w, wt in cur if t >= wt - 0.02]
     toks = []; prev = None
     for w, wt in cur:
