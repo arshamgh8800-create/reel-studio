@@ -310,9 +310,10 @@ def b_end(fr, t, sc, question='', options=('YES', 'NO'), at=0.1, follow_at=None,
     if question: pop(fr, sc, text_layer(question, 74, fill=WHITE if dark else INK), W / 2, 760, t, t0, sfx='snap')
     n = len(options)
     for i, o in enumerate(options):
-        c = Card(380 if n == 2 else 260, 130, dark, radius=65); c.text((380 if n == 2 else 260) / 2, 65, o, 'x', 56, anchor='mm',
-                                                                      fill=col(colors[i]) if colors else [GREEN, RED, BLUE, ORANGE][i % 4])
-        pop(fr, sc, c.im, W / 2 + (i - (n - 1) / 2) * (420 if n == 2 else 300), 1000, t, t0 + 0.3 + 0.15 * i)
+        bw = 380 if n == 2 else 260 if n == 3 else 220   # 4 options fit inside 1080
+        c = Card(bw, 130, dark, radius=65); c.text(bw / 2, 65, o, 'x', 56 if n < 4 else 50, anchor='mm',
+                                                  fill=col(colors[i]) if colors else [GREEN, RED, BLUE, ORANGE][i % 4])
+        pop(fr, sc, c.im, W / 2 + (i - (n - 1) / 2) * (bw + 40), 1000, t, t0 + 0.3 + 0.15 * i)
     if follow_at is not None:
         ft = T(sc, follow_at); ev(sc, ft, 'whoosh'); ev(sc, ft + 0.9, 'click')
         pop(fr, sc, ui.channel_card(sub, following=t > ft + 0.9, dark=dark), W / 2, 1420, t, ft, sfx=None)

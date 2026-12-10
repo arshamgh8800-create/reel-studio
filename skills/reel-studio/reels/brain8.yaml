@@ -1,0 +1,170 @@
+# Video 8 - BRAIN LAB "The 4 types who never finish" (scenario: media/brain8/scenario.md) - psychology explainer
+name: brain8
+series: "BRAIN LAB"
+voice: ../../../media/brain8/brain8_voice.mp3
+bright_from: 19
+scenes:
+  - say: "4 types of people never finish anything."
+    bg: dark
+    keys: [never, finish]
+    blocks:
+      - {block: quote, lines: ["4 TYPES", "NEVER FINISH."], at: [0.0, "never"], hi: ["FINISH."], size: 130, y: 760}
+      - {block: cast_row, who: [ego, mo, ob, lu], scale: 7, y: 1650, labels: true, bubbles: [{who: ob, text: "Again.", at: "finish"}, {who: lu, text: "1 more...", at: "anything"}]}
+    sfx: [["never", impact]]
+    fx: [[punch, "never", {amt: 0.12}], [shake, "finish"]]
+  - say: "Number 4 is probably you. Right now. Holding this phone."
+    bg: dark
+    keys: [you, phone]
+    block: phone
+    args: {who: lu, text: "YOU", feed: {start: "right", end: "end-0.2"}, notif: [["phone", 1]]}
+    fx: [[glitch, "phone"]]
+  - say: "Type 1. The Announcer."
+    bg: light
+    keys: [announcer]
+    pill: "TYPE 1"
+    block: hero
+    args: {who: ego, pose: cheer, scale: 10, card: true, card_at: "announcer", y: 1720}
+  - say: "Ego tells everyone his plan. 200 likes."
+    bg: light
+    keys: [everyone, likes]
+    pill: "TYPE 1"
+    block: phone
+    args: {who: ego, text: "MY PLAN", notif: [["plan", 12], ["likes", 200]]}
+    sfx: [["likes", cash]]
+  - say: "Psychologist Peter Gollwitzer tested this."
+    bg: dark
+    keys: [tested]
+    pill: "Gollwitzer et al., Psych. Science 2009"
+    block: quote
+    args: {lines: ["THE TEST:", "say your goal", "out loud"], at: [0.05, "tested", "tested+0.3"], hi: ["out loud"], size: 92, y: 1000}
+  - say: "People who announced a goal did less work for it."
+    bg: dark
+    keys: [less, work]
+    pill: "Gollwitzer et al., Psych. Science 2009"
+    block: versus
+    args:
+      vs_at: "announced"
+      left: {who: dee, title: "KEPT QUIET", at: 0.05, lines: [{text: "kept working", at: "goal", good: true}]}
+      right: {who: ego, title: "ANNOUNCED", at: "announced", lines: [{text: "did less", at: "less"}]}
+    fx: [[shake, "less"]]
+  - say: "The likes already felt like finishing."
+    bg: dark
+    keys: [felt, finishing]
+    block: hero
+    args: {who: ego, pose: [[0, cheer], ["finishing", idle]], bubble: "Basically done.", bubble_at: "felt", y: 1700}
+    fx: [[punch, "finishing", {amt: 0.1}]]
+  - say: "Type 2. The Starter."
+    bg: light
+    keys: [starter]
+    pill: "TYPE 2"
+    block: hero
+    args: {who: mo, pose: cheer, scale: 10, bubble: "LET'S GOOO!", bubble_at: "starter", y: 1720}
+  - say: "Mo started 11 things this year. Gym. Spanish. A business."
+    bg: light
+    keys: ["11", business]
+    pill: "TYPE 2"
+    block: cards
+    args:
+      y0: 640
+      items:
+        - {title: "Gym", sub: "started Monday", who: mo, at: "started"}
+        - {title: "Spanish", sub: "started Monday", who: mo, at: "spanish"}
+        - {title: "A business", sub: "started Monday", who: mo, at: "business"}
+  - say: "Finished? Zero."
+    bg: dark
+    keys: [zero]
+    block: counter
+    args: {frm: 11, to: 0, start: 0.1, end: "zero", label: "MO · FINISHED", color: red}
+    fx: [[shake, "zero"]]
+  - say: "Day 4 feels like work, so Mo is gone."
+    bg: dark
+    keys: [work, gone]
+    pill: "DAY 4"
+    pill_color: red
+    block: hero
+    args: {who: mo, pose: [[0, tired], ["gone", down]], bubble: "boring...", bubble_at: "work", y: 1700}
+  - say: "Type 3 looks like the hardest worker in the room."
+    bg: dark
+    keys: [hardest]
+    pill: "TYPE 3"
+    block: hero
+    args: {who: ob, pose: run, scale: 10, card: true, card_at: "hardest", y: 1720}
+    fx: [[vignette]]
+  - say: "Ob rewrites page 1. Again. And again. Draft 37."
+    bg: light
+    keys: [again, "37"]
+    pill: "TYPE 3"
+    blocks:
+      - {block: counter, frm: 1, to: 37, start: "again", end: "37", label: "OB · DRAFT OF PAGE 1", color: red, y: 760}
+      - {block: hero, who: ob, pose: tired, bubble: "Again.", bubble_at: "again", scale: 8, y: 1760}
+  - say: "Because finished means judged. Unfinished can still be perfect."
+    bg: dark
+    keys: [judged, perfect]
+    block: quote
+    args: {lines: ["Finished = judged.", "Unfinished = still perfect."], at: ["finished", "unfinished"], hi: [judged, perfect.], size: 74, y: 1040}
+  - say: "Type 4. Lu sits down to work. Feels bored."
+    bg: light
+    keys: [bored]
+    pill: "TYPE 4"
+    block: hero
+    args: {who: lu, pose: [[0, idle], ["bored", tired]], scale: 10, card: true, card_at: "lu", bubble: "ugh.", bubble_at: "bored", y: 1720}
+  - say: "Opens his phone. Feels better. Instantly."
+    bg: dark
+    keys: [better, instantly]
+    pill: "TYPE 4"
+    block: phone
+    args: {who: lu, feed: {start: "opens", end: "end-0.2"}, notif: [["better", 9], ["instantly", 99]]}
+    fx: [[glitch, "opens"]]
+  - say: "Researchers Sirois and Pychyl: procrastination isn't a time problem."
+    bg: dark
+    keys: [time]
+    pill: "Sirois & Pychyl, 2013"
+    block: cards
+    args:
+      y0: 860
+      items: [{title: "TIME problem", sub: "bad planning, lazy", who: lu, at: 0.1, strike: "time"}]
+    fx: [[shake, "time+0.3"]]
+  - say: "It's a mood problem."
+    bg: light
+    keys: [mood]
+    pill: "Sirois & Pychyl, 2013"
+    block: quote
+    args: {lines: ["MOOD", "problem."], at: [0.05, "mood"], hi: [MOOD], size: 170, y: 1000}
+    sfx: [[0, riser]]
+    fx: [[flash, "mood"], [punch, "mood", {amt: 0.14}]]
+  - say: "You're not avoiding the work. You're avoiding a feeling."
+    bg: dark
+    keys: [feeling]
+    block: quote
+    args: {lines: ["not the work.", "a FEELING."], at: [0.1, "feeling"], hi: [FEELING.], size: 110, y: 1040}
+    fx: [[punch, "feeling", {amt: 0.1}]]
+  - say: "And the strangest fix? Forgive yourself."
+    bg: light
+    keys: [forgive]
+    block: hero
+    args: {who: dee, pose: [[0, idle], ["forgive", cheer]], scale: 10, bubble: "It's fine. Again.", bubble_at: "forgive", y: 1720}
+  - say: "Students who forgave themselves for putting off one exam put off the next one less."
+    bg: light
+    keys: [forgave, less]
+    pill: "Wohl, Pychyl & Bennett, 2010"
+    blocks:
+      - {block: cards, y0: 620, items: [{title: "Exam 1: put it off", sub: "forgave themselves", who: dee, at: "forgave"}, {title: "Exam 2: put it off LESS", who: dee, at: "next", check: "less"}]}
+      - {block: hero, who: dee, pose: walk, scale: 7, y: 1780}
+  - say: "Blame makes the feeling worse, and the phone wins again."
+    bg: dark
+    keys: [worse, wins]
+    block: phone
+    args: {who: lu, text: "LAZY", feed: {start: "phone", end: "end-0.2"}, notif: [["wins", 99]]}
+    fx: [[glitch, "wins"]]
+  - say: "So. Tell no one until it's done. Finish it ugly. Feel bad, start anyway."
+    bg: light
+    keys: [ugly, anyway]
+    block: list
+    args:
+      title: "THE FIX"
+      items: [{text: "Tell no one until it's done", at: "tell"}, {text: "Finish it ugly", at: "finish"}, {text: "Feel bad. Start anyway.", at: "feel"}]
+  - say: "Be honest. Which of the 4 are you?"
+    bg: dark
+    keys: [honest, "4"]
+    block: end
+    args: {question: "Which of the 4 are you?", options: [EGO, MO, OB, LU], colors: [ego, mo, ob, lu], at: 0.05, follow_at: "end-0.3", sub: "answer below"}

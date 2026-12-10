@@ -45,7 +45,7 @@ OVERRIDE = {  # date -> (series key, title, status, note)
     dt.date(2026, 12, 12): ('exp', "Video 4: 7 Days in Monk Mode", 'done', 'publish'),
     dt.date(2026, 12, 13): ('race', "Video 6: MINDSET RACE EP 2 The Fall", 'done', 'publish'),
     dt.date(2026, 12, 14): ('vs', "Video 7: Your 2027 Resolution Is Already Dead", 'done', 'publish'),
-    dt.date(2026, 12, 15): ('lab', "Video 8: The 4 types who never finish (psychology)", 'next', ''),
+    dt.date(2026, 12, 15): ('lab', "Video 8: The 4 types who never finish (psychology)", 'done', 'publish'),
     dt.date(2026, 12, 31): ('lu', "New Year's Eve: Lu's biggest night (the quiet advantage)", 'plan', 'timely: New Year\'s Eve'),
     dt.date(2027, 1, 1): ('rules', "365 Days. 365 Chances: one X a day", 'plan', 'timely: 1 Jan'),
     dt.date(2027, 1, 8): ('race', "Quitter's Day: why you quit TODAY", 'plan', 'timely: Quitter\'s Day (2nd Friday)'),
