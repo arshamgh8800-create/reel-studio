@@ -93,7 +93,7 @@ our pixel animation is not realistic, so disclosure is not required - keep "Yes"
 **Cover/thumbnail:** adapt `scripts/thumb4.py`; never reveal the payoff; check the crop.
 **Before delivering (mandatory):** run `reel-critic` on the rendered video (contact sheet, first 3 s, sound), fix
 weak / static / unreadable scenes, re-render those scenes, check again.
-**Deliver, ALWAYS, unasked, in one reply:** the video (SendUserFile) + cover + full posting text:
+**Deliver, ALWAYS, unasked, in the SAME reply as the video file (user angry 10 Dec when the text was missing - never send the mp4 alone):** the video (SendUserFile) + cover + full posting text for ALL 3 platforms (IG + YouTube + TikTok caption) + pinned comment + publish time:
 Instagram caption (hook, 3-line story, numbered system, one-word question, "Save this for...", exactly 5 hashtags)
 + alt text; YouTube title + description + tags + settings (People & Blogs, not for kids, Altered content: **Yes**).
 Also save it as `media/<name>/metadata.md`. Before delivering, run the caption through `instagram-agent/ig-human`
