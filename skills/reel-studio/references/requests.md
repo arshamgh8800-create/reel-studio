@@ -26,6 +26,7 @@ Posted so far (user, 10 Dec): videos 1-8 ALL POSTED. When the user says one was 
 | 9 | 10 Dec | "ویدیو ۹ امشب منتشر کنم یا فردا؟" (user: videos 1-8 all POSTED) | VERSUS "Day 8 vs Day 48" (Perfectionist topic dropped: too close to video 8 Ob), Lally 2010 UCL study, 72.9 s, publish 11 Dec 03:00 Istanbul (= 7 PM NY) | DONE | `media/vs9/`, `reels/vs9.yaml` |
 
 | 10 | 10 Dec | "بدون گوینده میتونه جالب باشه. اما داستان باید خیلی قوی باشه" + "همه چیو توی اسکیل ثبت کن، بعد ویدیو رو بساز دقیق" | FIRST SILENT-STORY Short "Two wolves (the version nobody tells)": move the bowl (Ward et al. 2017 Brain Drain), 87.1 s, only Lu whispers (176 credits), publish 12 Dec 03:00 Istanbul | DONE | `media/wolf10/`, `reels/wolf10.yaml` |
+| 10-FA | 10 Dec | "نسخه فارسی اینو برام بساز میخام به دوستم نشون بدم" | Persian on-screen text version of video 10 (for a friend, not for posting); no new paid voice | IN PROGRESS | `media/wolf10/wolf10_fa.mp4` |
 | 11 | - | (not asked yet) | NEXT: roadmap 13 Dec | NEXT | - |
 
 ## Long YouTube videos
