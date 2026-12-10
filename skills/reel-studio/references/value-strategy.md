@@ -33,3 +33,11 @@ and solves a real problem. Ref: a Persian creator's "do hard things" video: buil
   question. (Videos 8 and 9 already follow it.)
 - Edit serves understanding: one idea per screen, the number / key word big, a change every 2-3 s, cast acting the
   mechanism. No effect without a reason.
+
+## Honest score vs the niche (10 Dec, my judgment, not measured)
+Look / production 7/10 · usefulness 6/10 · original ideas 4/10 (trend topics + well-known studies) · trust / proof 3/10
+(no real person, no real results) · human connection 2/10 (AI voice, no lived story). Overall: mid, not top.
+The gap is not editing; it is EXPERIENCE: anyone with AI tools can copy our look; nobody can copy the user's real life.
+Fix = the user's own data inside the videos (proposal sent 10 Dec): the 66-Day Protocol run by the user for real
+(daily screen-time screenshot + 1-line journal + 1 photo/clip of the real habit), shown inside UI windows, Dee = him.
+Trading discipline (rules, journal, tilt) as his second real story. Topics from real viewer comments, not only trends.
