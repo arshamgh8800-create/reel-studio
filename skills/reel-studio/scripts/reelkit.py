@@ -675,6 +675,11 @@ def story_text(fr, t, sc):
         until = it.get('until'); out = max(0.0, min(1.0, (t - T(sc, until)) / 0.3)) if until is not None else 0
         if out >= 1: continue
         size = it.get('size', 64); red = it.get('red', False)
+        if not red and not ui.is_fa(it['s']) and not it.get('plain'):
+            # user 10 Dec caption style (ref IG DfnkYAoBJgR): line sits still, dim words light up one by one at reading pace
+            lit = (t - at) / max(0.18, min(0.3, 1.6 / max(1, len(it['s'].split())))) + 1
+            fr.alpha_composite(alpha(ui.lit_words(it['s'], size, lit), 1 - out), (0, int(y - size * 0.7)))
+            continue
         layer = text_layer(it['s'], size, 'b' if not red else 'x', fill=(255, 70, 60) if red else WHITE, maxw=980)
         if red:
             g = Image.new('RGBA', layer.size, (0, 0, 0, 0)); g.alpha_composite(text_layer(it['s'], size, 'x', fill=REDGLOW, maxw=980))

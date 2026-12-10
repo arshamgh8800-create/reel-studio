@@ -205,6 +205,28 @@ def phrases(words, maxw=5):
         else: out.append(cur)
     return out
 
+def lit_words(s, size, lit, maxw=960, fill=(255, 255, 255)):
+    """Silent-story line in the karaoke look: full-width RGBA strip, words 0..lit at 100% (Bold), rest at ~38% (SemiBold).
+    lit may be fractional (the next word fades up)."""
+    fs, fb = font('s', size), font('b', size); sp = size * 0.28
+    toks = s.split(); lines, ln, lw = [], [], 0
+    for w in toks:
+        wd = fb.getlength(w)
+        if ln and lw + sp + wd > maxw: lines.append(ln); ln, lw = [], 0
+        lw += (sp if ln else 0) + wd; ln.append(w)
+    if ln: lines.append(ln)
+    lh = size * 1.3; im = Image.new('RGBA', (W, int(size * 1.4 + lh * (len(lines) - 1)) + 20), (0, 0, 0, 0))
+    sh = im.copy(); d, sd = ImageDraw.Draw(im), ImageDraw.Draw(sh); i = 0
+    for li, ln in enumerate(lines):
+        tw = sum(fb.getlength(w) for w in ln) + sp * (len(ln) - 1); x = (W - tw) / 2; yy = size * 0.7 + li * lh
+        for w in ln:
+            k = max(0.0, min(1.0, lit - i)); f = fb if k > 0.5 else fs
+            a = int(97 + 158 * k); wd = fb.getlength(w); cx = x + (wd - f.getlength(w)) / 2
+            d.text((cx, yy), w, font=f, fill=fill + (a,), anchor='lm')
+            sd.text((cx, yy + 3), w, font=f, fill=(0, 0, 0, int(a * 0.6)), anchor='lm')
+            x += wd + sp; i += 1
+    sh = sh.filter(ImageFilter.GaussianBlur(6)); sh.alpha_composite(im); return sh
+
 def karaoke(frame, t, words, dark, y=300, size=54, maxw=5):
     """Reference style: clean Inter sans, sentence case, NO box / NO outline, soft shadow only, top ~15% of frame,
     1-2 lines of 2-6 words. Whole phrase sits still at ~40% opacity, the word being spoken snaps to 100% + bold."""
