@@ -142,8 +142,12 @@ def _hair_front(p, c, oy):
         p.d.chord(p.b((14, 22 + oy, 166, 150 + oy)), 180, 360, fill=c['cap'], outline=dk(c['cap'], 0.5), width=p.ow)
         p.rr((90, 78 + oy, 186, 96 + oy), 9, c['cap']); p.el((84, 40 + oy, 96, 52 + oy), lt(c['cap'], 0.3), line=False)
     elif st == 'messy':    # Mo: spiky blond
-        pts = [(12, 96), (18, 56), (34, 66), (40, 26), (62, 50), (78, 14), (96, 46), (116, 18), (128, 52), (150, 34), (152, 70), (168, 96), (140, 78), (40, 80)]
-        p.poly([(x, y + oy) for x, y in pts], h)
+        # soft messy fringe (no upward spikes: they read as a crown)
+        p.d.chord(p.b((12, 24 + oy, 168, 156 + oy)), 180, 360, fill=h, outline=dk(h, 0.6), width=p.ow)
+        for x0, y0, x1, y1 in ((10, 58, 66, 104), (44, 52, 104, 98), (88, 54, 146, 100), (124, 60, 172, 108)):
+            p.el((x0, y0 + oy, x1, y1 + oy), h, line=False)
+        p.poly([(x, y + oy) for x, y in [(70, 30), (88, 6), (96, 34)]], h, line=False)              # one small cowlick
+        p.arc((36, 38 + oy, 120, 96 + oy), 200, 300, lt(h, 0.4), 5)
     elif st == 'band':     # Ob: dark hair + white band
         p.d.chord(p.b((12, 28 + oy, 168, 160 + oy)), 180, 360, fill=h, outline=dk(h, 0.5), width=p.ow)
         p.rr((10, 72 + oy, 170, 92 + oy), 8, c['band'])
