@@ -1,0 +1,24 @@
+# 66-DAY SERIES - STORY BIBLE (the chain; read this before writing ANY episode)
+User 11 Dec: scenario writing for this series happens in ONE ongoing chat ("everything is linked like a chain").
+If the context is ever lost / summarized, this file is the memory: update it after EVERY episode.
+
+## Facts (true, from the user)
+- Origin: tired of his life; planned his life many times in 2026 (even 5-year plans: a house, a place), every plan died
+  after ~2 weeks. Fear of risk + fear of judgment; only wanted to start things he was 100% sure to win; perfectionist ->
+  often never started; failed at many things and quit them, but kept their lessons.
+- Trigger: one night scrolling YouTube -> Khashayar Talks, "چگونه میمون نباشیم!" ("How not to be a monkey!"),
+  youtu.be/QsKrl3Sc7eY. Points he heard: the modern world changes fast (he thought "I'm digitally literate, so what");
+  long-term plans fail -> link goals to short execution plans; fear of risk + judgment = biggest walls; failing while
+  moving > standing still; drop negative perfectionism + old-generation beliefs, use online chances.
+- Decision: revived his old YouTube channel (discipline animations from last year); AI makes editing easy; test the goal
+  in a SHORT window (he is impatient): 2 months, one rule = 90 min/day full focus on content.
+- Day 1 = Sun 13 Dec 2026 (EP0 upload day). Day 66 = Tue 16 Feb 2027.
+
+## Open loops (close them in order, never drop one)
+- L0 (series): will he make it to day 66? -> closes EP19.
+- Callbacks to plant: the abandoned 5-year plan (EP5 tears one), fear of judgment (EP16 tells a friend), perfectionism (EP12).
+
+## Episode log (append after each one: days, his real challenges, numbers, study/book used, loops opened/closed)
+| EP | days | real events / challenges | numbers (urges, focus, screen time) | source card(s) | loops |
+|---|---|---|---|---|---|
+| 0 | origin | see Facts | none | Lally 2009 (66 days) | opens L0, L1 monkey (closed in EP0) |

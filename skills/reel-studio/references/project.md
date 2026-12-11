@@ -1,6 +1,7 @@
 # Project memory (as of 2026-12-10, after video 9)
 
 ## START HERE (state at end of session, 11 Dec 2026)
+- **66-DAY SERIES:** scenarios are written in ONE ongoing chat with the user; memory = `references/66-story.md` (story bible, update after every episode) + `real-footage.md` (plan + look).
 - **Cast A/B (11 Dec):** two looks, `line` (default) vs `pixel` (`--cast pixel`). Post both as IG Trial Reels; log results here:
   | reel | line: 3s hold / avg % / shares+saves per 1k | pixel: same | winner |
   |---|---|---|---|
