@@ -1,6 +1,6 @@
 # THE CAST - 4 fixed characters (decided 8 Dec 2026)
 
-> **11 Dec: the cast is drawn with `scripts/cast5.py` (A LINE style) - see SKILL.md "CAST LOOK = A LINE". Names, roles and colours below are unchanged; the pixel look described below is legacy.**
+> **11 Dec: TWO looks only - `cast.STYLE='line'` (A LINE, `scripts/cast5.py`, default) and `'pixel'`. All states: `assets/cast_all_states.png`. See SKILL.md "CAST = TWO GROUPS ONLY". Names, roles, colours below unchanged.**
 Code: `scripts/cast.py` (`cast.draw(frame, key, x, y_feet, t, pose, scale, label)`, `cast.card(key)`, `cast.tag(key)`).
 Preview: `assets/cast_sheet.png` (`python3 cast.py sheet out.png`). Poses: idle, walk, run, cheer, tired, down.
 Look v2 (8 Dec, user's reference image of pixel "people" sprites; v1 chibi look was rejected as ugly): tall

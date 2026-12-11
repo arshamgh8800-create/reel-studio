@@ -426,9 +426,9 @@ WOLF_POLY = [(1, 21), (0, 19.2), (1.4, 17.4), (3.4, 18.4), (5, 14.5), (7, 11.2),
              (22.7, 6.8), (19.2, 7.3), (17.2, 8.4), (16.8, 10.6), (17.4, 14.5), (17.6, 19.8), (18.6, 21)]
 @functools.lru_cache(64)
 def wolf_img(body, eye, scale, flip=False, glow=False):
-    """Wolf, sitting, facing right (24 x 21 * scale). Smooth vector when cast.STYLE == 'smooth', else pixel.
+    """Wolf, sitting, facing right (24 x 21 * scale). Smooth vector with the 'line' cast, else pixel.
     body/eye = rgba tuples. glow = soft red glow around the eyes."""
-    if cast.STYLE == 'smooth':
+    if cast.STYLE in ('line', 'smooth'):
         ss = 3; u = scale * ss; im = Image.new('RGBA', (24 * u, 21 * u), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         out = tuple(int(v * 0.55) for v in body[:3]) + (body[3],)
         d.polygon([(x * u, y * u) for x, y in WOLF_POLY], fill=body, outline=out, width=max(2, u // 3))
@@ -792,6 +792,9 @@ def bed_room(fr, time='night', seed=3):
     fr.alpha_composite(scenes.backdrop('bed', time, seed))
 
 def _mo_head(mood, scale=21):
+    if cast.STYLE == 'line':
+        import cast5; mood = cast.LINE_MAP.get(mood, (None, mood))[1] if mood not in cast5.FACE else mood
+        return cast5.head('mo', mood, int(scale * 7.2))
     im = cast.sprite('mo', mood, scale); w, h = im.size
     return im.crop((0, 0, w, int(h * 0.56)))
 

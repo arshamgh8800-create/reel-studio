@@ -1,8 +1,8 @@
 """BACKDROP LIBRARY (user 10 Dec: "why always the same scene? room, kitchen, office, street, park, beach, forest,
-morning/day/night, alone/crowd, family dinner... 50 states"). Flat 2D places that match the smooth cast (cast2.py).
+morning/day/night, alone/crowd, family dinner... 50 states"). Flat 2D places that match the A LINE cast (cast5.py).
 
     backdrop(place, time='day', seed=0) -> RGBA 1080x1920 (cached). Ground line GROUND = 1700 (feet of people).
-    PLACES x TIMES = 20 x 4 = 80 combinations; crowd / family / coworkers = extras (cast2.EXTRAS), never new leads.
+    PLACES x TIMES = 20 x 4 = 80 combinations; crowd / family / coworkers = extras (cast.EXTRAS), never new leads.
     python3 scenes.py sheet OUT.png   -> every place at its default time + 4 times of one place.
 
 Add a new place = one function _p_<name>(d, im, T, rnd) + an entry in PLACES. Keep people ~340 px tall (cast scale 9).

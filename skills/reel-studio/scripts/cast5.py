@@ -86,6 +86,9 @@ def _hair_front(p, c, hx, hy, r):
         p.chord((hx - r * 1.0, hy - r * 1.04, hx + r * 1.0, hy + r * 0.55), 175, 365, h); p.arc((hx - r, hy - r * 1.04, hx + r, hy + r * 0.55), 175, 365, INK, OW)
         p.poly([(hx - r * 0.45, hy - r * 0.78), (hx + r * 0.95, hy - r * 0.5), (hx + r * 1.0, hy - r * 0.08), (hx + r * 0.55, hy - r * 0.34), (hx - r * 0.2, hy - r * 0.42)], h, OW)
         p.arc((hx - r * 0.6, hy - r * 0.95, hx + r * 0.6, hy - r * 0.2), 200, 320, lt(h, 0.4), 5 * k)
+    elif st == 'long':
+        p.chord((hx - r * 1.02, hy - r * 1.04, hx + r * 1.02, hy + r * 0.5), 180, 360, h); p.arc((hx - r, hy - r * 1.04, hx + r, hy + r * 0.5), 180, 360, INK, OW)
+        p.poly([(hx - r * 0.2, hy - r * 0.8), (hx + r * 0.95, hy - r * 0.3), (hx + r * 1.0, hy + r * 0.1), (hx + r * 0.3, hy - r * 0.45)], h, OW * 0.8)
     elif st in ('short', 'spiky', 'swept'):
         p.chord((hx - r * 1.0, hy - r * 1.02, hx + r * 1.0, hy + r * 0.45), 180, 360, h); p.arc((hx - r, hy - r * 1.02, hx + r, hy + r * 0.45), 180, 360, INK, OW)
 
@@ -167,7 +170,7 @@ def head(key, mood='idle', r=120):
 UA, FA, TH, SH = 92, 86, 150, 142
 SHY, HIPY = 382, 530           # shoulder / hip y when standing
 
-POSES = {   # la/ra = screen-left / right arm (upper, fore); ll/rl = legs (thigh, shin) -- same convention as cast3/cast4
+POSES = {   # la/ra = screen-left / right arm (upper, fore); ll/rl = legs (thigh, shin) (0 = down, + = screen right)
     'idle':     dict(la=(-12, -4), ra=(12, 4), ll=(-4, 0), rl=(4, 0)),
     'hip':      dict(la=(-12, -4), ra=(40, -40), ll=(-4, 0), rl=(9, 3), tilt=-5),
     'hips':     dict(la=(-40, 40), ra=(40, -40), ll=(-7, 0), rl=(7, 0)),
@@ -183,6 +186,7 @@ POSES = {   # la/ra = screen-left / right arm (upper, fore); ll/rl = legs (thigh
     'facepalm': dict(la=(-12, -4), ra=(165, -104), ll=(-4, 0), rl=(4, 0), tilt=10, front=True, hand_r='open'),
     'sad':      dict(la=(-4, -1), ra=(4, 1), ll=(-3, 0), rl=(3, 0), tilt=14, dy=10),
     'walk':     dict(la=(20, 40), ra=(-18, -6), ll=(-20, -4), rl=(24, 38)),
+    'walk2':    dict(la=(-18, -6), ra=(20, 40), ll=(-24, -38), rl=(20, 4)),
     'run':      dict(la=(40, 120), ra=(-46, -10), ll=(-62, 8), rl=(30, 72), dy=-20, tilt=-6, hand_l='fist', hand_r='fist'),
     'sit':      dict(la=(16, 70), ra=(12, 60), ll=(82, 0), rl=(86, -3), dy=150, chair=True),
     'sitphone': dict(la=(8, 120), ra=(-6, -126), ll=(82, 0), rl=(86, -3), dy=150, chair=True, tilt=10, phone='chest'),
@@ -343,6 +347,48 @@ def sheet(out):
         sh.paste(im, (x + (cw - im.size[0]) // 2, yy), im); d.text((x + cw // 2, yy + 222), m, font=ui.font('s', 22), fill=(110, 110, 120), anchor='mm')
     sh.save(out); print(out)
 
+def bigsheet(out):
+    """EVERY state in one big image: per character all poses (with a fitting mood) + all faces; extras at the end."""
+    import ui
+    bg = (232, 230, 224); cols, cw, chh, fh = 11, 250, 360, 230
+    PM = {'idle': 'idle', 'hip': 'smirk', 'hips': 'angry', 'wave': 'happy', 'phone': 'calm', 'phoneup': 'think', 'think': 'think',
+          'cross': 'determined', 'shock': 'shock', 'cheer': 'happy', 'point': 'smirk', 'shrug': 'scared', 'facepalm': 'tired',
+          'sad': 'sad', 'walk': 'idle', 'walk2': 'idle', 'run': 'determined', 'sit': 'calm', 'sitphone': 'zombie', 'reach': 'determined',
+          'stretch': 'happy'}
+    poses, moods = list(POSES), list(FACE)
+    prow, frow = math.ceil(len(poses) / cols), math.ceil(len(moods) / cols)
+    block = 70 + prow * chh + frow * fh + 30
+    ex = [k for k in cast.CAST if k.startswith('x_')]
+    H = 110 + 4 * block + 70 + math.ceil(len(ex) / cols) * chh + 20
+    sh = Image.new('RGB', (cols * cw, H), bg); d = ImageDraw.Draw(sh)
+    d.rectangle([0, 0, cols * cw, 96], fill=(24, 22, 28))
+    d.text((30, 48), 'THE CAST - A LINE (cast5.py): every pose + every face', font=ui.font('x', 44), fill=(255, 255, 255), anchor='lm')
+    y = 110
+    for key in cast.ORDER:
+        c = cast.CAST[key]
+        d.rectangle([0, y, cols * cw, y + 56], fill=c['col']); d.text((24, y + 28), f"{c['name'].upper()}  -  {c.get('role', '')}", font=ui.font('x', 34), fill=(255, 255, 255), anchor='lm')
+        y += 70
+        for i, ps in enumerate(poses):
+            im = figure(key, ps, PM.get(ps, 'idle')); im.thumbnail((cw + 20, chh - 36), Image.LANCZOS)
+            x, yy = (i % cols) * cw, y + (i // cols) * chh
+            sh.paste(im, (x + (cw - im.size[0]) // 2, yy + chh - 36 - im.size[1]), im)
+            d.text((x + cw // 2, yy + chh - 16), ps, font=ui.font('s', 22), fill=(100, 100, 110), anchor='mm')
+        y += prow * chh
+        for i, m in enumerate(moods):
+            im = head(key, m, 66); x, yy = (i % cols) * cw, y + (i // cols) * fh
+            sh.paste(im, (x + (cw - im.size[0]) // 2, yy), im)
+            d.text((x + cw // 2, yy + fh - 20), m, font=ui.font('s', 22), fill=(100, 100, 110), anchor='mm')
+        y += frow * fh + 30
+    d.rectangle([0, y, cols * cw, y + 56], fill=(90, 90, 100)); d.text((24, y + 28), 'EXTRAS (family, boss, crowd - never leads)', font=ui.font('x', 34), fill=(255, 255, 255), anchor='lm')
+    y += 70
+    for i, k in enumerate(ex):
+        im = figure(k, 'idle', 'idle'); im.thumbnail((cw + 20, chh - 36), Image.LANCZOS)
+        x, yy = (i % cols) * cw, y + (i // cols) * chh
+        sh.paste(im, (x + (cw - im.size[0]) // 2, yy + chh - 36 - im.size[1]), im)
+        d.text((x + cw // 2, yy + chh - 16), cast.CAST[k]['name'] or k, font=ui.font('s', 22), fill=(100, 100, 110), anchor='mm')
+    sh.save(out, optimize=True); print(out, sh.size)
+
 if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[1] == 'all': bigsheet(sys.argv[2]); sys.exit()
     if len(sys.argv) > 2 and sys.argv[1] == 'sheet': sheet(sys.argv[2])
     else: print(__doc__)

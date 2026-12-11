@@ -1,4 +1,5 @@
-"""THE CAST - 4 fixed pixel characters for every reel / Short / long video (card: references/cast.md).
+"""THE CAST - 4 fixed characters, TWO looks: cast.STYLE = 'line' (A LINE, cast5.py, default) or 'pixel'.
+(old docstring:) 4 fixed pixel characters for every reel / Short / long video (card: references/cast.md).
 Mo = Motivation (orange), Dee = Discipline (blue), Ob = Obsession (red), Lu = Lust / cheap dopamine (purple).
 Guests (Ego, Rage, Tal, Rich) only when a topic needs them.
 
@@ -350,12 +351,32 @@ def _hd_face(g, c, oy, pose, gaze):
     if pose in ('scared', 'tired'): R(28, 9, 28, 12, (140, 210, 255)); P(27, 11, (140, 210, 255)); P(29, 11, (140, 210, 255))
     if pose == 'angry': R(26, 7, 26, 9, (230, 60, 60)); R(25, 8, 27, 8, (230, 60, 60))
 
-STYLE = 'pixel'    # user 11 Dec: "the pixel characters were much better" -> pixel is default again (now with mood faces);
-                   # 'smooth' = cast2.py (10 Dec), cast4.py = smooth heads on line bodies (rejected)
+STYLE = 'line'     # TWO cast groups only (user 11 Dec): 'line' = A LINE (cast5.py, DEFAULT) | 'pixel' = pixel sprites (HD faces)
+
+# pixel-style pose names -> A LINE (body pose, mood). Any cast5 pose can also be asked directly as 'body/mood' (e.g. 'wave/happy').
+LINE_MAP = {'idle': ('idle', 'idle'), 'w1': ('walk', 'idle'), 'w2': ('walk2', 'idle'), 'walk': ('walk', 'idle'), 'run': ('run', 'determined'),
+            'cheer': ('cheer', 'happy'), 'tired': ('sad', 'tired'), 'down': ('sad', 'sad'),
+            'happy': ('idle', 'happy'), 'sad': ('sad', 'sad'), 'angry': ('hips', 'angry'), 'shock': ('shock', 'shock'),
+            'determined': ('cross', 'determined'), 'smirk': ('hip', 'smirk'), 'scared': ('shrug', 'scared'), 'calm': ('idle', 'calm'),
+            'think': ('think', 'think'), 'sleep': ('idle', 'sleep'), 'zombie': ('sad', 'zombie')}
+LINE_H, LINE_FEET = 700, 846       # cast5 figure: standing height (px) and feet bottom on its 860 canvas
+
 def sprite(key, pose='idle', scale=6):
-    if STYLE == 'smooth':
-        import cast2; return cast2.render(key, pose, scale)
+    """Character image, feet at the bottom (minus 2*scale), height ~40*scale for both groups."""
+    if STYLE == 'line': return line_sprite(key, pose, scale)
     return pixel_sprite(key, pose, scale)
+
+@functools.lru_cache(512)
+def line_sprite(key, pose='idle', scale=6):
+    import cast5
+    pose, _, g = pose.partition(':')
+    if '/' in pose: body, mood = pose.split('/', 1)
+    else: body, mood = LINE_MAP.get(pose, ('idle', pose if pose in cast5.FACE else 'idle'))
+    if body not in cast5.POSES: body = 'idle'
+    im = cast5.figure(key, body, mood + (':' + g if g else ''))
+    k = 40 * scale / LINE_H
+    im = im.resize((max(1, int(im.size[0] * k)), max(1, int(im.size[1] * k))), Image.LANCZOS)
+    return im.crop((0, 0, im.size[0], int(LINE_FEET * k) + 2 * scale))
 
 @functools.lru_cache(None)
 def pixel_sprite(key, pose='idle', scale=6):
@@ -400,7 +421,7 @@ def draw(frame, key, x, y, t, pose='idle', scale=6, k=1.0, label=False, dark=Tru
     if flip: im = im.transpose(Image.FLIP_LEFT_RIGHT)
     if pose == 'cheer': bob = -abs(int(scale * 3 * math.sin(t * 7)))
     if shadow:
-        d = ImageDraw.Draw(frame); sw = im.size[0] * 0.42
+        d = ImageDraw.Draw(frame); sw = im.size[0] * 0.42 if STYLE != 'line' else scale * 8
         d.ellipse([x - sw, y - scale, x + sw, y + scale], fill=(0, 0, 0, 80))
     a = im if k >= 1 else im.copy()
     if k < 1: a.putalpha(a.getchannel('A').point(lambda v: int(v * k)))

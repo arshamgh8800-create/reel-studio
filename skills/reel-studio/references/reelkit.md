@@ -79,3 +79,9 @@ x_stranger1 x_stranger2. Leads stay Mo / Dee / Ob / Lu forever.
 `buzz: [t...]` phone vibrates + light + arcs + notif sfx, Dee's eyes follow after 0.25 s; `glance: [t...]` eyes + lean to the
 phone for ~1 s; `think: [t0, t1]` thought bubble with a phone (red 3); `typing: true` small typing bob. Any sprite pose can end in
 `:r :l :dr :dl :d :u` = gaze direction (cast2.GAZES).
+
+
+## Cast look (11 Dec)
+`cast.STYLE = 'line'` (default, A LINE `cast5.py`) or `'pixel'`. Poses in YAML: the usual names (idle walk run cheer tired down + moods)
+or any A LINE body pose as `body/mood`: idle hip hips wave phone phoneup think cross shock cheer point shrug facepalm sad walk walk2 run
+sit sitphone reach stretch  x  idle happy calm smirk think determined shock scared sad angry tired sleep zombie (+ `:r :l :u :d` gaze).
