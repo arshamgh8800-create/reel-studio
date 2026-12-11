@@ -1,6 +1,11 @@
 # Project memory (as of 2026-12-10, after video 9)
 
-## START HERE (state at end of session, 9 Dec 2026)
+## START HERE (state at end of session, 11 Dec 2026)
+- **11 Dec: NEW FINAL CAST LOOK = A LINE (`scripts/cast5.py`, `assets/line_a_cast.png`)** - oval bodies, rubber-hose arms, skin-colour
+  hands with fingers, same 4 heads/colours. NEXT: wire cast5 into reelkit, then rebuild the test skit "5 alarms" (`reels/onemore.yaml`,
+  v1 + v2 rejected: boring / stretching arms / unappealing character). Captions = karaoke (DfnkYAoBJgR style). Pending posts: video 9
+  (11 Dec 03:00) and video 10 (12 Dec 03:00 Istanbul); video 11 roadmap 13 Dec (3+ places).
+
 - **9 Dec summary of the rules now in force** (details in `SKILL.md` FIXED RULES):
   1. Log every video request in `requests.md` first (commit + push), mark DONE at the end.
   2. Source pipeline: trending video -> only topic/format/angle -> facts from the ORIGINAL source (named) -> new script

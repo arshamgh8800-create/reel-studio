@@ -57,7 +57,16 @@ cursor clicks, soft pops/whooshes. Palette = constants in `ui.py` (never invent 
 **Places (user 10 Dec - "why always the same scene?"):** every video moves through >= 3 different places / times of day from the backdrop library (`scripts/scenes.py`, block `place`: bedroom, kitchen, office, study desk, street, park, beach, forest, family dinner... x morning/day/sunset/night x alone/crowd). A story needs a place that is not there -> add it to the library (reusable), never a one-off. **The 4 characters Mo / Dee / Ob / Lu keep their names, looks and roles forever**; other people = extras (family, crowd, coworkers), never new named leads.
 **Clarity of the problem object (user 10 Dec on video 10: "Dee barely moves, the viewer can't tell what distracts him, the phone shape is vague"):** in the first 3 s the viewer must SEE the distraction: it acts (phone `buzz`: shakes, light leaks, buzz arcs, notif sound), the character reacts (`glance` = pupils + head lean toward it, `pose:dr` gaze suffix), and his mind shows it (`think` = thought bubble with the object). Props must read in 0.5 s at phone size: draw recognisable details (phone = camera bump with 3 lenses, angled top view), never a plain bar. Characters never sit frozen: typing bob, glances, mood changes every 2-3 s.
 
-**Cast look (user 10 Dec: pixel faces too small, emotions did not read):** smooth 2D style (`scripts/cast2.py`, `cast.STYLE = "smooth"` default, old `pixel` kept): big head, big eyes, brows + mouth carry the feeling. Use the mood poses in every beat with an emotion: happy sad angry shock determined smirk scared calm think (+ idle w1 w2 walk run cheer tired down). Sheet `assets/cast_sheet_v2.png`.
+**CAST LOOK = A LINE (FINAL, user 11 Dec: "اینا عالین، همینا بمونه"):** `scripts/cast5.py`, sheet `assets/line_a_cast.png`.
+Round head with thick ink outline + the cast hair marks (Mo soft messy blond fringe - NEVER upward spikes, they read as a crown;
+Dee black cap brim right; Ob dark hair + white headband; Lu slick purple), OVAL torso in the character colour (never a rectangle),
+rubber-hose black arms (smooth curve through the elbow) + stick legs with knees, FIXED bone lengths (limbs bend, NEVER stretch),
+REAL skin-colour hands with 4 slim fingers + thumb (relax / open / point / fist; NO gloves, NO cuffs), outlined shoes.
+API: `cast5.figure(key, pose, mood)` (680x860 RGBA, feet y 830), `cast5.head(key, mood, r)`; 20 poses (incl. reach, stretch,
+sit, sitphone, walk, run), 13 moods + gaze suffix `:r :l :u :d`. Rejected on the way: cast3 flat, cast4 cast2-heads-on-line-bodies,
+glove hands. `cast.py` (pixel, HD faces) / `cast2.py` (smooth) stay only for old reels.
+TODO first: wire cast5 into reelkit (blocks that call `cast.sprite` / `_mo_head`), then rebuild the 5-alarms skit (`reels/onemore.yaml`)
+with real arm poses (reach / slap via FK, no stretching arm).
 **Cast (8 Dec):** 4 fixed characters Mo / Dee / Ob / Lu (`scripts/cast.py`, card `references/cast.md`) appear in at
 least half of the scenes of every reel and on the cover; they keep their personalities; they never get a voice
 (speech-bubble text only). Dee = the viewer's avatar (replaces the old orange mascot).
