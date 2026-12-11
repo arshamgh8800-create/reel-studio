@@ -509,6 +509,11 @@ def build_audio(total, starts, sections, sfx, out, bright_from, seed=4, music=1.
                     for k in range(4):
                         bb = sine(2000, 0.07) + 0.4 * sine(4000, 0.07)
                         add(fx, a + g_ * 0.75 + k * 0.11, bb * env(len(bb), 0.05), 0.16)
+            elif kind == 'alarm_m':   # the same alarm, muffled under a pillow
+                for g_ in range(3):
+                    for k in range(4):
+                        bb = sine(700, 0.07) + 0.3 * sine(1400, 0.07)
+                        add(fx, a + g_ * 0.75 + k * 0.11, bb * env(len(bb), 0.05), 0.1)
             elif kind == 'rustle':    # blanket / sheets
                 n_ = noise(0.6, 0.25); add(fx, a, np.convolve(n_, np.ones(25) / 25, 'same'), 0.5)
     mus *= music; fx *= sfx_gain   # sfx_gain 2.0 = +6 dB (user, 8 Dec: SFX still too quiet)

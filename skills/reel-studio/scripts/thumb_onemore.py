@@ -1,11 +1,10 @@
-"""Cover for the TEST SKIT 'Just one video': hook frame (Mo in bed, 11:00 PM, phone light) + big hook text."""
+"""Cover for the TEST SKIT v2 '5 alarms': 6:00 AM frame (Mo shocked, phone ringing) + big hook text."""
 import sys, reelkit
 reelkit.load('../reels/onemore.yaml')
-S, _, _ = reelkit.scenes(); sc = dict(S[0]); sc['spec'] = dict(sc['spec'], args=dict(S[0]['spec']['args'], clock=None))
-fr = reelkit.ui.background('dark').copy(); reelkit.draw_content(fr, 1.0, sc)
-lay = reelkit.text_layer('"JUST ONE VIDEO."', 110, 'x', maxw=960)
-sh = reelkit.text_layer('"JUST ONE VIDEO."', 110, 'x', fill=(0, 0, 0), maxw=960).filter(reelkit.ImageFilter.GaussianBlur(8))
-fr.alpha_composite(sh, (int(540 - lay.size[0] / 2) + 4, 260)); fr.alpha_composite(lay, (int(540 - lay.size[0] / 2), 250))
-lay2 = reelkit.text_layer("11:00 PM", 76, 'b', fill=(255, 210, 90), maxw=960)
-fr.alpha_composite(lay2, (int(540 - lay2.size[0] / 2), 270 + lay.size[1]))
+S, _, _ = reelkit.scenes(); sc = dict(S[3]); sc['spec'] = dict(sc['spec'], args=dict(S[3]['spec']['args'], clock=None))
+fr = reelkit.ui.background('dark').copy(); reelkit.draw_content(fr, 0.8, sc)
+for txt, size, y, fill in (("5 ALARMS.", 130, 230, (255, 255, 255)), ("5 MINUTES APART.", 76, 380, (255, 210, 90))):
+    lay = reelkit.text_layer(txt, size, 'x', fill=fill, maxw=980)
+    sh = reelkit.text_layer(txt, size, 'x', fill=(0, 0, 0), maxw=980).filter(reelkit.ImageFilter.GaussianBlur(8))
+    fr.alpha_composite(sh, (int(540 - lay.size[0] / 2) + 4, y + 8)); fr.alpha_composite(lay, (int(540 - lay.size[0] / 2), y))
 fr.convert('RGB').save(sys.argv[1], quality=92); print(sys.argv[1])

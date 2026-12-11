@@ -1,46 +1,54 @@
-# TEST SKIT (user 11 Dec, ref IG Ddlv9JOsEKf: silent bedroom skit, only a clock on screen, ~20 s)
-# Story (original): Mo, 11 PM, "just one video" -> 3 AM -> sleeps -> alarm 6:00 feels like 1 second -> 6:01 he opens the feed again (loop)
+# TEST SKIT v2 (user 11 Dec): at night he sets 5 alarms 5 min apart; each morning alarm he kills it (faster and lazier
+# every time); the last one goes under the pillow; he wakes up rested and happy... 9:47 AM. Silent, only the clock.
 name: onemore
 silent: true
 scenes:
-  - dur: 2.6        # 0 HOOK: happy, phone light on the face, 11:00 PM
+  - dur: 1.8        # 0 night: determined, phone in hand
     act: playful
     fade_in: 0.2
     block: bed
-    args: {mood: happy, glow: 1, clock: "11:00 PM"}
+    args: {mood: determined, glow: 1, clock: "11:30 PM"}
     sfx: [[0.1, tick]]
-  - dur: 2.2        # 1 the feed (close-up), 2 swipes
-    block: phonefeed
-    args: {swipes: [0.5, 1.4]}
-  - dur: 1.3        # 2
+  - dur: 3.4        # 1 close-up: 5 alarms, 5 min apart
+    block: alarmset
+    args:
+      alarms:
+        - {time: "6:00", at: 0.2}
+        - {time: "6:05", at: 0.8}
+        - {time: "6:10", at: 1.4}
+        - {time: "6:15", at: 2.0}
+        - {time: "6:20", at: 2.6}
+  - dur: 2.2        # 2 proud, phone down, sleeps
     block: bed
-    args: {mood: smirk, glow: 1, clocks: [[0, "11:48 PM"]]}
-    sfx: [[0.6, swipe]]
-  - dur: 1.3        # 3
+    args: {moods: [[0, smirk], [1.2, sleep]], glows: [[0, 1], [0.4, 1], [0.8, 0]], put_down: 0.3, clock: "11:31 PM", zzz: [1.3, 99], dark: [[0, 0], [1.4, 0], [2.2, 1]]}
+    acts: [[0, playful], [1.4, silence]]
+  - dur: 2.6        # 3 6:00 - wakes in shock, angry, slaps it
     block: bed
-    args: {mood: think, glow: 1, clocks: [[0, "12:57 AM"]]}
-    sfx: [[0.5, swipe]]
-  - dur: 1.3        # 4
+    args: {time: morning, phone: stand, moods: [[0, sleep], [0.3, shock], [1.0, angry], [2.0, sleep]], shake: 0.3, ring: [0, 1.62], slaps: [1.5], clock: "6:00 AM"}
+  - dur: 1.7        # 4 6:05 - tired, slaps faster
     block: bed
-    args: {mood: tired, glow: 1, clocks: [[0, "1:46 AM"]]}
-    sfx: [[0.5, swipe]]
-  - dur: 2.4        # 5 puts the phone down at 2:59
+    args: {time: morning, phone: stand, moods: [[0, sleep], [0.25, zombie], [1.1, sleep]], ring: [0, 0.82], slaps: [0.7], clock: "6:05 AM"}
+  - dur: 1.3        # 5 6:10 - doesn't even open his eyes
     block: bed
-    args: {mood: zombie, glows: [[0, 1], [0.9, 1], [1.3, 0]], clocks: [[0, "2:59 AM"]], put_down: 0.9, moods: [[0, zombie], [1.5, calm]]}
-  - dur: 2.2        # 6 sleeps, fade to black
+    args: {time: morning, phone: stand, mood: sleep, ring: [0, 0.52], slaps: [0.4], zzz: [0.7, 99], clock: "6:10 AM"}
+  - dur: 1.1        # 6 6:15 - instant slap, still snoring
+    block: bed
+    args: {time: morning, phone: stand, mood: sleep, ring: [0, 0.32], slaps: [0.2], zzz: [0, 99], clock: "6:15 AM"}
+  - dur: 3.2        # 7 6:20 - grabs it, shoves it under the pillow, smiles in his sleep
+    block: bed
+    args: {time: morning, phone: stand, moods: [[0, sleep], [0.3, angry], [1.5, sleep]], reach: 0.3, stuff: 1.0, ring: [0, 2.6], zzz: [1.8, 99], clock: "6:20 AM", dark: [[0, 0], [2.6, 0], [3.2, 1]]}
     acts: [[0, silence]]
-    block: bed
-    args: {mood: sleep, phone: stand, clock: "3:00 AM", dark: [[0, 0], [0.9, 0], [2.0, 1]]}
-    sfx: [[0.2, rustle]]
-  - dur: 2.6        # 7 ALARM: morning, 6:00, shock
-    block: bed
-    args: {time: morning, phone: stand, moods: [[0, sleep], [0.35, shock]], shake: 0.35, ring: [0, 2.6], clock: "6:00 AM"}
-  - dur: 1.8        # 8 reaches for the phone (alarm off)
-    block: bed
-    args: {time: morning, mood: zombie, reach: 0.2, glows: [[0, 0], [0.8, 0], [1.1, 1]], ring: [0, 0.5], clock: "6:00 AM"}
-    sfx: [[0.75, click]]
-  - dur: 2.6        # 9 PUNCH: 6:01, opens the feed again (loop to the start)
+  - dur: 2.4        # 8 wakes up rested, big happy stretch (birds)
     act: playful
     block: bed
-    args: {time: morning, moods: [[0, zombie], [0.6, happy]], glow: 1, clock: "6:01 AM"}
-    sfx: [[0.6, swipe], [1.5, swipe]]
+    args: {time: day, phone: none, moods: [[0, sleep], [0.5, happy]], stretch: 0.6, clock: ""}
+    fade_in: 0.4
+  - dur: 2.0        # 9 checks the time... 9:47 AM
+    block: bed
+    args: {time: day, moods: [[0, happy], [0.7, shock]], reach: 0.0, glow: 1, shake: 0.7, clocks: [[0, ""], [0.7, "9:47 AM"]], clock_color: red}
+    acts: [[0, playful], [0.7, silence]]
+    sfx: [[0.7, impact]]
+  - dur: 1.4        # 10 gone: blanket flies, empty bed
+    block: bed
+    args: {time: day, phone: none, mood: shock, gone: 0.1, clock: "9:47 AM", clock_color: red}
+    sfx: [[0.6, door]]

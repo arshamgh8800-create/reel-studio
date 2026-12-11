@@ -66,5 +66,5 @@ Keep it non-graphic (platform-safe): talk about control, energy and focus; Lu st
 ## 9. SILENT SKIT (TEST, user 11 Dec, ref IG Ddlv9JOsEKf)
 ~20 s, one place (block `bed` / any place), no narrator, no captions; the ONLY text is a big clock that jumps (11:00 PM ->
 3:00 AM -> 6:00 AM). One relatable failure in 8-10 shots, fade to black, morning punch, LOOP ending (last shot = first shot).
-Lesson lives in the caption, not on screen. Exception to the 65 s rule while it is a test. First one: `reels/onemore.yaml`.
+Lesson lives in the caption, not on screen. Exception to the 65 s rule while it is a test. First one: `reels/onemore.yaml` (v1 'just one video' REJECTED as boring; v2 = 5 alarms skit). Lesson: the skit needs a clear ESCALATING gag (same action repeated, each time funnier) + a physical punch, not a quiet mood piece.
 Judge after 48 h vs the 65-90 s videos (views, watch %, replays) before making more.

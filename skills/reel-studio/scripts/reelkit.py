@@ -796,7 +796,8 @@ def _mo_head(mood, scale=21):
     return im.crop((0, 0, w, int(h * 0.56)))
 
 def b_bed(fr, t, sc, who='mo', time='night', mood='happy', moods=None, phone='hand', glow=0.0, glows=None, clock=None,
-          clocks=None, put_down=None, reach=None, ring=None, dark=None, shake=None, seed=3, zoom=1.2, **_):
+          clocks=None, put_down=None, reach=None, ring=None, dark=None, shake=None, seed=3, zoom=1.2, slaps=(), stuff=None,
+          stretch=None, gone=None, zzz=None, clock_color=None, **_):
     """Lying in bed (head on pillow). mood or moods [[t, mood]]; phone hand|stand|none; glow 0-1 (screen light on the face)
     or glows [[t, a]]; clock '11:00 PM' (big white text above the head) or clocks [[t, text]]; put_down t = phone goes
     from the hand to the nightstand; reach t = arm grabs it from the nightstand to the face; ring [t0, t1] = phone on the
@@ -810,7 +811,18 @@ def b_bed(fr, t, sc, who='mo', time='night', mood='happy', moods=None, phone='ha
     if shake is not None and T(sc, shake) <= t < T(sc, shake) + 0.35: hx += math.sin(t * 80) * 10; hy -= 14
     head = _mo_head(m).rotate(8, resample=Image.BICUBIC, expand=True)
     gl = kf_val(sc, glows, t) if glows else glow
-    fr.alpha_composite(head, (int(hx - head.size[0] / 2), int(hy - head.size[1] + 70)))
+    gk = ease((t - T(sc, gone)) / 0.35) if gone is not None and t >= T(sc, gone) else 0
+    if gone is not None: ev(sc, T(sc, gone), 'whoosh')
+    sl = cast.CAST['mo']['tc']; skin, ol = (244, 206, 168), (120, 80, 60)
+    if stretch is not None and gk == 0:   # both arms up, a big morning stretch
+        sk = ease((t - T(sc, stretch)) / 0.45) if t >= T(sc, stretch) else 0
+        if sk > 0:
+            dd = ImageDraw.Draw(fr)
+            for (bx_, by_), (ex_, ey_) in (((230, 1110), (150, 780)), ((480, 1090), (590, 760))):
+                ex2, ey2 = nl(bx_, ex_, sk), nl(by_, ey_, sk)
+                dd.line([(bx_, by_), (ex2, ey2)], fill=sl, width=46); dd.ellipse([ex2 - 30, ey2 - 30, ex2 + 30, ey2 + 30], fill=skin, outline=ol, width=4)
+            ev(sc, T(sc, stretch), 'rustle')
+    if gk < 0.2: fr.alpha_composite(head, (int(hx - head.size[0] / 2), int(hy - head.size[1] + 70)))
     if gl > 0:   # blue screen light on the face
         msk = head.getchannel('A').point(lambda v: int(v * 0.2 * gl))
         tint = Image.new('RGBA', head.size, (70, 140, 255, 0)); tint.putalpha(msk)
@@ -818,14 +830,20 @@ def b_bed(fr, t, sc, who='mo', time='night', mood='happy', moods=None, phone='ha
     d = ImageDraw.Draw(fr)
     # blanket (covers body + neck)
     bl, bd = (86, 96, 150), (62, 70, 118)
+    ox, oy = 1150 * gk, -650 * gk + 400 * gk * gk
     top = [(230, 1110), (330, 1080), (450, 1050), (560, 1020), (680, 1000), (800, 1010), (920, 1050), (1010, 1100), (1070, 1150)]
-    d.polygon(top + [(1070, 1420), (210, 1420), (200, 1200)], fill=bl)
+    if gk > 0: top = [(x, 1150) for x, _ in top]; d.rectangle([180, 1060, 1070, 1430], fill=bd)   # empty bed under it
+    top = [(x + ox, y + oy) for x, y in top]
+    d.polygon(top + [(1070 + ox, 1420 + oy), (210 + ox, 1420 + oy), (200 + ox, 1200 + oy)], fill=bl)
     d.line(top, fill=(130, 140, 200), width=10, joint='curve')
     for x0, y0 in ((520, 1150), (720, 1120), (900, 1180)):
-        d.arc([x0 - 110, y0, x0 + 110, y0 + 170], 200, 330, fill=bd, width=7)
+        d.arc([x0 - 110 + ox, y0 + oy, x0 + 110 + ox, y0 + 170 + oy], 200, 330, fill=bd, width=7)
+    if 0 < gk < 1 or (gone is not None and T(sc, gone) <= t < T(sc, gone) + 0.8):
+        for k in range(5):   # speed lines (he shot out of bed)
+            yy = 900 + k * 90; d.line([(80 + 40 * k, yy), (520 + 40 * k, yy)], fill=(255, 255, 255), width=8)
     # phone position
     hand = (600, 880)   # phone held over the chest, facing the head
-    stand = (120, 1158)
+    stand = (165, 1162)
     pos = None
     if phone == 'hand': pos = hand
     elif phone == 'stand': pos = stand
@@ -835,6 +853,9 @@ def b_bed(fr, t, sc, who='mo', time='night', mood='happy', moods=None, phone='ha
     if reach is not None:
         k = ease((t - T(sc, reach)) / 0.55) if t >= T(sc, reach) else 0
         pos = (nl(stand[0], hand[0], k), nl(stand[1], hand[1], k) - math.sin(math.pi * k) * 100); ev(sc, T(sc, reach), 'swipe')
+    if stuff is not None and t >= T(sc, stuff):
+        k = ease((t - T(sc, stuff)) / 0.4); pos = (nl(hand[0], 300, k), nl(hand[1], 1060, k))
+        if k >= 1: pos = None
     if pos is not None:
         px, py = pos; held = py < 1100
         if held or (put_down is not None and px > stand[0] + 5) or (reach is not None and px > stand[0] + 5):
@@ -851,24 +872,93 @@ def b_bed(fr, t, sc, who='mo', time='night', mood='happy', moods=None, phone='ha
                 g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([px - 200, py - 200, px + 120, py + 140], fill=(120, 190, 255, int(75 * gl)))
                 fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(40)))
         else:
-            draw_phone(fr, px + jx, py, t, 'up', 0, 0.9 if rr else 0.0, s=0.75, buzz=rr)
-    if ring is not None: ev(sc, T(sc, ring[0]), 'alarm')
+            draw_phone(fr, px + jx, py, t, 'up', 0, 0.9 if rr else 0.0, s=0.8, buzz=rr)
+            if rr:   # cartoon ring lines (big, yellow), alternate every 0.12 s
+                dd = ImageDraw.Draw(fr); ph_ = int(t / 0.12) % 2
+                for a_ in (-60, -30, 0, 30, 60, 200, 230, 260, 290):
+                    ca, sa = math.cos(math.radians(a_ - 90)), math.sin(math.radians(a_ - 90)); r1 = 95 + 12 * ph_
+                    dd.line([(px + ca * r1, py - 30 + sa * r1), (px + ca * (r1 + 45), py - 30 + sa * (r1 + 45))], fill=(255, 225, 80), width=8)
+    if stuff is not None:   # phone pushed under the pillow: it keeps ringing, muffled, the pillow shakes
+        st = T(sc, stuff); ev(sc, st, 'rustle')
+        if t >= st + 0.4 and ring is not None and T(sc, ring[0]) <= t < T(sc, ring[1]):
+            ph_ = int(t / 0.12) % 2
+            for i in (1, 2, 3):
+                r = 60 * i + 20 * ph_
+                d.arc([300 - 180 - r, 1050 - 60 - r * 0.5, 300 + 180 + r, 1050 + 60 + r * 0.5], 160, 240, fill=(255, 225, 80), width=7)
+    for sl_t in slaps:   # arm shoots out from the blanket and slaps the phone on the nightstand
+        s0 = T(sc, sl_t); ev(sc, s0 + 0.12, 'thud'); ev(sc, s0 + 0.12, 'click')
+        u = t - s0
+        if 0 <= u < 0.45:
+            k = ease(u / 0.12) if u < 0.12 else (1.0 if u < 0.22 else 1 - ease((u - 0.22) / 0.23))
+            sx, sy = 420, 1110; ex_, ey_ = nl(sx, 175, k), nl(sy, 1125, k)
+            d.line([(sx, sy), (ex_, ey_)], fill=cast.CAST['mo']['tc'], width=44)
+            d.ellipse([ex_ - 40, ey_ - 24, ex_ + 40, ey_ + 24], fill=(244, 206, 168), outline=(120, 80, 60), width=4)
+            if 0.1 < u < 0.25:
+                for a_ in range(0, 360, 45):
+                    r1, r2 = 50, 90; ca, sa = math.cos(math.radians(a_)), math.sin(math.radians(a_))
+                    d.line([(175 + ca * r1, 1130 + sa * r1), (175 + ca * r2, 1130 + sa * r2)], fill=(255, 240, 120), width=7)
+    if zzz is not None:
+        z0, z1 = zzz if isinstance(zzz, list) else (0, 99)
+        if T(sc, z0) <= t < T(sc, z1):
+            for i in range(3):
+                ph = ((t - T(sc, z0)) * 0.6 + i / 3) % 1
+                lay = text_layer('z', int(50 + 40 * ph), 'x', fill=(255, 255, 255))
+                fr.alpha_composite(alpha(lay, 1 - ph), (int(470 + 120 * ph + 20 * math.sin(ph * 9)), int(860 - 260 * ph)))
+    if ring is not None: ev(sc, T(sc, ring[0]), 'alarm_m' if stuff is not None else 'alarm')
     c = clock
     if clocks:
         for a, v in clocks:
             if t >= T(sc, a): c = v
             ev(sc, T(sc, a), 'tick')
     if c:
-        lay = text_layer(c, 92, 'x', maxw=900)
+        lay = text_layer(c, 92, 'x', fill=col(clock_color) if clock_color else WHITE, maxw=900)
         sh = Image.new('RGBA', lay.size, (0, 0, 0, 0)); sh.alpha_composite(text_layer(c, 92, 'x', fill=(0, 0, 0), maxw=900))
         sh = sh.filter(ImageFilter.GaussianBlur(5))
         x0 = int(W / 2 - lay.size[0] / 2); fr.alpha_composite(sh, (x0 + 3, 455 + 5)); fr.alpha_composite(lay, (x0, 455))
     if zoom != 1:   # tighter framing: the bed fills the frame (no empty floor)
-        cw, ch = W / zoom, H / zoom; cy = 930
-        fr.paste(fr.crop((int(W / 2 - cw / 2), int(cy - ch / 2), int(W / 2 + cw / 2), int(cy + ch / 2))).resize((W, H), Image.LANCZOS), (0, 0))
+        cw, ch = W / zoom, H / zoom; cy = 930; cx = max(cw / 2, 470)
+        fr.paste(fr.crop((int(cx - cw / 2), int(cy - ch / 2), int(cx + cw / 2), int(cy + ch / 2))).resize((W, H), Image.LANCZOS), (0, 0))
     if dark:
         a = kf_val(sc, dark, t)
         if a > 0: fr.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, int(255 * min(1, a)))))
+
+def b_alarmset(fr, t, sc, alarms=(), bg=(34, 38, 60), **_):
+    """Close-up: hand holds the phone, alarm app; alarms [{time, at}] pop in one by one with the toggle switching on (tap)."""
+    fr.alpha_composite(Image.new('RGBA', (W, H), bg + (255,)))
+    g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([140, 300, 940, 1500], fill=(120, 190, 255, 60))
+    fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(80)))
+    pw, ph = 600, 1180; x0, y0 = int(W / 2 - pw / 2), 300
+    phone = Image.new('RGBA', (pw, ph), (0, 0, 0, 0)); pd = ImageDraw.Draw(phone)
+    pd.rounded_rectangle([0, 0, pw - 1, ph - 1], 74, fill=(20, 20, 24)); pd.rounded_rectangle([18, 18, pw - 19, ph - 19], 58, fill=(8, 8, 10))
+    pd.rounded_rectangle([pw / 2 - 70, 34, pw / 2 + 70, 66], 16, fill=(0, 0, 0))
+    pd.text((50, 130), 'Alarm', font=ui.font('x', 56), fill=WHITE, anchor='lm'); pd.text((pw - 60, 130), '+', font=ui.font('b', 70), fill=(255, 160, 60), anchor='mm')
+    tap_y = None; last = None
+    for i, a in enumerate(alarms):
+        at = T(sc, a['at']); ev(sc, at, 'pop'); ev(sc, at + 0.25, 'click')
+        if t < at: continue
+        k = ease((t - at) / 0.25); on = ease((t - at - 0.25) / 0.15) if t > at + 0.25 else 0
+        ry = 230 + i * 150; pd.line([(40, ry + 140), (pw - 40, ry + 140)], fill=(40, 40, 46), width=2)
+        tl = Image.new('RGBA', (pw, 150), (0, 0, 0, 0)); td = ImageDraw.Draw(tl)
+        td.text((50, 62), a['time'], font=ui.font('r', 84), fill=ui.lerp((120, 120, 128), WHITE, on), anchor='lm')
+        td.text((52, 118), 'Alarm', font=ui.font('m', 26), fill=(130, 130, 140), anchor='lm')
+        sx = pw - 160; td.rounded_rectangle([sx, 40, sx + 110, 104], 32, fill=ui.lerp((60, 60, 66), (52, 199, 89), on))
+        kx = sx + 32 + 46 * on; td.ellipse([kx - 27, 45, kx + 27, 99], fill=WHITE)
+        phone.alpha_composite(alpha(tl, k), (0, int(ry + 30 * (1 - k))))
+        if t < at + 0.55: tap_y, last = ry, at
+    fr.alpha_composite(phone, (x0, y0))
+    d = ImageDraw.Draw(fr); skin, ol, sl = (244, 206, 168), (120, 80, 60), cast.CAST['mo']['tc']
+    d.polygon([(x0 - 40, y0 + ph - 30), (x0 + pw + 40, y0 + ph - 60), (x0 + pw + 160, H), (x0 - 140, H)], fill=skin, outline=ol)
+    d.polygon([(x0 - 160, H - 170), (x0 + pw + 170, H - 170), (x0 + pw + 200, H), (x0 - 200, H)], fill=sl)
+    for k in range(3):
+        fy = y0 + 700 + k * 120; d.rounded_rectangle([x0 + pw - 30, fy, x0 + pw + 40, fy + 110], 34, fill=skin, outline=ol, width=5)
+    # thumb: goes to the toggle of the newest alarm, presses
+    tx, ty = x0 + 250, y0 + 1000
+    if tap_y is not None:
+        u = t - last; kk = ease(min(1, u / 0.22)); tx, ty = nl(x0 + 250, x0 + pw - 105, kk), nl(y0 + 1000, y0 + tap_y + 100, kk)
+        if 0.22 < u < 0.32: ty += 10
+    bx_, by_ = tx - 0.45 * (H + 60 - ty), H + 60
+    d.line([(bx_, by_), (tx, ty)], fill=ol, width=106); d.line([(bx_, by_), (tx, ty)], fill=skin, width=96)
+    d.ellipse([tx - 52, ty - 52, tx + 52, ty + 52], fill=skin, outline=ol, width=5)
 
 FEED = [((255, 120, 80), (255, 200, 90)), ((90, 120, 255), (160, 90, 255)), ((40, 200, 160), (40, 120, 200)),
         ((255, 90, 150), (255, 160, 120)), ((250, 210, 60), (250, 120, 60)), ((120, 220, 255), (60, 120, 255))]
