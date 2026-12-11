@@ -1,4 +1,4 @@
-"""Persian (RTL) version of the 59-day roadmap -> media/roadmap/roadmap_fa.html. Data comes from roadmap.py;
+"""Persian (RTL) version of the 59-day roadmap -> media/plans/roadmap/roadmap_fa.html. Data comes from roadmap.py;
 add the Persian of any new title to FA below. Usage: python3 roadmap_fa.py"""
 import datetime as dt, html, os, re
 import roadmap as R
@@ -240,5 +240,5 @@ td:first-child{{white-space:nowrap;color:#9a9aa2;width:96px}} td small{{color:#9
 <h2>تقویم روز به روز</h2><table>{''.join(cal)}</table></main></body></html>"""
 
 if __name__ == '__main__':
-    out = os.path.join(R.ROOT, 'media/roadmap/roadmap_fa.html')
+    out = os.path.join(R.ROOT, 'media/plans/roadmap/roadmap_fa.html')
     open(out, 'w', encoding='utf-8').write(page()); print('ok', out)

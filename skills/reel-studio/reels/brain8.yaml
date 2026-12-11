@@ -1,7 +1,7 @@
-# Video 8 - BRAIN LAB "The 4 types who never finish" (scenario: media/brain8/scenario.md) - psychology explainer
+# Video 8 - BRAIN LAB "The 4 types who never finish" (scenario: media/shorts/brain8/scenario.md) - psychology explainer
 name: brain8
 series: "BRAIN LAB"
-voice: ../../../media/brain8/brain8_voice.mp3
+voice: ../../../media/shorts/brain8/brain8_voice.mp3
 bright_from: 19
 scenes:
   - say: "4 types of people never finish anything."

@@ -1,6 +1,6 @@
 """EP0 1-minute sample (66-day series, 16:9). No real footage yet: frosted-glass placeholders show where his clips go.
 usage (from scripts/): python3 ep0_sample.py OUT_DIR   -> OUT_DIR/ep0_sample.mp4 (+ frames piped to ffmpeg)
-Voice: media/ep0/sample_voice.mp3 + sample_words.json (Declan Sage, eleven_v4). Final episodes use 2560x1440."""
+Voice: media/longs/ep0/sample_voice.mp3 + sample_words.json (Declan Sage, eleven_v4). Final episodes use 2560x1440."""
 import sys, os, json, math, subprocess, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -9,8 +9,8 @@ import ui, cast5
 W, H, FPS = 1920, 1080, 30
 ui.W, ui.H = W, H
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
-WORDS = json.load(open(os.path.join(ROOT, 'media/ep0/sample_words.json')))
-VOICE = os.path.join(ROOT, 'media/ep0/sample_voice.mp3')
+WORDS = json.load(open(os.path.join(ROOT, 'media/longs/ep0/sample_words.json')))
+VOICE = os.path.join(ROOT, 'media/longs/ep0/sample_voice.mp3')
 TOTAL = 52.0
 F = ui.font
 INK = (20, 20, 24); CREAM = (240, 236, 226); BLUE = ui.BLUE; RED = ui.RED

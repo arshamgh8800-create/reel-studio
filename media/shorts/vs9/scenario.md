@@ -1,6 +1,6 @@
 # Video 9 - VERSUS "Day 8 vs Day 48" (publish 11 Dec 03:00 Istanbul = 7 PM New York)
 Topic swap: roadmap had "Perfectionist vs Action Taker", but video 8 (posted 10 Dec) already did the perfectionist
-(Ob, type 3) -> too close; took the next VERSUS topic "Day 8 vs Day 48" (split-screen trend, 44M, trends-2026-12.md).
+(Ob, type 3) -> too close; took the next VERSUS topic "Day 8 vs Day 48" (split-screen trend, 44M, content/topics/trends-2026-12.md).
 Fact source: Lally, van Jaarsveld, Potts & Wardle 2010, European Journal of Social Psychology, "How are habits formed:
 Modelling habit formation in the real world" (UCL; 96 volunteers, median 66 days to automaticity, range 18-254;
 missing one opportunity did not materially affect habit formation; automaticity rises fastest early = asymptotic curve).

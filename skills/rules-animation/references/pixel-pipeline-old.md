@@ -23,7 +23,7 @@
 5. **Mix**: `scripts/mix.sh` - voice +6 dB, music+SFX at 0.28 and sidechain-ducked under the voice (voice ~16 dB above
    the bed). The user explicitly wants the background quiet so the narrator is clear.
 6. Deliver with SendUserFile; if the computer is linked, also `device_commit_files` to `C:\Users\arsha\Claude\reel\`.
-7. Write Instagram + YouTube Shorts metadata (templates in `references/project.md`).
+7. Write Instagram + YouTube Shorts metadata (templates in `content/README.md`).
 
 ## Caption rules (user's corrections - must keep)
 - No full stops (.) in on-screen captions; keep ? ! , and : where they help.

@@ -1,5 +1,5 @@
 """THE CAST - 4 fixed characters, TWO looks: cast.STYLE = 'line' (A LINE, cast5.py, default) or 'pixel'.
-(old docstring:) 4 fixed pixel characters for every reel / Short / long video (card: references/cast.md).
+(old docstring:) 4 fixed pixel characters for every reel / Short / long video (card: skills/rules-animation/references/cast.md).
 Mo = Motivation (orange), Dee = Discipline (blue), Ob = Obsession (red), Lu = Lust / cheap dopamine (purple).
 Guests (Ego, Rage, Tal, Rich) only when a topic needs them.
 

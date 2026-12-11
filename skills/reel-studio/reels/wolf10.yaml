@@ -1,7 +1,7 @@
-# Video 10 - SILENT STORY "Two wolves (the version nobody tells)" (scenario: media/wolf10/scenario.md)
+# Video 10 - SILENT STORY "Two wolves (the version nobody tells)" (scenario: media/shorts/wolf10/scenario.md)
 name: wolf10
 silent: true
-enemy_dir: ../../../media/wolf10/enemy
+enemy_dir: ../../../media/shorts/wolf10/enemy
 scenes:
   # ---- ACT 1: the trap (drone) ----
   - dur: 5.2          # 0 HOOK

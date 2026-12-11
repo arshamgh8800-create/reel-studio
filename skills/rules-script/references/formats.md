@@ -1,6 +1,6 @@
 # Format library - what goes viral in the niche (from trend-scout runs, Dec 2026)
 Pick a FORMAT first, then a topic from the topic bank. Every format is done in our UI-explainer look with THE CAST
-(`references/cast.md`). Proven view counts and links: `trends-2026-12.md`.
+(`skills/rules-animation/references/cast.md`). Proven view counts and links: `content/topics/trends-2026-12.md`.
 
 ## 1. RACE / CHALLENGE - "Only one makes it" (hottest: 42M, 34M, 31M, 28M, 14M)
 Beats (30-45 s): 0-2 s all 4 lined up with tags + goal on screen ("1 TREASURE. 4 DIGGERS.") -> start, Mo sprints ->

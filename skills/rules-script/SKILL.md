@@ -1,0 +1,48 @@
+---
+name: rules-script
+description: Rules for every TEXT of a Voidmind_SRD video - topic source pipeline, scenario design, hook, length and words-per-minute, facts and sources, formats, endings, voiceover wording, captions / titles / descriptions and the humanizer pass. Use when writing or checking any script or posting text.
+---
+
+# Script & text rules
+
+## 1. Topic source pipeline (user rule, 9 Dec)
+trending video (`skills/trend-scout`, vidIQ outliers) -> take ONLY topic + format + the angle that made it work ->
+facts from the ORIGINAL source (study / book / data it points to) -> NEW script in our voice
+(`skills/instagram-agent/voice.md`) with THE CAST and our own story -> scenario -> build.
+Never their script, lines, story or visuals (= "reused content"). Log inspiration videos + fact source in the scenario file.
+Originality check before voicing: `python3 skills/reel-studio/scripts/originality.py scenario.md refs/*.txt` must PASS.
+
+## 2. Scenario (never skip, 8 Dec)
+- Design with `skills/scenario-architect/SKILL.md`: hook -> body -> open loop -> re-hook -> ... -> payoff;
+  cut filler, cliches, boring beats; hook score (best of several); critic pass on the text; never ask for approval.
+- Final table = one beat = one scene (Shorts 2-5 s; longs 3-8 s) with its line, visual, edit FX + SFX.
+- Formats: pick first from `references/formats.md` (race, versus, fable, list, quote, experiment, explainer, SILENT STORY).
+  Weekly series grid: Mon RACE / Tue BRAIN LAB / Wed VERSUS / Thu LU FILES / Fri RULES / Sat FABLE / Sun EXPERIMENT.
+- Value: `references/value-strategy.md`. Every video = 1 real mechanism (named study) + 1 tool to use today.
+
+## 3. Length & pace of the text
+- Shorts: final mp4 AT LEAST 65 s; plan 68-75 s = ~185-200 words (`beats.py --target 70 --wpm 162`). Never pad with silence: add a real beat.
+- Long videos: calm, ~130-140 wpm, real pauses (`...`, short lines) before the key line; 6-8 min = ~850-1,000 words.
+- SILENT STORY Shorts: no narrator; on-screen lines 1-6 words, held 0.35 s per word + 0.6 s (min 1.2 s);
+  story gate is harder: hook paradox, >= 2 twists, 1 real study as the mechanism, 1 tool. If not that strong -> narrated format.
+
+## 4. Writing the lines
+- Second-person story or his real first-person story (66-day series). Short spoken sentences.
+- Numbers as words in the voice prompt where the TTS needs it; captions turn them into digits.
+- Voice prompt starts `[confident, conversational]` (Shorts) / `[calm, reflective, conversational]` (66-day longs); `[faster]` before a list of steps.
+- Source cards ([CARD STUDY: author, year - finding] / [CARD BOOK: title, author - exact verified quote]) are shown, never read aloud.
+- Real life of the user (66-day series): only what he wrote / said; never invented or dramatised.
+
+## 5. Endings
+- Real channel card only (`ui.channel_card()`), ~2 s silent. NEVER "follow for part N".
+- End on a strong story line or a one-word-answer question (YES/NO, Mo/Dee/Ob).
+- Comment ask = ONE per video from `references/comment-playbook.md`.
+
+## 6. Posting text (format in `skills/rules-core/SKILL.md` -> Delivery package)
+- Titles / hooks / thumbnails: use one bias from `skills/marketing-psychology/SKILL.md` via `grep -A4 '### <Bias>'`.
+- Checks, in order: `python3 skills/instagram-agent/ig-human/humanize.py` -> HUMANIZER-LITE list below ->
+  `ig-caption/caption.py` (first 125 chars = hook; fix every FAIL). Full `/humanizer` only for long-video descriptions.
+- HUMANIZER-LITE (fix on sight): not-X-but-Y used only for weight; one-line closer repeating the point; row of fragments;
+  "the real question / at its core"; "let's dive in / here's the thing"; forced triads; em dashes; delve, crucial,
+  pivotal, testament, landscape, robust, showcase, underscore; chatbot leftovers; fake first-person claims.
+  Spoken punch lines that correct a real belief may stay ("Not willpower. Distance.").

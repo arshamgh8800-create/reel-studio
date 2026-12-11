@@ -1,4 +1,4 @@
-# voice.md - Voidmind_SRD (filled from references/project.md; copy to ~/.claude/instagram/voice.md each session)
+# voice.md - Voidmind_SRD (filled from content/README.md; copy to ~/.claude/instagram/voice.md each session)
 
 ## Who I am
 - **Name / handle:** Voidmind_SRD (YouTube) / @voidmind_srd (Instagram)

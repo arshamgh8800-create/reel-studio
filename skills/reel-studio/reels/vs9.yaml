@@ -1,7 +1,7 @@
-# Video 9 - VERSUS "Day 8 vs Day 48" (scenario: media/vs9/scenario.md)
+# Video 9 - VERSUS "Day 8 vs Day 48" (scenario: media/shorts/vs9/scenario.md)
 name: vs9
 series: "VERSUS"
-voice: ../../../media/vs9/vs9_voice.mp3
+voice: ../../../media/shorts/vs9/vs9_voice.mp3
 bright_from: 15
 scenes:
   - say: "You quit your habit on day 9. Here's what day 48 feels like."

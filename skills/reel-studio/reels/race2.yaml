@@ -1,7 +1,7 @@
-# Video 6 - MINDSET RACE EP 2 "The Fall" (scenario: media/race2/scenario.md)
+# Video 6 - MINDSET RACE EP 2 "The Fall" (scenario: media/shorts/race2/scenario.md)
 name: race2
 series: "MINDSET RACE · EP 2"
-voice: ../../../media/race2/race2_voice.mp3
+voice: ../../../media/shorts/race2/race2_voice.mp3
 bright_from: 12
 scenes:
   - say: "Missing 1 day didn't kill your habit."

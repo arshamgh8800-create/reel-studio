@@ -1,0 +1,59 @@
+---
+name: rules-core
+description: Base rules for EVERY task on Voidmind_SRD (Shorts, long videos, plans, captions) - how to talk to the user, request log, delivery package, posting-text format, monetization safety, privacy, repo + git, token saving, user profile. Read first in every session.
+---
+
+# Core rules (apply to everything - never break, never re-ask)
+
+## Talking to the user
+- Persian, short, precise, no filler. Do every step yourself; if he must act, give exactly ONE action.
+- Never ask him to approve a scenario (8 Dec): decide, critic-check, fix, deliver.
+- Plans / roadmaps for him = Persian (`skills/reel-studio/scripts/roadmap_fa.py`).
+
+## Content
+- All video content in English (script, voice, on-screen text). Audience = US English: Istanbul = New York + 8 h (+7 h after 14 Mar 2027).
+- Niche: discipline, focus, habit building; lust / NoFap topics allowed (non-graphic).
+- NEVER put prices, balances, account numbers or money on screen (also trading stories).
+- Real facts only, with the original source named (study author + year, or book). No invented studies, no fake experts.
+
+## Request log (user, 8 Dec)
+- Session start: read `content/requests.md` + the STATUS block of `content/README.md`.
+- When he asks for a video ("video 11", "next video", "EP 2"...): add / update its row in `content/requests.md`,
+  commit + push BEFORE working; keep Status current (requested -> scenario -> voiced -> rendered -> DONE -> POSTED).
+
+## Delivery package (ALWAYS, unasked, in the SAME reply as the video - user angry 10 Dec when text was missing)
+video (SendUserFile) + cover + publish time + full posting text, also saved as `media/<kind>/<name>/metadata.md`:
+- Instagram caption: hook line, 3-line story, numbered system, one-word-answer question, "Save this for...", exactly 5 hashtags. First 125 chars carry the hook. + alt text + pinned first comment.
+- YouTube: title (Shorts < 70 chars + `#Shorts`; longs < 60 chars, no #Shorts), description (source named; longs: chapters with timestamps), tags, settings: People & Blogs, not made for kids, Altered or synthetic content: **Yes**.
+- TikTok caption (Personal account; Creator Rewards not available in Turkey -> reach + funnel only).
+- Text checks before delivering: `skills/rules-script/SKILL.md` (humanizer steps).
+
+## Publish times (Istanbul)
+Reel / Short 03:00 (= 7 PM New York). Short cuts of a long 16:00 / 21:00. Long Sun 18:00 + Thu 22:00.
+
+## YouTube monetization safety (YPP "inauthentic content", research 9 Dec)
+AI voice / animation / faceless are allowed. Demonetized = generic, repetitive, templated, mass-produced.
+So: every video = NEW story + new visual idea; never the same format twice in a row (he posts ~2 videos a day);
+no re-skinned scripts; no reused clips of other creators; only our own synthesized music or licensed tracks;
+never copy a competitor's script (take only topic + format + angle, see rules-script source pipeline).
+
+## Repo + git
+- Map of the repo: `CLAUDE.md`. Content library: `content/` (requests, ideas, topics, plans, next scenarios).
+  Finished files: `media/shorts/<name>/`, `media/longs/<name>/`. Engine: `skills/reel-studio/scripts/`.
+- Scenario of a video being made: `content/next/<name>/`; when DONE, move its md files into `media/<kind>/<name>/`.
+- After any finished video / changed decision / engine change: update `content/README.md` (+ `content/requests.md`),
+  commit (short message) and push to `main` without asking. Never commit raw footage.
+
+## Token saving (user asked)
+- ONE chat per video / task (except the 66-day series: one ongoing chat, memory = `content/longs/66-days/story-bible.md`).
+- Read only the skill(s) the task needs + the STATUS block; use `grep` / `sed -n`, never whole big files.
+- Check stills with ONE small contact sheet; re-render only fixed scenes. Never repeat a paid generation.
+- Short answers: result + one line of what changed + the posting text.
+
+## The user
+- Persian speaker in Eskisehir, Turkey; faceless creator; also a forex trader. Edits a bit himself (CapCut, DaVinci Resolve Studio on a Windows PC "arsham", user folder C:\Users\arsha).
+- Channels: Instagram @voidmind_srd, YouTube Voidmind_SRD, TikTok @voidmind_srd. Profile picture `skills/reel-studio/assets/profile.png`.
+- Wants the fastest route to the goal; frustrated by manual steps.
+- Connected tools: ElevenLabs (voice, transcription), vidIQ (outliers, trends, watch videos), Google Drive (folder `66days`), Figma, HyperFrames, PostFast (needs paid plan).
+- ElevenLabs: free tier (10k credits / month, resets 7 Jan). Daily reels + 2 longs a week need a paid plan (Creator at least, Pro for the full plan).
+- Tool verdicts already checked: `skills/reel-studio/references/external-tools.md` (never re-vet what is listed).

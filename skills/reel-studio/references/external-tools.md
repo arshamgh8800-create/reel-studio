@@ -28,7 +28,7 @@ Use:
 Skip (reason):
 - TTS / voice clones (Kokoro, Coqui, Bark, CosyVoice, Fish Speech) - fixed narrator Declan Sage (never switch).
 - Lip sync / AI faces / local video models (LatentSync, LivePortrait, Wan 2.2, FramePack, ComfyUI, Comfy Pilot) -
-  need a GPU, and AI faces are banned in brand-style.md.
+  need a GPU, and AI faces are banned in skills/rules-animation/references/brand-style.md.
 - Whisper / WhisperX / whisper.cpp / YouTube transcript MCPs - ElevenLabs scribe (free) gives our word timings;
   vidIQ gives transcripts. Keep WhisperX as a fallback only.
 - Editors (ffmpeg-skill, auto-editor, editly, MoviePy, Revideo, Motion Canvas, OpenMontage, FrameJam,

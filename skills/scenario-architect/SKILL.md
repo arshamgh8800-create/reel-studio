@@ -10,7 +10,7 @@ Output = ONE scenario table + score. **Never ask the user to approve it (user, 8
 the text yourself (step 5), fix it, then build. Voice costs credits, so the TEXT must be right before voicing.
 
 ## 0. VALUE GATE first (user, 10 Dec: "1 high-value video > 5 weak ones")
-Before the hook, the idea must pass all 5 checks in `reel-studio/references/value-strategy.md` (PROBLEM, NEW, USE TODAY,
+Before the hook, the idea must pass all 5 checks in `skills/rules-script/references/value-strategy.md` (PROBLEM, NEW, USE TODAY,
 SHARE, SERIES). Write the 5 answers at the top of `scenario.md`. Fails one -> change the idea, do not polish it.
 
 ## 1. Core: the loop chain (the user's structure)
@@ -54,7 +54,7 @@ SHARE, SERIES). Write the 5 answers at the top of `scenario.md`. Fails one -> ch
   Each one is either **replaced** (turn it into a character action, a number, a conflict) or **deleted**.
 
 ## 4. Workflow
-1. Read the topic + format (`reel-studio/references/formats.md`) and the cast (`references/cast.md`).
+1. Read the topic + format (`skills/rules-script/references/formats.md`) and the cast (`skills/rules-animation/references/cast.md`).
 2. Write the ONE-LINE PROMISE (what the viewer gets) and the BIG LOOP (the question the hook opens).
 3. Draft the beat table (format below). Reels: 65-75 s (never under 65 s, user 9 Dec), 16-22 beats. Long: chapters of 60-120 s, each with its
    own loop chain inside the big one.

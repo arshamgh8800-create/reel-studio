@@ -24,7 +24,7 @@ Summarise in a few lines: hook formula, scene length + transitions, caption rule
 (TTS tags and pace), music tempo/mood per section, SFX list, mix levels, structure template with timestamps.
 
 ## 3. Build
-Topic from the user or `skills/reel-studio/references/project.md`. Then follow the `reel-studio` pipeline
+Topic from the user or `content/README.md`. Then follow the `reel-studio` pipeline
 (ElevenLabs voice with word timestamps, fine pixel engine, ducked mix), applying the style card.
 
 ## Never

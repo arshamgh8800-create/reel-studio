@@ -1,0 +1,49 @@
+# Shorts made so far (newest first)
+Each one: files + posting text in `media/shorts/<name>/` (mp4, cover, voice, `scenario.md`, `metadata.md`); reelkit spec `skills/reel-studio/reels/<name>.yaml`.
+Numbering = the user's count in `content/requests.md`.
+
+| # | title | format | folder | status |
+|---|---|---|---|---|
+| 10 | Two wolves (the version nobody tells) | SILENT STORY (Ward 2017 Brain Drain), 87 s | `media/shorts/wolf10/` (+ Persian `wolf10_fa.mp4`) | DONE, publish 12 Dec 03:00 |
+| 9 | Day 8 vs Day 48 | VERSUS (Lally UCL study), 73 s | `media/shorts/vs9/` | DONE (post 11 Dec 03:00) |
+| 8 | The 4 types who never finish | BRAIN LAB, 83 s | `media/shorts/brain8/` | POSTED |
+| 7 | Your 2027 Resolution Is Already Dead | VERSUS, 75 s | `media/shorts/resolution/` | POSTED |
+| 6 | MINDSET RACE EP 2 The Fall | RACE, 62 s | `media/shorts/race2/` | POSTED |
+| 5 | MINDSET RACE EP 1 The Treasure | RACE, 58 s | `media/shorts/race1/` | POSTED |
+| 4 | 7 Days in Monk Mode | UI explainer, 67 s | `media/shorts/reel4/` | POSTED |
+| 3 | Motivation vs Discipline vs Obsession | UI explainer, 60 s | `media/shorts/reel3/` | POSTED |
+| 2 | Locked In: Your Next 6 Months | pixel, 66 s | `media/shorts/reel2/` | POSTED |
+| 1 | The Winter Arc | pixel | (not stored) | POSTED |
+| test | 5 alarms ("one more") skit | cast test, rejected twice | `media/shorts/onemore/` | TODO rebuild (see rules-animation) |
+
+## Details of each (from the project history)
+- **Video 7 = "Your 2027 Resolution Is Already Dead"** (9 Dec, topic 6, VERSUS format): Mo 3 resolutions vs Dee 1 line
+  (after coffee walk 10 min); Jan 9 snooze -> pass/fail trap -> Mo quits; Oscarsson 2020 do 59% vs stop 47%; June Dee
+  -8 kg with no weight goal; system = after what / do what / smallest version. Hook score 83. `reels/resolution.yaml`,
+  22 scenes, 75.4 s (x1.08), voice 934 credits. Critic fix: hook got Mo cheering -> drops on "dead".
+- **Video 6 = MINDSET RACE EP 2 "The Fall"** (9 Dec, topic 5 The Comeback in race format): 365-day race, all 4 fall;
+  Lu scrolls, Mo restarts "Monday / January / next year", Ob 18 h/day burns out day 70, Dee sick 2 weeks, takes 1 step
+  the day he can stand, only finisher. Value: missing 1 day barely slows a habit (UCL study), the restart date kills it.
+  Hook score 100. First reel built with REELKIT (`reels/race2.yaml`, 18 scenes, 61.6 s after the x1.08 pace fix, 118 auto SFX). Voice 701 credits.
+  Critic fixes: empty first second in 3 scenes, push-in on Dee at the payoff, end buttons coloured (Monday red).
+- **MINDSET RACE EP 1 "The Treasure"** (8 Dec): race format, Mo/Dee/Ob/Lu dig for gold 100 m down; Lu stuck in a
+  scroll hole, Ob burns out 3 m short, Dee wins on day 100 with "never a zero day". Critic fixes: hook opens close and
+  snaps back to reveal the gold; Dee scene became a close-up (3 wide shots in a row before).
+1. "Reel 5 Discipline Rules" (Persian text, no voice) - early test.
+2. "Pixel Reel 1 Percent Rule" (no voice).
+3. "Pixel Reel Habit Building" (17 scenes, no voice).
+4. "Pixel Story The 66 Day Mission" (story format, no voice; brief for an illustrated version in Story Reel Brief.md).
+5. **"Winter Arc Reel v2"** - topic 1, with ElevenLabs voice (Declan Sage), fine pixels. Final. Publish 8 Dec.
+6. **"Locked In: Your Next 6 Months"** - topic 2, `scripts/lockedin.py` + `lockedin_timing.json`, 66 s, 18 scenes,
+   HUD shows MONTH x/6 + 3-digit streak. Ends "Follow for part three". Made 7 Dec. Publish 11 Dec.
+7. **"Motivation vs Discipline vs Obsession"** - topic 3, FIRST reel in the NEW "UI explainer" style
+   (`scripts/ui.py` engine + `scripts/reel3.py` + `reel3_timing.json`), 60 s, 16 scenes. Made 7 Dec. Publish 15 Dec.
+   Ending changed to "Be honest. Are you Mo, Dee, or Ob?" (last line re-voiced and spliced at 54.88 s).
+8. **"7 Days in Monk Mode"** - topic 4, UI-explainer style, `scripts/reel4.py` + `reel4_timing.json` + cover `thumb4.py`,
+   66.6 s, 16 scenes: phone locked in a box, DAY n/7 badge per day (screen time 7h, 50 reaches, boredom clock,
+   noise meter -> own thoughts, 60 pages, week of work by noon, "focus wasn't broken, it was stolen", walk with no
+   music, box opens: 142 notifications cleared in 4 min, 0 important, "never the reward, it was the leak"),
+   3 rules (phone in another room / 1 hour deep work first / messages twice a day). Ends "Be honest. Could you last
+   7 days? Yes or no?" with YES/NO buttons + channel card (~2 s silent). Voice prompt `[confident, conversational]`,
+   one take, 896 credits. Made 7 Dec. Publish 18 Dec. Files in `media/shorts/reel4/`.
+

@@ -1,0 +1,28 @@
+---
+name: series-66
+description: Use for the user's 66-day long-video series on YouTube (his real 90-min-a-day challenge, EP0-EP19) - writing an episode scenario from his daily log, the shot list he must film, building the episode (animation + his clips in glass windows + study/book cards) and keeping the story chain.
+---
+
+# 66-day series (long videos) - episode workflow
+
+Memory (read BEFORE writing anything): `content/longs/66-days/story-bible.md` (facts, open loops, episode log) +
+`content/longs/66-days/plan.md` (20-episode schedule, themes, experiments, filming system, episode look).
+Scenario talks happen in ONE ongoing chat with the user (chain); if context is lost, the story bible is the memory.
+Rules used: `skills/rules-core`, `rules-script`, `rules-voice`, `rules-captions`, `rules-animation`, `rules-footage`, `skills/longform-studio` (long-video engine).
+
+## Each episode (production day = the day before upload)
+1. He says "EP n done" (or sends his log). Read his Drive sheet / folder `66days` for those days (Drive connector).
+2. Write the scenario in `content/next/ep<n>/`: `scenario.md` (beats with time, voice line, visual, edit, loops),
+   `script.md` (final voice text + Persian check under each block + source cards), `shots.md` (extra shots: on-screen s / film s / total, grouped by place).
+   Only TRUE events from his log; each lesson carries ONE study or ONE verified book line; keep the episode theme + experiment.
+3. Send him: the Persian summary + `shots.md` list (3-5 extra shots, ~10 min of filming).
+4. Voice (Declan Sage, `[calm, reflective, conversational]`, speed 1.0, parts at chapter boundaries; credit alarm first).
+5. Build 16:9 (2560x1440 final; `skills/reel-studio/scripts/ep0_sample.py` is the current template: Dee animation, glass windows,
+   `DAY n / 66` meter, karaoke captions, source cards, calm score). Clips into the glass windows when they arrive.
+6. Contact sheet check -> deliver with the full posting package (`skills/rules-core`) -> 4 Short cuts plan.
+7. Append the episode row to the story bible (days, challenges, numbers, sources, loops opened / closed); move the scenario
+   files to `media/longs/ep<n>/`; update `content/requests.md` + `content/README.md`; commit + push.
+
+## Status
+- EP0 (upload Sun 13 Dec 18:00): script + 19-shot list done (`content/next/ep0/`), 52-s sample `media/longs/ep0/ep0_sample.mp4`.
+  He films the shots 11-12 Dec. Full voice (~6.2k credits) needs a paid ElevenLabs plan.

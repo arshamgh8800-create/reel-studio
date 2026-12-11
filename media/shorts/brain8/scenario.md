@@ -1,5 +1,5 @@
 # Video 8 - BRAIN LAB "The 4 types who never finish" - psychology explainer (roadmap slot Tue 15 Dec)
-Inspiration (topic/format only): BRAIN LAB psychology-explainer format (formats.md #7, "why your brain..." 5.8M / 2.4M)
+Inspiration (topic/format only): BRAIN LAB psychology-explainer format (skills/rules-script/references/formats.md #7, "why your brain..." 5.8M / 2.4M)
 + "types of people" list angle. No script taken.
 Fact sources (named on screen):
 - Gollwitzer, Sheeran, Michalski & Seifert 2009, Psychological Science, "When intentions go public" (announced

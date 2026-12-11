@@ -1,6 +1,6 @@
-# Video 7 - "Your 2027 Resolution Is Already Dead" (scenario: media/resolution/scenario.md) - versus format
+# Video 7 - "Your 2027 Resolution Is Already Dead" (scenario: media/shorts/resolution/scenario.md) - versus format
 name: resolution
-voice: ../../../media/resolution/resolution_voice.mp3
+voice: ../../../media/shorts/resolution/resolution_voice.mp3
 bright_from: 16
 scenes:
   - say: "Your 2027 resolution is already dead."

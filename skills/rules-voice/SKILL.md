@@ -1,0 +1,42 @@
+---
+name: rules-voice
+description: Voiceover and sound rules for Voidmind_SRD videos - the fixed ElevenLabs narrator, credit alarm, how to get the voice file and word timings, pace, music, SFX and the mix levels. Use before any voice generation, audio mix or sound design.
+---
+
+# Voice & sound rules
+
+## Narrator (all formats except SILENT STORY) - FIXED
+- ElevenLabs `creative_generate_speech`, voice **Declan Sage `kqVT88a5QfII1HNAEPTJ`**, model `eleven_v4`, `generations_count: 1`.
+- NEVER switch, test or suggest another voice (brand recognition; decided 9 Dec, also after any plan upgrade).
+- NEVER re-run a generation to retry (it charges again). Use one flow per video so nodes connect.
+- Cost: ~1.07 credits per character, ~890 per minute (reel ~1,150; 7-min long ~6,200).
+- **Credit alarm (user, 10 Dec):** before every voice call run `account_get_usage`; if what is left will not cover the job,
+  STOP and tell him in ONE line: "credits are out, refresh the ElevenLabs account" (+ left / needed). Estimate first with `estimate_only: true` for long texts.
+- Long videos: voice in parts split at chapter boundaries (never mid-chapter), same prompt start; loudness-match (ffmpeg loudnorm) and join with a 0.4 s gap.
+
+## Voice file + word timings
+- curl the `content_url` (environment allows elevenlabsusercontent.com) into `media/<kind>/<name>/`.
+- Timings: the speech result often carries `words` already; otherwise `creative_transcribe_audio` (scribe, free) with
+  `connect_from` = the speech node on the same flow, then curl `words_download_url`.
+- Drop `[tag]` words; merge spoken numbers into one token ("a hundred forty-two" -> "142"). Scene start = first word - 0.12 s.
+
+## Pace
+- Shorts: narration x1.08 (reelkit `speed: 1.08`, ffmpeg atempo, pitch kept, all times scaled). No new paid voice needed.
+- Long videos: `speed: 1.0`.
+
+## Mix (approved 8 Dec, "عالی بود")
+- `skills/reel-studio/scripts/mix.sh`: voice +6 dB, music+SFX `BGVOL` 0.6 (default), light sidechain ducking (ratio 2.5), limiter.
+- Music must be clearly heard but never cover a word. SFX +6 dB on top (`ui.build_audio(sfx_gain=2.0)`).
+- Check loudness of the final file (~-17 LUFS / mean around -20 dB, peak below -1 dB).
+
+## SFX
+- Shorts: SFX on EVERY motion (pop-in, slide, zoom, shake, counter, reveal); `ui.build_audio` kinds: pop click ding
+  thud tick whoosh whip snap impact riser glitch swipe type cash heartbeat; soft swish on every cut (automatic).
+  Riser ~1 s before a reveal, impact on the reveal, glitch on temptation / phone, cash/ding on a win.
+- Long videos: diegetic / ambient SFX (clock, rain, steps, door, room tone), NOT a pop on every motion; silence (music drops) right before the realisation.
+
+## Music
+- Only our own synthesized music (`ui.build_audio`, `score_acts`) or properly licensed tracks.
+- Shorts: beat-based score. SILENT STORY: 4 acts (drone stuck -> solo piano at rock bottom -> beat on the new DAY 1 -> warm swell at the payoff -> silence on the end card).
+- Long videos: slow ambient piano / pad that swells warm at the resolution.
+- PC-only options (need his PC + GPU via Remote Control): ACE-Step music.

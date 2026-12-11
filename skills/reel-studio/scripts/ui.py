@@ -1,4 +1,4 @@
-"""UI-explainer engine (style card: references/style-ui-explainer.md).
+"""UI-explainer engine (style card: skills/rules-animation/references/style-ui-explainer.md).
 Smooth 1080x1920 renderer: grid backgrounds, rounded UI cards with shadows, top sentence captions with the key word
 in italic serif inside a blue selection box, pixel-hero mascot, 3D bars, counters, cursor."""
 import math, json, functools, random

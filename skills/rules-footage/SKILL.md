@@ -1,0 +1,39 @@
+---
+name: rules-footage
+description: Rules for the user's REAL footage in Voidmind_SRD videos - how he must film (phone, light, angles, faceless, lengths), how clips are named and delivered (Drive 66days), and how they are edited into the animation (frosted glass window, grade, denoise), plus stock footage and DaVinci Resolve. Use when giving him a shot list or editing his clips.
+---
+
+# Real footage rules (filming + editing his clips)
+
+## How he films
+- Faceless: hands, desk, screens, room, feet; never his face, never private data (blur prices, names, balances).
+- LANDSCAPE 16:9 for long videos (action in the centre third, so it also crops to 9:16); highest resolution, 30 fps.
+- Weak phone camera (user 11 Dec) - the fix is light, not a new phone: wipe the lens; lamp ~50 cm from hands / desk; "dark room"
+  shots still have a lamp on low + screen light (darkness is made in the edit); tap-and-hold to lock focus / exposure; no zoom
+  (move closer); phone rests on books or a cheap tripod; same marked spot every day.
+- Screen content (YouTube feed, channel page, editor, AI tools) = SCREEN RECORDING, never filmed off a screen.
+- Film each shot ~3x longer than it is used (spare takes, steady start and end); 2-3 takes.
+- Every shot list I give him has: number, where it goes in the video, what to film, seconds ON SCREEN, seconds to FILM, total
+  of both, and groups by location (night / desk / outside / screen recording) so he films in few sessions.
+- Real footage in a long video = ~35-40% of the runtime (EP0: ~2:40 of ~7:00); the rest is animation + cards.
+
+## Files
+- Google Drive folder `66days` (id 1Is2Kf47_RB66_f9YcbE3QFzsKDweGwC_). Names: `EP0_01.mp4`..., daily `D05_timer.mp4`,
+  extras `EP2_extra1.mp4`. Read / list with the Drive connector before each episode. Never commit raw footage to the repo.
+- His own stock / SFX library on his PC (`reel-assets/footage`, `reel-assets/sfx`): reach it through Remote Control
+  (`list_computer_folders` / `request_computer_folder`); catalogue once with `skills/reel-studio/scripts/footage_catalog.py` -> `skills/reel-studio/references/assets.md`.
+
+## How his clips are edited in
+- Clip plays inside a frosted GLASS window (rounded, blur behind, white rim, ~40% of the frame), pill "● REAL · DAY n · hh:mm:ss".
+  Animation first: Dee does the same action, then the real clip appears as proof. Never full-screen footage.
+- Every clip: denoise + light sharpen + colour grade to the scene mood; trim to the best 3-12 s; slow push-in allowed.
+- Until clips exist, the glass window shows a striped "YOUR CLIP" placeholder with the shot name (see `scripts/ep0_sample.py`).
+
+## Stock footage / AI clips
+- `vidiq_find_broll` (landscape, credit the photographer in the description) or his own stock; AI images / clips only where no
+  footage exists (they cost credits). No clips of other creators.
+
+## DaVinci Resolve (he has Studio, Windows)
+- No MCP by default. For hand-tuning a long video: deliver a DaVinci-ready package (rendered scenes + voice + music + SFX stems +
+  FCPXML/EDL). Live control is possible via Remote Control + Resolve scripting API (Preferences > General > External scripting: Local).
+- PC-only tools (GPU): Real-ESRGAN upscale, RIFE slow-mo.

@@ -1,5 +1,5 @@
 # MINDSET RACE - EP 1 "The Treasure" (scenario v2 after critic pass, 8 Dec 2026)
-Format: race (formats.md #1). Cast: Mo, Dee, Ob, Lu. ~40 s + 2 s channel card.
+Format: race (skills/rules-script/references/formats.md #1). Cast: Mo, Dee, Ob, Lu. ~40 s + 2 s channel card.
 Big loop (L1): 4 people, 1 treasure 100 m down - who gets it? Side loop L2: "one never comes back up".
 Look: cream ground cross-section (4 holes, depth ruler, gold chest at 100 m); dark close-ups. "EP 1" pill.
 
