@@ -17,3 +17,15 @@ Storage (created 10 Dec, user CONFIRMED the habit): Google Drive folder `66days`
 with the sheet `66-Day Log (90 min deep work)` (id 12JRjK3aJdbvwuZFp9clRygc2oBEyItph5CAQWsVU_Is; D01 = 11 Dec ... D66 = 14 Feb).
 Clips + screenshots go straight into `66days`, file names start with the day: `D01_phone.mp4`, `D01_screentime.jpg`.
 Read the sheet + list the folder with the Drive connector before each episode.
+
+## LONG VIDEOS = the 66-day series (user 11 Dec: "ویدیوهای لانگ رو با این ایده پیش ببریم")
+Source of the number: Lally et al. 2009 (Eur. J. Social Psychology): habits took 66 days on average (range 18-254).
+FILM LANDSCAPE for the longs (16:9, 1080p/4K, action in the centre third -> also crops to 9:16 for reels).
+One long per week, 8-12 min, "Week N of 66" (10 episodes):
+EP0 day 0-1 the rules + baseline screen time | EP1 d1-7 urges / dopamine withdrawal | EP2 d8-14 the day-9 dip (Mo leaves, Dee stays)
+| EP3 d15-21 the 21-day myth | EP4 d22-28 environment (move the bowl) | EP5 d29-35 the missed day, never miss twice
+| EP6 d36-42 identity | EP7 d43-49 the plateau | EP8 d50-56 discipline under pressure (trading story, no prices)
+| EP9 d57-66 results: before / after data.
+Episode skeleton: cold open = his real clip + one real number -> the cast explains the week's mechanism (named study)
+-> his week in UI windows (screen-time chart, urges count, focus 1-10, best + worst day) -> one tool for that stage
+-> open loop to next week. Shorts cut from each long (4 cuts rule). Missed days are SHOWN (best story), never hidden.
