@@ -69,7 +69,7 @@ Running meter: `DAY 0 / 66` top-right the whole video (stays 0, turns to `DAY 1`
 - Monkey = an ordinary person doing the same ordinary things every day (user confirmed 11 Dec).
 - Lally 2009 (66 days average, range 18-254) is the only study cited.
 
-## Real footage to film (landscape 16:9, 1080p+, faceless, ~10 min of his time, all re-enactments are fine)
+## Real footage to film -> SUPERSEDED by `shots.md` (19 shots, ~2:41 on screen)
 1. Night, bed, dark room: hands scrolling YouTube, screen light on the hands (10 s) - used 3x.
 2. Hands putting the phone face-down on the bed (5 s).
 3. Room after the video: slow pan, laptop closed, desk lamp (10 s, no sound needed).

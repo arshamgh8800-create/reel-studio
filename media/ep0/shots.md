@@ -1,0 +1,30 @@
+# EP0 - real footage shot list (v2, 11 Dec) - REPLACES the 7-shot list in scenario.md
+Video ~7:00. Real footage ON SCREEN ~2:40 (~38%), rest = animation + cards. Raw filming ~9:40 (= the "~10 min").
+Rule: film each shot ~3x longer than it is used (spare takes, steady start/end). Landscape, faceless, 30 fps, lamp on.
+File names for Drive folder `66days`: EP0_01 ... EP0_19.
+
+| # | Chapter (time) | Shot | On screen | Film |
+|---|---|---|---|---|
+| 01 | Cold open 0:00 + CH1 + CH2 (used 3x) | Night, bed, dark room: hands scrolling phone, screen light on hands | 8 s (+6 s reuse) | 30 s |
+| 02 | Cold open 0:20 | Phone put face-down on the bed | 4 s | 15 s |
+| 03 | CH1 0:35 "five-year plans" | Top-down: hand writing a plan in a notebook | 8 s | 30 s |
+| 04 | CH1 0:50 "two weeks" | Page torn out, crumpled, thrown | 5 s | 20 s |
+| 05 | CH2 1:05 "scrolling YouTube" | Over-shoulder: YouTube feed scroll, stops on a video | 10 s | 30 s |
+| 06 | CH2 1:15 "a title stopped me" | Thumb stops, hovers, taps | 4 s | 15 s |
+| 07 | CH2 1:50 "he's talking about me" | From behind/side, no face: lying in bed watching, earphones | 8 s | 30 s |
+| 08 | CH3 2:20 "fear of being judged" | Outside: feet walking, people passing (no faces) | 10 s | 40 s |
+| 09 | CH3 3:00 "I quit every one" | Slow pan over abandoned things (half-read book, old gear, dusty notebook) | 8 s | 30 s |
+| 10 | CH4 3:35 "has to be perfect" | Laptop: type a sentence, delete it with backspace, again | 8 s | 30 s |
+| 11 | CH4 4:00 "never started" | Cursor hovers on Upload/Publish, does not click | 5 s | 20 s |
+| 12 | CH5 4:15 "I just sat there" | Dark room after the video: slow pan, laptop closed, lamp | 8 s | 30 s |
+| 13 | CH5 4:30 "old channel" | SCREEN RECORDING: his old channel, scroll, play an old video | 20 s | 60 s |
+| 14 | CH5 4:55 "with AI" | SCREEN RECORDING: AI tool / editing timeline, typing | 10 s | 40 s |
+| 15 | CH6 5:20 "one rule" | Phone into a drawer, drawer closes | 6 s | 20 s |
+| 16 | CH6 5:35 "90 minutes" | Top-down: timer 90:00, start pressed | 5 s | 20 s |
+| 17 | CH6 5:45 "full focus" | Wide from behind: sits at desk, starts working | 12 s | 60 s |
+| 18 | CH6 6:10 | Notebook: writes "DAY 1 - 90 min" | 6 s | 20 s |
+| 19 | End 6:30 "right after this video" | From behind: screen glow, timer running, slow push in | 10 s | 40 s |
+| | | **TOTAL** | **~2:41** | **~9:40** |
+
+Film plan (2 days): NIGHT set 01 02 07 12 (one evening, ~2 min raw) · DESK set 03 04 09 10 11 15 16 17 18 19 (~4.5 min) ·
+OUTSIDE 08 (~40 s) · SCREEN RECORDINGS 05 06 13 14 (~2.5 min, no camera needed).
