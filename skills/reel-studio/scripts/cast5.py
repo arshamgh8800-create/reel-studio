@@ -1,0 +1,326 @@
+"""CAST v5 'A LINE' (user 11 Dec: "با a line بساز. بدنش مستطیل نباشه بیضی شکل باشه. دستاشم انگشت داشته باشه").
+Big round head with a thick ink outline, OVAL torso in the character's colour, stick arms / legs that bend at elbow and
+knee (fixed bone lengths: never stretch), hands with 4 fingers + thumb, outlined shoes. Same 4 cast + colours.
+
+    import cast5
+    im = cast5.figure('mo', 'wave', mood='happy')      # RGBA 680 x 860, feet on y 830
+    im = cast5.head('mo', 'shock', r=120)             # just the head (close-ups / bed scenes)
+    python3 cast5.py sheet OUT.png
+Poses: see POSES. Moods: idle happy calm smirk think determined shock scared sad angry tired sleep zombie (+ ':r' ':l' ':u' ':d' gaze)
+"""
+import math, sys, functools
+from PIL import Image, ImageDraw
+import cast
+
+SS = 3
+CW, CH = 680, 860
+CX, GROUND = 340, 830
+INK = (24, 22, 28)
+SKIN, SKIN_D = (255, 222, 190), (230, 186, 150)
+WHITE = (255, 255, 255)
+LW = 11            # limb line width
+OW = 6             # outline width
+
+def dk(c, k=0.78): return tuple(int(v * k) for v in c[:3])
+def lt(c, k=0.25): return tuple(int(v + (255 - v) * k) for v in c[:3])
+
+class Pen:
+    def __init__(s, w=CW, h=CH):
+        s.W, s.H = w, h; s.im = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0)); s.d = ImageDraw.Draw(s.im)
+    def b(s, box): return [v * SS for v in box]
+    def el(s, box, fill, w=0, ol=INK):
+        s.d.ellipse(s.b(box), fill=fill, outline=ol if w else None, width=int(w * SS))
+    def poly(s, pts, fill, w=0, ol=INK):
+        p = [(x * SS, y * SS) for x, y in pts]; s.d.polygon(p, fill=fill)
+        if w: s.d.line(p + [p[0]], fill=ol, width=int(w * SS), joint='curve')
+    def ln(s, pts, col, w):
+        p = [(x * SS, y * SS) for x, y in pts]; s.d.line(p, fill=col, width=int(w * SS), joint='curve')
+        r = w * SS / 2
+        for x, y in p: s.d.ellipse([x - r, y - r, x + r, y + r], fill=col)
+    def arc(s, box, a0, a1, col, w): s.d.arc(s.b(box), a0, a1, fill=col, width=int(w * SS))
+    def chord(s, box, a0, a1, fill): s.d.chord(s.b(box), a0, a1, fill=fill)
+    def out(s): return s.im.resize((s.W, s.H), Image.LANCZOS)
+
+def vec(a, l): r = math.radians(a); return math.sin(r) * l, math.cos(r) * l       # 0 = down, + = toward screen right
+def fk(base, a1, l1, a2, l2):
+    e = (base[0] + vec(a1, l1)[0], base[1] + vec(a1, l1)[1]); return e, (e[0] + vec(a2, l2)[0], e[1] + vec(a2, l2)[1])
+
+# ---------------- head ----------------
+FACE = {   # mood -> eyes, brows, mouth
+    'idle': ('open', 'flat', 'smile'), 'happy': ('happy', 'up', 'grin'), 'calm': ('half', 'flat', 'smile'),
+    'smirk': ('half', 'smirk', 'smirk'), 'think': ('up', 'smirk', 'flat'), 'determined': ('open', 'down', 'flat'),
+    'shock': ('wide', 'raised', 'o'), 'scared': ('wide', 'worry', 'wobble'), 'sad': ('open', 'worry', 'frown'),
+    'angry': ('open', 'down', 'teeth'), 'tired': ('half', 'worry', 'wobble'), 'sleep': ('closed', 'flat', 'small'),
+    'zombie': ('half', 'flat', 'flat')}
+GAZES = {'r': (6, 0), 'l': (-6, 0), 'u': (0, -6), 'd': (0, 6), 'dr': (5, 5), 'dl': (-5, 5)}
+
+def _hair_back(p, c, hx, hy, r):
+    st, h = c['hair'], c['hc']
+    if st == 'band':     # Ob: long-ish dark hair behind
+        p.el((hx - r * 1.04, hy - r * 1.02, hx + r * 1.04, hy + r * 0.55), h, OW)
+    if st == 'long':
+        p.el((hx - r * 1.1, hy - r * 1.05, hx + r * 1.1, hy + r * 1.1), h, OW)
+
+def _hair_front(p, c, hx, hy, r):
+    st, h = c['hair'], c['hc']; k = r / 120
+    if st == 'messy':    # Mo: soft messy blond fringe (no upward spikes = no crown)
+        p.chord((hx - r * 1.0, hy - r * 1.02, hx + r * 1.0, hy + r * 0.6), 180, 360, h); p.arc((hx - r, hy - r * 1.02, hx + r, hy + r * 0.6), 180, 360, INK, OW)
+        for i, (dx, w) in enumerate(((-82, 62), (-30, 66), (22, 66), (72, 56))):
+            cx, cy = hx + dx * k, hy - 38 * k + (i % 2) * 6 * k
+            p.el((cx - w / 2 * k, cy - 28 * k, cx + w / 2 * k, cy + 30 * k), h)
+            p.arc((cx - w / 2 * k, cy - 28 * k, cx + w / 2 * k, cy + 30 * k), 20, 160, INK, OW * 0.8)
+        p.poly([(hx - 10 * k, hy - r * 0.96), (hx + 6 * k, hy - r * 1.22), (hx + 16 * k, hy - r * 0.95)], h, OW * 0.8)   # one cowlick
+        p.arc((hx - 70 * k, hy - 100 * k, hx + 10 * k, hy - 40 * k), 200, 290, lt(h, 0.5), 5 * k)
+    elif st == 'cap':    # Dee: cap, brim to the right
+        cap = c['cap']
+        p.chord((hx - r * 1.0, hy - r * 1.06, hx + r * 1.0, hy + r * 0.5), 180, 360, cap); p.arc((hx - r, hy - r * 1.06, hx + r, hy + r * 0.5), 180, 360, INK, OW)
+        p.ln([(hx - r * 0.98, hy - r * 0.28), (hx + r * 0.98, hy - r * 0.28)], INK, OW)
+        p.poly([(hx + r * 0.2, hy - r * 0.34), (hx + r * 1.38, hy - r * 0.3), (hx + r * 1.3, hy - r * 0.16), (hx + r * 0.2, hy - r * 0.2)], cap, OW)
+        p.el((hx - 9 * k, hy - r * 1.1, hx + 9 * k, hy - r * 0.95), lt(cap, 0.3), OW * 0.6)
+        p.arc((hx - 70 * k, hy - 95 * k, hx + 20 * k, hy - 30 * k), 200, 280, lt(cap, 0.35), 5 * k)
+    elif st == 'band':   # Ob: dark hair + white headband
+        p.chord((hx - r * 1.0, hy - r * 1.02, hx + r * 1.0, hy + r * 0.5), 180, 360, h); p.arc((hx - r, hy - r * 1.02, hx + r, hy + r * 0.5), 180, 360, INK, OW)
+        p.poly([(hx - r * 0.99, hy - r * 0.42), (hx + r * 0.99, hy - r * 0.42), (hx + r * 0.97, hy - r * 0.24), (hx - r * 0.97, hy - r * 0.24)], c['band'], OW)
+        p.poly([(hx + r * 0.85, hy - r * 0.36), (hx + r * 1.25, hy - r * 0.55), (hx + r * 1.2, hy - r * 0.2)], c['band'], OW * 0.8)   # band tail
+    elif st == 'slick':  # Lu: slicked-back purple with a swoop
+        p.chord((hx - r * 1.0, hy - r * 1.04, hx + r * 1.0, hy + r * 0.55), 175, 365, h); p.arc((hx - r, hy - r * 1.04, hx + r, hy + r * 0.55), 175, 365, INK, OW)
+        p.poly([(hx - r * 0.45, hy - r * 0.78), (hx + r * 0.95, hy - r * 0.5), (hx + r * 1.0, hy - r * 0.08), (hx + r * 0.55, hy - r * 0.34), (hx - r * 0.2, hy - r * 0.42)], h, OW)
+        p.arc((hx - r * 0.6, hy - r * 0.95, hx + r * 0.6, hy - r * 0.2), 200, 320, lt(h, 0.4), 5 * k)
+    elif st in ('short', 'spiky', 'swept'):
+        p.chord((hx - r * 1.0, hy - r * 1.02, hx + r * 1.0, hy + r * 0.45), 180, 360, h); p.arc((hx - r, hy - r * 1.02, hx + r, hy + r * 0.45), 180, 360, INK, OW)
+
+def draw_head(p, key, mood, hx, hy, r=110):
+    c = cast.CAST[key]; mood, _, g = mood.partition(':')
+    E, B, M = FACE.get(mood, FACE['idle']); gx, gy = GAZES.get(g, (0, 0))
+    if E == 'up': gy = -6
+    k = r / 120
+    _hair_back(p, c, hx, hy, r)
+    p.el((hx - r * 1.09, hy - 4 * k, hx - r * 0.86, hy + 34 * k), SKIN, OW); p.el((hx + r * 0.86, hy - 4 * k, hx + r * 1.09, hy + 34 * k), SKIN, OW)  # ears
+    p.el((hx - r, hy - r, hx + r, hy + r), SKIN, OW)
+    eye = c.get('eye', INK); ey, gap, er = hy + 6 * k, 36 * k, 19 * k
+    for ex in (hx - gap + 4 * k, hx + gap + 4 * k):
+        if c.get('shades'):
+            p.el((ex - er * 1.3, ey - er, ex + er * 1.3, ey + er), INK); continue
+        if E in ('open', 'up'):
+            p.el((ex - er, ey - er * 1.1, ex + er, ey + er * 1.1), WHITE, OW * 0.6)
+            px, py = ex + gx * k, ey + 3 * k + gy * k
+            p.el((px - er * 0.55, py - er * 0.62, px + er * 0.55, py + er * 0.62), eye); p.el((px - er * 0.05, py - er * 0.5, px + er * 0.3, py - er * 0.15), WHITE)
+        elif E == 'wide':
+            R = er * 1.3; p.el((ex - R, ey - R, ex + R, ey + R), WHITE, OW * 0.6)
+            p.el((ex - er * 0.32 + gx * k, ey - er * 0.32, ex + er * 0.32 + gx * k, ey + er * 0.32), eye)
+        elif E == 'half':
+            p.el((ex - er, ey - er * 1.1, ex + er, ey + er * 1.1), WHITE, OW * 0.6)
+            px = ex + gx * k; p.el((px - er * 0.55, ey - er * 0.2, px + er * 0.55, ey + er * 0.95), eye)
+            p.chord((ex - er * 1.05, ey - er * 1.2, ex + er * 1.05, ey + er * 0.7), 180, 360, SKIN_D)
+            p.ln([(ex - er * 1.05, ey - er * 0.25), (ex + er * 1.05, ey - er * 0.25)], INK, 4 * k)
+        elif E == 'closed':
+            p.arc((ex - er, ey - er * 0.6, ex + er, ey + er * 0.9), 20, 160, INK, 5 * k)
+        elif E == 'happy':
+            p.arc((ex - er, ey - er * 0.4, ex + er, ey + er * 1.4), 200, 340, INK, 6 * k)
+    by = ey - 36 * k; bc = dk(c['hc'], 0.55) if c['hair'] not in ('band', 'cap') else INK
+    for side in (-1, 1):
+        cx = hx + side * gap + 4 * k; a, b2 = (cx - 18 * k, cx + 18 * k)
+        inner, outer = (b2, a) if side < 0 else (a, b2)
+        if B == 'flat': pts = [(a, by), (b2, by)]
+        elif B == 'up': pts = [(a, by - 2 * k), ((a + b2) / 2, by - 8 * k), (b2, by - 2 * k)]
+        elif B == 'raised': pts = [(a, by - 10 * k), ((a + b2) / 2, by - 18 * k), (b2, by - 10 * k)]
+        elif B == 'down': pts = [(outer, by - 8 * k), (inner, by + 8 * k)]
+        elif B == 'worry': pts = [(outer, by + 6 * k), (inner, by - 8 * k)]
+        else: pts = [(a, by), (b2, by)] if side < 0 else [(a, by - 6 * k), ((a + b2) / 2, by - 12 * k), (b2, by - 6 * k)]
+        p.ln(pts, bc, 7 * k)
+    mx, my, s = hx + 6 * k, hy + 62 * k, 22 * k; lip = (150, 40, 50)
+    if M == 'smile': p.arc((mx - s * 0.7, my - s * 0.6, mx + s * 0.7, my + s * 0.4), 20, 160, INK, 5 * k)
+    elif M == 'small': p.arc((mx - s * 0.4, my - s * 0.4, mx + s * 0.4, my + s * 0.2), 20, 160, INK, 4 * k)
+    elif M == 'grin':
+        p.chord((mx - s, my - s * 0.6, mx + s, my + s), 0, 180, lip); p.chord((mx - s * 0.75, my - s * 0.5, mx + s * 0.75, my + s * 0.2), 0, 180, WHITE)
+        p.arc((mx - s, my - s * 0.6, mx + s, my + s), 0, 180, INK, 4 * k); p.ln([(mx - s, my + s * 0.2), (mx + s, my + s * 0.2)], INK, 4 * k)
+        p.el((mx - s * 0.4, my + s * 0.45, mx + s * 0.4, my + s * 0.75), (235, 120, 120))
+    elif M == 'o': p.el((mx - s * 0.45, my - s * 0.5, mx + s * 0.45, my + s * 0.8), lip, OW * 0.7)
+    elif M == 'frown': p.arc((mx - s * 0.7, my - s * 0.1, mx + s * 0.7, my + s * 0.9), 200, 340, INK, 5 * k)
+    elif M == 'flat': p.ln([(mx - s * 0.5, my), (mx + s * 0.5, my)], INK, 5 * k)
+    elif M == 'smirk': p.ln([(mx - s * 0.6, my + 2 * k), (mx + s * 0.3, my + 2 * k), (mx + s * 0.7, my - 8 * k)], INK, 5 * k)
+    elif M == 'wobble':
+        pts = [(mx - s * 0.7 + i * s * 0.28, my + (4 * k if i % 2 else -2 * k)) for i in range(6)]; p.ln(pts, INK, 4 * k)
+    elif M == 'teeth':
+        p.poly([(mx - s, my - s * 0.4), (mx + s, my - s * 0.4), (mx + s * 0.9, my + s * 0.5), (mx - s * 0.9, my + s * 0.5)], WHITE, OW * 0.7)
+        p.ln([(mx - s * 0.9, my + 1), (mx + s * 0.9, my + 1)], (190, 190, 190), 3 * k)
+    if mood in ('happy', 'angry', 'calm'):
+        col = (250, 160, 150) if mood != 'angry' else (240, 110, 100)
+        for side in (-1, 1): p.el((hx + side * 66 * k - 14 * k, hy + 34 * k, hx + side * 66 * k + 14 * k, hy + 46 * k), col)
+    if mood in ('zombie', 'tired') or c.get('bags'):
+        for side in (-1, 1): p.arc((hx + side * gap - 14 * k, ey + 14 * k, hx + side * gap + 18 * k, ey + 32 * k), 20, 160, SKIN_D, 4 * k)
+    if mood in ('scared', 'tired'):
+        dx, dy = hx + r * 0.82, hy - r * 0.45
+        p.poly([(dx, dy - 18 * k), (dx - 9 * k, dy), (dx + 9 * k, dy)], (140, 205, 255)); p.el((dx - 9 * k, dy - 8 * k, dx + 9 * k, dy + 10 * k), (140, 205, 255))
+    if mood == 'angry':
+        vx, vy = hx + r * 0.62, hy - r * 0.72
+        for a in (45, 135, 225, 315):
+            ux, uy = math.cos(math.radians(a)), math.sin(math.radians(a))
+            p.ln([(vx + ux * 5 * k, vy + uy * 5 * k), (vx + ux * 15 * k, vy + uy * 15 * k)], (230, 50, 50), 5 * k)
+    _hair_front(p, c, hx, hy, r)
+
+@functools.lru_cache(256)
+def head(key, mood='idle', r=120):
+    p = Pen(int(r * 3), int(r * 2.6)); draw_head(p, key, mood, r * 1.5, r * 1.3, r); return p.out()
+
+# ---------------- body ----------------
+UA, FA, TH, SH = 92, 86, 150, 142
+SHY, HIPY = 382, 530           # shoulder / hip y when standing
+
+POSES = {   # la/ra = screen-left / right arm (upper, fore); ll/rl = legs (thigh, shin) -- same convention as cast3/cast4
+    'idle':     dict(la=(-12, -4), ra=(12, 4), ll=(-4, 0), rl=(4, 0)),
+    'hip':      dict(la=(-12, -4), ra=(40, -40), ll=(-4, 0), rl=(9, 3), tilt=-5),
+    'hips':     dict(la=(-40, 40), ra=(40, -40), ll=(-7, 0), rl=(7, 0)),
+    'wave':     dict(la=(-12, -4), ra=(140, 178), ll=(-4, 0), rl=(4, 0), tilt=-6, hand_r='open'),
+    'phone':    dict(la=(-10, 118), ra=(10, -118), ll=(-4, 0), rl=(4, 0), tilt=8, phone='chest'),
+    'phoneup':  dict(la=(-12, -4), ra=(18, 168), ll=(-4, 0), rl=(6, 2), tilt=-4, phone='up'),
+    'think':    dict(la=(24, 82), ra=(-26, 170), ll=(-4, 0), rl=(4, 0), tilt=-8, front=True),
+    'cross':    dict(la=(26, 86), ra=(-26, -86), ll=(-7, 0), rl=(7, 0), front=True),
+    'shock':    dict(la=(-140, -172), ra=(140, 172), ll=(-10, 0), rl=(10, 0), hand_l='open', hand_r='open'),
+    'cheer':    dict(la=(-155, -168), ra=(155, 168), ll=(-24, 16), rl=(24, -16), jump=70, hand_l='fist', hand_r='fist'),
+    'point':    dict(la=(-12, -4), ra=(84, 92), ll=(-4, 0), rl=(4, 0), hand_r='point'),
+    'shrug':    dict(la=(-22, -100), ra=(22, 100), ll=(-4, 0), rl=(4, 0), tilt=-8, hand_l='open', hand_r='open'),
+    'facepalm': dict(la=(-12, -4), ra=(165, -104), ll=(-4, 0), rl=(4, 0), tilt=10, front=True, hand_r='open'),
+    'sad':      dict(la=(-4, -1), ra=(4, 1), ll=(-3, 0), rl=(3, 0), tilt=14, dy=10),
+    'walk':     dict(la=(20, 40), ra=(-18, -6), ll=(-20, -4), rl=(24, 38)),
+    'run':      dict(la=(40, 120), ra=(-46, -10), ll=(-62, 8), rl=(30, 72), dy=-20, tilt=-6, hand_l='fist', hand_r='fist'),
+    'sit':      dict(la=(16, 70), ra=(12, 60), ll=(82, 0), rl=(86, -3), dy=150, chair=True),
+    'sitphone': dict(la=(8, 120), ra=(-6, -126), ll=(82, 0), rl=(86, -3), dy=150, chair=True, tilt=10, phone='chest'),
+    'reach':    dict(la=(-12, -4), ra=(70, 80), ll=(-4, 0), rl=(4, 0), tilt=6, hand_r='open'),
+    'stretch':  dict(la=(-160, -175), ra=(160, 175), ll=(-4, 0), rl=(4, 0), hand_l='open', hand_r='open'),
+}
+
+def hand(p, wrist, ang, kind='relax', flip=1, S=1.45):
+    """Cartoon hand with 4 fingers + thumb. ang = forearm direction (same convention), flip = thumb side."""
+    d = vec(ang, 1); n = (-d[1] * flip, d[0] * flip)
+    c = (wrist[0] + d[0] * 12 * S, wrist[1] + d[1] * 12 * S)
+    shapes = []                       # (kind, data): draw outlines first, then fills -> one clean silhouette
+    if kind == 'fist':
+        shapes.append(('el', (c[0] - 17 * S, c[1] - 17 * S, c[0] + 17 * S, c[1] + 17 * S)))
+        shapes.append(('ln', [(c[0] + n[0] * 12 * S, c[1] + n[1] * 12 * S), (c[0] + n[0] * 12 * S + d[0] * 10 * S, c[1] + n[1] * 12 * S + d[1] * 10 * S)], 11 * S))
+    else:
+        spread = {'open': 17, 'relax': 7, 'point': 0}[kind]
+        shapes.append(('el', (c[0] - 15 * S, c[1] - 15 * S, c[0] + 15 * S, c[1] + 15 * S)))
+        for i, off in enumerate((-1.5, -0.5, 0.5, 1.5)):
+            if kind == 'point' and i != 3:
+                fd = vec(ang + 90 * flip * 0.0, 1); base = (c[0] + d[0] * 8 + n[0] * (off * 6), c[1] + d[1] * 8 + n[1] * (off * 6))
+                shapes.append(('ln', [base, (base[0] + d[0] * 9 + n[0] * -4, base[1] + d[1] * 9 + n[1] * -4)], 9)); continue
+            a = ang + off * spread * flip; fl = ((26 if kind == 'point' else 25) - abs(off) * 3.5) * S
+            base = (c[0] + (d[0] * 2 + n[0] * (-off * 6.5)) * S, c[1] + (d[1] * 2 + n[1] * (-off * 6.5)) * S)
+            if kind == 'point': base = (c[0] + (d[0] * 8 + n[0] * -8) * S, c[1] + (d[1] * 8 + n[1] * -8) * S); a = ang
+            tip = (base[0] + vec(a, fl)[0], base[1] + vec(a, fl)[1]); shapes.append(('ln', [base, tip], 8.5 * S))
+            if kind == 'point': break
+        ta = ang + 60 * flip; tb = (c[0] + n[0] * 12 * S, c[1] + n[1] * 12 * S)
+        shapes.append(('ln', [tb, (tb[0] + vec(ta, 15 * S)[0], tb[1] + vec(ta, 15 * S)[1])], 9.5 * S))
+    def one(sh, col, g):
+        if sh[0] == 'el': b = sh[1]; p.el((b[0] - g, b[1] - g, b[2] + g, b[3] + g), col)
+        else: p.ln(sh[1], col, sh[2] + 2 * g)
+    palm, rest = shapes[0], shapes[1:]
+    one(palm, INK, 3.2); one(palm, SKIN, 0)
+    for sh in rest:                      # each finger outlined on its own -> the fingers read as separate
+        one(sh, INK, 3.0); one(sh, SKIN, 0)
+    b = palm[1]; cx_, cy_, rr = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2
+    p.el((cx_ - rr * 0.62, cy_ - rr * 0.62, cx_ + rr * 0.62, cy_ + rr * 0.62), SKIN)   # clean palm centre
+
+def torso(p, c, shY, hipY):
+    top, kind = c['tc'], c.get('top', 'tshirt'); x0, x1 = CX - 84, CX + 84
+    box = (x0, shY - 26, x1, hipY + 14)
+    p.el(box, top, OW)
+    p.chord((box[0] + 3, box[1] + 3, box[2] - 3, box[3] - 3), 290, 70, dk(top, 0.86)) if False else None
+    p.arc((x0 + 14, shY - 12, x1 - 14, hipY), 300, 40, lt(top, 0.35), 5)            # shine
+    if kind == 'hoodie':
+        p.el((CX - 46, shY - 40, CX + 46, shY + 6), dk(top, 0.85), OW * 0.8)            # hood collar
+        p.ln([(CX - 12, shY - 2), (CX - 14, shY + 46)], WHITE, 5); p.ln([(CX + 12, shY - 2), (CX + 14, shY + 46)], WHITE, 5)
+        p.poly([(CX - 34, hipY - 58), (CX + 34, hipY - 58), (CX + 52, hipY - 6), (CX - 52, hipY - 6)], dk(top, 0.88), 4)   # kangaroo pocket
+    elif kind == 'jacket':
+        p.poly([(CX - 22, shY - 26), (CX + 22, shY - 26), (CX + 16, hipY + 12), (CX - 16, hipY + 12)], WHITE)
+        p.ln([(CX - 22, shY - 24), (CX - 16, hipY + 10)], INK, 4); p.ln([(CX + 22, shY - 24), (CX + 16, hipY + 10)], INK, 4)
+        p.el((box[0], box[1], box[2], box[3]), None, OW) if False else p.arc(box, 0, 360, INK, OW)
+    elif kind == 'tank':
+        p.chord((CX - 40, shY - 50, CX + 40, shY + 14), 0, 180, SKIN); p.arc((CX - 40, shY - 50, CX + 40, shY + 14), 0, 180, INK, 4)
+    elif kind == 'shirt':
+        p.poly([(CX - 26, shY - 24), (CX, shY + 8), (CX + 26, shY - 24)], WHITE, 4)
+        for y in (shY + 30, shY + 70, shY + 110): p.el((CX - 5, y - 5, CX + 5, y + 5), dk(top, 0.6))
+    elif kind == 'suit':
+        p.poly([(CX - 24, shY - 24), (CX + 24, shY - 24), (CX, shY + 60)], WHITE, 4); p.poly([(CX - 7, shY - 10), (CX + 7, shY - 10), (CX, shY + 50)], c.get('tie', (180, 40, 50)))
+
+def figure(key='mo', pose='idle', mood='idle', prop=True):
+    c = cast.CAST[key]; P = POSES[pose]; p = Pen(); dy = P.get('dy', 0) - P.get('jump', 0)
+    shY, hipY = SHY + dy, HIPY + dy
+    if P.get('chair'):
+        wood = (240, 190, 60)
+        p.poly([(CX - 90, hipY + 6), (CX + 160, hipY + 6), (CX + 160, hipY + 30), (CX - 90, hipY + 30)], wood, OW)
+        p.poly([(CX - 112, hipY - 200), (CX - 86, hipY - 200), (CX - 86, hipY + 20), (CX - 112, hipY + 20)], wood, OW)
+        for x in (CX - 76, CX + 140): p.ln([(x, hipY + 30), (x, GROUND)], INK, 9)
+    # legs + shoes
+    shoe = c.get('sc', (240, 240, 240))
+    for (a1, a2), hip, side in ((P['ll'], (CX - 30, hipY - 6), -1), (P['rl'], (CX + 30, hipY - 6), 1)):
+        k, f = fk(hip, a1, TH, a2, SH); p.ln([hip, k, f], INK, LW)
+        toe = 1 if P.get('chair') else side; sx = f[0] + toe * 18
+        p.el((sx - 30, f[1] - 14, sx + 30, f[1] + 16), shoe, OW)
+        p.ln([(sx - 26, f[1] + 9), (sx + 26, f[1] + 9)], dk(shoe, 0.7) if sum(shoe) > 300 else lt(shoe, 0.5), 3)
+    # pants: short shorts-like hip cap in pants colour so legs read as "trousers top"
+    pc = c['pc']
+    arms = []
+    for (a1, a2), sh, sgn, hk in ((P['la'], (CX - 70, shY + 18), -1, P.get('hand_l', 'relax')), (P['ra'], (CX + 70, shY + 18), 1, P.get('hand_r', 'relax'))):
+        e, h = fk(sh, a1, UA, a2, FA); arms.append((sh, e, h, a2 if abs(a2) > 0 else a1, sgn, hk))
+    def draw_arm(a, front=False):
+        sh, e, h, ang, sgn, hk = a
+        p.ln([sh, e, h], INK, LW); hand(p, h, math.degrees(math.atan2(h[0] - e[0], h[1] - e[1])), hk, flip=-sgn)
+    if not P.get('front'):
+        draw_arm(arms[0]); draw_arm(arms[1])
+    p.poly([(CX - 62, hipY - 30), (CX + 62, hipY - 30), (CX + 56, hipY + 18), (CX - 56, hipY + 18)], pc, OW)   # pants waist
+    torso(p, c, shY, hipY - 18)
+    if P.get('front'):
+        draw_arm(arms[0]); draw_arm(arms[1])
+    ph = P.get('phone') if prop else None
+    if ph == 'chest':
+        mx = (arms[0][2][0] + arms[1][2][0]) / 2; my = (arms[0][2][1] + arms[1][2][1]) / 2
+        p.poly([(mx - 24, my - 56), (mx + 24, my - 56), (mx + 24, my + 22), (mx - 24, my + 22)], (40, 40, 48), OW * 0.7)
+        p.poly([(mx - 17, my - 49), (mx + 17, my - 49), (mx + 17, my + 14), (mx - 17, my + 14)], (110, 185, 255))
+        for a in arms: hand(p, a[2], 180 if a[4] < 0 else 180, 'relax', flip=-a[4])
+    # head
+    hp = Pen(); draw_head(hp, key, mood, CX + 4, shY - 116, 112)
+    hd = hp.out(); t = P.get('tilt', 0)
+    if t: hd = hd.rotate(-t, resample=Image.BICUBIC, center=(CX, shY - 20))
+    p.im.alpha_composite(hd.resize((CW * SS, CH * SS), Image.LANCZOS))
+    if ph == 'up':
+        h = arms[1][2]
+        p.poly([(h[0] - 26, h[1] - 74), (h[0] + 22, h[1] - 74), (h[0] + 22, h[1] + 4), (h[0] - 26, h[1] + 4)], (40, 40, 48), OW * 0.7)
+        p.poly([(h[0] - 19, h[1] - 67), (h[0] + 15, h[1] - 67), (h[0] + 15, h[1] - 4), (h[0] - 19, h[1] - 4)], (110, 185, 255))
+        hand(p, h, 180, 'relax', flip=-1)
+    return p.out()
+
+def sheet(out):
+    import ui
+    bg = (226, 224, 218); cols, cw, chh = 6, 240, 400
+    row1 = [(k, ps, m) for k, ps, m in (('mo', 'wave', 'happy'), ('dee', 'hip', 'smirk'), ('ob', 'cross', 'determined'), ('lu', 'phoneup', 'calm'))]
+    row2 = [('mo', ps, m) for ps, m in [('idle', 'idle'), ('phone', 'calm'), ('think', 'think'), ('shock', 'shock'), ('cheer', 'happy'),
+                                         ('point', 'smirk'), ('shrug', 'smirk'), ('facepalm', 'tired'), ('sad', 'sad'), ('hips', 'angry'),
+                                         ('reach', 'determined'), ('stretch', 'happy'), ('walk', 'idle'), ('run', 'scared'), ('sit', 'idle'), ('sitphone', 'zombie')]]
+    moods = ['idle', 'happy', 'calm', 'smirk', 'think', 'determined', 'shock', 'scared', 'sad', 'angry', 'sleep', 'zombie']
+    rows2 = math.ceil(len(row2) / cols)
+    H = 70 + chh + 70 + rows2 * chh + 70 + 2 * 250 + 20
+    sh = Image.new('RGB', (cols * cw, H), bg); d = ImageDraw.Draw(sh)
+    def bar(y, txt):
+        d.rectangle([0, y, cols * cw, y + 56], fill=(28, 28, 34)); d.text((20, y + 28), txt, font=ui.font('x', 32), fill=(255, 255, 255), anchor='lm')
+    bar(0, 'A LINE cast: oval bodies, hands with fingers'); y = 66
+    for i, (k, ps, m) in enumerate(row1):
+        im = figure(k, ps, m); im.thumbnail((cw + 80, chh - 40), Image.LANCZOS)
+        x = int((i + 1) * cols * cw / (len(row1) + 1)) - im.size[0] // 2; sh.paste(im, (x, y + chh - 40 - im.size[1]), im)
+        d.text((x + im.size[0] // 2, y + chh - 16), cast.CAST[k]['name'], font=ui.font('b', 28), fill=(60, 60, 70), anchor='mm')
+    y += chh; bar(y, 'Poses (elbows and knees bend, arms never stretch)'); y += 66
+    for i, (k, ps, m) in enumerate(row2):
+        im = figure(k, ps, m); im.thumbnail((cw, chh - 40), Image.LANCZOS)
+        x, yy = (i % cols) * cw, y + (i // cols) * chh
+        sh.paste(im, (x + (cw - im.size[0]) // 2, yy + chh - 40 - im.size[1]), im)
+        d.text((x + cw // 2, yy + chh - 16), ps, font=ui.font('s', 22), fill=(110, 110, 120), anchor='mm')
+    y += rows2 * chh; bar(y, 'Faces'); y += 66
+    for i, m in enumerate(moods):
+        im = head(cast.ORDER[i % 4], m, 70); x, yy = (i % cols) * cw, y + (i // cols) * 250
+        sh.paste(im, (x + (cw - im.size[0]) // 2, yy), im); d.text((x + cw // 2, yy + 222), m, font=ui.font('s', 22), fill=(110, 110, 120), anchor='mm')
+    sh.save(out); print(out)
+
+if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[1] == 'sheet': sheet(sys.argv[2])
+    else: print(__doc__)
