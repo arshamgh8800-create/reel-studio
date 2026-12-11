@@ -190,7 +190,9 @@ POSES = {   # la/ra = screen-left / right arm (upper, fore); ll/rl = legs (thigh
     'stretch':  dict(la=(-160, -175), ra=(160, 175), ll=(-4, 0), rl=(4, 0), hand_l='open', hand_r='open'),
 }
 
-def hand(p, wrist, ang, kind='relax', flip=1, S=1.45):
+GLOVE, GLOVE_D = (252, 252, 252), (205, 205, 215)
+
+def hand(p, wrist, ang, kind='relax', flip=1, S=1.7):
     """Natural cartoon hand (v2, user 11 Dec: fingers looked unnatural): one soft silhouette - rounded palm, 4 fingers
     packed side by side (middle longest, pinky shortest) with short creases between them, thumb on its own side;
     one clean ink outline around the whole shape. kind: relax | open | point | fist. ang = forearm direction."""
@@ -204,16 +206,16 @@ def hand(p, wrist, ang, kind='relax', flip=1, S=1.45):
         for x, y in (p0, p1): ld.ellipse([x - r, y - r, x + r, y + r], fill=255)
     creases = []
     # palm: rounded blob
-    for u, v, r in ((9, 0, 10.5), (13, -2.5, 10), (13, 3.5, 9.5)) if kind != 'fist' else ((11, 0, 13), (14, 0, 12.5)):
+    for u, v, r in ((11, 0, 9.5), (14, -2.5, 9), (14, 3, 9)) if kind != 'fist' else ((13, 0, 12), (16, 0, 11.5)):
         cx, cy = L(u, v); rr = r * S * SS; ld.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=255)
-    lens = {'relax': (15, 18, 17, 13), 'open': (17, 20, 19, 15), 'point': (22, 6, 5, 4), 'fist': (0.1, 0.1, 0.1, 0.1)}[kind]
+    lens = {'relax': (17, 20, 19, 15), 'open': (19, 22, 21, 17), 'point': (24, 6, 5, 4), 'fist': (0.1, 0.1, 0.1, 0.1)}[kind]
     fan = {'relax': 3, 'open': 13, 'point': 0, 'fist': 0}[kind]
     offs = (7.2, 2.4, -2.4, -7.2)                                    # index (thumb side) .. pinky
     tips = []
     for i, (v, ln_) in enumerate(zip(offs, lens)):
-        a = (i - 1.5) * -fan; base = (16, v)
+        a = (i - 1.5) * -fan; base = (17, v)
         tu, tv = base[0] + math.cos(math.radians(a)) * ln_, base[1] + math.sin(math.radians(a)) * ln_
-        (cap(L(*base), L(tu, tv), 6.2) if kind != 'fist' else None); tips.append(((base[0], v), (tu, tv), ln_))
+        (cap(L(*base), L(tu, tv), 5.8) if kind != 'fist' else None); tips.append(((base[0], v), (tu, tv), ln_))
     for i in range(3):                                               # creases between neighbouring fingers
         (b1, t1, l1), (b2, t2, l2) = tips[i], tips[i + 1]
         if min(l1, l2) < 8: continue
@@ -226,17 +228,23 @@ def hand(p, wrist, ang, kind='relax', flip=1, S=1.45):
         for v in (4.8, 0, -4.8): creases.append((L(18.5, v), L(23.5, v)))
     # thumb
     ta = {'relax': 35, 'open': 55, 'point': 15, 'fist': 25}[kind]; tl = {'relax': 11, 'open': 13, 'point': 12, 'fist': 9}[kind]
-    tb = (9, 8) if kind != 'fist' else (12, 10); te = (tb[0] + math.cos(math.radians(ta)) * tl, tb[1] + math.sin(math.radians(ta)) * tl)
-    cap(L(*tb), L(*te), 7.4)
+    tb = (11, 7) if kind != 'fist' else (14, 9); te = (tb[0] + math.cos(math.radians(ta)) * tl, tb[1] + math.sin(math.radians(ta)) * tl)
+    cap(L(*tb), L(*te), 6.6)
     thumb_crease = (L(tb[0] + 2, tb[1] - 3.2), L(tb[0] + 6, tb[1] - 2.2))
     # outline = dilated silhouette in ink under the skin fill
     ow = int(3.2 * SS) | 1
     out = lay.filter(ImageFilter.MaxFilter(ow * 2 + 1))
-    ink = Image.new('RGBA', (W2, W2), INK + (255,)); skin = Image.new('RGBA', (W2, W2), SKIN + (255,))
+    ink = Image.new('RGBA', (W2, W2), INK + (255,)); skin = Image.new('RGBA', (W2, W2), GLOVE + (255,))
     tile = Image.new('RGBA', (W2, W2), (0, 0, 0, 0)); tile.paste(ink, (0, 0), out); tile.paste(skin, (0, 0), lay)
     td = ImageDraw.Draw(tile)
     for p0, p1 in creases: td.line([p0, p1], fill=INK + (255,), width=int(2.4 * SS))
-    td.line(thumb_crease, fill=SKIN_D + (255,), width=int(2.0 * SS))
+    td.line(thumb_crease, fill=GLOVE_D + (255,), width=int(2.0 * SS))
+    if kind != 'fist':                                               # the 3 glove stitch lines on the back of the hand
+        for v in (-3.5, 0, 3.5): td.line([L(8.5, v), L(13.5, v * 1.15)], fill=INK + (255,), width=int(2.0 * SS))
+    # rolled glove cuff at the wrist
+    cuff = [L(-4, -10), L(-5, -4), L(-5.4, 0), L(-5, 4), L(-4, 10), L(4, 12.5), L(5.4, 6), L(5.8, 0), L(5.4, -6), L(4, -12.5)]
+    td.polygon(cuff, fill=GLOVE + (255,)); td.line(cuff + [cuff[0]], fill=INK + (255,), width=int(3.0 * SS), joint='curve')
+    td.line([L(0.6, -11), L(0.9, 0), L(0.6, 11)], fill=GLOVE_D + (255,), width=int(2.4 * SS), joint='curve')
     wx, wy = wrist[0] * SS, wrist[1] * SS
     p.im.alpha_composite(tile, (int(wx - R), int(wy - R)))
 
@@ -284,7 +292,9 @@ def figure(key='mo', pose='idle', mood='idle', prop=True):
         e, h = fk(sh, a1, UA, a2, FA); arms.append((sh, e, h, a2 if abs(a2) > 0 else a1, sgn, hk))
     def draw_arm(a, front=False):
         sh, e, h, ang, sgn, hk = a
-        p.ln([sh, e, h], INK, LW); hand(p, h, math.degrees(math.atan2(h[0] - e[0], h[1] - e[1])), hk, flip=-sgn)
+        cx_, cy_ = 2 * e[0] - (sh[0] + h[0]) / 2, 2 * e[1] - (sh[1] + h[1]) / 2       # rubber-hose: smooth curve through the elbow
+        pts = [((1 - t) ** 2 * sh[0] + 2 * (1 - t) * t * cx_ + t * t * h[0], (1 - t) ** 2 * sh[1] + 2 * (1 - t) * t * cy_ + t * t * h[1]) for t in [i / 24 for i in range(25)]]
+        p.ln(pts, INK, LW + 2); hand(p, h, math.degrees(math.atan2(h[0] - cx_, h[1] - cy_)), hk, flip=-sgn)
     if not P.get('front'):
         draw_arm(arms[0]); draw_arm(arms[1])
     p.poly([(CX - 62, hipY - 30), (CX + 62, hipY - 30), (CX + 56, hipY + 18), (CX - 56, hipY + 18)], pc, OW)   # pants waist
