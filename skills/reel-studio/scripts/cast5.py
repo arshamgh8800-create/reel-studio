@@ -191,36 +191,54 @@ POSES = {   # la/ra = screen-left / right arm (upper, fore); ll/rl = legs (thigh
 }
 
 def hand(p, wrist, ang, kind='relax', flip=1, S=1.45):
-    """Cartoon hand with 4 fingers + thumb. ang = forearm direction (same convention), flip = thumb side."""
-    d = vec(ang, 1); n = (-d[1] * flip, d[0] * flip)
-    c = (wrist[0] + d[0] * 12 * S, wrist[1] + d[1] * 12 * S)
-    shapes = []                       # (kind, data): draw outlines first, then fills -> one clean silhouette
-    if kind == 'fist':
-        shapes.append(('el', (c[0] - 17 * S, c[1] - 17 * S, c[0] + 17 * S, c[1] + 17 * S)))
-        shapes.append(('ln', [(c[0] + n[0] * 12 * S, c[1] + n[1] * 12 * S), (c[0] + n[0] * 12 * S + d[0] * 10 * S, c[1] + n[1] * 12 * S + d[1] * 10 * S)], 11 * S))
-    else:
-        spread = {'open': 17, 'relax': 7, 'point': 0}[kind]
-        shapes.append(('el', (c[0] - 15 * S, c[1] - 15 * S, c[0] + 15 * S, c[1] + 15 * S)))
-        for i, off in enumerate((-1.5, -0.5, 0.5, 1.5)):
-            if kind == 'point' and i != 3:
-                fd = vec(ang + 90 * flip * 0.0, 1); base = (c[0] + d[0] * 8 + n[0] * (off * 6), c[1] + d[1] * 8 + n[1] * (off * 6))
-                shapes.append(('ln', [base, (base[0] + d[0] * 9 + n[0] * -4, base[1] + d[1] * 9 + n[1] * -4)], 9)); continue
-            a = ang + off * spread * flip; fl = ((26 if kind == 'point' else 25) - abs(off) * 3.5) * S
-            base = (c[0] + (d[0] * 2 + n[0] * (-off * 6.5)) * S, c[1] + (d[1] * 2 + n[1] * (-off * 6.5)) * S)
-            if kind == 'point': base = (c[0] + (d[0] * 8 + n[0] * -8) * S, c[1] + (d[1] * 8 + n[1] * -8) * S); a = ang
-            tip = (base[0] + vec(a, fl)[0], base[1] + vec(a, fl)[1]); shapes.append(('ln', [base, tip], 8.5 * S))
-            if kind == 'point': break
-        ta = ang + 60 * flip; tb = (c[0] + n[0] * 12 * S, c[1] + n[1] * 12 * S)
-        shapes.append(('ln', [tb, (tb[0] + vec(ta, 15 * S)[0], tb[1] + vec(ta, 15 * S)[1])], 9.5 * S))
-    def one(sh, col, g):
-        if sh[0] == 'el': b = sh[1]; p.el((b[0] - g, b[1] - g, b[2] + g, b[3] + g), col)
-        else: p.ln(sh[1], col, sh[2] + 2 * g)
-    palm, rest = shapes[0], shapes[1:]
-    one(palm, INK, 3.2); one(palm, SKIN, 0)
-    for sh in rest:                      # each finger outlined on its own -> the fingers read as separate
-        one(sh, INK, 3.0); one(sh, SKIN, 0)
-    b = palm[1]; cx_, cy_, rr = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2
-    p.el((cx_ - rr * 0.62, cy_ - rr * 0.62, cx_ + rr * 0.62, cy_ + rr * 0.62), SKIN)   # clean palm centre
+    """Natural cartoon hand (v2, user 11 Dec: fingers looked unnatural): one soft silhouette - rounded palm, 4 fingers
+    packed side by side (middle longest, pinky shortest) with short creases between them, thumb on its own side;
+    one clean ink outline around the whole shape. kind: relax | open | point | fist. ang = forearm direction."""
+    from PIL import ImageFilter
+    R = int(64 * S * SS); W2 = 2 * R
+    lay = Image.new('L', (W2, W2), 0); ld = ImageDraw.Draw(lay)
+    d = vec(ang, 1); n = (-d[1] * flip, d[0] * flip)               # n points to the thumb side
+    def L(u, v): return (R + (u * d[0] + v * n[0]) * S * SS, R + (u * d[1] + v * n[1]) * S * SS)   # u along, v across
+    def cap(p0, p1, w):
+        ld.line([p0, p1], fill=255, width=int(w * S * SS)); r = w * S * SS / 2
+        for x, y in (p0, p1): ld.ellipse([x - r, y - r, x + r, y + r], fill=255)
+    creases = []
+    # palm: rounded blob
+    for u, v, r in ((9, 0, 10.5), (13, -2.5, 10), (13, 3.5, 9.5)) if kind != 'fist' else ((11, 0, 13), (14, 0, 12.5)):
+        cx, cy = L(u, v); rr = r * S * SS; ld.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=255)
+    lens = {'relax': (15, 18, 17, 13), 'open': (17, 20, 19, 15), 'point': (22, 6, 5, 4), 'fist': (0.1, 0.1, 0.1, 0.1)}[kind]
+    fan = {'relax': 3, 'open': 13, 'point': 0, 'fist': 0}[kind]
+    offs = (7.2, 2.4, -2.4, -7.2)                                    # index (thumb side) .. pinky
+    tips = []
+    for i, (v, ln_) in enumerate(zip(offs, lens)):
+        a = (i - 1.5) * -fan; base = (16, v)
+        tu, tv = base[0] + math.cos(math.radians(a)) * ln_, base[1] + math.sin(math.radians(a)) * ln_
+        (cap(L(*base), L(tu, tv), 6.2) if kind != 'fist' else None); tips.append(((base[0], v), (tu, tv), ln_))
+    for i in range(3):                                               # creases between neighbouring fingers
+        (b1, t1, l1), (b2, t2, l2) = tips[i], tips[i + 1]
+        if min(l1, l2) < 8: continue
+        k0, k1 = 0.45, 0.98
+        m0 = ((b1[0] + (t1[0] - b1[0]) * k0 + b2[0] + (t2[0] - b2[0]) * k0) / 2, (b1[1] + (t1[1] - b1[1]) * k0 + b2[1] + (t2[1] - b2[1]) * k0) / 2)
+        lm = min(l1, l2) * k1
+        m1 = ((b1[0] + (t1[0] - b1[0]) * lm / l1 + b2[0] + (t2[0] - b2[0]) * lm / l2) / 2, (b1[1] + (t1[1] - b1[1]) * lm / l1 + b2[1] + (t2[1] - b2[1]) * lm / l2) / 2)
+        creases.append((L(*m0), L(*m1)))
+    if kind == 'fist':                                               # knuckle bumps
+        for v in (4.8, 0, -4.8): creases.append((L(18.5, v), L(23.5, v)))
+    # thumb
+    ta = {'relax': 35, 'open': 55, 'point': 15, 'fist': 25}[kind]; tl = {'relax': 11, 'open': 13, 'point': 12, 'fist': 9}[kind]
+    tb = (9, 8) if kind != 'fist' else (12, 10); te = (tb[0] + math.cos(math.radians(ta)) * tl, tb[1] + math.sin(math.radians(ta)) * tl)
+    cap(L(*tb), L(*te), 7.4)
+    thumb_crease = (L(tb[0] + 2, tb[1] - 3.2), L(tb[0] + 6, tb[1] - 2.2))
+    # outline = dilated silhouette in ink under the skin fill
+    ow = int(3.2 * SS) | 1
+    out = lay.filter(ImageFilter.MaxFilter(ow * 2 + 1))
+    ink = Image.new('RGBA', (W2, W2), INK + (255,)); skin = Image.new('RGBA', (W2, W2), SKIN + (255,))
+    tile = Image.new('RGBA', (W2, W2), (0, 0, 0, 0)); tile.paste(ink, (0, 0), out); tile.paste(skin, (0, 0), lay)
+    td = ImageDraw.Draw(tile)
+    for p0, p1 in creases: td.line([p0, p1], fill=INK + (255,), width=int(2.4 * SS))
+    td.line(thumb_crease, fill=SKIN_D + (255,), width=int(2.0 * SS))
+    wx, wy = wrist[0] * SS, wrist[1] * SS
+    p.im.alpha_composite(tile, (int(wx - R), int(wy - R)))
 
 def torso(p, c, shY, hipY):
     top, kind = c['tc'], c.get('top', 'tshirt'); x0, x1 = CX - 84, CX + 84
