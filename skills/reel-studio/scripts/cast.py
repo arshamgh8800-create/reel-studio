@@ -118,9 +118,64 @@ def _hair(g, c, oy):
         g.rect(4, 2 + oy, 13, 5 + oy, h); g.rect(7, 1 + oy, 14, 2 + oy, h); g.px(14, 3 + oy, h)
         g.px(4, 6 + oy, h); g.px(13, 6 + oy, h); g.rect(8, 1 + oy, 12, 1 + oy, lt(h, 0.35))
 
-def _head(g, c, oy, pose):
+PX_MOODS = ('happy', 'sad', 'angry', 'shock', 'determined', 'smirk', 'scared', 'calm', 'think', 'sleep', 'zombie')
+
+def _mood_face(g, c, oy, mood, gaze):
+    """Pixel mood faces (user 11 Dec: back to pixel cast, but emotions must still read)."""
+    br = dk(c['hc'], 0.8) if c['hair'] != 'band' else c['hc']
+    eye, lip, sh = c.get('eye', BLACK), (160, 60, 60), dk(SKIN, 0.55)
+    gx = {'r': 1, 'dr': 1, 'l': -1, 'dl': -1}.get(gaze, 0)
+    def eyes(kind):
+        for x0 in (6, 10):
+            if kind == 'open' or kind == 'up':
+                g.rect(x0, 8 + oy, x0 + 1, 9 + oy, WHITE); pxx = (x0 + 1 if x0 == 6 else x0) + gx
+                pxx = min(max(pxx, x0), x0 + 1); g.px(pxx, (8 if kind == 'up' or gaze == 'u' else 9) + oy, eye)
+                if gaze not in ('u',) and kind != 'up': g.px(pxx, 8 + oy, eye)
+            elif kind == 'wide':
+                g.rect(x0, 7 + oy, x0 + 1, 9 + oy, WHITE); g.px(x0 + (1 if x0 == 6 else 0), 8 + oy, eye)
+            elif kind == 'happy':
+                g.px(x0, 9 + oy, sh); g.px(x0 + 1, 9 + oy, sh); g.px(x0, 8 + oy, SKIN); g.rect(x0, 8 + oy, x0 + 1, 8 + oy, sh); g.px(x0, 9 + oy, SKIN); g.px(x0 + 1, 9 + oy, SKIN)
+                g.px(x0 - 0, 9 + oy, sh); g.px(x0 + 1, 9 + oy, sh); g.rect(x0, 8 + oy, x0 + 1, 8 + oy, SKIN); g.px(x0, 8 + oy, sh) if False else None
+            elif kind == 'closed':
+                g.rect(x0, 9 + oy, x0 + 1, 9 + oy, sh)
+            elif kind == 'half':
+                g.rect(x0, 9 + oy, x0 + 1, 9 + oy, WHITE); g.px(x0 + (1 if x0 == 6 else 0) + gx if 0 <= gx + (1 if x0 == 6 else 0) <= 1 else x0, 9 + oy, eye)
+                g.rect(x0, 8 + oy, x0 + 1, 8 + oy, dk(SKIN, 0.78))
+    def brows(kind):
+        if kind == 'flat': g.rect(6, 7 + oy, 7, 7 + oy, br); g.rect(10, 7 + oy, 11, 7 + oy, br)
+        elif kind == 'angry': g.px(6, 6 + oy, br); g.px(7, 7 + oy, br); g.px(11, 6 + oy, br); g.px(10, 7 + oy, br)
+        elif kind == 'sad': g.px(6, 7 + oy, br); g.px(7, 6 + oy, br); g.px(11, 7 + oy, br); g.px(10, 6 + oy, br)
+        elif kind == 'raised': g.rect(6, 5 + oy, 7, 5 + oy, br); g.rect(10, 5 + oy, 11, 5 + oy, br)
+        elif kind == 'smirk': g.rect(6, 7 + oy, 7, 7 + oy, br); g.rect(10, 6 + oy, 11, 6 + oy, br)
+    def mouth(kind):
+        if kind == 'flat': g.rect(8, 12 + oy, 9, 12 + oy, lip)
+        elif kind == 'grin': g.rect(7, 11 + oy, 10, 12 + oy, lip); g.rect(7, 11 + oy, 10, 11 + oy, WHITE)
+        elif kind == 'smile': g.rect(8, 12 + oy, 9, 12 + oy, lip); g.px(7, 11 + oy, lip); g.px(10, 11 + oy, lip)
+        elif kind == 'frown': g.rect(8, 11 + oy, 9, 11 + oy, lip); g.px(7, 12 + oy, lip); g.px(10, 12 + oy, lip)
+        elif kind == 'o': g.rect(8, 11 + oy, 9, 13 + oy, lip); g.px(8, 12 + oy, (90, 30, 30)); g.px(9, 12 + oy, (90, 30, 30))
+        elif kind == 'teeth': g.rect(7, 11 + oy, 10, 12 + oy, WHITE); g.rect(6, 11 + oy, 6, 12 + oy, lip); g.rect(11, 11 + oy, 11, 12 + oy, lip); g.rect(7, 12 + oy, 10, 12 + oy, (200, 200, 200))
+        elif kind == 'smirk': g.rect(8, 12 + oy, 10, 12 + oy, lip); g.px(11, 11 + oy, lip)
+        elif kind == 'wobble': g.px(7, 12 + oy, lip); g.px(8, 11 + oy, lip); g.px(9, 12 + oy, lip); g.px(10, 11 + oy, lip)
+    E, B, M = {'happy': ('closed', 'flat', 'grin'), 'sad': ('open', 'sad', 'frown'), 'angry': ('open', 'angry', 'teeth'),
+               'shock': ('wide', 'raised', 'o'), 'determined': ('open', 'angry', 'flat'), 'smirk': ('half', 'smirk', 'smirk'),
+               'scared': ('wide', 'sad', 'wobble'), 'calm': ('half', 'flat', 'smile'), 'think': ('up', 'smirk', 'flat'),
+               'sleep': ('closed', 'flat', 'smile'), 'zombie': ('half', 'flat', 'flat')}[mood]
+    if mood == 'happy':     # ^ ^ eyes
+        for x0 in (6, 10): g.px(x0, 9 + oy, sh); g.px(x0 + 1, 8 + oy, sh) if x0 == 6 else g.px(x0 + 1, 9 + oy, sh); g.px(x0 + (1 if x0 == 6 else 0), 8 + oy, sh) if False else None
+        for x0 in (6, 10): g.rect(x0, 8 + oy, x0 + 1, 9 + oy, SKIN); g.px(x0, 9 + oy, sh); g.px(x0 + 1, 9 + oy, sh); g.rect(x0, 8 + oy, x0 + 1, 8 + oy, sh) if False else None
+        for x0 in (6, 10): g.rect(x0, 8 + oy, x0 + 1, 8 + oy, sh)
+    else: eyes(E)
+    brows(B); mouth(M)
+    if mood in ('zombie',) or c.get('bags'): g.rect(6, 10 + oy, 7, 10 + oy, dk(SKIN, 0.82)); g.rect(10, 10 + oy, 11, 10 + oy, dk(SKIN, 0.82))
+    if mood == 'scared': g.px(14, 5 + oy, (140, 210, 255)); g.px(14, 6 + oy, (140, 210, 255))
+    if mood == 'angry': g.px(4, 10 + oy, (235, 120, 110)); g.px(13, 10 + oy, (235, 120, 110))
+
+def _head(g, c, oy, pose, gaze=''):
     g.rect(5, 3 + oy, 12, 13 + oy, SKIN); g.rect(4, 5 + oy, 13, 11 + oy, SKIN)
     g.px(3, 8 + oy, SKIN); g.px(14, 8 + oy, SKIN); g.px(3, 9 + oy, dk(SKIN, 0.9)); g.px(14, 9 + oy, dk(SKIN, 0.9))
+    if HD: return                                            # face is drawn later on the 2x grid (_hd_face)
+    if pose in PX_MOODS and not c.get('shades'):
+        _mood_face(g, c, oy, pose, gaze); g.px(9, 10 + oy, dk(SKIN, 0.85)); return
     br = dk(c['hc'], 0.8) if c['hair'] != 'band' else c['hc']
     eye = c.get('eye', BLACK)
     if pose == 'down':                                     # eyes shut
@@ -233,7 +288,70 @@ def _shade(img):
             if nb: op[x, y] = dk(nb[0], 0.38) + (255,)
     return out
 
-STYLE = 'smooth'   # default since 10 Dec; 'pixel' = old look; = cast2.py (user 10 Dec: clearer faces / emotions)
+
+HD = True   # user 11 Dec: keep the pixel cast but sharper: body on the 18x38 grid, FACE on a 2x grid (36x76) -> clear eyes,
+            # pupils with highlight, lashes, brows, mouths; sprite resampled smoothly to any scale (no uneven pixels)
+HD_FACE = {  # mood -> (eyes, brows, mouth)
+    'idle': ('open', 'flat', None), 'happy': ('happy', 'flat', 'grin'), 'sad': ('open', 'sad', 'frown'), 'angry': ('open', 'angry', 'teeth'),
+    'shock': ('wide', 'raised', 'o'), 'determined': ('open', 'angry', 'flat'), 'smirk': ('half', 'smirk', 'smirk'),
+    'scared': ('wide', 'sad', 'wobble'), 'calm': ('half', 'flat', 'smile'), 'think': ('up', 'smirk', 'flat'),
+    'sleep': ('closed', 'flat', 'smile'), 'zombie': ('half', 'flat', 'flat'), 'cheer': ('happy', 'raised', 'grin'),
+    'down': ('closed', 'sad', 'frown'), 'tired': ('half', 'sad', 'frown')}
+
+def _hd_face(g, c, oy, pose, gaze):
+    """Face on the 36x76 grid. oy in HD pixels."""
+    E, B, M = HD_FACE.get(pose, HD_FACE['idle'])
+    if M is None: M = {'grin': 'smile', 'teeth': 'flat', 'smirk': 'smirk'}.get(c.get('mouth'), 'flat')
+    if c.get('angry') and B == 'flat': B = 'angry'
+    br = dk(c['hc'], 0.62) if c['hair'] != 'band' else c['hc']
+    eye, lip, lash, sk2 = c.get('eye', BLACK), (170, 62, 62), (60, 40, 40), dk(SKIN, 0.78)
+    gx = {'r': 1, 'dr': 1, 'l': -1, 'dl': -1}.get(gaze, 0); gy = {'d': 1, 'dr': 1, 'dl': 1, 'u': -1}.get(gaze, 0)
+    if E == 'up': gy = -1
+    P = lambda x, y, col: g.px(x, y + oy, col)
+    R = lambda x0, y0, x1, y1, col: g.rect(x0, y0 + oy, x1, y1 + oy, col)
+    for x0 in (12, 20):                                     # eye boxes 4 x 4 at y 16..19
+        if c.get('shades'):
+            R(x0 - 1, 15, x0 + 4, 19, BLACK); P(x0, 16, (130, 130, 140)); continue
+        if E in ('open', 'up'):
+            R(x0, 16, x0 + 3, 19, WHITE); R(x0, 15, x0 + 3, 15, lash)
+            px_ = x0 + 1 + gx; py = 17 + gy
+            R(px_, py, px_ + 1, py + 2 if py + 2 <= 19 else 19, eye); P(px_, py, WHITE)
+        elif E == 'wide':
+            R(x0 - 1, 15, x0 + 4, 20, WHITE); R(x0, 14, x0 + 3, 14, lash)
+            R(x0 + 1, 17, x0 + 2, 18, eye)
+        elif E == 'half':
+            R(x0, 18, x0 + 3, 19, WHITE); R(x0, 16, x0 + 3, 17, sk2); R(x0, 17, x0 + 3, 17, lash)
+            px_ = x0 + 1 + gx; R(px_, 18, px_ + 1, 19, eye)
+        elif E == 'closed':
+            R(x0, 18, x0 + 3, 18, lash); P(x0 - 1 if x0 == 12 else x0 + 4, 17, lash)
+        elif E == 'happy':
+            P(x0, 18, lash); P(x0 + 1, 17, lash); P(x0 + 2, 17, lash); P(x0 + 3, 18, lash)
+    if not c.get('shades'):
+        L = {'flat': ((12, 13), (13, 13), (14, 13), (15, 13)), 'angry': ((12, 12), (13, 12), (14, 13), (15, 14)),
+             'sad': ((12, 14), (13, 13), (14, 12), (15, 12)), 'raised': ((12, 12), (13, 11), (14, 11), (15, 12)),
+             'smirk': ((12, 13), (13, 13), (14, 13), (15, 13))}[B]
+        Rb = {'smirk': ((20, 12), (21, 11), (22, 11), (23, 12))}.get(B, tuple((35 - x, y) for x, y in L))
+        for x, y in L + Rb: P(x, y, br)
+    P(17, 21, dk(SKIN, 0.82)); P(18, 22, dk(SKIN, 0.82))   # nose
+    if M == 'flat': R(16, 25, 19, 25, lip)
+    elif M == 'smile': R(16, 25, 19, 25, lip); P(15, 24, lip); P(20, 24, lip)
+    elif M == 'frown': R(16, 24, 19, 24, lip); P(15, 25, lip); P(20, 25, lip)
+    elif M == 'grin': R(15, 23, 20, 25, lip); R(16, 23, 19, 23, WHITE); R(16, 25, 19, 25, (210, 110, 110)); P(15, 23, SKIN); P(20, 23, SKIN)
+    elif M == 'o': R(16, 23, 19, 26, lip); R(17, 24, 18, 25, (80, 25, 25))
+    elif M == 'teeth': R(14, 23, 21, 25, lip); R(15, 24, 20, 24, WHITE); P(17, 24, (200, 200, 200)); P(18, 24, (200, 200, 200))
+    elif M == 'smirk': R(16, 25, 19, 25, lip); P(20, 24, lip); P(21, 23, lip)
+    elif M == 'wobble':
+        for i, x in enumerate(range(15, 21)): P(x, 24 + (i % 2), lip)
+    if pose in ('happy', 'cheer', 'angry'):
+        blush = (240, 140, 130) if pose != 'angry' else (230, 100, 90)
+        R(10, 21, 11, 21, blush); R(24, 21, 25, 21, blush)
+    if pose in ('zombie', 'tired') or (c.get('bags') and E not in ('closed', 'happy')):
+        R(12, 21, 15, 21, sk2); R(20, 21, 23, 21, sk2)
+    if pose in ('scared', 'tired'): R(28, 9, 28, 12, (140, 210, 255)); P(27, 11, (140, 210, 255)); P(29, 11, (140, 210, 255))
+    if pose == 'angry': R(26, 7, 26, 9, (230, 60, 60)); R(25, 8, 27, 8, (230, 60, 60))
+
+STYLE = 'pixel'    # user 11 Dec: "the pixel characters were much better" -> pixel is default again (now with mood faces);
+                   # 'smooth' = cast2.py (10 Dec), cast4.py = smooth heads on line bodies (rejected)
 def sprite(key, pose='idle', scale=6):
     if STYLE == 'smooth':
         import cast2; return cast2.render(key, pose, scale)
@@ -241,18 +359,31 @@ def sprite(key, pose='idle', scale=6):
 
 @functools.lru_cache(None)
 def pixel_sprite(key, pose='idle', scale=6):
-    c = CAST[key]; g = G()
+    c = CAST[key]; g = G(); pose, _, gaze = pose.partition(':')
     oy = {'down': 6, 'tired': 1}.get(pose, 0)
     arm = {'w1': (1, -1), 'w2': (-1, 1)}.get(pose, (0, 0))
     _body(g, c, oy, pose, *arm)
     _legs(g, c, pose)
     ho = oy + (1 if pose == 'tired' else 0)
-    _head(g, c, ho, pose)
+    _head(g, c, ho, pose, gaze)
     _hair(g, c, ho)
     im = Image.new('RGBA', (GW, GH), (0, 0, 0, 0)); p = im.load()
     for (x, y), col in g.p.items(): p[x, y] = col + (255,)
     im = _shade(im)
-    return im.resize((im.size[0] * scale, im.size[1] * scale), Image.NEAREST)
+    if not HD: return im.resize((im.size[0] * scale, im.size[1] * scale), Image.NEAREST)
+    im = im.resize((GW * 2, GH * 2), Image.NEAREST); p = im.load()
+    f = G(); f.p = {}
+    import builtins
+    gw, gh = GW * 2, GH * 2
+    class F:
+        def px(s, x, y, col):
+            if 0 <= x < gw and 0 <= y < gh: p[x, y] = col + (255,)
+        def rect(s, x0, y0, x1, y1, col):
+            for yy in range(y0, y1 + 1):
+                for xx in range(x0, x1 + 1): s.px(xx, yy, col)
+    _hd_face(F(), c, ho * 2, pose, gaze)
+    big = im.resize((gw * scale, gh * scale), Image.NEAREST)          # crisp 2x pixels...
+    return big.resize((GW * scale, GH * scale), Image.LANCZOS)        # ...resampled smoothly to the exact size
 
 def tag(key, size=30, dark=True):
     c = CAST[key]
