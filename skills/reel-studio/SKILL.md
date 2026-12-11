@@ -68,6 +68,12 @@ Wired into reelkit: every `cast.draw` / `cast.sprite` pose works (pixel names ma
 `'body/mood'`, e.g. `wave/happy`, `reach/determined`, `phoneup/think`, `sitphone/zombie` (+ gaze `:r :l :u :d`). Bed scenes use
 `cast5.head`. TODO: rebuild the 5-alarms skit (`reels/onemore.yaml`): its bed arms are still the old stretching sleeves -> redo them
 as cast5 rubber-hose arms with fixed length (lean / sit up to reach, never stretch).
+**CAST A/B TEST (user 11 Dec: "تست کنیم کدوم بهتر جواب میگیره"):** every reel can be built in both looks:
+`reelkit.py SPEC render` (line) + `reelkit.py SPEC render --cast pixel --work DIR2` (-> `<name>_pixel.mp4`, same timing/voice) or yaml
+`cast: pixel`. Test = post both as Instagram TRIAL REELS (shown to non-followers only), same hour, same caption; after 48 h compare
+3-s hold, average watch %, shares + saves per 1k views; log results in `references/project.md` ("Cast A/B"). Run on 3 reels before deciding.
+**SCENES:** 50 ready vertical scenes = `scenes.FIFTY`, catalogue `assets/scenes_50.png` (block `place` with place/time; built on the
+fly in <1 s, no files to store). HORIZONTAL (16:9) scenes are built when the first long video needs them (layouts differ, not a crop).
 **Cast (8 Dec):** 4 fixed characters Mo / Dee / Ob / Lu (`scripts/cast.py`, card `references/cast.md`) appear in at
 least half of the scenes of every reel and on the cover; they keep their personalities; they never get a voice
 (speech-bubble text only). Dee = the viewer's avatar (replaces the old orange mascot).

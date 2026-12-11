@@ -223,8 +223,27 @@ def backdrop(place, time=None, seed=1):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 255)); d = ImageDraw.Draw(im); fn(d, im, T, rnd)
     return im
 
+# 50 ready vertical scenes (user 11 Dec): every place at its default time + the 30 most useful other times. Use in YAML as
+# block `place` with place/time (`place: kitchen, time: night`). Catalogue image: `python3 scenes.py fifty OUT.png`.
+FIFTY = [(p, PLACES[p][1]) for p in PLACES] + [
+    ('bedroom', 'morning'), ('bedroom', 'day'), ('bed', 'morning'), ('bed', 'day'), ('kitchen', 'night'), ('kitchen', 'day'),
+    ('office', 'night'), ('office', 'sunset'), ('study', 'day'), ('study', 'morning'), ('living', 'night'), ('living', 'day'),
+    ('dining', 'day'), ('bathroom', 'night'), ('gym', 'night'), ('gym', 'morning'), ('cafe', 'sunset'), ('cafe', 'night'),
+    ('bus', 'night'), ('street', 'day'), ('street', 'morning'), ('park', 'morning'), ('park', 'sunset'), ('park', 'night'),
+    ('beach', 'day'), ('forest', 'night'), ('mountain', 'sunset'), ('rooftop', 'sunset'), ('track', 'morning'), ('classroom', 'morning')]
+
 if __name__ == '__main__':
     import sys
+    if len(sys.argv) > 2 and sys.argv[1] == 'fifty':
+        from ui import font
+        cols, tw, th = 10, 216, 384
+        sh = Image.new('RGB', (cols * tw, 90 + 5 * (th + 40)), (20, 20, 26)); d = ImageDraw.Draw(sh)
+        d.text((24, 45), '50 READY SCENES (vertical 1080x1920) - YAML: place: <name>, time: <time>', font=font('x', 34), fill=(255, 255, 255), anchor='lm')
+        for k, (n, t) in enumerate(FIFTY):
+            x, y = (k % cols) * tw, 90 + (k // cols) * (th + 40)
+            sh.paste(backdrop(n, t).convert('RGB').resize((tw - 8, th - 8)), (x + 4, y + 4))
+            d.text((x + tw // 2, y + th + 16), f'{k + 1}. {n} / {t}', font=font('s', 19), fill=(220, 220, 230), anchor='mm')
+        sh.save(sys.argv[2]); print(sys.argv[2], len(FIFTY)); sys.exit()
     if len(sys.argv) > 2 and sys.argv[1] == 'sheet':
         from ui import font, pill
         names = list(PLACES); extra = [('park', t) for t in ('morning', 'day', 'sunset', 'night')]

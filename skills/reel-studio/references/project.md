@@ -1,6 +1,10 @@
 # Project memory (as of 2026-12-10, after video 9)
 
 ## START HERE (state at end of session, 11 Dec 2026)
+- **Cast A/B (11 Dec):** two looks, `line` (default) vs `pixel` (`--cast pixel`). Post both as IG Trial Reels; log results here:
+  | reel | line: 3s hold / avg % / shares+saves per 1k | pixel: same | winner |
+  |---|---|---|---|
+- **Scenes:** 50 ready vertical (`assets/scenes_50.png`, `scenes.FIFTY`); horizontal built with the first long video.
 - **11 Dec: NEW FINAL CAST LOOK = A LINE (`scripts/cast5.py`, `assets/line_a_cast.png`)** - oval bodies, rubber-hose arms, skin-colour
   hands with fingers, same 4 heads/colours. NEXT: wire cast5 into reelkit, then rebuild the test skit "5 alarms" (`reels/onemore.yaml`,
   v1 + v2 rejected: boring / stretching arms / unappealing character). Captions = karaoke (DfnkYAoBJgR style). Pending posts: video 9

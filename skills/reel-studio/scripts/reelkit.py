@@ -9,6 +9,7 @@ whip on plain cuts), so "no motion without sound / no static shot" holds by defa
     python3 reelkit.py SPEC timing --fake          # estimated timing (150 wpm) for a preview before paying for voice
     python3 reelkit.py SPEC stills [--work DIR]    # ONE contact sheet (2 frames per scene) -> DIR/<name>_sheet.png
     python3 reelkit.py SPEC render [--work DIR]    # scenes in parallel + audio + mix -> DIR/<name>.mp4 (+ final sheet)
+    python3 reelkit.py SPEC render --cast pixel     # A/B test: same reel with the other cast look -> <name>_pixel.mp4
     python3 reelkit.py SPEC scene N [--work DIR]   # re-render one scene, then `render --reuse` to only re-concat/mix
 
 Times in a spec: a number = seconds into the scene; a word = when that word is said ("gold", "gold#2" = 2nd time,
@@ -1017,12 +1018,15 @@ def load(path):
     global SPEC, SPEC_DIR, CUSTOM, NAME
     SPEC = yaml.safe_load(open(path)); SPEC_DIR = os.path.dirname(os.path.abspath(path))
     NAME = SPEC.get('name') or os.path.splitext(os.path.basename(path))[0]
-    cp = os.path.join(SPEC_DIR, f'{NAME}_custom.py')
+    # cast look: yaml `cast: line|pixel` (default line); `--cast X` on the command line overrides it (A/B test, output <name>_X)
+    cast.STYLE = os.environ.get('REEL_CAST') or SPEC.get('cast', 'line')
+    if os.environ.get('REEL_CAST'): NAME += '_' + os.environ['REEL_CAST']
+    cp = os.path.join(SPEC_DIR, f"{SPEC.get('name') or os.path.splitext(os.path.basename(path))[0]}_custom.py")
     if os.path.exists(cp):
         s = importlib.util.spec_from_file_location('custom', cp); CUSTOM = importlib.util.module_from_spec(s)
         s.loader.exec_module(CUSTOM); CUSTOM.__dict__.update({k: v for k, v in globals().items() if not k.startswith('__')})
 
-def timing_path(): return os.path.join(SPEC_DIR, SPEC.get('timing', f'{NAME}_timing.json'))
+def timing_path(): return os.path.join(SPEC_DIR, SPEC.get('timing', f"{NAME.removesuffix('_' + os.environ.get('REEL_CAST', '~'))}_timing.json"))
 
 SPEED_DEFAULT = 1.08   # user, 9 Dec: narration a bit faster, whole video in proportion (atempo, pitch kept)
 def speed(): return 1.0 if SPEC.get('silent') else float(SPEC.get('speed', SPEED_DEFAULT))
@@ -1219,6 +1223,8 @@ def cmd_render(reuse=False):
 
 if __name__ == '__main__':
     args = sys.argv[1:]
+    if '--cast' in args:
+        k = args.index('--cast'); os.environ['REEL_CAST'] = args[k + 1]; del args[k:k + 2]
     if '--work' in args:
         k = args.index('--work'); WORK = os.path.abspath(args[k + 1]); del args[k:k + 2]
     os.makedirs(WORK, exist_ok=True)
