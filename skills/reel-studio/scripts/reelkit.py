@@ -783,6 +783,137 @@ def b_custom(fr, t, sc, fn=None, **args):
     """One-off scene: def <fn>(fr, t, sc, **args) in <spec name>_custom.py next to the spec (use ev() for sounds)."""
     getattr(CUSTOM, fn)(fr, t, sc, **args)
 
+
+# ---------------- BED skit (user 11 Dec, ref IG skit: one bedroom, clock on screen, silent comedy) ----------------
+BED_HEAD = (350, 1020)
+def bed_room(fr, time='night', seed=3):
+    """Close-up bedroom with a big bed, window (night/morning), picture frame, nightstand. Library place 'bed'."""
+    import scenes
+    fr.alpha_composite(scenes.backdrop('bed', time, seed))
+
+def _mo_head(mood, scale=21):
+    im = cast.sprite('mo', mood, scale); w, h = im.size
+    return im.crop((0, 0, w, int(h * 0.56)))
+
+def b_bed(fr, t, sc, who='mo', time='night', mood='happy', moods=None, phone='hand', glow=0.0, glows=None, clock=None,
+          clocks=None, put_down=None, reach=None, ring=None, dark=None, shake=None, seed=3, zoom=1.2, **_):
+    """Lying in bed (head on pillow). mood or moods [[t, mood]]; phone hand|stand|none; glow 0-1 (screen light on the face)
+    or glows [[t, a]]; clock '11:00 PM' (big white text above the head) or clocks [[t, text]]; put_down t = phone goes
+    from the hand to the nightstand; reach t = arm grabs it from the nightstand to the face; ring [t0, t1] = phone on the
+    stand rings + shakes; dark [[t, a]] = fade to black; shake t = head jolts (alarm shock)."""
+    bed_room(fr, time, seed)
+    m = mood
+    if moods:
+        for a, v in moods:
+            if t >= T(sc, a): m = v
+    hx, hy = BED_HEAD
+    if shake is not None and T(sc, shake) <= t < T(sc, shake) + 0.35: hx += math.sin(t * 80) * 10; hy -= 14
+    head = _mo_head(m).rotate(8, resample=Image.BICUBIC, expand=True)
+    gl = kf_val(sc, glows, t) if glows else glow
+    fr.alpha_composite(head, (int(hx - head.size[0] / 2), int(hy - head.size[1] + 70)))
+    if gl > 0:   # blue screen light on the face
+        msk = head.getchannel('A').point(lambda v: int(v * 0.2 * gl))
+        tint = Image.new('RGBA', head.size, (70, 140, 255, 0)); tint.putalpha(msk)
+        fr.alpha_composite(tint, (int(hx - head.size[0] / 2), int(hy - head.size[1] + 70)))
+    d = ImageDraw.Draw(fr)
+    # blanket (covers body + neck)
+    bl, bd = (86, 96, 150), (62, 70, 118)
+    top = [(230, 1110), (330, 1080), (450, 1050), (560, 1020), (680, 1000), (800, 1010), (920, 1050), (1010, 1100), (1070, 1150)]
+    d.polygon(top + [(1070, 1420), (210, 1420), (200, 1200)], fill=bl)
+    d.line(top, fill=(130, 140, 200), width=10, joint='curve')
+    for x0, y0 in ((520, 1150), (720, 1120), (900, 1180)):
+        d.arc([x0 - 110, y0, x0 + 110, y0 + 170], 200, 330, fill=bd, width=7)
+    # phone position
+    hand = (600, 880)   # phone held over the chest, facing the head
+    stand = (120, 1158)
+    pos = None
+    if phone == 'hand': pos = hand
+    elif phone == 'stand': pos = stand
+    if put_down is not None:
+        k = ease((t - T(sc, put_down)) / 0.5) if t >= T(sc, put_down) else 0
+        pos = (nl(hand[0], stand[0], k), nl(hand[1], stand[1], k) - math.sin(math.pi * k) * 120); ev(sc, T(sc, put_down) + 0.5, 'thud')
+    if reach is not None:
+        k = ease((t - T(sc, reach)) / 0.55) if t >= T(sc, reach) else 0
+        pos = (nl(stand[0], hand[0], k), nl(stand[1], hand[1], k) - math.sin(math.pi * k) * 100); ev(sc, T(sc, reach), 'swipe')
+    if pos is not None:
+        px, py = pos; held = py < 1100
+        if held or (put_down is not None and px > stand[0] + 5) or (reach is not None and px > stand[0] + 5):
+            sl = cast.CAST['mo']['tc']; d.line([(640, 1040), (px + 10, py + 60)], fill=sl, width=46)
+            d.ellipse([640 - 23, 1040 - 23, 640 + 23, 1040 + 23], fill=sl)
+        rr = 0.0
+        if ring is not None and T(sc, ring[0]) <= t < T(sc, ring[1]) and not held: rr = 1.0
+        jx = math.sin(t * 95) * 7 * rr
+        if held:
+            d.rounded_rectangle([px - 46, py - 86, px + 46, py + 86], 16, fill=(30, 30, 36), outline=(100, 104, 120), width=5)
+            d.rounded_rectangle([px - 30, py - 70, px - 4, py - 42], 8, fill=(20, 20, 26), outline=(90, 92, 108), width=3)
+            d.ellipse([px - 30, py + 40, px + 34, py + 100], fill=(244, 206, 168), outline=(120, 80, 60), width=4)   # hand
+            if gl > 0:
+                g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([px - 200, py - 200, px + 120, py + 140], fill=(120, 190, 255, int(75 * gl)))
+                fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(40)))
+        else:
+            draw_phone(fr, px + jx, py, t, 'up', 0, 0.9 if rr else 0.0, s=0.75, buzz=rr)
+    if ring is not None: ev(sc, T(sc, ring[0]), 'alarm')
+    c = clock
+    if clocks:
+        for a, v in clocks:
+            if t >= T(sc, a): c = v
+            ev(sc, T(sc, a), 'tick')
+    if c:
+        lay = text_layer(c, 92, 'x', maxw=900)
+        sh = Image.new('RGBA', lay.size, (0, 0, 0, 0)); sh.alpha_composite(text_layer(c, 92, 'x', fill=(0, 0, 0), maxw=900))
+        sh = sh.filter(ImageFilter.GaussianBlur(5))
+        x0 = int(W / 2 - lay.size[0] / 2); fr.alpha_composite(sh, (x0 + 3, 455 + 5)); fr.alpha_composite(lay, (x0, 455))
+    if zoom != 1:   # tighter framing: the bed fills the frame (no empty floor)
+        cw, ch = W / zoom, H / zoom; cy = 930
+        fr.paste(fr.crop((int(W / 2 - cw / 2), int(cy - ch / 2), int(W / 2 + cw / 2), int(cy + ch / 2))).resize((W, H), Image.LANCZOS), (0, 0))
+    if dark:
+        a = kf_val(sc, dark, t)
+        if a > 0: fr.alpha_composite(Image.new('RGBA', (W, H), (0, 0, 0, int(255 * min(1, a)))))
+
+FEED = [((255, 120, 80), (255, 200, 90)), ((90, 120, 255), (160, 90, 255)), ((40, 200, 160), (40, 120, 200)),
+        ((255, 90, 150), (255, 160, 120)), ((250, 210, 60), (250, 120, 60)), ((120, 220, 255), (60, 120, 255))]
+def _feed_card(i, w, h):
+    a, b = FEED[i % len(FEED)]; im = Image.new('RGBA', (w, h)); d = ImageDraw.Draw(im)
+    for y in range(h): d.line([(0, y), (w, y)], fill=ui.lerp(a, b, y / h) + (255,))
+    rnd = __import__('random').Random(i)
+    for _ in range(3):   # abstract "video" shapes
+        r = rnd.randrange(40, 110); x = rnd.randrange(40, w - 40); y = rnd.randrange(120, h - 220)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, 70))
+    for k, yy in enumerate((h - 420, h - 320, h - 220)):   # like / comment / share
+        d.ellipse([w - 90, yy, w - 30, yy + 60], fill=(255, 255, 255, 200))
+    d.rounded_rectangle([30, h - 120, w - 160, h - 96], 10, fill=(255, 255, 255, 210)); d.rounded_rectangle([30, h - 80, w - 260, h - 60], 8, fill=(255, 255, 255, 150))
+    return im
+
+def b_phonefeed(fr, t, sc, swipes=(), start=0, bg=(40, 44, 70), **_):
+    """Close-up: a hand holds the phone, short-video feed on the screen; swipes [t...] = the next video slides up."""
+    fr.alpha_composite(Image.new('RGBA', (W, H), bg + (255,)))
+    g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([140, 300, 940, 1500], fill=(120, 190, 255, 70))
+    fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(80)))
+    pw, ph = 560, 1140; x0, y0 = int(W / 2 - pw / 2), 360
+    phone = Image.new('RGBA', (pw, ph), (0, 0, 0, 0)); pd = ImageDraw.Draw(phone)
+    pd.rounded_rectangle([0, 0, pw - 1, ph - 1], 70, fill=(20, 20, 24)); sw, sh_ = pw - 36, ph - 36
+    n = start; off = 0.0
+    for s_ in swipes:
+        s0 = T(sc, s_); ev(sc, s0, 'swipe')
+        if t >= s0 + 0.35: n += 1
+        elif t >= s0: off = ease((t - s0) / 0.35)
+    scr = Image.new('RGBA', (sw, sh_)); scr.alpha_composite(_feed_card(n, sw, sh_), (0, int(-off * sh_)))
+    if off > 0: scr.alpha_composite(_feed_card(n + 1, sw, sh_), (0, int(sh_ - off * sh_)))
+    m = Image.new('L', (sw, sh_), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, sw - 1, sh_ - 1], 54, fill=255)
+    phone.paste(scr, (18, 18), m); pd.rounded_rectangle([pw / 2 - 70, 30, pw / 2 + 70, 62], 16, fill=(10, 10, 12))
+    fr.alpha_composite(phone, (x0, y0))
+    d = ImageDraw.Draw(fr); skin, sl = (244, 206, 168), cast.CAST['mo']['tc']
+    ol = (120, 80, 60)
+    d.polygon([(x0 - 40, y0 + ph - 30), (x0 + pw + 40, y0 + ph - 60), (x0 + pw + 160, H), (x0 - 140, H)], fill=skin, outline=ol)   # palm
+    d.polygon([(x0 - 160, H - 170), (x0 + pw + 170, H - 170), (x0 + pw + 200, H), (x0 - 200, H)], fill=sl)                    # sleeve
+    for k in range(3):   # fingers wrapping the right edge
+        fy = y0 + 640 + k * 120; d.rounded_rectangle([x0 + pw - 30, fy, x0 + pw + 40, fy + 110], 34, fill=skin, outline=ol, width=5)
+    # thumb from the left: rests on the screen, flicks up on every swipe
+    ty = y0 + 900 - 180 * math.sin(math.pi * off)
+    d.line([(x0 - 60, y0 + ph - 40), (x0 + 200, ty)], fill=ol, width=96); d.line([(x0 - 60, y0 + ph - 40), (x0 + 200, ty)], fill=skin, width=86)
+    d.ellipse([x0 + 150, ty - 50, x0 + 250, ty + 50], fill=skin, outline=ol, width=5)
+
+
 BLOCKS = {k[2:]: v for k, v in globals().items() if k.startswith('b_')}
 
 # ---------------- scenes / frames ----------------

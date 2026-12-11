@@ -62,3 +62,9 @@ Real cost of lust; sex and sleep quote; devil's 4 things; control your M's; life
 when you stop"; semen retention - truth or BS?; NoFap wrong battle; porn/envy/sloth = the 7 sins of the modern man;
 L, Lu, Lus, Lust (cheap dopamine animation); kill the boy; Nietzsche's Last Man.
 Keep it non-graphic (platform-safe): talk about control, energy and focus; Lu stands in for the temptation.
+
+## 9. SILENT SKIT (TEST, user 11 Dec, ref IG Ddlv9JOsEKf)
+~20 s, one place (block `bed` / any place), no narrator, no captions; the ONLY text is a big clock that jumps (11:00 PM ->
+3:00 AM -> 6:00 AM). One relatable failure in 8-10 shots, fade to black, morning punch, LOOP ending (last shot = first shot).
+Lesson lives in the caption, not on screen. Exception to the 65 s rule while it is a test. First one: `reels/onemore.yaml`.
+Judge after 48 h vs the 65-90 s videos (views, watch %, replays) before making more.

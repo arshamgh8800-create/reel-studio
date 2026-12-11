@@ -504,6 +504,13 @@ def build_audio(total, starts, sections, sfx, out, bright_from, seed=4, music=1.
                 for k in range(4): add(fx, a + k * 1.0, (noise(0.012, 0.003) + sine(3200, 0.012) * 0.5), 0.12 if k % 2 == 0 else 0.08)
             elif kind == 'heartbeat':
                 for k in (0, 0.22): add(fx, a + k, kick(), 0.5 if not k else 0.35)
+            elif kind == 'alarm':     # digital phone alarm: 3 bursts of 4 fast beeps (~2.2 s)
+                for g_ in range(3):
+                    for k in range(4):
+                        bb = sine(2000, 0.07) + 0.4 * sine(4000, 0.07)
+                        add(fx, a + g_ * 0.75 + k * 0.11, bb * env(len(bb), 0.05), 0.16)
+            elif kind == 'rustle':    # blanket / sheets
+                n_ = noise(0.6, 0.25); add(fx, a, np.convolve(n_, np.ones(25) / 25, 'same'), 0.5)
     mus *= music; fx *= sfx_gain   # sfx_gain 2.0 = +6 dB (user, 8 Dec: SFX still too quiet)
     mix = mus + fx
     f = int(0.5 * SR); mix[-f:] *= np.linspace(1, 0, f)
@@ -546,6 +553,18 @@ def score_acts(mus, acts, total, SR, rng, mf, env, add, sine, kick, clap, hat):
                 if i % 4 == 0: add(mus, t, piano(ch[0] - 12, 2.5), 0.13)
                 if bright and i % 2 == 0: add(mus, t + beat / 2, piano(ch[2] + 12, 1.0), 0.06)
                 t += beat; i += 1
+        elif kind == 'playful':   # light comedy: pizzicato bass + plucks, C major, 112 bpm
+            bpm = 112; beat = 60 / bpm; t = t0; i = 0
+            prog = [[48, 52, 55], [45, 48, 52], [41, 45, 48], [43, 47, 50]]
+            def pluck(m, d=0.3):
+                n = int(d * SR); tt = np.arange(n) / SR; f = mf(m)
+                return (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(4 * np.pi * f * tt)) * np.exp(-tt * 14)
+            while t < t1 - 0.1:
+                ch = prog[(i // 8) % 4]
+                if i % 2 == 0: add(mus, t, pluck(ch[0] - 12, 0.4), 0.3)
+                if i % 8 in (1, 3, 4, 6): add(mus, t, pluck(ch[[1, 2, 1, 2][(i % 8) // 2]] + 24), 0.11)
+                if i % 8 == 7: add(mus, t, pluck(ch[2] + 26), 0.08)
+                t += beat / 2; i += 1
         elif kind == 'beat':
             bpm = 92; beat = 60 / bpm; bar = beat * 4; t = t0; b = 0
             prog = [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 55, 59]]

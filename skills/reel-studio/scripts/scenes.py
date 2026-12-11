@@ -185,10 +185,30 @@ def _p_classroom(d, im, T, rnd):
     d.rectangle([140, 380, 940, 900], fill=shade((40, 70, 60), T)); d.rectangle([120, 360, 960, 380], fill=shade((140, 100, 70), T))
     for i in range(3): d.line([(200, 480 + i * 110), (300 + rnd.randrange(300, 600), 480 + i * 110)], fill=(220, 230, 220), width=8)
     for x in (80, 420, 760): table(d, T, x, x + 260, 1680, (180, 140, 100), 200)
+def _p_bed(d, im, T, rnd):
+    """Close-up of a big bed (for in-bed skits): window + curtains right, picture left, nightstand, headboard."""
+    wall(d, T, (150, 160, 190), y=1560); floor(d, T, (165, 120, 85), y=1560)
+    window(d, im, T, 660, 200, 1010, 720, rnd)
+    for cx in (620, 1050): d.rounded_rectangle([cx - 50, 150, cx + 50, 800], 30, fill=shade((70, 95, 160), T))
+    d.rectangle([570, 140, 1080, 160], fill=shade((90, 80, 70), T))
+    d.rectangle([90, 230, 360, 450], fill=shade((150, 100, 60), T)); d.rectangle([112, 252, 338, 428], fill=shade((200, 225, 245), T))
+    d.polygon([(112, 428), (190, 320), (250, 380), (300, 330), (338, 428)], fill=shade((110, 150, 120), T))
+    d.ellipse([280, 270, 320, 310], fill=shade((255, 220, 140), T))
+    # headboard + bed
+    hb = shade((180, 110, 60), T); hd = shade((130, 75, 40), T)
+    d.rounded_rectangle([170, 840, 1060, 1080], 90, fill=hb, outline=hd, width=8)
+    for x in (170, 1040): d.rectangle([x - 10, 820, x + 30, 1480], fill=hd); d.ellipse([x - 16, 790, x + 36, 842], fill=hb, outline=hd, width=5)
+    d.rectangle([180, 1060, 1070, 1430], fill=shade((95, 120, 190), T))
+    d.rectangle([180, 1400, 1070, 1480], fill=hb); d.line([(180, 1400), (1070, 1400)], fill=hd, width=6)
+    d.rounded_rectangle([185, 980, 540, 1110], 55, fill=shade((205, 225, 230), T), outline=shade((150, 175, 185), T), width=5)
+    # nightstand
+    d.rectangle([0, 1170, 205, 1540], fill=shade((235, 210, 170), T)); d.rectangle([0, 1170, 215, 1196], fill=shade((200, 150, 100), T))
+    for y in (1240, 1390): d.rectangle([18, y, 190, y + 120], outline=shade((190, 160, 120), T), width=5); d.rectangle([90, y + 50, 120, y + 62], fill=shade((150, 110, 80), T))
+    d.polygon([(260, 1560), (900, 1560), (1000, 1700), (160, 1700)], fill=shade((120, 150, 200), T))
 def _p_bedroom_dark(d, im, T, rnd): _p_bedroom(d, im, TIMES['night'], rnd)
 
 PLACES = {   # name: (fn, default time, label)
-    'bedroom': (_p_bedroom, 'night', 'Bedroom'), 'kitchen': (_p_kitchen, 'morning', 'Kitchen'), 'office': (_p_office, 'day', 'Office'),
+    'bedroom': (_p_bedroom, 'night', 'Bedroom'), 'bed': (_p_bed, 'night', 'In bed (close-up)'), 'kitchen': (_p_kitchen, 'morning', 'Kitchen'), 'office': (_p_office, 'day', 'Office'),
     'study': (_p_study, 'night', 'Study desk'), 'living': (_p_living, 'sunset', 'Living room'), 'dining': (_p_dining, 'night', 'Family dinner'),
     'bathroom': (_p_bathroom, 'morning', 'Bathroom mirror'), 'gym': (_p_gym, 'day', 'Gym'), 'library': (_p_library, 'day', 'Library'),
     'cafe': (_p_cafe, 'day', 'Cafe'), 'bus': (_p_bus, 'morning', 'Bus / metro'), 'street': (_p_street, 'night', 'City street'),

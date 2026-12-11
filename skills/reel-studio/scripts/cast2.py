@@ -22,6 +22,7 @@ FACE = {
     'happy': ('happy', 'flat', 'grin'), 'sad': ('open', 'up', 'frown'), 'angry': ('narrow', 'down', 'teeth'),
     'shock': ('wide', 'raised', 'o'), 'determined': ('narrow', 'down', 'flat'), 'smirk': ('open', 'one', 'smirk'),
     'scared': ('wide', 'up', 'wobble'), 'calm': ('half', 'flat', 'smile'), 'think': ('open', 'one', 'flat'),
+    'sleep': ('closed', 'flat', 'smile'), 'zombie': ('half', 'up', 'flat'),
 }
 DEFAULT_FACE = {'grin': ('open', 'flat', 'grin'), 'flat': ('open', 'flat', 'flat'), 'teeth': ('open', 'down', 'teeth'),
                 'smirk': ('open', 'one', 'smirk')}
@@ -172,7 +173,9 @@ def render(key, pose='idle', scale=6):
     global GAZE
     import cast
     pose, _, g = pose.partition(':'); GAZE = GAZES.get(g, (0, 0))
-    c = cast.CAST[key]; face = FACE.get(pose) or DEFAULT_FACE.get(c['mouth'], ('open', 'flat', 'flat'))
+    c = cast.CAST[key]
+    if pose == 'zombie': c = dict(c, bags=True)
+    face = FACE.get(pose) or DEFAULT_FACE.get(c['mouth'], ('open', 'flat', 'flat'))
     if c.get('angry') and pose in ('idle', 'w1', 'w2', 'walk', 'run'): face = ('narrow', 'down', 'teeth')
     body_pose = pose if pose in ('w1', 'w2', 'cheer', 'tired', 'down') else 'idle'
     p = P(scale)

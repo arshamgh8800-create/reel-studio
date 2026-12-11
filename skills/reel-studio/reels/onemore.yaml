@@ -1,0 +1,46 @@
+# TEST SKIT (user 11 Dec, ref IG Ddlv9JOsEKf: silent bedroom skit, only a clock on screen, ~20 s)
+# Story (original): Mo, 11 PM, "just one video" -> 3 AM -> sleeps -> alarm 6:00 feels like 1 second -> 6:01 he opens the feed again (loop)
+name: onemore
+silent: true
+scenes:
+  - dur: 2.6        # 0 HOOK: happy, phone light on the face, 11:00 PM
+    act: playful
+    fade_in: 0.2
+    block: bed
+    args: {mood: happy, glow: 1, clock: "11:00 PM"}
+    sfx: [[0.1, tick]]
+  - dur: 2.2        # 1 the feed (close-up), 2 swipes
+    block: phonefeed
+    args: {swipes: [0.5, 1.4]}
+  - dur: 1.3        # 2
+    block: bed
+    args: {mood: smirk, glow: 1, clocks: [[0, "11:48 PM"]]}
+    sfx: [[0.6, swipe]]
+  - dur: 1.3        # 3
+    block: bed
+    args: {mood: think, glow: 1, clocks: [[0, "12:57 AM"]]}
+    sfx: [[0.5, swipe]]
+  - dur: 1.3        # 4
+    block: bed
+    args: {mood: tired, glow: 1, clocks: [[0, "1:46 AM"]]}
+    sfx: [[0.5, swipe]]
+  - dur: 2.4        # 5 puts the phone down at 2:59
+    block: bed
+    args: {mood: zombie, glows: [[0, 1], [0.9, 1], [1.3, 0]], clocks: [[0, "2:59 AM"]], put_down: 0.9, moods: [[0, zombie], [1.5, calm]]}
+  - dur: 2.2        # 6 sleeps, fade to black
+    acts: [[0, silence]]
+    block: bed
+    args: {mood: sleep, phone: stand, clock: "3:00 AM", dark: [[0, 0], [0.9, 0], [2.0, 1]]}
+    sfx: [[0.2, rustle]]
+  - dur: 2.6        # 7 ALARM: morning, 6:00, shock
+    block: bed
+    args: {time: morning, phone: stand, moods: [[0, sleep], [0.35, shock]], shake: 0.35, ring: [0, 2.6], clock: "6:00 AM"}
+  - dur: 1.8        # 8 reaches for the phone (alarm off)
+    block: bed
+    args: {time: morning, mood: zombie, reach: 0.2, glows: [[0, 0], [0.8, 0], [1.1, 1]], ring: [0, 0.5], clock: "6:00 AM"}
+    sfx: [[0.75, click]]
+  - dur: 2.6        # 9 PUNCH: 6:01, opens the feed again (loop to the start)
+    act: playful
+    block: bed
+    args: {time: morning, moods: [[0, zombie], [0.6, happy]], glow: 1, clock: "6:01 AM"}
+    sfx: [[0.6, swipe], [1.5, swipe]]
