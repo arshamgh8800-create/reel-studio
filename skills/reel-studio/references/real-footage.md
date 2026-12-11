@@ -78,3 +78,9 @@ book (exact quote only if verified, else "idea from <book>"). Cards: cream, blue
 Real life challenges (work, money stress, family, bad sleep, a missed day) go in as they happened - his log line is
 the source; never invented, never dramatised beyond what he wrote; private details / prices blurred.
 Running meter `DAY n / 66` top-right; karaoke caption top.
+
+## Weak phone camera (user, 11 Dec) - what to do
+- Clips play in the glass window (~40% of frame) so phone quality is mostly hidden; the edit adds denoise + light sharpen + grade to every clip.
+- Filming rules: wipe lens; landscape; highest res at 30 fps; tap-and-hold to lock focus/exposure; no zoom (move closer);
+  lots of light (lamp 50 cm from hands/desk; night "dark room" = lamp on low + screen light, dark look is made in the edit);
+  phone rests on books/stack or a cheap tripod; 2-3 takes of each shot.

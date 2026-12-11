@@ -6,7 +6,7 @@ If the context is ever lost / summarized, this file is the memory: update it aft
 - Origin: tired of his life; planned his life many times in 2026 (even 5-year plans: a house, a place), every plan died
   after ~2 weeks. Fear of risk + fear of judgment; only wanted to start things he was 100% sure to win; perfectionist ->
   often never started; failed at many things and quit them, but kept their lessons.
-- Trigger: one night scrolling YouTube -> Khashayar Talks, "چگونه میمون نباشیم!" ("How not to be a monkey!"),
+- Trigger: one night scrolling YouTube -> Khashayar Talks, "چگونه میمون نباشیم!" ("How not to be a monkey!"); monkey = an ordinary person repeating the same ordinary day,
   youtu.be/QsKrl3Sc7eY. Points he heard: the modern world changes fast (he thought "I'm digitally literate, so what");
   long-term plans fail -> link goals to short execution plans; fear of risk + judgment = biggest walls; failing while
   moving > standing still; drop negative perfectionism + old-generation beliefs, use online chances.

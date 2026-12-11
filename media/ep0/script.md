@@ -73,18 +73,19 @@ Ninety minutes a day. Full focus. Only on making content.
 ...That's it.
 [CARD BOOK: Atomic Habits, James Clear - "You do not rise to the level of your goals. You fall to the level of your systems."]
 And the monkey?
-I'm not sure I got it the way he meant it.
-For me, the monkey is the part of me that plans forever... and never moves.
+The monkey is the normal person. Same day. Same habits. Every day... forever.
+That was me. And today I stop being one.
 Why sixty-six days? One study followed people building a new habit. On average, it took sixty-six.
 [CARD STUDY: Lally et al., 2009 - average 66 days; anywhere from 18 to 254.]
 I'll show you every day. The good days... and the bad ones.
 Day one is today. Right after this video.
 Do you think I make it to sixty-six?
 Yes... or no.
-> دیگه برنامه‌ی ۵ ساله نه. هدف رو توی یه بازه‌ی کوتاه تست کن؛ من عجولم، پس این به من میاد. دو ماه، یه قانون: روزی ۹۰ دقیقه تمرکز کامل فقط روی ساخت محتوا. همین. میمون از نظر من اون بخشیه که همیشه برنامه می‌ریزه و هیچ‌وقت حرکت نمی‌کنه. ۶۶ روز چون یه تحقیق نشون داد ساختن عادت به‌طور میانگین ۶۶ روز طول کشید. روز اول همین امروزه. فکر می‌کنی به ۶۶ می‌رسم؟
+> دیگه برنامه‌ی ۵ ساله نه. هدف رو توی یه بازه‌ی کوتاه تست کن؛ من عجولم، پس این به من میاد. دو ماه، یه قانون: روزی ۹۰ دقیقه تمرکز کامل فقط روی ساخت محتوا. همین. میمون یعنی آدم معمولی که هر روز همون کارهای عادی رو تکرار می‌کنه. اون من بودم؛ از امروز دیگه نه. ۶۶ روز چون یه تحقیق نشون داد ساختن عادت به‌طور میانگین ۶۶ روز طول کشید. روز اول همین امروزه. فکر می‌کنی به ۶۶ می‌رسم؟
 
 ## Edit notes (what changed from v1)
 - Tightened from ~1,100 to ~900 words (calm long pace, ~7 min); removed repeats; every chapter ends on a turn.
+- Monkey (user, 11 Dec) = an ordinary person doing the same ordinary things every day.
 - Title corrected: "How not to be a monkey" (Persian: چگونه میمون نباشیم!).
 - Added 4 source cards (Gollwitzer 2006, Gilovich 2000, Sirois 2017, Atomic Habits) + Lally 2009; book line is the exact published sentence.
 - Nothing added to his story; his feelings in his own order.

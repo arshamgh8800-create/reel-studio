@@ -57,7 +57,7 @@ Running meter: `DAY 0 / 66` top-right the whole video (stays 0, turns to `DAY 1`
 | 36 | 7:08 | body | "He said: test your goal in a short window first. And I'm impatient. I want results fast. So this fits me." | calendar: 2 months highlighted | |
 | 37 | 7:22 | VALUE 4 | "Two months. One rule, so simple I can't find an excuse." | `RULE` card types out | |
 | 38 | 7:32 | PAYOFF (rule) | "Ninety minutes a day. Full focus. Only on making content. ...That's it." | REAL: phone into a drawer, timer 90:00 on the desk | |
-| 39 | 7:45 | PAYOFF (L1) | "And the monkey? I don't know if I got it the way he meant it. For me, the monkey is the part of me that plans forever... and never moves." | Dee looks at his reflection; a small cartoon monkey sits on his shoulder, then hops off | closes L1 |
+| 39 | 7:45 | PAYOFF (L1) | "And the monkey? The monkey is the normal person. Same day, same habits, every day, forever. That was me. And today I stop being one." | Dee looks at his reflection; a small cartoon monkey sits on his shoulder, then hops off | closes L1 |
 | 40 | 8:05 | body | "Sixty-six days, because one study found that's how long a habit takes on average. I'll show you every day. The good ones and the bad ones." | UI: 66-dot grid, dot 1 blinking; source tag "Lally et al., 2009" | L0 |
 | 41 | 8:20 | END | "Day one is today. Right after this video. Do you think I make it to sixty-six? Yes... or no." | meter flips `DAY 0` -> `DAY 1` (upload day = day 1 = Sun 13 Dec); YES / NO pills; channel card 2 s silent | L0 stays open |
 
@@ -66,7 +66,7 @@ Running meter: `DAY 0 / 66` top-right the whole video (stays 0, turns to `DAY 1`
 - Cut "In this video" style intro; chapter strip is visual only.
 - No invented numbers: plan count = "more than I can count", kept = 0 (his words: none worked).
 - Khashayar's points are given as what HE heard, in his words, credited, not as our quotes.
-- Monkey payoff is HIS reading (honest); if the user knows Khashayar's exact meaning, replace beat 39 with it.
+- Monkey = an ordinary person doing the same ordinary things every day (user confirmed 11 Dec).
 - Lally 2009 (66 days average, range 18-254) is the only study cited.
 
 ## Real footage to film (landscape 16:9, 1080p+, faceless, ~10 min of his time, all re-enactments are fine)
