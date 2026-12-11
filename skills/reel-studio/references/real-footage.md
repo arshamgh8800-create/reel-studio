@@ -68,3 +68,13 @@ C) The episode EXPERIMENT (table above): set it up on the first day of the episo
 D) Production day: 3-5 extra shots I send after reading the log (re-enactments are fine).
 Files: Drive `66days`, names `D05_timer.mp4`, `D05_urge.mp4`, `EP2_extra1.mp4`.
 Load: ~16 min of voice a week -> ElevenLabs Creator plan needed (free tier cannot voice even EP0).
+
+## EPISODE LOOK (user 11 Dec, CONFIRMED idea) - mockup `assets/ep_mock_glass.png`
+Animation first: Dee (A LINE) DOES what he did that day (sits at the desk, puts the phone away, fights an urge...).
+At that moment his REAL clip of the same action plays inside a frosted GLASS window (rounded, blur behind, white rim,
+pill "● REAL · DAY n · hh:mm:ss"). Real clip = proof, cartoon = story. Never full-screen footage.
+Every small beat that teaches something carries ONE source card: a named STUDY (author, year) or ONE line from a known
+book (exact quote only if verified, else "idea from <book>"). Cards: cream, blue label STUDY / BOOK.
+Real life challenges (work, money stress, family, bad sleep, a missed day) go in as they happened - his log line is
+the source; never invented, never dramatised beyond what he wrote; private details / prices blurred.
+Running meter `DAY n / 66` top-right; karaoke caption top.
