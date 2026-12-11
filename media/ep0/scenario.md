@@ -1,6 +1,6 @@
 # EP0 - "Day 0 of 66" (long, 16:9, ~8.5 min, calm long style)
 Source: the user's own true story (11 Dec 2026). Nothing invented: no fake numbers, no quotes we did not hear.
-Credit: Khashayar Talks (YouTube, Persian) - video youtu.be/QsKrl3Sc7eY, thumbnail "Let's not be monkeys".
+Credit: Khashayar Talks (YouTube, Persian) - video youtu.be/QsKrl3Sc7eY, title "چگونه میمون نباشیم!" = "How not to be a monkey!".
 Rules for him: name + link in the description; NO clip / no thumbnail image of his video on screen (copyright) -
 we show a recreated UI card with the translated title only.
 
@@ -20,7 +20,7 @@ Running meter: `DAY 0 / 66` top-right the whole video (stays 0, turns to `DAY 1`
 | # | ~t | Chapter / role | Voice line (EN) | Screen (16:9) | Loop |
 |---|---|---|---|---|---|
 | 1 | 0:00 | HOOK | "I quit everything I started this year. Now I have 66 days... and 90 minutes a day." | REAL: dark room, hands scroll a phone in bed (face never shown). `DAY 0/66` meter fades in | opens L0 |
-| 2 | 0:08 | OPEN LOOP | "It started with a video... that called me a monkey." | UI card: YouTube video tile, title "Let's not be monkeys", channel "Khashayar Talks" (no image) | opens L1 |
+| 2 | 0:08 | OPEN LOOP | "It started with a video... that called me a monkey." | UI card: YouTube video tile, title "How not to be a monkey!", channel "Khashayar Talks" (no image) | opens L1 |
 | 3 | 0:15 | promise | "This is day zero. Not a speech. Just what actually happened... and the one rule I made so I can't run from it." | chapter strip: 1 The planner - 2 The video - 3 Two fears - 4 The perfect excuse - 5 The rule | |
 | 4 | 0:30 | CH1 The planner | "Every few weeks this year, I made a plan for my life." | Dee at a desk writing, papers pile up | |
 | 5 | 0:38 | body | "Not small plans. Five-year plans. The house I wanted. The city I'd live in. Where I'd be by thirty." | UI "5-YEAR PLAN" card fills line by line (house / city / money) | |
@@ -29,7 +29,7 @@ Running meter: `DAY 0 / 66` top-right the whole video (stays 0, turns to `DAY 1`
 | 8 | 1:10 | RE-HOOK | "Plans made this year: more than I can count. Plans kept: zero." | counter card `PLANS KEPT 0` - the only punch zoom of CH1 | |
 | 9 | 1:20 | body | "I wasn't lazy. I was tired. Tired of the same life... and I didn't know where to even start." | Dee alone in a dark room, Mo knocks, Dee does not open | |
 | 10 | 1:40 | CH2 The video | "One night, like always, I was scrolling YouTube." | REAL: phone feed (blurred) | |
-| 11 | 1:48 | body | "A thumbnail stopped me. Three words: Let's not be monkeys." | UI tile from #2 slides in, cursor hovers | L1 |
+| 11 | 1:48 | body | "A title stopped me: How not to be a monkey." | UI tile from #2 slides in, cursor hovers | L1 |
 | 12 | 1:56 | body | "Who is this guy? What monkey? ...Fine. I'll watch two minutes." | Dee squints at the phone, thought bubble "?" | |
 | 13 | 2:06 | body | "He started with how fast the world is changing. AI, digital skills, all of it. And I thought: I know this stuff. So what?" | UI: speed graph shooting up; Dee shrugs | |
 | 14 | 2:25 | TWIST | "Then he said something I wasn't ready for." | music drops to near silence, 1 s hold | |
@@ -59,7 +59,7 @@ Running meter: `DAY 0 / 66` top-right the whole video (stays 0, turns to `DAY 1`
 | 38 | 7:32 | PAYOFF (rule) | "Ninety minutes a day. Full focus. Only on making content. ...That's it." | REAL: phone into a drawer, timer 90:00 on the desk | |
 | 39 | 7:45 | PAYOFF (L1) | "And the monkey? I don't know if I got it the way he meant it. For me, the monkey is the part of me that plans forever... and never moves." | Dee looks at his reflection; a small cartoon monkey sits on his shoulder, then hops off | closes L1 |
 | 40 | 8:05 | body | "Sixty-six days, because one study found that's how long a habit takes on average. I'll show you every day. The good ones and the bad ones." | UI: 66-dot grid, dot 1 blinking; source tag "Lally et al., 2009" | L0 |
-| 41 | 8:20 | END | "Day one starts tomorrow. Do you think I make it to sixty-six? Yes... or no." | meter flips `DAY 0` -> `DAY 1`; YES / NO pills; channel card 2 s silent | L0 stays open |
+| 41 | 8:20 | END | "Day one is today. Right after this video. Do you think I make it to sixty-six? Yes... or no." | meter flips `DAY 0` -> `DAY 1` (upload day = day 1 = Sun 13 Dec); YES / NO pills; channel card 2 s silent | L0 stays open |
 
 ## Critic changes (text pass)
 - Hook: picked "I quit everything I started this year..." (hookscore 58, the best of 7); the monkey line moved to beat 2 as the loop.
