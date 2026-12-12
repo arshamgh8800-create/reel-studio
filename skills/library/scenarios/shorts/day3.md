@@ -1,5 +1,5 @@
 # Video 13 - BRAIN LAB "Why your brain quits on day 3" (Short) - scenario DONE
-Format: BRAIN LAB (psychology explainer + real study) · Roadmap slot Tue 15 Dec 03:00 Istanbul · Spec `skills/reel-studio/reels/day3.yaml`
+Format: BRAIN LAB (psychology explainer + real study) · Posted by him SUN 13 Dec 03:00 Istanbul (built WITHOUT his order - never again, rules-core) · Spec `skills/reel-studio/reels/day3.yaml`
 Fact sources (on screen as pills, not read as citations):
 - Schultz, Dayan & Montague 1997, Science, "A neural substrate of prediction and reward": dopamine neurons in monkeys burst
   for an unexpected juice reward; once the reward is predicted, the response at the reward is gone (moves to the cue).

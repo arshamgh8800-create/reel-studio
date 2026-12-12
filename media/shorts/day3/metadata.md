@@ -1,4 +1,4 @@
-# Video 13 - BRAIN LAB "Why your brain quits on day 3" - publish Tue 15 Dec 03:00 Istanbul (= Mon 7 PM New York)
+# Video 13 - BRAIN LAB "Why your brain quits on day 3" - publish SUN 13 Dec 03:00 Istanbul (= Sat 7 PM New York) - his order
 Files: `day3.mp4` (74.2 s, 1080x1920), `day3_cover.jpg`, `day3_voice.mp3`. Spec `skills/reel-studio/reels/day3.yaml`.
 
 ## Instagram caption
@@ -22,7 +22,7 @@ Save this for your next flat day 3.
 
 Alt text: Cartoon of an orange-haired guy cheering at the gym on day 1 and standing flat on day 3, a bar chart of surprise vs expected reward, a 66-day grid, and a real clip of a 90-minute timer on a desk.
 
-Pinned comment: I'm on day 3 of my own 66-day test today. Same flat feeling. Timer's on anyway. Follow along, I'm posting every day of it. Comment DAY 1 or DAY 3.
+Pinned comment: Today is day 1 of my own 66-day test. 90 minutes a day, phone in another room. I'll tell you how day 3 feels. Follow along. Comment DAY 1 or DAY 3.
 
 ## YouTube Shorts
 Title: Why Your Brain Quits on Day 3 #Shorts

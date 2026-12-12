@@ -32,7 +32,8 @@ description: Rules for the user's REAL footage in Voidmind_SRD videos - how he m
 
 ## Real clips in SHORTS too (user decision 12 Dec)
 - Why: the niche is full of faceless animation channels giving tips; his real clips = PROOF, nobody can copy them.
-- Hybrid, never a replacement: Dee + animation stay the brand; 1-2 real clips per Short (~20-30% of the runtime).
+- GRADUALLY and ONLY WHERE THE STORY NEEDS IT (user 12 Dec): NOT in every Short, no quota. When used: 1-2 clips (~20-30% of the runtime);
+  don't reuse the same clip in back-to-back Shorts. Hybrid, never a replacement: Dee + animation stay the brand.
 - Same pattern as the longs: Dee does the action -> his real clip appears as proof in the glass window, pill "● REAL · DAY n".
 - No extra filming: reuse the 66-day series footage (action in the centre third so it crops to 9:16); faceless rules above.
 - Test, don't guess: IG Trial Reels are LOCKED until 200 followers (checked 12 Dec) -> until then compare with vs without real clip

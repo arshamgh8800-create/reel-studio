@@ -1,4 +1,4 @@
-- **Video 13 = BRAIN LAB "Why your brain quits on day 3"** (12 Dec, Tue 15 Dec slot): Mo on fire day 1, flat day 3;
+- **Video 13 = BRAIN LAB "Why your brain quits on day 3"** (12 Dec, he posts Sun 13 Dec 03:00; built without his order): Mo on fire day 1, flat day 3;
   Schultz, Dayan & Montague 1997 (dopamine for surprise vs expected juice, shape-only bars) + Lally 2010 (66 days, one miss ok);
   tool = day 3 rule (2-minute idea, Atomic Habits). Hook score 84. Real clip EP0_16b 16.5-22.5 s (timer running). First video with
   the analytics rules (new screen by 3 s, end tail 1.0 s). `reels/day3.yaml`, 15 scenes, voice 585 credits. New: `bars values: false`.

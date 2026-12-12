@@ -43,12 +43,11 @@ OVERRIDE = {  # date -> (series key, title, status, note)   (user 10 Dec: videos
     dt.date(2026, 12, 10): ('lab', "Video 8: The 4 types who never finish (psychology)", 'done', 'posted 10 Dec'),
     dt.date(2026, 12, 11): ('vs', "Video 9: Day 8 vs Day 48", 'done', '03:00 = 7 PM New York'),
     dt.date(2026, 12, 12): ('fable', "Video 10: Two wolves (the version nobody tells)", 'done', 'silent story, 03:00 = 7 PM New York'),
-    dt.date(2026, 12, 13): ('exp', "Video 11: The wall (wall-staring 30 min a day for 7 days)", 'sched', 'YouTube 13 Dec 04:00'),
-    dt.date(2026, 12, 14): ('ask', "Video 12: How to stop overthinking (answer to a comment, real clips)", 'sched', 'Instagram scheduled Mon 14 Dec 03:00; took the RACE slot, EP 3 -> Mon 21'),
-    dt.date(2026, 12, 15): ('lab', "Video 13: Why your brain quits on day 3", 'done', 'made 12 Dec, post Tue 15 Dec 03:00'),
+    dt.date(2026, 12, 13): ('lab', "Video 13: Why your brain quits on day 3", 'sched', 'he posts Sun 13 Dec 03:00'),
+    dt.date(2026, 12, 14): ('ask', "Video 12: How to stop overthinking (answer to a comment, real clips)", 'sched', 'Instagram scheduled Mon 14 Dec 03:00'),
 }
 EXTRA = {'ask': ('ask', 'YOU ASKED', '#FFFFFF', 'video answer to a viewer comment (one-off slot)')}
-DONE_POSTED = ["Video 1: The Winter Arc", "Video 2: Locked In", "Video 3: Motivation vs Discipline vs Obsession", "Video 4: 7 Days in Monk Mode", "Video 5: MINDSET RACE EP 1 The Treasure", "Video 6: MINDSET RACE EP 2 The Fall", "Video 7: Your 2027 Resolution Is Already Dead", "Video 8: The 4 types who never finish", "Video 9: Day 8 vs Day 48", "Video 10: Two wolves"]
+DONE_POSTED = ["Video 1: The Winter Arc", "Video 2: Locked In", "Video 3: Motivation vs Discipline vs Obsession", "Video 4: 7 Days in Monk Mode", "Video 5: MINDSET RACE EP 1 The Treasure", "Video 6: MINDSET RACE EP 2 The Fall", "Video 7: Your 2027 Resolution Is Already Dead", "Video 8: The 4 types who never finish", "Video 9: Day 8 vs Day 48", "Video 10: Two wolves", "Video 11: The wall (IG posted 12 Dec, YouTube 13 Dec 04:00)"]
 LONG = [  # 66-DAY SERIES (user 12 Dec: ALL longs = the 66-day episodes, plan skills/library/longs/66-days/plan.md).
     # Title = his real days; the old L-topic in [] = the CLOSEST angle, used only if his log fits it (real story wins).
     (dt.date(2026, 12, 13), 'EP0 Day 0 of 66: How not to be a monkey (origin)', 'next', ['shock fact', 'cast story', "'you' moment", 'the system']),
@@ -70,7 +69,10 @@ LONG = [  # 66-DAY SERIES (user 12 Dec: ALL longs = the 66-day episodes, plan sk
 ]
 # Istanbul times (UTC+3; US Eastern = Istanbul - 8 h until 14 Mar 2027, then - 7 h)
 T_REEL, T_CUT, T_CUT2 = '03:00', '16:00', '21:00'
-T_LONG = {6: '18:00', 3: '22:00'}  # Sun 10 AM ET, Thu 2 PM ET
+T_LONG = {6: '18:00', 3: '22:00'}
+# user 12 Dec: from Tue 15 Dec the reels follow the LIST order (next item each day), not a fixed weekday
+LIST_FROM = dt.date(2026, 12, 15)
+ORDER = ['race', 'lab', 'vs', 'lu', 'rules', 'fable', 'exp']  # Sun 10 AM ET, Thu 2 PM ET
 ICON = {'done': '✅', 'sched': '⏰', 'next': '▶', 'plan': '○'}
 
 def build():
@@ -90,7 +92,7 @@ def build():
             if title in TOPICS.get(k, []): TOPICS[k].remove(title)
             if title.startswith('Video 13: '): used[k] += 1   # the roadmap topic of that slot is made
         else:
-            k = SERIES[d.weekday()][0]; title = TOPICS[k][used[k]]; used[k] += 1; st, note = 'plan', ''
+            k = ORDER[(ORDER.index('vs') + (d - LIST_FROM).days) % 7] if d >= LIST_FROM else SERIES[d.weekday()][0]; title = TOPICS[k][used[k]] if used[k] < len(TOPICS[k]) else 'NEW TOPIC (pick from ideas.md / trends)'; used[k] += 1; st, note = 'plan', ''
         days.append(dict(date=d, key=k, title=title, status=st, note=note, long=long_by_day.get(d), cut=cuts.get(d)))
     for a, b in zip(days, days[1:]):
         assert a['key'] != b['key'], f"same series twice in a row: {a['date']} {b['date']}"

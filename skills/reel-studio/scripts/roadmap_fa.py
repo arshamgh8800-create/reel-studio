@@ -6,6 +6,10 @@ import roadmap as R
 SERIES_FA = {'ask': 'شما پرسیدید', 'race': 'مسابقه‌ی ذهن‌ها', 'lab': 'آزمایشگاه مغز', 'vs': 'رودررو', 'lu': 'پرونده‌های Lu',
              'rules': 'قانون‌ها', 'fable': 'حکایت', 'exp': 'آزمایش'}
 FA = {
+ 'NEW TOPIC (pick from ideas.md / trends)': 'موضوع جدید (از ایده‌ها / ترندها)',
+ 'he posts Sun 13 Dec 03:00': 'انتشار یکشنبه ۱۳ دسامبر ۰۳:۰۰',
+ 'Instagram scheduled Mon 14 Dec 03:00': 'اینستاگرام، زمان‌بندی دوشنبه ۱۴ دسامبر ۰۳:۰۰',
+ 'Video 11: The wall (IG posted 12 Dec, YouTube 13 Dec 04:00)': 'ویدیو ۱۱: دیوار (اینستاگرام ۱۲ دسامبر، یوتیوب ۱۳ دسامبر ۰۴:۰۰)',
  'made 12 Dec, post Tue 15 Dec 03:00': 'ساخته شد ۱۲ دسامبر، انتشار سه‌شنبه ۱۵ دسامبر ۰۳:۰۰',
  'shock fact': 'فکت شوکه\u200cکننده',
  'cast story': 'داستان کاراکترها',

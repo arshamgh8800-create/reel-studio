@@ -8,6 +8,9 @@ description: Base rules for EVERY task on Voidmind_SRD (Shorts, long videos, pla
 ## Talking to the user
 - Persian, short, precise, no filler. Do every step yourself; if he must act, give exactly ONE action.
 - Never ask him to approve a scenario (8 Dec): decide, critic-check, fix, deliver.
+- NEVER START A TASK HE DID NOT ORDER (user angry, 12 Dec: video 13 was built without his order). "Yes" to a plan / list / roadmap
+  is NOT an order to build. Propose -> STOP -> wait for an explicit order ("بساز", "ویدیو N رو بساز"). Saving his own decisions is fine.
+- Publish order = HIS order (what he says he posts when). Don't reshuffle it; the roadmap follows him.
 - Plans / roadmaps for him = Persian (`skills/reel-studio/scripts/roadmap_fa.py`).
 
 ## Content

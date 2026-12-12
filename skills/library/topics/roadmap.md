@@ -17,6 +17,7 @@ Voidmind_SRD
 │   ├── ✅ Video 8: The 4 types who never finish
 │   ├── ✅ Video 9: Day 8 vs Day 48
 │   ├── ✅ Video 10: Two wolves
+│   ├── ✅ Video 11: The wall (IG posted 12 Dec, YouTube 13 Dec 04:00)
 ├── LONG YOUTUBE = 66-DAY SERIES (16:9, 6-8 min)
 │   ├── ▶ 13 Dec EP0 Day 0 of 66: How not to be a monkey (origin)
 │   │   └── cut: shock fact
@@ -99,70 +100,70 @@ Voidmind_SRD
 │   │   └── cut: 'you' moment
 │   │   └── cut: the system
 ├── MINDSET RACE (race / challenge, the 4 minds)
-│   ├── ○ 21 Dec EP 3 The Bar: who hangs on longest (+ Rage)
-│   ├── ○ 28 Dec EP 4 The Escape Room: who gets out first
-│   ├── ○ 04 Jan EP 5 Born Rich: he starts at the finish line
-│   ├── ○ 11 Jan EP 6 The Mountain: who reaches the top
-│   ├── ○ 18 Jan EP 7 The Last One Awake (sleep vs scroll)
-│   ├── ○ 25 Jan EP 8 The 365-Day Rope
-│   ├── ○ 01 Feb EP 9 Who Finishes the Book
+│   ├── ○ 20 Dec EP 3 The Bar: who hangs on longest (+ Rage)
+│   ├── ○ 27 Dec EP 4 The Escape Room: who gets out first
+│   ├── ○ 03 Jan EP 5 Born Rich: he starts at the finish line
+│   ├── ○ 10 Jan EP 6 The Mountain: who reaches the top
+│   ├── ○ 17 Jan EP 7 The Last One Awake (sleep vs scroll)
+│   ├── ○ 24 Jan EP 8 The 365-Day Rope
+│   ├── ○ 31 Jan EP 9 Who Finishes the Book
 ├── BRAIN LAB (psychology explainer + real study)
 │   ├── ✅ 10 Dec Video 8: The 4 types who never finish (psychology)  [posted 10 Dec]
-│   ├── ✅ 15 Dec Video 13: Why your brain quits on day 3  [made 12 Dec, post Tue 15 Dec 03:00]
-│   ├── ○ 22 Dec Cheap dopamine vs earned dopamine
-│   ├── ○ 29 Dec The 47-second attention span
-│   ├── ○ 05 Jan The 2 things that erase your goals (sleep + comfort)
-│   ├── ○ 12 Jan Why you crave junk after a bad day
-│   ├── ○ 19 Jan The 20-second rule (friction)
-│   ├── ○ 26 Jan Why unfinished tasks haunt you (Zeigarnik)
-│   ├── ○ 02 Feb The 66-day myth and truth
+│   ├── ⏰ 13 Dec Video 13: Why your brain quits on day 3  [he posts Sun 13 Dec 03:00]
+│   ├── ○ 21 Dec Cheap dopamine vs earned dopamine
+│   ├── ○ 28 Dec The 47-second attention span
+│   ├── ○ 04 Jan The 2 things that erase your goals (sleep + comfort)
+│   ├── ○ 11 Jan Why you crave junk after a bad day
+│   ├── ○ 18 Jan The 20-second rule (friction)
+│   ├── ○ 25 Jan Why unfinished tasks haunt you (Zeigarnik)
+│   ├── ○ 01 Feb The 66-day myth and truth
 ├── VERSUS (split screen, Mo vs Dee)
 │   ├── ✅ 11 Dec Video 9: Day 8 vs Day 48  [03:00 = 7 PM New York]
-│   ├── ○ 16 Dec Perfectionist vs Action Taker
-│   ├── ○ 23 Dec "I have to win" vs "I need to win"
-│   ├── ○ 30 Dec Busy vs Productive
-│   ├── ○ 06 Jan Same 2 boys, 2 habit sets: 2027 vs 2032
-│   ├── ○ 13 Jan Talent vs Dee
-│   ├── ○ 20 Jan Planner vs Starter
-│   ├── ○ 27 Jan Tired-day Mo vs tired-day Dee
-│   ├── ○ 03 Feb Phone on the desk vs phone in the kitchen
+│   ├── ○ 15 Dec Perfectionist vs Action Taker
+│   ├── ○ 22 Dec "I have to win" vs "I need to win"
+│   ├── ○ 29 Dec Busy vs Productive
+│   ├── ○ 05 Jan Same 2 boys, 2 habit sets: 2027 vs 2032
+│   ├── ○ 12 Jan Talent vs Dee
+│   ├── ○ 19 Jan Planner vs Starter
+│   ├── ○ 26 Jan Tired-day Mo vs tired-day Dee
+│   ├── ○ 02 Feb Phone on the desk vs phone in the kitchen
 ├── LU FILES (lust / cheap dopamine)
-│   ├── ○ 17 Dec Lu's 3 tricks (variable reward)
-│   ├── ○ 24 Dec Why 2 AM scrolling feels good
-│   ├── ○ 31 Dec Day 1 of quitting porn: your brain
-│   ├── ○ 07 Jan Why streaks break on day 7
-│   ├── ○ 14 Jan Lu lives in your bed (phone at night)
-│   ├── ○ 21 Jan Lu works for a company
-│   ├── ○ 28 Jan Lu vs boredom: who wins
-│   ├── ○ 04 Feb How Dee beats Lu without willpower
+│   ├── ○ 16 Dec Lu's 3 tricks (variable reward)
+│   ├── ○ 23 Dec Why 2 AM scrolling feels good
+│   ├── ○ 30 Dec Day 1 of quitting porn: your brain
+│   ├── ○ 06 Jan Why streaks break on day 7
+│   ├── ○ 13 Jan Lu lives in your bed (phone at night)
+│   ├── ○ 20 Jan Lu works for a company
+│   ├── ○ 27 Jan Lu vs boredom: who wins
+│   ├── ○ 03 Feb How Dee beats Lu without willpower
 ├── RULES (saveable list / protocol)
-│   ├── ○ 18 Dec My 12 daily rules (day 59 checklist)
-│   ├── ○ 25 Dec How to lock in: a 5-step protocol
-│   ├── ○ 01 Jan 5 things to delete before 2027
-│   ├── ○ 08 Jan For the next 90 days, disappear
-│   ├── ○ 15 Jan Stop adding habits, remove 3
-│   ├── ○ 22 Jan Dee's room: the night-before checklist
-│   ├── ○ 29 Jan The 3-rule morning
-│   ├── ○ 05 Feb Winter Arc: the last 30 days
+│   ├── ○ 17 Dec My 12 daily rules (day 59 checklist)
+│   ├── ○ 24 Dec How to lock in: a 5-step protocol
+│   ├── ○ 31 Dec 5 things to delete before 2027
+│   ├── ○ 07 Jan For the next 90 days, disappear
+│   ├── ○ 14 Jan Stop adding habits, remove 3
+│   ├── ○ 21 Jan Dee's room: the night-before checklist
+│   ├── ○ 28 Jan The 3-rule morning
+│   ├── ○ 04 Feb Winter Arc: the last 30 days
 ├── FABLE (one image = one law of life)
 │   ├── ✅ 12 Dec Video 10: Two wolves (the version nobody tells)  [silent story, 03:00 = 7 PM New York]
-│   ├── ○ 19 Dec The farmer who checked the seed every hour
-│   ├── ○ 26 Dec Do you need motivation to brush your teeth?
-│   ├── ○ 02 Jan The curse of discipline: every day looks the same
-│   ├── ○ 09 Jan The boy who saved one brick a day
-│   ├── ○ 16 Jan The candle and the lighter
-│   ├── ○ 23 Jan The man who left on January 8
-│   ├── ○ 30 Jan The bridge built one plank a night
-│   ├── ○ 06 Feb The river and the rock
+│   ├── ○ 18 Dec The farmer who checked the seed every hour
+│   ├── ○ 25 Dec Do you need motivation to brush your teeth?
+│   ├── ○ 01 Jan The curse of discipline: every day looks the same
+│   ├── ○ 08 Jan The boy who saved one brick a day
+│   ├── ○ 15 Jan The candle and the lighter
+│   ├── ○ 22 Jan The man who left on January 8
+│   ├── ○ 29 Jan The bridge built one plank a night
+│   ├── ○ 05 Feb The river and the rock
 └── EXPERIMENT ("N days of X", day by day)
-    ├── ⏰ 13 Dec Video 11: The wall (wall-staring 30 min a day for 7 days)  [YouTube 13 Dec 04:00]
-    ├── ○ 20 Dec Become unrecognizable by 2027 (identity shift)
-    ├── ○ 27 Dec 20 push-ups every day: day 1 to day 180
-    ├── ○ 03 Jan No sugar for 14 days
-    ├── ○ 10 Jan Phone in the kitchen for 30 nights
-    ├── ○ 17 Jan Fix your whole life in 1 night
-    ├── ○ 24 Jan 1 hour without a screen after waking, 21 days
-    ├── ○ 31 Jan Cold walk instead of the phone
+    ├── ○ 19 Dec Become unrecognizable by 2027 (identity shift)
+    ├── ○ 26 Dec 20 push-ups every day: day 1 to day 180
+    ├── ○ 02 Jan No sugar for 14 days
+    ├── ○ 09 Jan Phone in the kitchen for 30 nights
+    ├── ○ 16 Jan Fix your whole life in 1 night
+    ├── ○ 23 Jan 1 hour without a screen after waking, 21 days
+    ├── ○ 30 Jan Cold walk instead of the phone
+    ├── ○ 06 Feb NEW TOPIC (pick from ideas.md / trends)
 ```
 
 ## Calendar
@@ -171,59 +172,59 @@ Voidmind_SRD
 | Thu 10 Dec | ✅ BRAIN LAB: Video 8: The 4 types who never finish (psychology) |  |
 | Fri 11 Dec | ✅ VERSUS: Video 9: Day 8 vs Day 48 |  |
 | Sat 12 Dec | ✅ FABLE: Video 10: Two wolves (the version nobody tells) |  |
-| Sun 13 Dec | ⏰ EXPERIMENT: Video 11: The wall (wall-staring 30 min a day for 7 days) | **LONG 18:00:** EP0 Day 0 of 66: How not to be a monkey (origin) |
+| Sun 13 Dec | ⏰ BRAIN LAB: Video 13: Why your brain quits on day 3 | **LONG 18:00:** EP0 Day 0 of 66: How not to be a monkey (origin) |
 | Mon 14 Dec | ⏰ YOU ASKED: Video 12: How to stop overthinking (answer to a comment, real clips) | 16:00 EP0 cut 1: shock fact |
-| Tue 15 Dec | ✅ BRAIN LAB: Video 13: Why your brain quits on day 3 | 16:00 EP0 cut 2: cast story |
-| Wed 16 Dec | ○ VERSUS: Perfectionist vs Action Taker | 16:00 EP0 cut 3: 'you' moment |
-| Thu 17 Dec | ○ LU FILES: Lu's 3 tricks (variable reward) | **LONG 22:00:** EP1 Days 1-3: the first 90 minutes [L2 Why you can't stop scrolling] · 16:00 EP0 cut 4: the system |
-| Fri 18 Dec | ○ RULES: My 12 daily rules (day 59 checklist) | 16:00 EP1 cut 1: shock fact |
-| Sat 19 Dec | ○ FABLE: The farmer who checked the seed every hour | 16:00 EP1 cut 2: cast story |
-| Sun 20 Dec | ○ EXPERIMENT: Become unrecognizable by 2027 (identity shift) | **LONG 18:00:** EP2 Days 4-6: novelty is gone [L1 What 7 days of monk mode does to your brain] · 16:00 EP1 cut 3: 'you' moment |
-| Mon 21 Dec | ○ MINDSET RACE: EP 3 The Bar: who hangs on longest (+ Rage) | 16:00 EP2 cut 1: shock fact · 21:00 EP1 cut 4: the system |
-| Tue 22 Dec | ○ BRAIN LAB: Cheap dopamine vs earned dopamine | 16:00 EP2 cut 2: cast story |
-| Wed 23 Dec | ○ VERSUS: "I have to win" vs "I need to win" | 16:00 EP2 cut 3: 'you' moment |
-| Thu 24 Dec | ○ LU FILES: Why 2 AM scrolling feels good | **LONG 22:00:** EP3 Days 7-10: week-1 numbers [L5 Cheap vs earned dopamine] · 16:00 EP2 cut 4: the system |
-| Fri 25 Dec | ○ RULES: How to lock in: a 5-step protocol | 16:00 EP3 cut 1: shock fact |
-| Sat 26 Dec | ○ FABLE: Do you need motivation to brush your teeth? | 16:00 EP3 cut 2: cast story |
-| Sun 27 Dec | ○ EXPERIMENT: 20 push-ups every day: day 1 to day 180 | **LONG 18:00:** EP4 Days 11-13: the dip [L8 Make your brain crave hard things] · 16:00 EP3 cut 3: 'you' moment |
-| Mon 28 Dec | ○ MINDSET RACE: EP 4 The Escape Room: who gets out first | 16:00 EP4 cut 1: shock fact · 21:00 EP3 cut 4: the system |
-| Tue 29 Dec | ○ BRAIN LAB: The 47-second attention span | 16:00 EP4 cut 2: cast story |
-| Wed 30 Dec | ○ VERSUS: Busy vs Productive | 16:00 EP4 cut 3: 'you' moment |
-| Thu 31 Dec | ○ LU FILES: Day 1 of quitting porn: your brain | **LONG 22:00:** EP5 Days 14-17: resolutions vs a 66-day test [L4 Why you'll quit on January 8] · 16:00 EP4 cut 4: the system |
-| Fri 01 Jan | ○ RULES: 5 things to delete before 2027 | 16:00 EP5 cut 1: shock fact |
-| Sat 02 Jan | ○ FABLE: The curse of discipline: every day looks the same | 16:00 EP5 cut 2: cast story |
-| Sun 03 Jan | ○ EXPERIMENT: No sugar for 14 days | **LONG 18:00:** EP6 Days 18-20: environment [L9 Stop adding habits, remove one] · 16:00 EP5 cut 3: 'you' moment |
-| Mon 04 Jan | ○ MINDSET RACE: EP 5 Born Rich: he starts at the finish line | 16:00 EP6 cut 1: shock fact · 21:00 EP5 cut 4: the system |
-| Tue 05 Jan | ○ BRAIN LAB: The 2 things that erase your goals (sleep + comfort) | 16:00 EP6 cut 2: cast story |
-| Wed 06 Jan | ○ VERSUS: Same 2 boys, 2 habit sets: 2027 vs 2032 | 16:00 EP6 cut 3: 'you' moment |
-| Thu 07 Jan | ○ LU FILES: Why streaks break on day 7 | **LONG 22:00:** EP7 Days 21-24: the 21-day myth [L12 How to lock in for 90 days] · 16:00 EP6 cut 4: the system |
-| Fri 08 Jan | ○ RULES: For the next 90 days, disappear | 16:00 EP7 cut 1: shock fact |
-| Sat 09 Jan | ○ FABLE: The boy who saved one brick a day | 16:00 EP7 cut 2: cast story |
-| Sun 10 Jan | ○ EXPERIMENT: Phone in the kitchen for 30 nights | **LONG 18:00:** EP8 Days 25-27: boredom [L13 Boredom is a superpower] · 16:00 EP7 cut 3: 'you' moment |
-| Mon 11 Jan | ○ MINDSET RACE: EP 6 The Mountain: who reaches the top | 16:00 EP8 cut 1: shock fact · 21:00 EP7 cut 4: the system |
-| Tue 12 Jan | ○ BRAIN LAB: Why you crave junk after a bad day | 16:00 EP8 cut 2: cast story |
-| Wed 13 Jan | ○ VERSUS: Talent vs Dee | 16:00 EP8 cut 3: 'you' moment |
-| Thu 14 Jan | ○ LU FILES: Lu lives in your bed (phone at night) | **LONG 22:00:** EP9 Days 28-31: first real channel results · 16:00 EP8 cut 4: the system |
-| Fri 15 Jan | ○ RULES: Stop adding habits, remove 3 | 16:00 EP9 cut 1: shock fact |
-| Sat 16 Jan | ○ FABLE: The candle and the lighter | 16:00 EP9 cut 2: cast story |
-| Sun 17 Jan | ○ EXPERIMENT: Fix your whole life in 1 night | **LONG 18:00:** EP10 Days 32-34: the missed day · 16:00 EP9 cut 3: 'you' moment |
-| Mon 18 Jan | ○ MINDSET RACE: EP 7 The Last One Awake (sleep vs scroll) | 16:00 EP10 cut 1: shock fact · 21:00 EP9 cut 4: the system |
-| Tue 19 Jan | ○ BRAIN LAB: The 20-second rule (friction) | 16:00 EP10 cut 2: cast story |
-| Wed 20 Jan | ○ VERSUS: Planner vs Starter | 16:00 EP10 cut 3: 'you' moment |
-| Thu 21 Jan | ○ LU FILES: Lu works for a company | **LONG 22:00:** EP11 Days 35-38: identity [L3 Become unrecognizable: the identity shift] · 16:00 EP10 cut 4: the system |
-| Fri 22 Jan | ○ RULES: Dee's room: the night-before checklist | 16:00 EP11 cut 1: shock fact |
-| Sat 23 Jan | ○ FABLE: The man who left on January 8 | 16:00 EP11 cut 2: cast story |
-| Sun 24 Jan | ○ EXPERIMENT: 1 hour without a screen after waking, 21 days | **LONG 18:00:** EP12 Days 39-41: perfectionism comes back · 16:00 EP11 cut 3: 'you' moment |
-| Mon 25 Jan | ○ MINDSET RACE: EP 8 The 365-Day Rope | 16:00 EP12 cut 1: shock fact · 21:00 EP11 cut 4: the system |
-| Tue 26 Jan | ○ BRAIN LAB: Why unfinished tasks haunt you (Zeigarnik) | 16:00 EP12 cut 2: cast story |
-| Wed 27 Jan | ○ VERSUS: Tired-day Mo vs tired-day Dee | 16:00 EP12 cut 3: 'you' moment |
-| Thu 28 Jan | ○ LU FILES: Lu vs boredom: who wins | **LONG 22:00:** EP13 Days 42-45: the plateau [L11 The curse of discipline: every day looks the same] · 16:00 EP12 cut 4: the system |
-| Fri 29 Jan | ○ RULES: The 3-rule morning | 16:00 EP13 cut 1: shock fact |
-| Sat 30 Jan | ○ FABLE: The bridge built one plank a night | 16:00 EP13 cut 2: cast story |
-| Sun 31 Jan | ○ EXPERIMENT: Cold walk instead of the phone | **LONG 18:00:** EP14 Days 46-48: discipline under pressure · 16:00 EP13 cut 3: 'you' moment |
-| Mon 01 Feb | ○ MINDSET RACE: EP 9 Who Finishes the Book | 16:00 EP14 cut 1: shock fact · 21:00 EP13 cut 4: the system |
-| Tue 02 Feb | ○ BRAIN LAB: The 66-day myth and truth | 16:00 EP14 cut 2: cast story |
-| Wed 03 Feb | ○ VERSUS: Phone on the desk vs phone in the kitchen | 16:00 EP14 cut 3: 'you' moment |
-| Thu 04 Feb | ○ LU FILES: How Dee beats Lu without willpower | **LONG 22:00:** EP15 Days 49-52: energy and sleep [L10 Sleep and comfort erase your goals] · 16:00 EP14 cut 4: the system |
-| Fri 05 Feb | ○ RULES: Winter Arc: the last 30 days | 16:00 EP15 cut 1: shock fact |
-| Sat 06 Feb | ○ FABLE: The river and the rock | 16:00 EP15 cut 2: cast story |
+| Tue 15 Dec | ○ VERSUS: Perfectionist vs Action Taker | 16:00 EP0 cut 2: cast story |
+| Wed 16 Dec | ○ LU FILES: Lu's 3 tricks (variable reward) | 16:00 EP0 cut 3: 'you' moment |
+| Thu 17 Dec | ○ RULES: My 12 daily rules (day 59 checklist) | **LONG 22:00:** EP1 Days 1-3: the first 90 minutes [L2 Why you can't stop scrolling] · 16:00 EP0 cut 4: the system |
+| Fri 18 Dec | ○ FABLE: The farmer who checked the seed every hour | 16:00 EP1 cut 1: shock fact |
+| Sat 19 Dec | ○ EXPERIMENT: Become unrecognizable by 2027 (identity shift) | 16:00 EP1 cut 2: cast story |
+| Sun 20 Dec | ○ MINDSET RACE: EP 3 The Bar: who hangs on longest (+ Rage) | **LONG 18:00:** EP2 Days 4-6: novelty is gone [L1 What 7 days of monk mode does to your brain] · 16:00 EP1 cut 3: 'you' moment |
+| Mon 21 Dec | ○ BRAIN LAB: Cheap dopamine vs earned dopamine | 16:00 EP2 cut 1: shock fact · 21:00 EP1 cut 4: the system |
+| Tue 22 Dec | ○ VERSUS: "I have to win" vs "I need to win" | 16:00 EP2 cut 2: cast story |
+| Wed 23 Dec | ○ LU FILES: Why 2 AM scrolling feels good | 16:00 EP2 cut 3: 'you' moment |
+| Thu 24 Dec | ○ RULES: How to lock in: a 5-step protocol | **LONG 22:00:** EP3 Days 7-10: week-1 numbers [L5 Cheap vs earned dopamine] · 16:00 EP2 cut 4: the system |
+| Fri 25 Dec | ○ FABLE: Do you need motivation to brush your teeth? | 16:00 EP3 cut 1: shock fact |
+| Sat 26 Dec | ○ EXPERIMENT: 20 push-ups every day: day 1 to day 180 | 16:00 EP3 cut 2: cast story |
+| Sun 27 Dec | ○ MINDSET RACE: EP 4 The Escape Room: who gets out first | **LONG 18:00:** EP4 Days 11-13: the dip [L8 Make your brain crave hard things] · 16:00 EP3 cut 3: 'you' moment |
+| Mon 28 Dec | ○ BRAIN LAB: The 47-second attention span | 16:00 EP4 cut 1: shock fact · 21:00 EP3 cut 4: the system |
+| Tue 29 Dec | ○ VERSUS: Busy vs Productive | 16:00 EP4 cut 2: cast story |
+| Wed 30 Dec | ○ LU FILES: Day 1 of quitting porn: your brain | 16:00 EP4 cut 3: 'you' moment |
+| Thu 31 Dec | ○ RULES: 5 things to delete before 2027 | **LONG 22:00:** EP5 Days 14-17: resolutions vs a 66-day test [L4 Why you'll quit on January 8] · 16:00 EP4 cut 4: the system |
+| Fri 01 Jan | ○ FABLE: The curse of discipline: every day looks the same | 16:00 EP5 cut 1: shock fact |
+| Sat 02 Jan | ○ EXPERIMENT: No sugar for 14 days | 16:00 EP5 cut 2: cast story |
+| Sun 03 Jan | ○ MINDSET RACE: EP 5 Born Rich: he starts at the finish line | **LONG 18:00:** EP6 Days 18-20: environment [L9 Stop adding habits, remove one] · 16:00 EP5 cut 3: 'you' moment |
+| Mon 04 Jan | ○ BRAIN LAB: The 2 things that erase your goals (sleep + comfort) | 16:00 EP6 cut 1: shock fact · 21:00 EP5 cut 4: the system |
+| Tue 05 Jan | ○ VERSUS: Same 2 boys, 2 habit sets: 2027 vs 2032 | 16:00 EP6 cut 2: cast story |
+| Wed 06 Jan | ○ LU FILES: Why streaks break on day 7 | 16:00 EP6 cut 3: 'you' moment |
+| Thu 07 Jan | ○ RULES: For the next 90 days, disappear | **LONG 22:00:** EP7 Days 21-24: the 21-day myth [L12 How to lock in for 90 days] · 16:00 EP6 cut 4: the system |
+| Fri 08 Jan | ○ FABLE: The boy who saved one brick a day | 16:00 EP7 cut 1: shock fact |
+| Sat 09 Jan | ○ EXPERIMENT: Phone in the kitchen for 30 nights | 16:00 EP7 cut 2: cast story |
+| Sun 10 Jan | ○ MINDSET RACE: EP 6 The Mountain: who reaches the top | **LONG 18:00:** EP8 Days 25-27: boredom [L13 Boredom is a superpower] · 16:00 EP7 cut 3: 'you' moment |
+| Mon 11 Jan | ○ BRAIN LAB: Why you crave junk after a bad day | 16:00 EP8 cut 1: shock fact · 21:00 EP7 cut 4: the system |
+| Tue 12 Jan | ○ VERSUS: Talent vs Dee | 16:00 EP8 cut 2: cast story |
+| Wed 13 Jan | ○ LU FILES: Lu lives in your bed (phone at night) | 16:00 EP8 cut 3: 'you' moment |
+| Thu 14 Jan | ○ RULES: Stop adding habits, remove 3 | **LONG 22:00:** EP9 Days 28-31: first real channel results · 16:00 EP8 cut 4: the system |
+| Fri 15 Jan | ○ FABLE: The candle and the lighter | 16:00 EP9 cut 1: shock fact |
+| Sat 16 Jan | ○ EXPERIMENT: Fix your whole life in 1 night | 16:00 EP9 cut 2: cast story |
+| Sun 17 Jan | ○ MINDSET RACE: EP 7 The Last One Awake (sleep vs scroll) | **LONG 18:00:** EP10 Days 32-34: the missed day · 16:00 EP9 cut 3: 'you' moment |
+| Mon 18 Jan | ○ BRAIN LAB: The 20-second rule (friction) | 16:00 EP10 cut 1: shock fact · 21:00 EP9 cut 4: the system |
+| Tue 19 Jan | ○ VERSUS: Planner vs Starter | 16:00 EP10 cut 2: cast story |
+| Wed 20 Jan | ○ LU FILES: Lu works for a company | 16:00 EP10 cut 3: 'you' moment |
+| Thu 21 Jan | ○ RULES: Dee's room: the night-before checklist | **LONG 22:00:** EP11 Days 35-38: identity [L3 Become unrecognizable: the identity shift] · 16:00 EP10 cut 4: the system |
+| Fri 22 Jan | ○ FABLE: The man who left on January 8 | 16:00 EP11 cut 1: shock fact |
+| Sat 23 Jan | ○ EXPERIMENT: 1 hour without a screen after waking, 21 days | 16:00 EP11 cut 2: cast story |
+| Sun 24 Jan | ○ MINDSET RACE: EP 8 The 365-Day Rope | **LONG 18:00:** EP12 Days 39-41: perfectionism comes back · 16:00 EP11 cut 3: 'you' moment |
+| Mon 25 Jan | ○ BRAIN LAB: Why unfinished tasks haunt you (Zeigarnik) | 16:00 EP12 cut 1: shock fact · 21:00 EP11 cut 4: the system |
+| Tue 26 Jan | ○ VERSUS: Tired-day Mo vs tired-day Dee | 16:00 EP12 cut 2: cast story |
+| Wed 27 Jan | ○ LU FILES: Lu vs boredom: who wins | 16:00 EP12 cut 3: 'you' moment |
+| Thu 28 Jan | ○ RULES: The 3-rule morning | **LONG 22:00:** EP13 Days 42-45: the plateau [L11 The curse of discipline: every day looks the same] · 16:00 EP12 cut 4: the system |
+| Fri 29 Jan | ○ FABLE: The bridge built one plank a night | 16:00 EP13 cut 1: shock fact |
+| Sat 30 Jan | ○ EXPERIMENT: Cold walk instead of the phone | 16:00 EP13 cut 2: cast story |
+| Sun 31 Jan | ○ MINDSET RACE: EP 9 Who Finishes the Book | **LONG 18:00:** EP14 Days 46-48: discipline under pressure · 16:00 EP13 cut 3: 'you' moment |
+| Mon 01 Feb | ○ BRAIN LAB: The 66-day myth and truth | 16:00 EP14 cut 1: shock fact · 21:00 EP13 cut 4: the system |
+| Tue 02 Feb | ○ VERSUS: Phone on the desk vs phone in the kitchen | 16:00 EP14 cut 2: cast story |
+| Wed 03 Feb | ○ LU FILES: How Dee beats Lu without willpower | 16:00 EP14 cut 3: 'you' moment |
+| Thu 04 Feb | ○ RULES: Winter Arc: the last 30 days | **LONG 22:00:** EP15 Days 49-52: energy and sleep [L10 Sleep and comfort erase your goals] · 16:00 EP14 cut 4: the system |
+| Fri 05 Feb | ○ FABLE: The river and the rock | 16:00 EP15 cut 1: shock fact |
+| Sat 06 Feb | ○ EXPERIMENT: NEW TOPIC (pick from ideas.md / trends) | 16:00 EP15 cut 2: cast story |
