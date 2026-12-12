@@ -19,7 +19,8 @@ description: Rules for the user's REAL footage in Voidmind_SRD videos - how he m
 
 ## Files
 - Google Drive folder `66days` (id 1Is2Kf47_RB66_f9YcbE3QFzsKDweGwC_). Names: `EP0_01.mp4`..., daily `D05_timer.mp4`,
-  extras `EP2_extra1.mp4`. Read / list with the Drive connector before each episode. Never commit raw footage to the repo.
+  extras `EP2_extra1.mp4`. Several takes of one shot = letters: `EP0_10a.mp4`, `EP0_10b.mp4`, `EP0_10c.mp4` (a = first take);
+  his favourite take gets `_best` (`EP0_10b_best.mp4`) - optional, I pick myself otherwise. Read / list with the Drive connector before each episode. Never commit raw footage to the repo.
 - His own stock / SFX library on his PC (`reel-assets/footage`, `reel-assets/sfx`): reach it through Remote Control
   (`list_computer_folders` / `request_computer_folder`); catalogue once with `skills/reel-studio/scripts/footage_catalog.py` -> `skills/reel-studio/references/assets.md`.
 
