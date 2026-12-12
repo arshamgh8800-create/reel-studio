@@ -53,7 +53,9 @@ never copy a competitor's script (take only topic + format + angle, see rules-sc
 - Short answers: result + one line of what changed + the posting text.
 
 ## The user
-- Persian speaker in Eskisehir, Turkey; faceless creator; also a forex trader. Edits a bit himself (CapCut, DaVinci Resolve Studio on a Windows PC "arsham", user folder C:\Users\arsha).
+- Persian speaker in Eskisehir, Turkey; faceless creator; also a forex trader.
+- PC note (12 Dec): his main PC browser shows YouTube's "can't create account (previous account problems)" page because a problem Google
+  account sits in its cookies; YouTube works in his OTHER browser - use that one. Never create new channels / accounts (circumvention risk). Edits a bit himself (CapCut, DaVinci Resolve Studio on a Windows PC "arsham", user folder C:\Users\arsha).
 - Channels: Instagram @voidmind_srd, YouTube Voidmind_SRD, TikTok @voidmind_srd. Profile picture `skills/reel-studio/assets/profile.png`.
 - Wants the fastest route to the goal; frustrated by manual steps.
 - Connected tools: ElevenLabs (voice, transcription), vidIQ (outliers, trends, watch videos), Google Drive (folder `66days`), Figma, HyperFrames, PostFast (needs paid plan).
