@@ -34,3 +34,7 @@ OUTSIDE 08 (~40 s) · SCREEN RECORDINGS 05 06 13 14 (~2.5 min, no camera needed)
   `5-YEAR PLAN` / `2027 - LEARN A REAL SKILL` / `2028 - START MY OWN THING` / `2029 - MOVE TO A NEW CITY` / `2030 - MY OWN HOUSE`
   (he may swap lines for his own real goals - in English, max 5 lines, no money / numbers of money)
 - 18 notebook, new clean page: `DAY 1 / 66` / `13 DEC` / `90 MIN - CONTENT ONLY` (tick ✓ after the 90 min, can be shot later)
+
+## Status (12 Dec): FILMED 03, 04, 18. To film: 01 02 05-17 19.
+Typed / on-screen text for the rest (English): 10 type "Day one of something new." -> delete, "I'm finally starting" -> delete;
+14 AI prompt "Write a 60-second script: why we quit on day 3"; 16 timer 90:00; 05/06 thumbnail of the video he stops on gets blurred in the edit.
