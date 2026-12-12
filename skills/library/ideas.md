@@ -12,7 +12,7 @@ When an idea is used, move its line to `shorts/made.md` (or the long plan) and d
 - Rebuild: 5 alarms skit (`media/shorts/onemore/`) with the fixed-length A LINE arms.
 
 ## Long-video ideas (after / beside the 66-day series)
-Old L1-L14 plan (9 Dec), replaced by the 66-day series on 11 Dec; each can become a long or a Short series later:
+Old L1-L14 plan (9 Dec). Since 12 Dec they are ANGLES for the 66-day episodes (closest to the real days wins, see `longs/66-days/plan.md`); unmatched ones can become Shorts:
 - L1 What 7 Days of Monk Mode Actually Does to Your Brain - FULL SCENARIO READY `skills/library/scenarios/longs/long1/scenario_full.md` + 16:9 sample + style frames
 - L2 Why You Can't Stop Scrolling: Lu's 3 Tricks Explained
 - L3 Become Unrecognizable by 2027: The Identity Shift

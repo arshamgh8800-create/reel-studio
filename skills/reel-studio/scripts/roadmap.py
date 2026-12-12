@@ -31,11 +31,11 @@ TOPICS = {
     'rules': ["My 12 daily rules (day 59 checklist)", "How to lock in: a 5-step protocol",
               "5 things to delete before 2027", "For the next 90 days, disappear", "Stop adding habits, remove 3",
               "Dee's room: the night-before checklist", "The 3-rule morning", "Winter Arc: the last 30 days"],
-    'fable': ["Two wolves (the version nobody tells)", "The farmer who checked the seed every hour",
+    'fable': ["The farmer who checked the seed every hour",
               "Do you need motivation to brush your teeth?", "The curse of discipline: every day looks the same",
               "The boy who saved one brick a day", "The candle and the lighter", "The man who left on January 8", "The bridge built one plank a night",
               "The river and the rock"],
-    'exp': ["Wall-staring 30 min a day for 7 days", "Become unrecognizable by 2027 (identity shift)",
+    'exp': ["Become unrecognizable by 2027 (identity shift)",
             "20 push-ups every day: day 1 to day 180", "No sugar for 14 days", "Phone in the kitchen for 30 nights",
             "Fix your whole life in 1 night", "1 hour without a screen after waking, 21 days", "Cold walk instead of the phone"],
 }
@@ -43,42 +43,35 @@ OVERRIDE = {  # date -> (series key, title, status, note)   (user 10 Dec: videos
     dt.date(2026, 12, 10): ('lab', "Video 8: The 4 types who never finish (psychology)", 'done', 'posted 10 Dec'),
     dt.date(2026, 12, 11): ('vs', "Video 9: Day 8 vs Day 48", 'done', '03:00 = 7 PM New York'),
     dt.date(2026, 12, 12): ('fable', "Video 10: Two wolves (the version nobody tells)", 'done', 'silent story, 03:00 = 7 PM New York'),
+    dt.date(2026, 12, 13): ('exp', "Video 11: The wall (wall-staring 30 min a day for 7 days)", 'sched', 'YouTube 13 Dec 04:00'),
+    dt.date(2026, 12, 14): ('ask', "Video 12: How to stop overthinking (answer to a comment, real clips)", 'sched', 'Instagram scheduled Mon 14 Dec 03:00; took the RACE slot, EP 3 -> Mon 21'),
+    dt.date(2026, 12, 15): ('lab', "Video 13: Why your brain quits on day 3", 'next', ''),
 }
-DONE_POSTED = ["Video 1: The Winter Arc", "Video 2: Locked In", "Video 3: Motivation vs Discipline vs Obsession", "Video 4: 7 Days in Monk Mode", "Video 5: MINDSET RACE EP 1 The Treasure", "Video 6: MINDSET RACE EP 2 The Fall", "Video 7: Your 2027 Resolution Is Already Dead", "Video 8: The 4 types who never finish"]
-LONG = [  # (date, title, status, cuts in publish order: 1 shock fact, 2 cast story, 3 'you' moment, 4 the system)
-    (dt.date(2026, 12, 20), "L1 What 7 Days of Monk Mode Actually Does to Your Brain", 'next',
-     ['People chose the shock over silence', "Lu's slot machine: Mo quits on day 4", 'You reach for it 96 times a day', "Dee's 3 rules"]),
-    (dt.date(2026, 12, 24), "L2 Why You Can't Stop Scrolling: Lu's 3 Tricks Explained", 'plan',
-     ['The slot-machine refresh', 'Lu at 2 AM', 'Your thumb moves before you decide', 'How Dee breaks the loop']),
-    (dt.date(2026, 12, 27), "L3 Become Unrecognizable by 2027: The Identity Shift", 'plan',
-     ["You don't rise to your goals", 'Mo vs Dee on Jan 1', 'Who you say you are', 'The 1-sentence identity']),
-    (dt.date(2026, 12, 31), "L4 Why You'll Quit on January 8 (and How Not To)", 'plan',
-     ['The 2nd-Friday collapse', 'The empty gym on Jan 8', "Your resolution's real enemy", 'The 1-line resolution']),
-    (dt.date(2027, 1, 3), "L5 Cheap Dopamine vs Earned Dopamine: 30 Days to Rewire", 'plan',
-     ['The seesaw', "Lu's cheap hits", 'Day 14 is the wall', 'Earned-dopamine list']),
-    (dt.date(2027, 1, 7), "L6 What Porn Does to Your Brain in 30 Days (the Science)", 'plan',
-     ['The Coolidge effect', "Lu's endless new", 'Day 7: the flatline', 'The 3-step urge plan']),
-    (dt.date(2027, 1, 10), "L7 4 Minds, 365 Days: The MINDSET RACE Movie", 'plan',
-     ['Who falls first', 'Ob burns out', "Lu's offer", 'Who wins']),
-    (dt.date(2027, 1, 14), "L8 The Psychology of Discipline: Make Your Brain Crave Hard Things", 'plan',
-     ['Dopamine comes BEFORE the reward', "Dee's boring secret", 'Why hard feels good after day 21', 'The craving recipe']),
-    (dt.date(2027, 1, 17), "L9 Stop Adding Habits: Remove One a Week for 8 Weeks", 'plan',
-     ['Subtraction beats addition', 'Mo adds 10 habits', 'The 1 habit to remove first', 'The 8-week list']),
-    (dt.date(2027, 1, 21), "L10 The 2 Things That Quietly Erase Your Goals: Sleep and Comfort", 'plan',
-     ['1 bad night = 1 lost day', 'The warm-bed trap', 'Your 11 PM self', 'The 3 sleep rules']),
-    (dt.date(2027, 1, 24), "L11 The Curse of Discipline: Why Every Day Looks the Same", 'plan',
-     ['Boring is the price', "Dee's 100 identical days", 'When nothing seems to change', 'How to see progress']),
-    (dt.date(2027, 1, 28), "L12 How to Lock In for 90 Days: The Full System", 'plan',
-     ['Day 1 vs day 90', 'The drop-off at day 21', 'What to cut first', 'The 90-day board']),
-    (dt.date(2027, 1, 31), "L13 Boredom Is a Superpower: 30 Days Without Stimulation", 'plan',
-     ['The default network', 'Dee stares at a wall', 'Your best ideas need empty time', 'The boredom block']),
-    (dt.date(2027, 2, 4), "L14 Why Smart People Can't Focus Anymore (47 Seconds)", 'plan',
-     ['2:30 to 47 seconds', '23 minutes lost', 'Tabs open in your head', 'The single-task hour']),
+EXTRA = {'ask': ('ask', 'YOU ASKED', '#FFFFFF', 'video answer to a viewer comment (one-off slot)')}
+DONE_POSTED = ["Video 1: The Winter Arc", "Video 2: Locked In", "Video 3: Motivation vs Discipline vs Obsession", "Video 4: 7 Days in Monk Mode", "Video 5: MINDSET RACE EP 1 The Treasure", "Video 6: MINDSET RACE EP 2 The Fall", "Video 7: Your 2027 Resolution Is Already Dead", "Video 8: The 4 types who never finish", "Video 9: Day 8 vs Day 48", "Video 10: Two wolves"]
+LONG = [  # 66-DAY SERIES (user 12 Dec: ALL longs = the 66-day episodes, plan skills/library/longs/66-days/plan.md).
+    # Title = his real days; the old L-topic in [] = the CLOSEST angle, used only if his log fits it (real story wins).
+    (dt.date(2026, 12, 13), 'EP0 Day 0 of 66: How not to be a monkey (origin)', 'next', ['shock fact', 'cast story', "'you' moment", 'the system']),
+    (dt.date(2026, 12, 17), "EP1 Days 1-3: the first 90 minutes [L2 Why you can't stop scrolling]", 'plan', ['shock fact', 'cast story', "'you' moment", 'the system']),
+    (dt.date(2026, 12, 20), 'EP2 Days 4-6: novelty is gone [L1 What 7 days of monk mode does to your brain]', 'plan', ['shock fact', 'cast story', "'you' moment", 'the system']),
+    (dt.date(2026, 12, 24), 'EP3 Days 7-10: week-1 numbers [L5 Cheap vs earned dopamine]', 'plan', ['shock fact', 'cast story', "'you' moment", 'the system']),
+    (dt.date(2026, 12, 27), 'EP4 Days 11-13: the dip [L8 Make your brain crave hard things]', 'plan', ['shock fact', 'cast story', "'you' moment", 'the system']),
+    (dt.date(2026, 12, 31), "EP5 Days 14-17: resolutions vs a 66-day test [L4 Why you'll quit on January 8]", 'plan', ['shock fact', 'cast story', "'you' moment", 'the system']),
+    (dt.date(2027, 1, 3), 'EP6 Days 18-20: environment [L9 Stop adding habits, remove one]', 'plan', ['shock fact', 'cast story', "'you' moment", 'the system']),
+    (dt.date(2027, 1, 7), 'EP7 Days 21-24: the 21-day myth [L12 How to lock in for 90 days]', 'plan', ['shock fact', 'cast story', "'you' moment", 'the system']),
+    (dt.date(2027, 1, 10), 'EP8 Days 25-27: boredom [L13 Boredom is a superpower]', 'plan', ['shock fact', 'cast story', "'you' moment", 'the system']),
+    (dt.date(2027, 1, 14), 'EP9 Days 28-31: first real channel results', 'plan', ['shock fact', 'cast story', "'you' moment", 'the system']),
+    (dt.date(2027, 1, 17), 'EP10 Days 32-34: the missed day', 'plan', ['shock fact', 'cast story', "'you' moment", 'the system']),
+    (dt.date(2027, 1, 21), 'EP11 Days 35-38: identity [L3 Become unrecognizable: the identity shift]', 'plan', ['shock fact', 'cast story', "'you' moment", 'the system']),
+    (dt.date(2027, 1, 24), 'EP12 Days 39-41: perfectionism comes back', 'plan', ['shock fact', 'cast story', "'you' moment", 'the system']),
+    (dt.date(2027, 1, 28), 'EP13 Days 42-45: the plateau [L11 The curse of discipline: every day looks the same]', 'plan', ['shock fact', 'cast story', "'you' moment", 'the system']),
+    (dt.date(2027, 1, 31), 'EP14 Days 46-48: discipline under pressure', 'plan', ['shock fact', 'cast story', "'you' moment", 'the system']),
+    (dt.date(2027, 2, 4), 'EP15 Days 49-52: energy and sleep [L10 Sleep and comfort erase your goals]', 'plan', ['shock fact', 'cast story', "'you' moment", 'the system']),
 ]
 # Istanbul times (UTC+3; US Eastern = Istanbul - 8 h until 14 Mar 2027, then - 7 h)
 T_REEL, T_CUT, T_CUT2 = '03:00', '16:00', '21:00'
 T_LONG = {6: '18:00', 3: '22:00'}  # Sun 10 AM ET, Thu 2 PM ET
-ICON = {'done': '✅', 'next': '▶', 'plan': '○'}
+ICON = {'done': '✅', 'sched': '⏰', 'next': '▶', 'plan': '○'}
 
 def build():
     days, used = [], {k: 0 for k in TOPICS}
@@ -94,7 +87,8 @@ def build():
         d = START + dt.timedelta(days=i)
         if d in OVERRIDE:
             k, title, st, note = OVERRIDE[d]
-            if title in TOPICS[k]: TOPICS[k].remove(title)
+            if title in TOPICS.get(k, []): TOPICS[k].remove(title)
+            if title.startswith('Video 13: '): used[k] += 1   # the roadmap topic of that slot is made
         else:
             k = SERIES[d.weekday()][0]; title = TOPICS[k][used[k]]; used[k] += 1; st, note = 'plan', ''
         days.append(dict(date=d, key=k, title=title, status=st, note=note, long=long_by_day.get(d), cut=cuts.get(d)))
@@ -102,8 +96,8 @@ def build():
         assert a['key'] != b['key'], f"same series twice in a row: {a['date']} {b['date']}"
     return days
 
-def name(k): return next(v[1] for v in SERIES.values() if v[0] == k)
-def colour(k): return next(v[2] for v in SERIES.values() if v[0] == k)
+def name(k): return next(v[1] for v in list(SERIES.values()) + list(EXTRA.values()) if v[0] == k)
+def colour(k): return next(v[2] for v in list(SERIES.values()) + list(EXTRA.values()) if v[0] == k)
 
 def md(days):
     out = ["# 59-day roadmap (10 Dec 2026 - 6 Feb 2027)", "Generated by `scripts/roadmap.py` (edit the data there).",
@@ -111,7 +105,7 @@ def md(days):
            "4 Short cuts after every long at 16:00 (= 8 AM New York; a 2nd one that day at 21:00). ✅ done  ▶ next  ○ planned", "", "## Tree", "```",
            "Voidmind_SRD", "├── DONE (posted)"]
     for x in DONE_POSTED: out.append(f"│   ├── ✅ {x}")
-    out.append("├── LONG YOUTUBE (16:9, ~10 min)")
+    out.append("├── LONG YOUTUBE = 66-DAY SERIES (16:9, 6-8 min)")
     for d, t, s, cl in LONG:
         out.append(f"│   ├── {ICON[s]} {d:%d %b} {t}")
         for c in cl: out.append(f"│   │   └── cut: {c}")

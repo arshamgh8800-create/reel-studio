@@ -3,9 +3,36 @@ add the Persian of any new title to FA below. Usage: python3 roadmap_fa.py"""
 import datetime as dt, html, os, re
 import roadmap as R
 
-SERIES_FA = {'race': 'مسابقه‌ی ذهن‌ها', 'lab': 'آزمایشگاه مغز', 'vs': 'رودررو', 'lu': 'پرونده‌های Lu',
+SERIES_FA = {'ask': 'شما پرسیدید', 'race': 'مسابقه‌ی ذهن‌ها', 'lab': 'آزمایشگاه مغز', 'vs': 'رودررو', 'lu': 'پرونده‌های Lu',
              'rules': 'قانون‌ها', 'fable': 'حکایت', 'exp': 'آزمایش'}
 FA = {
+ 'shock fact': 'فکت شوکه\u200cکننده',
+ 'cast story': 'داستان کاراکترها',
+ "'you' moment": 'لحظه\u200cی «تو»',
+ 'the system': 'سیستم',
+ 'Video 10: Two wolves': 'ویدیو ۱۰: دو گرگ',
+ 'Video 11: The wall (wall-staring 30 min a day for 7 days)': 'ویدیو ۱۱: دیوار (روزی ۳۰ دقیقه خیره به دیوار، ۷ روز)',
+ 'Video 12: How to stop overthinking (answer to a comment, real clips)': 'ویدیو ۱۲: چطور اورتینک را متوقف کنیم (جواب کامنت، کلیپ واقعی)',
+ 'Video 13: Why your brain quits on day 3': 'ویدیو ۱۳: چرا مغزت روز ۳ جا می\u200cزند',
+ 'video answer to a viewer comment (one-off slot)': 'جواب ویدیویی به کامنت یک بیننده (یک\u200cباره)',
+ 'YouTube 13 Dec 04:00': 'یوتیوب ۱۳ دسامبر ۰۴:۰۰',
+ 'Instagram scheduled Mon 14 Dec 03:00; took the RACE slot, EP 3 -> Mon 21': 'اینستاگرام زمان\u200cبندی شده دوشنبه ۱۴ دسامبر ۰۳:۰۰؛ جای مسابقه را گرفت، قسمت ۳ ← دوشنبه ۲۱',
+ 'EP0 Day 0 of 66: How not to be a monkey (origin)': 'قسمت ۰، روز ۰ از ۶۶: چگونه میمون نباشیم (شروع)',
+ "EP1 Days 1-3: the first 90 minutes [L2 Why you can't stop scrolling]": 'قسمت ۱، روز ۱ تا ۳: اولین ۹۰ دقیقه [چرا نمی\u200cتوانی اسکرول را ول کنی]',
+ 'EP2 Days 4-6: novelty is gone [L1 What 7 days of monk mode does to your brain]': 'قسمت ۲، روز ۴ تا ۶: هیجان اول تمام شد [۷ روز مانک مود با مغزت چه می\u200cکند]',
+ 'EP3 Days 7-10: week-1 numbers [L5 Cheap vs earned dopamine]': 'قسمت ۳، روز ۷ تا ۱۰: عددهای هفته\u200cی اول [دوپامین ارزان در برابر دوپامین کسب\u200cشده]',
+ 'EP4 Days 11-13: the dip [L8 Make your brain crave hard things]': 'قسمت ۴، روز ۱۱ تا ۱۳: افت [مغزت را عاشق کار سخت کن]',
+ "EP5 Days 14-17: resolutions vs a 66-day test [L4 Why you'll quit on January 8]": 'قسمت ۵، روز ۱۴ تا ۱۷: تصمیم سال نو در برابر تست ۶۶ روزه [چرا ۸ ژانویه ول می\u200cکنی]',
+ 'EP6 Days 18-20: environment [L9 Stop adding habits, remove one]': 'قسمت ۶، روز ۱۸ تا ۲۰: محیط [عادت اضافه نکن، یکی را حذف کن]',
+ 'EP7 Days 21-24: the 21-day myth [L12 How to lock in for 90 days]': 'قسمت ۷، روز ۲۱ تا ۲۴: افسانه\u200cی ۲۱ روز [چطور ۹۰ روز لاک\u200cاین بمانی]',
+ 'EP8 Days 25-27: boredom [L13 Boredom is a superpower]': 'قسمت ۸، روز ۲۵ تا ۲۷: کسالت [کسالت یک ابرقدرت است]',
+ 'EP9 Days 28-31: first real channel results': 'قسمت ۹، روز ۲۸ تا ۳۱: اولین نتایج واقعی کانال',
+ 'EP10 Days 32-34: the missed day': 'قسمت ۱۰، روز ۳۲ تا ۳۴: روزی که از دست رفت',
+ 'EP11 Days 35-38: identity [L3 Become unrecognizable: the identity shift]': 'قسمت ۱۱، روز ۳۵ تا ۳۸: هویت [غیرقابل\u200cشناختن شو: تغییر هویت]',
+ 'EP12 Days 39-41: perfectionism comes back': 'قسمت ۱۲، روز ۳۹ تا ۴۱: کمال\u200cگرایی برمی\u200cگردد',
+ 'EP13 Days 42-45: the plateau [L11 The curse of discipline: every day looks the same]': 'قسمت ۱۳، روز ۴۲ تا ۴۵: سکون [نفرین انضباط: همه\u200cی روزها شبیه هم]',
+ 'EP14 Days 46-48: discipline under pressure': 'قسمت ۱۴، روز ۴۶ تا ۴۸: انضباط زیر فشار',
+ 'EP15 Days 49-52: energy and sleep [L10 Sleep and comfort erase your goals]': 'قسمت ۱۵، روز ۴۹ تا ۵۲: انرژی و خواب [خواب و راحتی هدف\u200cهایت را پاک می\u200cکنند]',
  '"I have to win" vs "I need to win"': '«باید ببرم» در برابر «لازمه ببرم»',
  '"N days of X", day by day': '«N روز انجام X»، روز به روز',
  '1 bad night = 1 lost day': '۱ شب بد = ۱ روز از دست رفته',
@@ -171,9 +198,11 @@ FA = {
 DIG = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 WD = ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه', 'یکشنبه']
 MON = {12: 'دسامبر', 1: 'ژانویه', 2: 'فوریه'}
-ICON = {'done': '✅', 'next': '▶', 'plan': '○'}
+ICON = {'done': '✅', 'sched': '⏰', 'next': '▶', 'plan': '○'}
 
 def fa(s):
+    m = re.match(r'^EP(\d+) cut (\d+): (.*)$', s)
+    if m and m.group(3) in FA: return f'قسمت {n(m.group(1))} · شورت {n(m.group(2))}: {FA[m.group(3)]}'
     if s not in FA: raise SystemExit(f'missing Persian for: {s!r} (add it to FA in roadmap_fa.py)')
     return re.sub(r'\b(Lu|Mo|Dee|Ob)\b', '\u2068\\1\u2069', FA[s])  # isolate Latin names (RTL bidi)
 def n(s): return str(s).translate(DIG)
@@ -184,10 +213,10 @@ def item(en):  # Persian title + the real (English) video title under it
 
 def page():
     days = R.build(); e = html.escape
-    sk = {v[0]: v for v in R.SERIES.values()}
+    sk = {v[0]: v for v in list(R.SERIES.values()) + list(R.EXTRA.values())}
     li = lambda s, t, extra='': f'<li class="{s}"><span class="i">{ICON[s]}</span><div>{t}{extra}</div></li>'
     tree = ['<details open><summary><b>ساخته و منتشر شده</b><em>۲</em></summary><ul>'] + [li('done', item(x)) for x in R.DONE_POSTED] + ['</ul></details>']
-    tree.append(f'<details open><summary><span class="dot" style="background:#fff"></span><b>ویدیوهای بلند یوتیوب</b> <small>۱۶:۹، حدود ۱۰ دقیقه</small><em>{n(len(R.LONG))}</em></summary><ul>')
+    tree.append(f'<details open><summary><span class="dot" style="background:#fff"></span><b>ویدیوهای بلند = سری ۶۶ روزه</b> <small>۱۶:۹، ۶ تا ۸ دقیقه</small><em>{n(len(R.LONG))}</em></summary><ul>')
     for d, t, s, cl in R.LONG:
         cuts = ''.join(f'<li>↲ {day(d + dt.timedelta(days=i + 1))} · شورت {n(i + 1)}: {e(fa(c))}</li>' for i, c in enumerate(cl))
         tree.append(li(s, f'<span class="d">{day(d)} · ساعت {tm(R.T_LONG[d.weekday()])}</span>' + item(t), f'<ul class="cuts">{cuts}</ul>'))

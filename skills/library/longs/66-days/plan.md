@@ -2,6 +2,12 @@
 Story memory: `story-bible.md` (update after every episode). Workflow: `skills/series-66/SKILL.md`. Filming + editing rules: `skills/rules-footage/SKILL.md`.
 Origin: Lally et al. 2009 (Eur. J. Social Psychology): habits took 66 days on average (range 18-254). The habit = 90 min full focus a day on making content, phone in another room.
 
+## ALL long videos = this series (user 12 Dec)
+No separate long videos any more. Each episode keeps its own theme (table below), but because it is his REAL life, the
+episode's angle/title is picked from the old long-topic list (`skills/library/ideas.md` L1-L14) by what is CLOSEST to what
+really happened in those days (his log). Tentative matches are in `skills/reel-studio/scripts/roadmap.py` (LONG, in []);
+final pick when writing the episode - the real story always wins, never bend the days to fit a topic.
+
 ## Schedule (user decision 11 Dec)
 Day 1 = Sun 13 Dec 2026 = EP0 upload day; Day 66 = Tue 16 Feb 2027. Drive sheet labels (D01 = 11 Dec) are 2 days early.
 TWO longs a week, each 6-8 min, each = 3-4 of his days. Upload Sun 18:00 + Thu 22:00 Istanbul.
