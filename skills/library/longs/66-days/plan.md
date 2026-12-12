@@ -10,7 +10,7 @@ Cut-offs: Thu episode = days up to Tue night; Sun episode = days up to Fri night
 Every episode = ONE theme + ONE small EXPERIMENT he does on camera (so quiet days still have a story):
 | EP | upload | days | theme | experiment / key shot |
 |---|---|---|---|---|
-| 0 | Sun 13 Dec | origin | "How not to be a monkey" -> the rule | `content/next/ep0/` (script.md, shots.md) |
+| 0 | Sun 13 Dec | origin | "How not to be a monkey" -> the rule | `skills/library/scenarios/longs/ep0/` (script.md, shots.md) |
 | 1 | Thu 17 Dec | 1-3 | the first 90 minutes | tally mark on paper at every phone urge (film the paper) |
 | 2 | Sun 20 Dec | 4-6 | novelty is gone | phone in a drawer vs another room: compare urges |
 | 3 | Thu 24 Dec | 7-10 | week-1 numbers | grayscale phone for 3 days, Screen Time before/after |

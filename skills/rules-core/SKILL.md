@@ -17,8 +17,8 @@ description: Base rules for EVERY task on Voidmind_SRD (Shorts, long videos, pla
 - Real facts only, with the original source named (study author + year, or book). No invented studies, no fake experts.
 
 ## Request log (user, 8 Dec)
-- Session start: read `content/requests.md` + the STATUS block of `content/README.md`.
-- When he asks for a video ("video 11", "next video", "EP 2"...): add / update its row in `content/requests.md`,
+- Session start: read `skills/library/requests.md` + the STATUS block of `skills/library/README.md`.
+- When he asks for a video ("video 11", "next video", "EP 2"...): add / update its row in `skills/library/requests.md`,
   commit + push BEFORE working; keep Status current (requested -> scenario -> voiced -> rendered -> DONE -> POSTED).
 
 ## Delivery package (ALWAYS, unasked, in the SAME reply as the video - user angry 10 Dec when text was missing)
@@ -38,14 +38,15 @@ no re-skinned scripts; no reused clips of other creators; only our own synthesiz
 never copy a competitor's script (take only topic + format + angle, see rules-script source pipeline).
 
 ## Repo + git
-- Map of the repo: `CLAUDE.md`. Content library: `content/` (requests, ideas, topics, plans, next scenarios).
+- Map of the repo: `CLAUDE.md`. Content library (memory): `skills/library/` - its SKILL.md says where every kind of thing is stored.
   Finished files: `media/shorts/<name>/`, `media/longs/<name>/`. Engine: `skills/reel-studio/scripts/`.
-- Scenario of a video being made: `content/next/<name>/`; when DONE, move its md files into `media/<kind>/<name>/`.
-- After any finished video / changed decision / engine change: update `content/README.md` (+ `content/requests.md`),
+- EVERY scenario (in progress or done) lives in `skills/library/scenarios/` forever: Shorts = `shorts/<name>.md`, longs = `longs/<name>/` (scenario.md, script.md, shots.md); index + status in `skills/library/scenarios/README.md`. `media/` holds only rendered files + `metadata.md`.
+- Where does a new thing go? -> the filing table in `skills/library/SKILL.md`.
+- After any finished video / changed decision / engine change: update `skills/library/README.md` (+ `skills/library/requests.md`),
   commit (short message) and push to `main` without asking. Never commit raw footage.
 
 ## Token saving (user asked)
-- ONE chat per video / task (except the 66-day series: one ongoing chat, memory = `content/longs/66-days/story-bible.md`).
+- ONE chat per video / task (except the 66-day series: one ongoing chat, memory = `skills/library/longs/66-days/story-bible.md`).
 - Read only the skill(s) the task needs + the STATUS block; use `grep` / `sed -n`, never whole big files.
 - Check stills with ONE small contact sheet; re-render only fixed scenes. Never repeat a paid generation.
 - Short answers: result + one line of what changed + the posting text.

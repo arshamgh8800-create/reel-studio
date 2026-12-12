@@ -1,13 +1,13 @@
 # reel-studio (Voidmind_SRD: Instagram / YouTube / TikTok, discipline + habit niche, faceless animation)
 
 Reply to the user in Persian, short and precise. All video text and voice in English.
-Session start: `content/requests.md` + the STATUS block of `content/README.md`, then ONLY the skill(s) the task needs.
+Session start (new chat): read `skills/library/SKILL.md` (3 steps + filing table: where every kind of thing is stored), then ONLY the skill(s) the task needs.
 
 ## Repo map
 | folder | what is in it |
 |---|---|
-| `content/` | WHAT we make: status, request log, idea bank, topic plans, 66-day series plan + story bible, scenarios of next videos (`next/`), old history (`archive/`) |
-| `media/shorts/<name>/`, `media/longs/<name>/`, `media/plans/` | finished videos: mp4, cover, voice, scenario, posting text (`metadata.md`) |
+| `skills/library/` | MEMORY: status, request log, ideas, topic plans, 66-day plan + story bible, EVERY scenario (`scenarios/`), history (`archive/`) |
+| `media/shorts/<name>/`, `media/longs/<name>/`, `media/plans/` | finished videos: mp4, cover, voice, posting text (`metadata.md`) |
 | `skills/rules-*` | HOW we make it (rules, one skill per topic) |
 | `skills/reel-studio/` | Shorts workflow + the engine (`scripts/`, `reels/`, `assets/`) |
 | `skills/longform-studio/`, `skills/series-66/` | long videos / the 66-day series workflow |
@@ -15,6 +15,7 @@ Session start: `content/requests.md` + the STATUS block of `content/README.md`, 
 ## Skills (slash commands via `.claude/skills/`)
 | need | skill |
 |---|---|
+| project memory + where to store anything (new chat starts here) | `/library` |
 | base rules for everything (talk, request log, delivery package, monetization, repo, tokens, user profile) | `/rules-core` - read every session |
 | script, scenario, hooks, length, sources, endings, captions/titles text, humanizer | `/rules-script` |
 | narrator voice, credits, timings, music, SFX, mix | `/rules-voice` |
@@ -32,6 +33,6 @@ Session start: `content/requests.md` + the STATUS block of `content/README.md`, 
 | AI-tell cleanup / psychology biases (upstream MIT) | `/humanizer`, `/marketing-psychology` |
 
 ## Keep the repo up to date (user asked - do not wait to be told)
-After any finished video, changed decision or engine change: update `content/README.md` STATUS, `content/requests.md`
+After any finished video, changed decision or engine change: update `skills/library/README.md` STATUS, `skills/library/requests.md`
 and the rule skill that changed; commit (short message) + push to `main`. New rule from the user -> put it in the ONE
 matching `skills/rules-*` file (not in several places).

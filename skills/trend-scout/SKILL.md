@@ -21,13 +21,13 @@ Answer in Persian, short. Topics/reel text stay in English. Costs 5 vidIQ credit
 ## Turn videos into topics
 - Group videos by idea (many channels copy the same format; a format seen 2+ times = proven).
 - Rank by total views of the group, then by breakout score (views / channel median).
-- Drop only: done topics (see "Made so far" in `content/README.md`), region-only content
+- Drop only: done topics (see "Made so far" in `skills/library/README.md`), region-only content
   (e.g. Hindi exam motivation), re-uploads. **KEEP lust / NoFap / porn-addiction / semen-retention / cheap-dopamine
   topics** - the user wants them (8 Dec: "they are useful and have their own audience").
 - Also search by FORMAT, not only topic: `vidiq_instagram_tiktok_outlier_search` with `embeddingType: "format"`
   (race of labelled mindsets, split-screen "X vs Y", story / metaphor animation, before-after). Group results by format.
 - For each topic give: proven views + example link, our angle in the UI-explainer style with the mascot, and a hook line.
-- Save the run as `content/topics/trends-YYYY-MM.md`, update the plan in `content/README.md`, commit + push.
+- Save the run as `skills/library/topics/trends-YYYY-MM.md`, update the plan in `skills/library/README.md`, commit + push.
 
 ## After a run
 - File new formats / topics into `skills/rules-script/references/formats.md` under the right format (do not just append

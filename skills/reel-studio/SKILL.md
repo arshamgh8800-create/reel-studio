@@ -11,11 +11,11 @@ Long videos: `skills/longform-studio`; the 66-day series: `skills/series-66`.
 
 ## AUTOPILOT (new chat = do this without asking)
 1. `bash skills/reel-studio/scripts/setup.sh` once per session (scenedetect, rembg, voice.md; ~20 s).
-2. Read `content/requests.md` + the STATUS block of `content/README.md`. Today's slot: `grep "$(date +'%a %d %b')" content/topics/roadmap.md`.
+2. Read `skills/library/requests.md` + the STATUS block of `skills/library/README.md`. Today's slot: `grep "$(date +'%a %d %b')" skills/library/topics/roadmap.md`.
 3. Log the request -> commit + push -> work.
-4. Topic (rules-script source pipeline; pick from `content/ideas.md`) -> scenario in `content/next/<name>/scenario.md` (scenario-architect, hook score, originality PASS, critic on text).
-5. Build (steps below) -> critic on video -> cover -> posting text -> deliver package (rules-core) -> move the scenario to `media/shorts/<name>/`,
-   update `content/shorts/made.md`, `content/README.md`, `content/requests.md`; commit + push `main`.
+4. Topic (rules-script source pipeline; pick from `skills/library/ideas.md`) -> scenario in `skills/library/scenarios/shorts/<name>.md` (scenario-architect, hook score, originality PASS, critic on text).
+5. Build (steps below) -> critic on video -> cover -> posting text -> deliver package (rules-core) -> mark the scenario DONE in `skills/library/scenarios/README.md`,
+   update `skills/library/shorts/made.md`, `skills/library/README.md`, `skills/library/requests.md`; commit + push `main`.
 
 ## Making the Short (REELKIT, saves ~2/3 of the tokens)
 1. Write the scenario table as `reels/<name>.yaml` (blocks + fx, guide `references/reelkit.md`, example `reels/_demo.yaml`). Never a new per-reel Python script.

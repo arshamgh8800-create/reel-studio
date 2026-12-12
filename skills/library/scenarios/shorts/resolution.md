@@ -1,5 +1,5 @@
 # Video 7 - "Your 2027 Resolution Is Already Dead" (topic 6: Don't Make Resolutions. Build a System.) - VERSUS format
-Inspiration (topic/format only, no script taken): trend "How to systematically lock in" (7.3M IG, content/topics/trends-2026-12.md #9)
+Inspiration (topic/format only, no script taken): trend "How to systematically lock in" (7.3M IG, skills/library/topics/trends-2026-12.md #9)
 + versus/split-screen format (Day 48 vs Day 8, 44M). Fact source: Oscarsson et al. 2020, PLOS ONE, "A large-scale
 experiment on New Year's resolutions" (1,066 people; approach "do" goals 58.9% vs avoidance "stop" goals 47.1% success).
 Promise: why resolutions die and the 3-part system that can't fail. L1 (hook): why is it already dead? closes at 11-12

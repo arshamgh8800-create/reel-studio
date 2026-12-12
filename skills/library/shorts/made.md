@@ -1,6 +1,6 @@
 # Shorts made so far (newest first)
 Each one: files + posting text in `media/shorts/<name>/` (mp4, cover, voice, `scenario.md`, `metadata.md`); reelkit spec `skills/reel-studio/reels/<name>.yaml`.
-Numbering = the user's count in `content/requests.md`.
+Numbering = the user's count in `skills/library/requests.md`.
 
 | # | title | format | folder | status |
 |---|---|---|---|---|

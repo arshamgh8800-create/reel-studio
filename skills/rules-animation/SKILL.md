@@ -23,7 +23,7 @@ Footage only inside UI windows (never full screen) - see `skills/rules-footage/S
   fingers + thumb (relax / open / point / fist; NO gloves, NO cuffs); outlined shoes.
 - API: any pose as `'body/mood'` (e.g. `wave/happy`, `sitphone/zombie`) + gaze `:r :l :u :d :dr :dl`; pixel names map via `cast.LINE_MAP`; bed scenes use `cast5.head`.
 - A/B test: `reelkit.py SPEC render --cast pixel --work DIR2` (or yaml `cast: pixel`); post both as IG Trial Reels, compare
-  after 48 h (3-s hold, avg watch %, shares + saves per 1k); log in `content/README.md`; decide after 3 reels.
+  after 48 h (3-s hold, avg watch %, shares + saves per 1k); log in `skills/library/README.md`; decide after 3 reels.
 - TODO: rebuild the 5-alarms skit (`reels/onemore.yaml`) with fixed-length cast5 arms (bed arms in `b_bed` still stretch).
 
 ## Places (user 10 Dec - "why always the same scene?")

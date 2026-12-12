@@ -5,7 +5,7 @@ description: Use for the user's Instagram reels / YouTube Shorts (discipline and
 
 # Reel Studio: vertical reels (9:16, 1080x1920, ~60 s)
 
-Start: the "START HERE" block in `content/README.md` says which reel is next and its publish date.
+Start: the "START HERE" block in `skills/library/README.md` says which reel is next and its publish date.
 Long YouTube videos (16:9) use `skills/longform-studio/SKILL.md` instead.
 
 ## AUTOPILOT (new chat = do this without asking the user anything)
@@ -13,9 +13,9 @@ Token rules: ONE chat per video / task (a long chat re-sends everything every tu
 with `sed -n` / `grep`, never whole big files; stills = ONE small contact sheet; never re-vet listed tools.
 1. `bash skills/reel-studio/scripts/setup.sh` (installs scenedetect + rembg, copies voice.md; the user declined an
    environment setup script on 9 Dec, so run it by hand once per session, ~20 s).
-2. Read `content/requests.md` (what was asked, what is NEXT) + ONLY the START HERE block of `content/README.md`
+2. Read `skills/library/requests.md` (what was asked, what is NEXT) + ONLY the START HERE block of `skills/library/README.md`
    (`sed -n '/START HERE/,/^## /p'`).
-3. Today's job = ONE row: `grep "$(date +'%a %d %b')" content/topics/roadmap.md` (never read the whole roadmap).
+3. Today's job = ONE row: `grep "$(date +'%a %d %b')" skills/library/topics/roadmap.md` (never read the whole roadmap).
    Times: reel 03:00 Istanbul, Short cuts 16:00/21:00, long Sun 18:00 / Thu 22:00. Log the request -> commit + push -> work.
 4. Reel: scenario-architect (hook score, originality.py PASS vs 3-5 source transcripts from vidIQ, critic on text)
    -> reelkit YAML -> fake-timing stills -> voice (Declan Sage, 1 take) -> render -> critic on video -> cover.
@@ -29,14 +29,14 @@ with `sed -n` / `grep`, never whole big files; stills = ONE small contact sheet;
    Spoken punch lines that correct a real belief may stay ("Not willpower. Distance.").
 6. Deliver in ONE reply: mp4 + cover + IG caption + alt text + YT title/description/tags/settings + publish time.
    Plans and roadmaps for the user = Persian (`roadmap_fa.py`).
-7. Update content/requests.md / content/README.md / roadmap, commit + push `main`.
+7. Update skills/library/requests.md / skills/library/README.md / roadmap, commit + push `main`.
 Tools: `scripts/originality.py` (copy check), `scripts/footage_catalog.py` (shots -> `references/assets.md`),
 `scripts/cutout.py` (background removal), `scripts/roadmap.py` + `roadmap_fa.py` (plan pages).
 PC-only (needs the user's PC attached via Remote Control + a GPU; ask once): ACE-Step music, Real-ESRGAN upscale,
 RIFE slow-mo, DaVinci Resolve (see longform-studio).
 
 ## FIXED RULES (same for reels and long videos - never break, never re-ask)
-- **Request log (user, 8 Dec):** at the start of every session read `content/requests.md`. When the user asks for a video ("video 6", "the next video", "EP 2"...), add/update its row there and commit + push to `main` BEFORE working; update its Status at every step and mark DONE / POSTED at the end.
+- **Request log (user, 8 Dec):** at the start of every session read `skills/library/requests.md`. When the user asks for a video ("video 6", "the next video", "EP 2"...), add/update its row there and commit + push to `main` BEFORE working; update its Status at every step and mark DONE / POSTED at the end.
 **Talk:** Persian, short, no filler. Do every step yourself; if the user must act, give exactly ONE action.
 **Content language:** English (script, voice, on-screen text).
 **Narrator (all formats except SILENT STORY):** ElevenLabs `creative_generate_speech`, voice **Declan Sage `kqVT88a5QfII1HNAEPTJ`**, model `eleven_v4`,
@@ -71,7 +71,7 @@ as cast5 rubber-hose arms with fixed length (lean / sit up to reach, never stret
 **CAST A/B TEST (user 11 Dec: "تست کنیم کدوم بهتر جواب میگیره"):** every reel can be built in both looks:
 `reelkit.py SPEC render` (line) + `reelkit.py SPEC render --cast pixel --work DIR2` (-> `<name>_pixel.mp4`, same timing/voice) or yaml
 `cast: pixel`. Test = post both as Instagram TRIAL REELS (shown to non-followers only), same hour, same caption; after 48 h compare
-3-s hold, average watch %, shares + saves per 1k views; log results in `content/README.md` ("Cast A/B"). Run on 3 reels before deciding.
+3-s hold, average watch %, shares + saves per 1k views; log results in `skills/library/README.md` ("Cast A/B"). Run on 3 reels before deciding.
 **SCENES:** 50 ready vertical scenes = `scenes.FIFTY`, catalogue `assets/scenes_50.png` (block `place` with place/time; built on the
 fly in <1 s, no files to store). HORIZONTAL (16:9) scenes are built when the first long video needs them (layouts differ, not a crop).
 **Cast (8 Dec):** 4 fixed characters Mo / Dee / Ob / Lu (`scripts/cast.py`, card `skills/rules-animation/references/cast.md`) appear in at
@@ -81,7 +81,7 @@ least half of the scenes of every reel and on the cover; they keep their persona
 re-hooks, payoff; filler, cliches and boring beats cut), critic-checked on the text, built, then critic-checked again on the rendered video. Never ask the user
 to approve the scenario (8 Dec) - decide, fix and deliver.
 **Formats:** choose the format first from `skills/rules-script/references/formats.md` (race, versus, fable, list, quote, experiment,
-explainer); topics + proof in `content/topics/trends-2026-12.md`. Lust / NoFap topics are allowed (non-graphic).
+explainer); topics + proof in `skills/library/topics/trends-2026-12.md`. Lust / NoFap topics are allowed (non-graphic).
 **SILENT STORY Shorts (user, 10 Dec - "no narrator can be great, but the story must be VERY strong"; ref
 youtube.com/shorts/TLBR9uUSXXc, Day One Films, 2:39, 2.5M views; details `skills/rules-animation/references/brand-style.md`, format 8 in
 `skills/rules-script/references/formats.md`):** a Short with NO narrator. Story told by short on-screen lines (1-6 words, near the subject,
@@ -130,10 +130,10 @@ Instagram caption (hook, 3-line story, numbered system, one-word question, "Save
 Also save it as `media/<name>/metadata.md`. Before delivering, run the caption through `instagram-agent/ig-human`
 (humanize.py + detect.py) and `ig-caption/caption.py` (first 125 chars must carry the hook; fix every FAIL).
 **Repo:** finished files in `media/<name>/`, scripts in `skills/reel-studio/scripts/`; update
-`content/README.md` (START HERE, Made so far, plan table); commit + push to `main` without asking.
+`skills/library/README.md` (START HERE, Made so far, plan table); commit + push to `main` without asking.
 
 ## Token-saving workflow (the user asked for it)
-- Read only this SKILL.md + the "START HERE" block and plan table of `content/README.md`. Open other
+- Read only this SKILL.md + the "START HERE" block and plan table of `skills/library/README.md`. Open other
   files (ui.py, the last reel script) only when you edit them; use `grep`/`sed -n` for parts, not whole files.
 - Write the reel as `reels/<name>.yaml` for `scripts/reelkit.py` (block table in `references/reelkit.md`); do not re-read the engine.
 - Check stills with ONE tiled contact sheet (small tiles), not many images. Re-render only the scenes you fixed.
@@ -150,13 +150,13 @@ Also save it as `media/<name>/metadata.md`. Before delivering, run the caption t
 4. `reelkit.py SPEC script` -> voice (rules above, one take) -> words json -> `reelkit.py SPEC timing words.json`.
 5. `reelkit.py SPEC render --work <scratch>` (~40 s, video + SFX + music + mix) -> critic pass -> fix single scenes
    with `scene N` + `render --reuse`.
-6. Cover (`thumbN.py`), metadata, deliver, update content/README.md, commit + push `main`.
+6. Cover (`thumbN.py`), metadata, deliver, update skills/library/README.md, commit + push `main`.
 
 ## Other skills / references
 - `skills/rules-script/references/formats.md` - viral format library. `skills/rules-animation/references/cast.md` - the 4 characters.
 - `skills/rules-animation/references/style-ui-explainer.md` - the style card. `skills/rules-animation/references/pixel-pipeline-old.md` - old pixel style (reels 1-2).
 - `skills/reel-style-cloner` - copy a style from a link. `skills/reel-critic` - honest viewer critique.
 - `skills/rules-animation/references/brand-style.md` - 7 signatures (>= 5 per video), banned look, originality check (`scripts/originality.py`).
-- `content/topics/roadmap.md` + `media/plans/roadmap/roadmap_fa.html` (Persian, send this one to the user) - 59-day plan.
+- `skills/library/topics/roadmap.md` + `media/plans/roadmap/roadmap_fa.html` (Persian, send this one to the user) - 59-day plan.
 - `references/external-tools.md` - verdicts on every outside skill / tool already checked (read only when the user
   sends a new tool or asks about one; never re-vet what is listed there).

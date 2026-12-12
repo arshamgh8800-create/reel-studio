@@ -1,5 +1,5 @@
 # EP0 - "Day 0 of 66" - FINAL SCRIPT (v2, 11 Dec 2026)
-True story of the user (see `content/longs/66-days/story-bible.md`). Voice: Declan Sage, eleven_v4, speed 1.0,
+True story of the user (see `skills/library/longs/66-days/story-bible.md`). Voice: Declan Sage, eleven_v4, speed 1.0,
 calm. ~900 words, ~7 min. `...` = a real pause. [CARD] = on-screen source card (never read aloud).
 Each line = one karaoke caption phrase group. Persian under each block = for the user to check the truth.
 

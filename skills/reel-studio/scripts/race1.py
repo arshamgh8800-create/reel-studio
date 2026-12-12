@@ -1,4 +1,4 @@
-"""MINDSET RACE EP 1 - The Treasure (scenario: media/shorts/race1/scenario.md). UI-explainer engine + THE CAST."""
+"""MINDSET RACE EP 1 - The Treasure (scenario: skills/library/scenarios/shorts/race1.md). UI-explainer engine + THE CAST."""
 import sys, os, json, math, random, functools, subprocess
 from PIL import Image, ImageDraw, ImageFilter
 import ui, cast

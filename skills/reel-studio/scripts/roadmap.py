@@ -1,4 +1,4 @@
-"""59-day content roadmap (10 Dec 2026 - 6 Feb 2027): data + generator for content/topics/roadmap.md and
+"""59-day content roadmap (10 Dec 2026 - 6 Feb 2027): data + generator for skills/library/topics/roadmap.md and
 media/plans/roadmap/roadmap.html (collapsible tree). Edit the data here, then: python3 roadmap.py"""
 import datetime as dt, html, os
 
@@ -169,7 +169,7 @@ td:first-child{{white-space:nowrap;color:#9a9aa2;width:96px}} td small{{color:#9
 
 if __name__ == '__main__':
     days = build()
-    open(os.path.join(ROOT, 'content/topics/roadmap.md'), 'w').write(md(days))
+    open(os.path.join(ROOT, 'skills/library/topics/roadmap.md'), 'w').write(md(days))
     os.makedirs(os.path.join(ROOT, 'media/plans/roadmap'), exist_ok=True)
     open(os.path.join(ROOT, 'media/plans/roadmap/roadmap.html'), 'w').write(page(days))
     print(len(days), 'days', {k: sum(x['key'] == k for x in days) for k in TOPICS})
