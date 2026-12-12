@@ -1,5 +1,5 @@
 # Video 13 - BRAIN LAB "Why your brain quits on day 3" - publish Tue 15 Dec 03:00 Istanbul (= Mon 7 PM New York)
-Files: `day3.mp4`, `day3_cover.jpg`, `day3_voice.mp3`. Spec `skills/reel-studio/reels/day3.yaml`.
+Files: `day3.mp4` (74.2 s, 1080x1920), `day3_cover.jpg`, `day3_voice.mp3`. Spec `skills/reel-studio/reels/day3.yaml`.
 
 ## Instagram caption
 Day 1 you're on fire. Day 3 you can't even start. It's not laziness.
