@@ -24,7 +24,8 @@ description: Base rules for EVERY task on Voidmind_SRD (Shorts, long videos, pla
 ## Delivery package (ALWAYS, unasked, in the SAME reply as the video - user angry 10 Dec when text was missing)
 video (SendUserFile) + cover + publish time + full posting text, also saved as `media/<kind>/<name>/metadata.md`:
 - Instagram caption: hook line, 3-line story, numbered system, one-word-answer question, "Save this for...", exactly 5 hashtags. First 125 chars carry the hook. + alt text + pinned first comment.
-- YouTube: title (Shorts < 70 chars + `#Shorts`; longs < 60 chars, no #Shorts), description (source named; longs: chapters with timestamps), tags, settings: People & Blogs, not made for kids, Altered or synthetic content: **Yes**.
+- YouTube: title (Shorts < 70 chars + `#Shorts`; longs < 60 chars, no #Shorts), description (source named; longs: chapters with timestamps;
+  ALWAYS end with 3-5 hashtags on the last line, the first 3 show above the title; Shorts include #shorts - user 12 Dec), tags, settings: People & Blogs, not made for kids, Altered or synthetic content: **Yes**.
 - TikTok caption (Personal account; Creator Rewards not available in Turkey -> reach + funnel only).
 - Text checks before delivering: `skills/rules-script/SKILL.md` (humanizer steps).
 

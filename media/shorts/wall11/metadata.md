@@ -36,6 +36,8 @@ Sources:
 - Mann, S. & Cadman, R. (2014). Does being bored make us more creative? Creativity Research Journal, 26(2), 165-173.
 
 Comment DAY 1 if you're doing it tonight.
+
+#discipline #focus #boredom #selfimprovement #shorts
 Tags: boredom, discipline, focus, dopamine detox, stare at a wall, self improvement, habits, deep work, phone addiction, attention span
 Settings: People & Blogs · Not made for kids · Altered or synthetic content: Yes
 
