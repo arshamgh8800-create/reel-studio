@@ -11,6 +11,7 @@ Session start (new chat): read `skills/library/SKILL.md` (3 steps + filing table
 | `skills/rules-*` | HOW we make it (rules, one skill per topic) |
 | `skills/reel-studio/` | Shorts workflow + the engine (`scripts/`, `reels/`, `assets/`) |
 | `skills/longform-studio/`, `skills/series-66/` | long videos / the 66-day series workflow |
+| `skills/website-studio/` | the future website(s): plan, decisions, offers, pages, tech, competitors (strict filing) |
 
 ## Skills (slash commands via `.claude/skills/`)
 | need | skill |
@@ -28,6 +29,7 @@ Session start (new chat): read `skills/library/SKILL.md` (3 steps + filing table
 | scenario design (attention psychology) | `/scenario-architect` |
 | honest critique of a render | `/reel-critic` |
 | trending topics | `/trend-scout` |
+| anything about his website (service page, shop, freebie, email list, payments, domain) | `/website-studio` |
 | copy a style from a link | `/reel-style-cloner` |
 | Instagram pack (`/ig-reel`, `/ig-caption`, `/ig-human`, `/ig-plan`...), upstream MIT | `skills/instagram-agent/` (copy `voice.md` to `~/.claude/instagram/voice.md` at session start; our rules win) |
 | AI-tell cleanup / psychology biases (upstream MIT) | `/humanizer`, `/marketing-psychology` |

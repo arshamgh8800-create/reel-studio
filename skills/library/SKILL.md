@@ -30,6 +30,7 @@ description: The project's memory and filing system (Voidmind_SRD). Use at the S
 | engine code, assets, fonts, cast sheets | `skills/reel-studio/scripts/`, `skills/reel-studio/assets/` |
 | old memory files (full history) | `archive/` (read only when something is missing) |
 | his raw footage | Google Drive `66days` (never in the repo) |
+| anything about the website (plans, decisions, offers, pages, tech) | `skills/website-studio/` (its own filing table) |
 
 Names: `<name>` = short lowercase id (`wolf10`, `vs9`, `ep0`, `ep1`...), the same in scenarios, reels and media.
 
