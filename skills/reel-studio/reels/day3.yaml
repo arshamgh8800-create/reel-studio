@@ -1,0 +1,111 @@
+# Video 13 - BRAIN LAB "Why your brain quits on day 3" (scenario: skills/library/scenarios/shorts/day3.md)
+# Analytics rules (12 Dec): screen change + new question by second 5; short end card (tail 1.0).
+name: day3
+series: "BRAIN LAB"
+voice: ../../../media/shorts/day3/day3_voice.mp3
+bright_from: 10
+tail: 1.0
+scenes:
+  - say: "Day 1, you're on fire. Day 3, you can't even start."
+    bg: light
+    keys: [fire, start]
+    pill: "DAY 1"
+    pill_color: green
+    block: hero
+    args: {who: mo, pose: [[0, "cheer/happy"], ["day#2", "down/tired"]], scale: 13, y: 1650}
+    sfx: [["day#2", impact]]
+    fx: [[shake, "start"]]
+  - say: "That's not laziness. Your brain stopped paying you."
+    bg: dark
+    keys: [paying]
+    block: quote
+    args: {lines: ["Not lazy.", "Your brain", "STOPPED PAYING you."], at: [0.05, "your", "stopped"], hi: ["STOPPED PAYING"], size: 90, y: 1000}
+    sfx: [["stopped", riser], ["paying", impact]]
+    fx: [[flash, "paying"]]
+  - say: "Mo starts the gym on Monday. New shoes, new playlist. He feels unstoppable."
+    bg: dark
+    keys: [monday, unstoppable]
+    pill: "DAY 1"
+    pill_color: green
+    blocks:
+      - {block: place, place: gym, time: night, people: [{who: mo, x: 540, pose: "cheer/happy"}]}
+      - {block: cards, y0: 560, items: [{title: "new shoes", at: "shoes", color: green}, {title: "new playlist", at: "playlist", color: green}]}
+  - say: "Day 3. Same gym, same weights. And he feels nothing."
+    bg: dark
+    keys: [same, nothing]
+    pill: "DAY 3"
+    pill_color: red
+    blocks:
+      - {block: place, place: gym, time: night, people: [{who: mo, x: 540, pose: "idle/tired"}]}
+    sfx: [["nothing", thud]]
+    fx: [[hold, "nothing", {amt: 0.08, cx: 0.5, cy: 0.7}]]
+  - say: "Here's why. Scientists recorded dopamine cells in monkeys getting juice."
+    bg: light
+    keys: [dopamine, juice]
+    pill: "Schultz, Dayan & Montague, Science, 1997"
+    blocks:
+      - {block: cards, y0: 700, items: [{title: "dopamine cells", sub: "recorded one by one", at: "dopamine"}, {title: "reward: a drop of juice", at: "juice", color: orange}]}
+      - {block: hero, who: dee, pose: "think/think:u", scale: 12, y: 1780}
+  - say: "A surprise reward? The cells fired hard. Once the juice was expected, they barely reacted."
+    bg: light
+    keys: [surprise, expected]
+    pill: "Schultz, Dayan & Montague, Science, 1997"
+    block: bars
+    args: {items: [{label: "SURPRISE", value: 100, at: "surprise", color: green}, {label: "EXPECTED", value: 8, at: "expected", color: red}], values: false}
+    sfx: [["fired", impact]]
+    fx: [[punch, "barely", {amt: 0.08}]]
+  - say: "Day 1 is a surprise. By day 3, it's expected. The hype was never the habit. It was the newness."
+    bg: dark
+    keys: [expected, newness]
+    block: quote
+    args: {lines: ["The hype was never", "the habit.", "It was the NEWNESS."], at: [0.05, "hype", "newness"], hi: ["NEWNESS."], size: 84, y: 1000}
+    sfx: [["newness", impact]]
+  - say: "So Mo thinks he lost his motivation, and quits. Dee does something that sounds too small to work."
+    bg: light
+    keys: [quits, small]
+    block: cast_row
+    args: {who: [mo, dee], poses: {mo: [[0, "idle/tired"], ["quits", "down/sad"]], dee: [[0, idle], ["small", "point/smirk"]]}, labels: true, scale: 13, y: 1500}
+    sfx: [["quits", thud], ["small", riser]]
+  - say: "Now, a study from UCL followed 96 people building one new habit."
+    bg: light
+    keys: ["96", habit]
+    pill: "Lally et al., 2010 (UCL)"
+    block: grid
+    args: {n: 66, cols: 11, fill_to: 3, start: 0.3, end: "habit", color: blue, label: "DAY {n}"}
+  - say: "It took 66 days on average to feel automatic. And missing one day didn't ruin it."
+    bg: light
+    keys: ["66", "didn't"]
+    pill: "Lally et al., 2010 (UCL)"
+    block: grid
+    args: {n: 66, cols: 11, fill_to: 66, start: 0.2, end: "automatic", miss: [20], color: green, label: "DAY {n}"}
+    sfx: [["didn't", ding]]
+  - say: "So day 3 isn't the end. It's the first day that actually counts."
+    bg: dark
+    keys: [first, counts]
+    block: quote
+    args: {lines: ["Day 3 isn't the end.", "It's the first day", "that COUNTS."], at: [0.05, "first", "counts"], hi: ["COUNTS."], size: 86, y: 1000}
+    sfx: [["counts", impact]]
+  - say: "[faster] Dee's day 3 rule. When it feels flat, do the smallest version. One set. Two minutes. Then you can stop."
+    bg: light
+    keys: [smallest, stop]
+    pill: "idea from Atomic Habits, James Clear"
+    block: list
+    args: {y0: 780, title: "THE DAY 3 RULE", items: [{text: "it feels flat? good.", at: "flat"}, {text: "do the smallest version", at: "smallest"}, {text: "2 minutes, then you can stop", at: "two"}]}
+  - say: "That's my desk. No hype. Timer on, phone down, hands on the keys."
+    bg: dark
+    keys: [hype, keys]
+    block: footage
+    args: {path: /tmp/claude-0/s/295746951045/scratchpad/clips/r16late.mp4, glass: "REAL · 90-MIN TIMER", at: 0.1, y: 1000}
+    fx: [[hold, "phone", {amt: 0.05, cx: 0.5, cy: 0.52}]]
+  - say: "Motivation is the newness. Showing up on day 3 is the habit."
+    bg: light
+    keys: [newness, habit]
+    blocks:
+      - {block: quote, lines: ["Motivation = newness.", "Day 3 = the HABIT."], at: [0.05, "showing"], hi: ["HABIT."], size: 84, y: 820}
+      - {block: hero, who: dee, pose: "cross/determined", scale: 12, y: 1780}
+    sfx: [["habit", impact]]
+  - say: "So which day are you on right now? Day 1 or day 3?"
+    bg: dark
+    keys: [day, now]
+    block: end
+    args: {question: "Which day are you on?", options: ["DAY 1", "DAY 3"], colors: [green, red], at: 0.05, follow_at: "now"}

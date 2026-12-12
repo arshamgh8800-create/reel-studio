@@ -31,7 +31,7 @@ fx: `[punch, word, {amt}]`, `[hold, word, {amt, cx, cy}]`, `[shake, word]`, `[gl
 | hero | one character big | who, pose, scale, bubble, bubble_at, card (intro card), card_at |
 | cards | stacked text cards | items [{title, sub, at, color, who, strike, check}], y0, w |
 | counter | big number counting | to, frm, start, end, label, prefix, suffix, color, decimals |
-| bars | 3D bar race / compare | items [{label, value, at, color, who}], unit |
+| bars | 3D bar race / compare | items [{label, value, at, color, who}], unit, values (false = shape only) |
 | list | numbered rules | title, items [{text, at}] |
 | versus | split screen + VS | left/right {who, title, color, pose, lines [{text, at, good}]}, vs_at |
 | phone | phone, feed scroll, badge | feed {start, end}, notif [[at, n]], text, who |

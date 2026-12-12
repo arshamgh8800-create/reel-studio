@@ -108,7 +108,7 @@ Voidmind_SRD
 │   ├── ○ 01 Feb EP 9 Who Finishes the Book
 ├── BRAIN LAB (psychology explainer + real study)
 │   ├── ✅ 10 Dec Video 8: The 4 types who never finish (psychology)  [posted 10 Dec]
-│   ├── ▶ 15 Dec Video 13: Why your brain quits on day 3
+│   ├── ✅ 15 Dec Video 13: Why your brain quits on day 3  [made 12 Dec, post Tue 15 Dec 03:00]
 │   ├── ○ 22 Dec Cheap dopamine vs earned dopamine
 │   ├── ○ 29 Dec The 47-second attention span
 │   ├── ○ 05 Jan The 2 things that erase your goals (sleep + comfort)
@@ -173,7 +173,7 @@ Voidmind_SRD
 | Sat 12 Dec | ✅ FABLE: Video 10: Two wolves (the version nobody tells) |  |
 | Sun 13 Dec | ⏰ EXPERIMENT: Video 11: The wall (wall-staring 30 min a day for 7 days) | **LONG 18:00:** EP0 Day 0 of 66: How not to be a monkey (origin) |
 | Mon 14 Dec | ⏰ YOU ASKED: Video 12: How to stop overthinking (answer to a comment, real clips) | 16:00 EP0 cut 1: shock fact |
-| Tue 15 Dec | ▶ BRAIN LAB: Video 13: Why your brain quits on day 3 | 16:00 EP0 cut 2: cast story |
+| Tue 15 Dec | ✅ BRAIN LAB: Video 13: Why your brain quits on day 3 | 16:00 EP0 cut 2: cast story |
 | Wed 16 Dec | ○ VERSUS: Perfectionist vs Action Taker | 16:00 EP0 cut 3: 'you' moment |
 | Thu 17 Dec | ○ LU FILES: Lu's 3 tricks (variable reward) | **LONG 22:00:** EP1 Days 1-3: the first 90 minutes [L2 Why you can't stop scrolling] · 16:00 EP0 cut 4: the system |
 | Fri 18 Dec | ○ RULES: My 12 daily rules (day 59 checklist) | 16:00 EP1 cut 1: shock fact |

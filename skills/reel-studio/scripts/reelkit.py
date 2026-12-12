@@ -176,8 +176,8 @@ def b_counter(fr, t, sc, to=100, frm=0, start=0.2, end=None, label='', prefix=''
     ui.big_number(fr, s, W / 2, y, size, fill=col(color, WHITE if dark else INK), k=k_in(t, t0 - 0.1, 0.25))
     if label: pop(fr, sc, pill(label, dark, dot=col(color, BLUE), size=40), W / 2, y + size * 0.95, t, T(sc, label_at, t0))
 
-def b_bars(fr, t, sc, items=(), y_base=1560, max_h=700, unit='', **_):
-    """3D bars growing. item: {label, value, at, color|who}. Biggest value = max_h."""
+def b_bars(fr, t, sc, items=(), y_base=1560, max_h=700, unit='', values=True, **_):
+    """3D bars growing. item: {label, value, at, color|who}. Biggest value = max_h. values=false = shape only (no fake numbers)."""
     dark = sc['bg'] == 'dark'; n = len(items); bw = min(170, int(800 / n) - 40)
     mx = max(it['value'] for it in items) or 1; d = ImageDraw.Draw(fr)
     for i, it in enumerate(items):
@@ -186,7 +186,7 @@ def b_bars(fr, t, sc, items=(), y_base=1560, max_h=700, unit='', **_):
         if k <= 0: continue
         h = max(6, it['value'] / mx * max_h * k); c = col(it.get('color', it.get('who')))
         ui.bar3d(d, x, y_base, bw, h, c)
-        d.text((x + bw / 2, y_base - h - 70), f"{it['value'] * k:,.0f}{unit}", font=font('x', 54), fill=WHITE if dark else INK, anchor='mm')
+        if values: d.text((x + bw / 2, y_base - h - 70), f"{it['value'] * k:,.0f}{unit}", font=font('x', 54), fill=WHITE if dark else INK, anchor='mm')
         d.text((x + bw / 2, y_base + 50), it.get('label', ''), font=font('s', 36), fill=WHITE if dark else INK, anchor='mm')
         if it.get('who'): cast.draw(fr, it['who'], x + bw / 2, y_base - h - 110, t, it.get('pose', 'idle'), scale=4, dark=dark)
 

@@ -45,7 +45,7 @@ OVERRIDE = {  # date -> (series key, title, status, note)   (user 10 Dec: videos
     dt.date(2026, 12, 12): ('fable', "Video 10: Two wolves (the version nobody tells)", 'done', 'silent story, 03:00 = 7 PM New York'),
     dt.date(2026, 12, 13): ('exp', "Video 11: The wall (wall-staring 30 min a day for 7 days)", 'sched', 'YouTube 13 Dec 04:00'),
     dt.date(2026, 12, 14): ('ask', "Video 12: How to stop overthinking (answer to a comment, real clips)", 'sched', 'Instagram scheduled Mon 14 Dec 03:00; took the RACE slot, EP 3 -> Mon 21'),
-    dt.date(2026, 12, 15): ('lab', "Video 13: Why your brain quits on day 3", 'next', ''),
+    dt.date(2026, 12, 15): ('lab', "Video 13: Why your brain quits on day 3", 'done', 'made 12 Dec, post Tue 15 Dec 03:00'),
 }
 EXTRA = {'ask': ('ask', 'YOU ASKED', '#FFFFFF', 'video answer to a viewer comment (one-off slot)')}
 DONE_POSTED = ["Video 1: The Winter Arc", "Video 2: Locked In", "Video 3: Motivation vs Discipline vs Obsession", "Video 4: 7 Days in Monk Mode", "Video 5: MINDSET RACE EP 1 The Treasure", "Video 6: MINDSET RACE EP 2 The Fall", "Video 7: Your 2027 Resolution Is Already Dead", "Video 8: The 4 types who never finish", "Video 9: Day 8 vs Day 48", "Video 10: Two wolves"]
