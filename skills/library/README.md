@@ -9,6 +9,17 @@
   | reel | line: 3s hold / avg % / shares+saves per 1k | pixel: same | winner |
   |---|---|---|---|
 
+- NEXT CHAT (handoff 12 Dec): start with `/library`. Open items:
+  1. Tue 15 Dec 03:00 = VERSUS "Perfectionist vs Action Taker" - NOT made; build ONLY when he orders it.
+  2. Video 13 pinned comment = the "Today is day 1 of my own 66-day test" version (`media/shorts/day3/metadata.md`).
+  3. Mon 14 after video 12 goes live: reply to @oolly234 on video 11 + send him the reel by DM.
+  4. Drive `EP0_11.mp4`, `EP0_16b.MOV` were set to "Anyone with the link" for download -> remind him to set back to Restricted.
+  5. YouTube video 8 "4 Types" stuck at 4 views -> he checks Studio > Content > Restrictions.
+  6. Analytics proposals (`topics/analytics-2026-12.md`): re-hook by 5 s, end card ~1 s, follow reason in pinned comment -
+     used in video 13 but NOT yet confirmed by him as rules; ask once.
+  7. vidIQ credits: 4 left (analytics + Studio access work, more needs a paid top-up). ElevenLabs Starter ~29.2k left.
+  8. EP0 (66-day long) planned Sun 13 Dec 18:00: check where it stands (his clips + full voice) before anything else on longs.
+
 ## Where everything is
 Filing table (one place per kind of thing): `SKILL.md` in this folder. Short version:
 `requests.md` requests · `ideas.md` ideas · `topics/` plans + roadmap + trends · `shorts/made.md` Shorts made ·
