@@ -9,7 +9,6 @@ When an idea is used, move its line to `shorts/made.md` (or the long plan) and d
 - LU FILES: Lu's 3 tricks (variable reward) · Why 2 AM scrolling feels good
 - RULES: My 12 daily rules · How to lock in: a 5-step protocol
 - From the first topic plan (`topics/topic-plan.md`): 365 Days. 365 Chances · Quitter's Day (Jan 8) · 20 push-ups every day · Do you need motivation to brush your teeth?
-- FROM A COMMENT (12 Dec, video 11 "The wall", @oolly234: "how to stop overthinking?"): How to stop overthinking - the brain-dump (10 min, pen + paper, write every looping thought until nothing new comes). Hook: "Someone asked me how to stop overthinking..." / reply to the comment with this video. Pairs with video 11 (same tool: sit with thoughts, write them down). Replied: asked "Want a full video on this?" -> check his answer. DRAFT in `scenarios/shorts/overthink.md` (3 tools: inversion, one bottleneck, no decision when heated).
 - Rebuild: 5 alarms skit (`media/shorts/onemore/`) with the fixed-length A LINE arms.
 
 ## Long-video ideas (after / beside the 66-day series)

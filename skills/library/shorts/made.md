@@ -1,3 +1,8 @@
+- **Video 12 = YOU ASKED "How to stop overthinking"** (12 Dec, Mon 14 Dec slot): answer to @oolly234's comment on video 11.
+  Hook "You don't overthink. You just never close the decision." (score 81). 3 tools: flip it (Munger), one thing only (Goldratt 1984),
+  no decisions when angry/scared/rushed (Lerner et al. 2015). FIRST Short with his REAL clips in the glass window (rules-footage):
+  EP0_11 (cursor on the upload button) + EP0_16b (timer start). `reels/overthink.yaml`, 15 scenes, voice 541 credits (Starter plan).
+  New: `footage` block `glass:` mode. Ask: comment 1, 2 or 3.
 - **Video 11 = EXPERIMENT "The wall"** (12 Dec, Sun slot): Dee faces a blank wall 30 min a day for 7 days; Wilson et al. 2014
   Science (12 of 18 men shocked themselves rather than sit 15 min with their thoughts, after saying they'd pay to avoid it) +
   Mann & Cadman 2014 (boring task first -> more ideas). Hook score 78. `reels/wall11.yaml`, 17 scenes, 76.6 s, voice 1,133 credits.

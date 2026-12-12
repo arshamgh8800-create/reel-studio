@@ -161,7 +161,7 @@ Voidmind_SRD
 | Fri 11 Dec | ✅ VERSUS: Video 9: Day 8 vs Day 48 |  |
 | Sat 12 Dec | ✅ FABLE: Video 10: Two wolves (the version nobody tells) |  |
 | Sun 13 Dec | ○ EXPERIMENT: Wall-staring 30 min a day for 7 days |  |
-| Mon 14 Dec | ○ MINDSET RACE: EP 3 The Bar: who hangs on longest (+ Rage) |  |
+| Mon 14 Dec | ● VIDEO 12 YOU ASKED: How to stop overthinking (DONE; MINDSET RACE EP 3 moves to the next free slot) |  |
 | Tue 15 Dec | ○ BRAIN LAB: Why your brain quits on day 3 |  |
 | Wed 16 Dec | ○ VERSUS: Perfectionist vs Action Taker |  |
 | Thu 17 Dec | ○ LU FILES: Lu's 3 tricks (variable reward) |  |

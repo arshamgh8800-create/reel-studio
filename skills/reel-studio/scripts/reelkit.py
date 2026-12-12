@@ -356,9 +356,32 @@ def _clip_frames(path, start, dur, w, h):
         os.replace(cdir + '.tmp', cdir)
     return cdir, sorted(os.listdir(cdir))
 
-def b_footage(fr, t, sc, path=None, start=0, dim=0.35, card=False, y=1150, speed=1.0, **_):
-    """User's own footage / photo (path relative to the spec or absolute). Full screen (dimmed for the caption) or in a card."""
+def b_footage(fr, t, sc, path=None, start=0, dim=0.35, card=False, y=1150, speed=1.0, glass=None, at=0, **_):
+    """User's own footage / photo (path relative to the spec or absolute). Full screen (dimmed for the caption) or in a card.
+    glass = pill text (e.g. "REAL · DAY 5"): 16:9 clip in a frosted glass window (rules-footage), the scene keeps its bg."""
     p = path if os.path.isabs(path) else os.path.join(SPEC_DIR, path)
+    if glass is not None:
+        w, h = 960, 540; t0 = T(sc, at)
+        if t < t0 - 0.3: return
+        if p.lower().endswith(('.png', '.jpg', '.jpeg', '.webp')): im = _img(p, w, h)
+        else:
+            cdir, files = _clip_frames(p, start, sc['dur'] * speed + 0.5, w, h)
+            im = Image.open(os.path.join(cdir, files[min(len(files) - 1, int(max(0, t - t0) * speed * FPS))])).convert('RGBA')
+        pad = 26; gw, gh = w + 2 * pad, h + 2 * pad + 70
+        x0, y0 = int(W / 2 - gw / 2), int(y - gh / 2)
+        k = k_in(t, t0, 0.3)
+        if k > 0.02:
+            box = fr.crop((x0, y0, x0 + gw, y0 + gh)).filter(ImageFilter.GaussianBlur(28))
+            box = Image.blend(box.convert('RGB'), Image.new('RGB', box.size, (255, 255, 255)), 0.28).convert('RGBA')
+            m = Image.new('L', (gw, gh), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, gw - 1, gh - 1], 46, fill=255)
+            g = Image.new('RGBA', (gw, gh), (0, 0, 0, 0)); g.paste(box, (0, 0), m)
+            d = ImageDraw.Draw(g); d.rounded_rectangle([0, 0, gw - 1, gh - 1], 46, outline=(255, 255, 255, 230), width=5)
+            cm = Image.new('L', (w, h), 0); ImageDraw.Draw(cm).rounded_rectangle([0, 0, w - 1, h - 1], 28, fill=255)
+            g.paste(im, (pad, pad + 70), cm)
+            pl = pill(glass, dark=True, size=34)
+            g.alpha_composite(pl, (pad, max(0, 35 - pl.size[1] // 2)))
+            pop(fr, sc, g, W / 2, y, t, t0, sfx='whoosh')
+        return
     w, h = (880, 1100) if card else (W, H)
     if p.lower().endswith(('.png', '.jpg', '.jpeg', '.webp')): im = _img(p, w, h)
     else:
@@ -561,6 +584,7 @@ def b_room(fr, t, sc, phone='desk', eyes_at=None, eyes_k=None, shadow=0.0, shado
         bz = [T(sc, b) for b in buzz]
         for b0 in bz:   # a buzz pulls his eyes after 0.25 s
             if t >= b0 + 0.25: gk = max(gk, ease((t - b0 - 0.25) / 0.2) * (1 - ease((t - b0 - 1.3) / 0.25)))
+        if isinstance(pose, list): pose = pose_at(sc, {'dee': pose}, 'dee', t)
         im = cast.sprite('dee', f'{pose}:dr' if gk > 0.4 else pose, 12)
         if gk > 0.01: im = im.rotate(-7 * gk, resample=Image.BICUBIC, center=(im.size[0] / 2, im.size[1]))
         bob = int(round(4 * math.sin(t * 1.6)))

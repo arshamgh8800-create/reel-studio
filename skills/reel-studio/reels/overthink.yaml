@@ -1,0 +1,370 @@
+# Video 12 - "How to stop overthinking" (scenario: skills/library/scenarios/shorts/overthink.md)
+# Answer to a comment on video 11. Real clips (rules-footage): EP0_11 hover on Publish, EP0_16b timer start.
+name: overthink
+series: "YOU ASKED"
+voice: ../../../media/shorts/overthink/overthink_voice.mp3
+bright_from: 15
+scenes:
+- say: You don't overthink. You just never close the decision.
+  bg: dark
+  keys:
+  - never
+  - close
+  blocks:
+  - block: quote
+    lines:
+    - You don't overthink.
+    - You never CLOSE
+    - the decision.
+    at:
+    - 0.05
+    - never
+    - decision
+    hi:
+    - CLOSE
+    size: 86
+    y: 820
+  - block: hero
+    who: dee
+    pose: think/think:u
+    scale: 12
+    y: 1780
+  sfx:
+  - - close
+    - impact
+  fx:
+  - - flash
+    - close
+- say: Like this. My real screen. Cursor on Publish. Never clicked.
+  bg: dark
+  keys:
+  - real
+  - never
+  block: footage
+  args:
+    path: /tmp/claude-0/s/295746951045/scratchpad/clips/r11.mp4
+    start: 2
+    glass: REAL · MY SCREEN
+    at: 0
+    y: 1000
+  fx:
+  - - hold
+    - clicked
+    - amt: 0.06
+      cx: 0.5
+      cy: 0.52
+- say: Someone asked me how to stop it. 3 tools. The third, almost nobody uses.
+  bg: light
+  keys:
+  - '3'
+  - nobody
+  blocks:
+  - block: cards
+    y0: 560
+    items:
+    - title: how to stop overthinking?
+      sub: a comment on The wall
+      at: 0.1
+  - block: list
+    y0: 900
+    title: 3 TOOLS
+    items:
+    - text: flip the question
+      at: tools
+    - text: one thing only
+      at: third
+    - text: ???
+      at: nobody
+  sfx:
+  - - nobody
+    - riser
+- say: One. Flip it. Don't ask how do I win. Ask, how would I fail for sure?
+  bg: light
+  keys:
+  - flip
+  - fail
+  pill: 'Charlie Munger: "Invert, always invert."'
+  blocks:
+  - block: cards
+    y0: 700
+    items:
+    - title: How do I win?
+      sub: loops forever
+      at: ask
+      strike: fail-0.6
+    - title: How would I FAIL?
+      sub: has 3 clear answers
+      at: fail
+      color: red
+  - block: hero
+    who: dee
+    pose: think/think:r
+    scale: 12
+    y: 1780
+  fx:
+  - - punch
+    - fail
+    - amt: 0.08
+- say: Dee wants to wake at 6. How would he fail? Phone in bed. Asleep at 1. Alarm in reach.
+  bg: dark
+  keys:
+  - '6'
+  - fail
+  blocks:
+  - block: place
+    place: bedroom
+    time: night
+    people:
+    - who: dee
+      x: 700
+      pose: phone/tired
+  - block: cards
+    y0: 560
+    items:
+    - title: phone in bed
+      at: phone
+      color: red
+    - title: asleep at 1 AM
+      at: asleep
+      color: red
+    - title: alarm in reach
+      at: alarm
+      color: red
+- say: So now the phone sleeps in the kitchen. One move kills all 3 fails.
+  bg: dark
+  keys:
+  - kitchen
+  - kills
+  sfx:
+  - - kills
+    - ding
+  fx:
+  - - punch
+    - kills
+    - amt: 0.08
+  blocks:
+  - block: kitchen
+    notif_at: kitchen+0.4
+    glass: false
+    path:
+    - - 0
+      - 980
+      - walk
+    - - phone
+      - 800
+      - idle
+    - - kills
+      - 260
+      - happy
+  - block: cards
+    y0: 620
+    items:
+    - title: phone sleeps HERE
+      sub: not in your bed
+      at: kitchen
+      color: green
+      check: kills
+- say: Two. Ask, what's the one thing actually stopping me?
+  bg: light
+  keys:
+  - one
+  - stopping
+  pill: Goldratt, The Goal, 1984
+  blocks:
+  - block: quote
+    lines:
+    - What's the ONE thing
+    - stopping me?
+    at:
+    - 0.3
+    - stopping
+    hi:
+    - ONE
+    size: 84
+    y: 820
+  - block: hero
+    who: dee
+    pose: think/determined
+    scale: 12
+    y: 1780
+- say: Dee wants to get fit. Diet, gym plan, supplements. The real problem? He never shows up.
+  bg: light
+  keys:
+  - real
+  - never
+  blocks:
+  - block: cards
+    y0: 600
+    items:
+    - title: diet
+      at: diet
+      strike: real
+    - title: gym plan
+      at: gym
+      strike: real
+    - title: supplements
+      at: supplements
+      strike: real
+    - title: he never shows up
+      at: never
+      color: red
+  - block: hero
+    who: dee
+    pose: think/think:r
+    scale: 12
+    y: 1780
+  sfx:
+  - - never
+    - impact
+  fx:
+  - - shake
+    - never
+- say: So this week, one rule. 10 minutes of movement a day. Nothing else.
+  bg: light
+  keys:
+  - '10'
+  - nothing
+  blocks:
+  - block: place
+    place: gym
+    time: day
+    people:
+    - who: dee
+      x: 540
+      pose: run/determined
+  - block: cards
+    y0: 560
+    items:
+    - title: 10 MIN A DAY
+      sub: the only rule this week
+      at: '10'
+      color: green
+      check: nothing
+- say: Three. No decisions when you're angry, scared or rushed.
+  bg: dark
+  keys:
+  - angry
+  - rushed
+  block: quote
+  args:
+    lines:
+    - Angry. Scared. Rushed.
+    - = NO DECISION
+    at:
+    - 0.05
+    - 'no'
+    hi:
+    - NO DECISION
+    size: 90
+    y: 1000
+  sfx:
+  - - 'no'
+    - impact
+  fx:
+  - - punch
+    - 'no'
+    - amt: 0.1
+- say: Researchers found a bad mood leaks into choices that have nothing to do with it.
+  bg: dark
+  keys:
+  - leaks
+  - nothing
+  pill: Lerner et al., Annual Review of Psychology, 2015
+  blocks:
+  - block: cards
+    y0: 760
+    items:
+    - title: angry at work
+      sub: the mood
+      at: bad
+      color: red
+    - title: worse choice at home
+      sub: nothing to do with it
+      at: nothing
+      color: red
+  - block: hero
+    who: dee
+    pose: cross/angry
+    scale: 12
+    y: 1780
+- say: 11 PM, an angry message. Dee types a long reply, doesn't send it, and goes to sleep.
+  bg: dark
+  keys:
+  - angry
+  - doesn't
+  block: room
+  args:
+    phone: desk
+    buzz:
+    - message
+    pose:
+    - - 0
+      - angry
+    - - sleep
+      - tired
+    typing: true
+    lamp: true
+  fx:
+  - - glitch
+    - angry
+- say: Next morning, calm, he reads it again and deletes half of it.
+  bg: light
+  keys:
+  - deletes
+  - half
+  blocks:
+  - block: cards
+    y0: 700
+    items:
+    - title: the 11 PM reply
+      sub: written angry
+      at: 0.1
+      strike: deletes
+    - title: half of it
+      sub: never sent. good.
+      at: half
+      color: green
+  - block: hero
+    who: dee
+    pose: idle/calm
+    scale: 12
+    y: 1780
+- say: Overthinking stops the second you decide. So I decided, and pressed start.
+  bg: light
+  keys:
+  - decide
+  - start
+  block: footage
+  args:
+    path: /tmp/claude-0/s/295746951045/scratchpad/clips/r16.mp4
+    start: 2
+    glass: REAL · DAY 1
+    at: 0.2
+    y: 1000
+  sfx:
+  - - second
+    - impact
+  - - start
+    - ding
+  fx:
+  - - punch
+    - second
+    - amt: 0.08
+- say: Which one will close yours tonight? 1, 2 or 3?
+  bg: dark
+  keys:
+  - close
+  - tonight
+  block: end
+  args:
+    question: Which one closes it?
+    options:
+    - '1'
+    - '2'
+    - '3'
+    colors:
+    - blue
+    - orange
+    - green
+    at: 0.05
+    follow_at: tonight

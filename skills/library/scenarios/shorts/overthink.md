@@ -1,6 +1,6 @@
-# overthink - "How to stop overthinking" (Short) - scenario DRAFT (content step)
+# overthink - "How to stop overthinking" (Short) - VIDEO 12 - scenario DONE
 Format: narrated tips Short, 3 tools, each with 1 simple example + 1 of HIS real clips (rule-footage "Real clips in SHORTS too")
-Length target: 68-75 s · Publish: not set (video 12 slot = MINDSET RACE EP 3)
+Length target: 68-75 s · Publish: Mon 14 Dec 03:00 Istanbul (took the MINDSET RACE EP 3 slot)
 Origin: comment on video 11 by @oolly234 "how to stop overthinking?" -> reply this video to that comment.
 Source given by user (12 Dec, 3 frameworks). Facts to VERIFY before the script (rules-script: original source):
 - Inversion: Charlie Munger, "Invert, always invert" (after Carl Jacobi) - exact quote from Poor Charlie's Almanack.
@@ -28,4 +28,13 @@ Ending: "Which one are you trying tonight? 1, 2 or 3?" (one-word-answer comment)
 | R3 | phone face-down on nightstand, lamp off | ~4 s | ~15 s, 2 takes |
 Names in Drive `66days`: `SH_overthink_R1.mp4`, `R2`, `R3` (takes a/b).
 
-## Next: hook options + beats (scenario-architect) after the facts are verified.
+## Hook options (hookscore) -> picked
+- 81.4 "You don't overthink. You just never close the decision." <- PICKED (loop: last line repeats "close")
+- 49.8 "I hovered over Publish for 3 weeks..." · 41.4 "Someone asked me how to stop overthinking."
+## Beats = `skills/reel-studio/reels/overthink.yaml` (15 scenes, 195 words, ~72 s before x1.08)
+hook quote -> REAL clip EP0_11 (cursor on Publish) -> "someone asked" + 3 tools (3rd hidden = loop) -> tool 1 + bedroom/kitchen
+-> tool 2 + fit cards / gym -> tool 3 + Lerner card + 11 PM room -> morning -> REAL clip EP0_16b (timer start) -> end 1/2/3.
+Real clips reused from EP0 (not new filming); the 3 shots R1-R3 above stay as an option for a later version.
+## Critic pass
+Cut ~25 words (beats.py 10 s over); hook changed from "Someone asked me" (41) to the paradox line (81); empty first second
+fixed in scenes 7, 9, 10, 13; kitchen scene made dark + Dee walks the phone in. Facts: Munger quote, Goldratt 1984, Lerner 2015 (real).
