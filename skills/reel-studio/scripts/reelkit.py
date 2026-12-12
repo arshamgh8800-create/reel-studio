@@ -780,6 +780,94 @@ def b_place(fr, t, sc, place='bedroom', time=None, people=(), crowd=0, seed=1, s
         cast.draw(fr, p['who'], x, scenes.GROUND + 10, t, pose, scale=p.get('scale', scale), k=k_in(t, t0, 0.3), flip=p.get('flip', False),
                   label=p.get('label', False))
 
+# ---------------- WALL room (video 11, 12 Dec: Dee stares at a blank wall; reusable for boredom / focus stories) ----------------
+WALL_FLOOR = 1640
+def wall_bg(fr, time='day'):
+    """Plain room: blank wall, skirting board, floor; day = warm cream wall, night = dark wall + lamp glow."""
+    night = time == 'night'
+    wall, floor = ((40, 42, 54), (26, 24, 30)) if night else ((236, 228, 212), (178, 146, 112))
+    d = ImageDraw.Draw(fr); d.rectangle([0, 0, W, H], fill=wall + (255,))
+    g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+    gd.ellipse([-300, 300, 900, 1500], fill=(255, 200, 120, 60) if night else (255, 255, 255, 70))
+    fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(120)))
+    d = ImageDraw.Draw(fr)
+    d.rectangle([0, WALL_FLOOR - 30, W, WALL_FLOOR], fill=(60, 60, 74) if night else (250, 246, 238))
+    d.line([(0, WALL_FLOOR - 30), (W, WALL_FLOOR - 30)], fill=(30, 30, 38) if night else (205, 196, 180), width=3)
+    d.rectangle([0, WALL_FLOOR, W, H], fill=floor + (255,))
+    for x in range(-200, W + 200, 150): d.line([(x, WALL_FLOOR), (x - 120, H)], fill=tuple(max(0, c - 14) for c in floor), width=3)
+
+def wall_timer(fr, t, sc, frm=30, to=0, start=0.1, end=None, at=0.05, label='WALL TIME', y=720, color=None, stop=None):
+    """Countdown card in minutes ("30:00" -> "26:00"); stop = time it freezes red (he quits)."""
+    t0, t1 = T(sc, start), T(sc, end, sc['dur'])
+    tt = min(t, T(sc, stop)) if stop is not None else t
+    m = nl(frm, to, max(0.0, min(1.0, (tt - t0) / max(0.1, t1 - t0))))
+    red = stop is not None and t >= T(sc, stop)
+    c = Card(470, 140, True, radius=44); c.text(40, 70, tr(label), 's', 32, fill=ui.MUTED_D, anchor='lm')
+    c.text(430, 70, f"{int(m):02d}:{int(round((m % 1) * 60)) % 60:02d}", 'x', 68, fill=RED if red else col(color, WHITE), anchor='rm')
+    pop(fr, sc, c.im, W / 2, y, t, T(sc, at), sfx='tick')
+    if stop is not None: ev(sc, T(sc, stop), 'thud')
+
+def b_wall(fr, t, sc, time='day', pose='sit/calm:r', dee_x=290, scale=15, stand_x=None, timer=None, spot=True,
+           ghost=None, lu=None, thoughts=(), button=None, who='dee', **_):
+    """Dee on a chair staring at a blank wall (taped square = 'the spot').
+    pose: str or [[t, pose]] (sit/sitreach/sitthink + mood; a standing pose = he got up, the empty chair stays);
+    timer {frm, to, start, end, at, stop, label}; ghost {at, until} = dashed outline of a phone that isn't there at his hand;
+    lu {at, until, text} = Lu's face rises on the wall, red whisper bubble; thoughts [{text, at, color}] = notes appear
+    on the wall one by one; button {at, press [t]} = red shock button on a stool, each press = flash + zap."""
+    wall_bg(fr, time); night = time == 'night'; d = ImageDraw.Draw(fr)
+    if spot:   # the spot he stares at
+        x0, y0 = 600, 930
+        d.rectangle([x0, y0, x0 + 300, y0 + 300], outline=(70, 72, 88) if night else (214, 204, 186), width=4)
+        for cx, cy in ((x0, y0), (x0 + 300, y0), (x0, y0 + 300), (x0 + 300, y0 + 300)):
+            d.rectangle([cx - 22, cy - 9, cx + 22, cy + 9], fill=(120, 120, 140) if night else (240, 220, 150))
+    if lu:
+        la, lb = T(sc, lu.get('at', 0.2)), T(sc, lu.get('until'), sc['dur'] + 1)
+        k = ease((t - la) / 0.5) * (1 - ease((t - lb) / 0.3)) if t >= la else 0
+        if k > 0.01:
+            g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([570, 840, 930, 1300], fill=REDGLOW + (int(120 * k),))
+            fr.alpha_composite(g.filter(ImageFilter.GaussianBlur(50)))
+            im = cast.sprite('lu', 'hip/smirk:l', 13); hd = im.crop((0, 0, im.size[0], int(im.size[1] * 0.5)))
+            fr.alpha_composite(alpha(hd, 0.85 * k), (int(750 - hd.size[0] / 2), int(1100 - hd.size[1] / 2 + 40 * (1 - k))))
+            ev(sc, la, 'glitch')
+            if lu.get('text'):
+                bub = text_layer(lu['text'], 66, fill=(255, 90, 90))
+                place(fr, bub, 640, 820, k, 0)
+    for i, th in enumerate(thoughts):
+        ta = T(sc, th.get('at', 0.3 + 0.8 * i))
+        c = Card(470, 104, False, radius=26); c.rect(24, 34, 60, 70, fill=col(th.get('color', 'yellow')), r=10)
+        c.text(84, 52, th['text'], 'x', 38, anchor='lm')
+        pop(fr, sc, c.im, 750, 860 + 125 * i, t, ta, sfx='ding' if th.get('ding') else 'pop')
+    p = pose_at(sc, {who: pose} if isinstance(pose, list) else pose, who, t, 'sit/calm:r')
+    if isinstance(pose, list):
+        for tt, ps in pose:
+            ev(sc, T(sc, tt), 'thud' if not ps.startswith('sit') else 'pop')
+    standing = not p.startswith('sit')
+    if standing:
+        ch = cast.chair_sprite(scale); fr.alpha_composite(ch, (int(dee_x - ch.size[0] / 2), int(WALL_FLOOR - ch.size[1] + scale * 2)))
+    cast.draw(fr, who, (stand_x or dee_x + 170) if standing else dee_x, WALL_FLOOR, t, p, scale=scale, k=1.0)
+    if button:
+        bx, by = dee_x + 400, WALL_FLOOR
+        d = ImageDraw.Draw(fr)
+        d.rectangle([bx - 70, by - 230, bx + 70, by - 205], fill=(70, 70, 82)); d.line([(bx - 50, by - 205), (bx - 60, by)], fill=INK, width=9)
+        d.line([(bx + 50, by - 205), (bx + 60, by)], fill=INK, width=9)
+        pr = [T(sc, x) for x in button.get('press', [])]; hit = any(x <= t < x + 0.35 for x in pr)
+        d.ellipse([bx - 52, by - 290, bx + 52, by - 216], fill=(255, 220, 60) if hit else (230, 40, 40), outline=INK, width=6)
+        d.text((bx, by - 254), 'ZAP', fill=INK, font=font('x', 30), anchor='mm')
+        for x in pr:
+            ev(sc, x, 'impact')
+            if x <= t < x + 0.25:
+                fl = Image.new('RGBA', (W, H), (255, 240, 120, int(110 * (1 - (t - x) / 0.25)))); fr.alpha_composite(fl)
+    if ghost:
+        ga, gb = T(sc, ghost.get('at', 0.3)), T(sc, ghost.get('until'), sc['dur'] + 1)
+        k = ease((t - ga) / 0.25) * (1 - ease((t - gb) / 0.25)) if t >= ga else 0
+        if k > 0.01:
+            gx, gy = ghost.get('x', dee_x + 300), ghost.get('y', WALL_FLOOR - 420)
+            g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g); c_ = (255, 80, 80, int(255 * k))
+            for yy in range(gy - 90, gy + 90, 22): gd.line([(gx - 48, yy), (gx - 48, yy + 11)], fill=c_, width=6); gd.line([(gx + 48, yy), (gx + 48, yy + 11)], fill=c_, width=6)
+            for xx in range(gx - 48, gx + 48, 22): gd.line([(xx, gy - 90), (xx + 11, gy - 90)], fill=c_, width=6); gd.line([(xx, gy + 90), (xx + 11, gy + 90)], fill=c_, width=6)
+            gd.text((gx, gy), '?', fill=c_, font=font('x', 80), anchor='mm'); fr.alpha_composite(g); ev(sc, ga, 'glitch')
+    if timer: wall_timer(fr, t, sc, **timer)
+
 def b_custom(fr, t, sc, fn=None, **args):
     """One-off scene: def <fn>(fr, t, sc, **args) in <spec name>_custom.py next to the spec (use ev() for sounds)."""
     getattr(CUSTOM, fn)(fr, t, sc, **args)

@@ -85,3 +85,9 @@ phone for ~1 s; `think: [t0, t1]` thought bubble with a phone (red 3); `typing: 
 `cast.STYLE = 'line'` (default, A LINE `cast5.py`) or `'pixel'`. Poses in YAML: the usual names (idle walk run cheer tired down + moods)
 or any A LINE body pose as `body/mood`: idle hip hips wave phone phoneup think cross shock cheer point shrug facepalm sad walk walk2 run
 sit sitphone reach stretch  x  idle happy calm smirk think determined shock scared sad angry tired sleep zombie (+ `:r :l :u :d` gaze).
+
+## WALL room (12 Dec, video 11) - boredom / focus / "sit with nothing" stories
+| block | use | args |
+|---|---|---|
+| wall | Dee (or `who`) on a chair at a blank wall with a taped "spot" | time day/night, pose (str or [[t, pose]]; a standing pose = he got up, empty chair stays), timer {frm, to, start, end, at, stop, label} (minutes count down, `stop` freezes red), ghost {at, until} (dashed phone that isn't there), lu {at, until, text} (Lu rises on the wall + red whisper), thoughts [{text, at, color, ding}] (notes on the wall), button {press [t]} (red ZAP button, flash + impact), spot, scale (15), dee_x |
+New A LINE poses: `sitreach` (seated, hand reaching out), `sitthink` (seated, hand on chin); `cast.chair_sprite(scale)` = the empty chair.

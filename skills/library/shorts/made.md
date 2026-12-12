@@ -1,3 +1,7 @@
+- **Video 11 = EXPERIMENT "The wall"** (12 Dec, Sun slot): Dee faces a blank wall 30 min a day for 7 days; Wilson et al. 2014
+  Science (12 of 18 men shocked themselves rather than sit 15 min with their thoughts, after saying they'd pay to avoid it) +
+  Mann & Cadman 2014 (boring task first -> more ideas). Hook score 78. `reels/wall11.yaml`, 17 scenes, 76.6 s, voice 1,133 credits.
+  New reusable block `wall` + poses sitreach/sitthink. Ask: comment DAY 1. Critic fix: Dee visible from frame 0.
 # Shorts made so far (newest first)
 Each one: files + posting text in `media/shorts/<name>/` (mp4, cover, voice, `scenario.md`, `metadata.md`); reelkit spec `skills/reel-studio/reels/<name>.yaml`.
 Numbering = the user's count in `skills/library/requests.md`.

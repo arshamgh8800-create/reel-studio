@@ -1,0 +1,126 @@
+# Video 11 - EXPERIMENT "The wall" (scenario: skills/library/scenarios/shorts/wall11.md)
+name: wall11
+series: "EXPERIMENT"
+voice: ../../../media/shorts/wall11/wall11_voice.mp3
+bright_from: 9
+scenes:
+  - say: "You can't sit alone with your thoughts for 15 minutes. Science proved it."
+    bg: light
+    keys: [alone, proved]
+    block: wall
+    args: {pose: [[0, "sit/calm:r"], ["science", "sit/scared:r"]], timer: {frm: 15, to: 14.6, start: 0.2, end: "end", at: 0}, button: {at: 0}}
+    sfx: [["proved", impact]]
+    fx: [[punch, "proved", {amt: 0.1}]]
+  - say: "So Dee tried 30. Every day, facing a blank wall, for 7 days."
+    bg: light
+    keys: ["30", wall]
+    pill: "NO PHONE · NO MUSIC · NOTHING"
+    pill_y: 540
+    block: wall
+    args: {pose: "sit/determined:r", timer: {frm: 30, to: 30, at: "30", label: "DAY 1 / 7"}}
+    fx: [[hold, "wall", {amt: 0.08, cx: 0.65, cy: 0.55}]]
+  - say: "Day 1. Minute 4, his hand reaches for a phone that isn't there."
+    bg: light
+    keys: [reaches, isn't]
+    pill: "DAY 1"
+    pill_color: orange
+    block: wall
+    args: {pose: [[0, "sit/calm:r"], ["reaches", "sitreach/shock:dr"]], timer: {frm: 30, to: 26, start: 0.1, end: "minute+0.4"}, ghost: {at: "isn't"}}
+    fx: [[glitch, "isn't"]]
+  - say: "Day 2. His brain starts begging. Check something. Anything."
+    bg: dark
+    keys: [begging, anything]
+    pill: "DAY 2"
+    pill_color: red
+    block: wall
+    args: {time: night, pose: [[0, "sit/tired:r"], ["check", "sit/tired:dr"]], timer: {frm: 22, to: 21, start: 0, end: "end"}, lu: {at: "check", text: "just check it..."}}
+  - say: "Why does doing nothing feel this bad?"
+    bg: dark
+    keys: [nothing]
+    block: quote
+    args: {lines: ["Doing nothing", "= pain?"], at: [0.05, "feel"], hi: ["pain?"], size: 110, y: 1000}
+    fx: [[vignette]]
+  - say: "Virginia, 2014. People sat alone with their thoughts for 15 minutes, next to a button that gave a real shock."
+    bg: light
+    keys: ["15", shock]
+    pill: "Wilson et al., Science, 2014"
+    block: wall
+    args: {who: x_stranger1, spot: false, pose: "sit/calm", timer: {frm: 15, to: 13, start: "people", end: "end", label: "ALONE"}, button: {at: 0}}
+    fx: [[hold, "button", {amt: 0.08, cx: 0.7, cy: 0.75}]]
+  - say: "Most had said they'd pay money to avoid that shock."
+    bg: light
+    keys: [pay]
+    pill: "Wilson et al., Science, 2014"
+    blocks:
+      - {block: cards, y0: 720, items: [{title: "\"I'd PAY to avoid it\"", sub: "what they said before", at: "pay"}]}
+      - {block: hero, who: x_stranger1, pose: "cross/determined", scale: 14, y: 1760}
+  - say: "Then 12 of 18 men pressed it anyway. 6 of 24 women too."
+    bg: light
+    keys: ["12", anyway]
+    pill: "Wilson et al., Science, 2014"
+    blocks:
+      - {block: wall, who: x_stranger1, spot: false, pose: [[0, "sit/calm"], ["pressed", "sit/shock"]], button: {press: ["pressed", "anyway", "women"]}}
+      - {block: cards, y0: 640, items: [{title: "12 of 18 men", sub: "pressed it", at: "12", color: red}, {title: "6 of 24 women", sub: "pressed it", at: "women-0.3", color: red}]}
+    sfx: [["pressed", impact], ["anyway", impact]]
+    fx: [[shake, "anyway"]]
+  - say: "Day 3 was the worst. Minute 12, Dee gets up to quit."
+    bg: dark
+    keys: [worst, quit]
+    pill: "DAY 3"
+    pill_color: red
+    block: wall
+    args: {time: night, pose: [[0, "sit/angry:r"], ["gets", "hips/angry"]], timer: {frm: 30, to: 18, start: 0, end: "minute+0.4", stop: "gets"}}
+    fx: [[shake, "quit"]]
+  - say: "Then he sits back down. And something shows up."
+    bg: dark
+    keys: [sits, something]
+    block: wall
+    args: {time: night, pose: [[0, "hips/sad"], ["sits", "sit/calm:r"], ["something", "sit/think:u"]], thoughts: [{text: "...?", at: "shows", color: blue}]}
+    sfx: [["shows", riser]]
+  - say: "Day 4. The message he never answered. The plan he kept avoiding."
+    bg: light
+    keys: [message, plan]
+    pill: "DAY 4"
+    pill_color: blue
+    block: wall
+    args: {time: day, pose: "sitthink/think:r", thoughts: [{text: "reply to Sam", at: "message", color: blue}, {text: "the plan I avoid", at: "plan", color: orange}]}
+  - say: "Day 5. An idea for his project. Then another one."
+    bg: light
+    keys: [idea, another]
+    pill: "DAY 5"
+    pill_color: green
+    block: wall
+    args: {time: day, pose: [[0, "sitthink/think:r"], ["idea", "sit/happy:r"]], thoughts: [{text: "idea: the intro", at: "idea", color: green, ding: true}, {text: "idea: 2nd video", at: "another", color: green, ding: true}]}
+    fx: [[punch, "idea", {amt: 0.08}]]
+  - say: "A UK study found people who first copied phone numbers for 15 minutes came up with more ideas afterward."
+    bg: light
+    keys: [copied, ideas]
+    pill: "Mann & Cadman, 2014"
+    blocks:
+      - {block: place, place: park, time: morning, people: [{who: x_stranger2, x: 300, pose: "sit/tired"}, {who: dee, x: 780, pose: "sit/happy"}]}
+      - {block: cards, y0: 620, items: [{title: "15 min copying numbers", sub: "the boring task", at: "copied"}, {title: "more ideas after", sub: "uses for 2 plastic cups", at: "ideas", color: green, check: "afterward"}]}
+  - say: "Day 7. The wall didn't give Dee anything."
+    bg: light
+    keys: [anything]
+    pill: "DAY 7"
+    pill_color: green
+    block: wall
+    args: {time: day, pose: "sit/calm:r", timer: {frm: 1, to: 0, start: 0, end: "wall", color: green, label: "DAY 7 / 7"}}
+    sfx: [["wall", ding]]
+  - say: "The thoughts were always there. He'd just never been quiet long enough to hear one finish."
+    bg: dark
+    keys: [always, finish]
+    block: quote
+    args: {lines: ["The thoughts were there.", "He was never quiet", "long enough."], at: [0.05, "never", "long"], hi: ["quiet"], size: 84, y: 1000}
+    sfx: [[0, riser], ["finish", impact]]
+    fx: [[flash, "finish"]]
+  - say: "[faster] Try it today. 10 minutes. No phone, no music, no podcast. Write down what shows up."
+    bg: light
+    keys: ["10", write]
+    block: list
+    args: {title: "THE WALL · 10 MIN", items: [{text: "10 minutes, sit or walk", at: "10"}, {text: "no phone, music, podcast", at: "phone"}, {text: "write what shows up", at: "write"}]}
+  - say: "Comment Day One if you're doing it tonight."
+    bg: dark
+    keys: [day, one]
+    block: end
+    args: {question: "Doing it tonight?", options: ["DAY 1"], colors: [green], at: 0.05, follow_at: "tonight"}

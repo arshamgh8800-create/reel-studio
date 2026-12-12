@@ -378,6 +378,14 @@ def line_sprite(key, pose='idle', scale=6):
     im = im.resize((max(1, int(im.size[0] * k)), max(1, int(im.size[1] * k))), Image.LANCZOS)
     return im.crop((0, 0, im.size[0], int(LINE_FEET * k) + 2 * scale))
 
+@functools.lru_cache(8)
+def chair_sprite(scale=6):
+    """Empty chair (A LINE sit poses) at the same size/feet line as line_sprite()."""
+    import cast5
+    im = cast5.chair(); k = 40 * scale / LINE_H
+    im = im.resize((max(1, int(im.size[0] * k)), max(1, int(im.size[1] * k))), Image.LANCZOS)
+    return im.crop((0, 0, im.size[0], int(LINE_FEET * k) + 2 * scale))
+
 @functools.lru_cache(None)
 def pixel_sprite(key, pose='idle', scale=6):
     c = CAST[key]; g = G(); pose, _, gaze = pose.partition(':')

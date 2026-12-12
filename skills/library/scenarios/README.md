@@ -6,6 +6,7 @@ New scenario: copy `TEMPLATE.md`. Rendered files + posting text are in `media/<s
 |---|---|---|---|
 | `longs/ep0/` | 66-day EP0 "How not to be a monkey" (upload Sun 13 Dec 18:00) | long | script + 19-shot list DONE, 52-s sample; waiting for his clips + paid voice |
 | `longs/long1/` | Monk Mode long (old L1) | long | scenario ready, NOT made (idea) |
+| `shorts/wall11.md` | video 11 The wall (EXPERIMENT) | Short | DONE |
 | `shorts/wolf10.md` | video 10 Two wolves | Short | DONE |
 | `shorts/vs9.md` | video 9 Day 8 vs Day 48 | Short | DONE |
 | `shorts/brain8.md` | video 8 The 4 types who never finish | Short | DONE, POSTED |

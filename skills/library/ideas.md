@@ -3,7 +3,6 @@ Rule: an idea only becomes a video through the source pipeline + scenario (`skil
 When an idea is used, move its line to `shorts/made.md` (or the long plan) and delete it here.
 
 ## Short ideas (dated slots in `topics/roadmap.md`)
-- EXPERIMENT: Wall-staring 30 min a day for 7 days
 - MINDSET RACE EP 3 The Bar (who hangs on longest, + Rage) · EP 4 The Escape Room · EP 5 Born Rich · EP 6 The Mountain · EP 7 The Last One Awake (sleep vs scroll) · EP 8 The 365-Day Rope
 - BRAIN LAB: Why your brain quits on day 3 · Cheap dopamine vs earned dopamine
 - VERSUS: Perfectionist vs Action Taker (wait: too close to video 8 Ob) · "I have to win" vs "I need to win"

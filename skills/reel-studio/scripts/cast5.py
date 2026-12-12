@@ -190,6 +190,8 @@ POSES = {   # la/ra = screen-left / right arm (upper, fore); ll/rl = legs (thigh
     'run':      dict(la=(40, 120), ra=(-46, -10), ll=(-62, 8), rl=(30, 72), dy=-20, tilt=-6, hand_l='fist', hand_r='fist'),
     'sit':      dict(la=(16, 70), ra=(12, 60), ll=(82, 0), rl=(86, -3), dy=150, chair=True),
     'sitphone': dict(la=(8, 120), ra=(-6, -126), ll=(82, 0), rl=(86, -3), dy=150, chair=True, tilt=10, phone='chest'),
+    'sitreach': dict(la=(16, 70), ra=(62, 72), ll=(82, 0), rl=(86, -3), dy=150, chair=True, tilt=7, hand_r='open'),
+    'sitthink': dict(la=(24, 82), ra=(-26, 170), ll=(82, 0), rl=(86, -3), dy=150, chair=True, tilt=-8, front=True),
     'reach':    dict(la=(-12, -4), ra=(70, 80), ll=(-4, 0), rl=(4, 0), tilt=6, hand_r='open'),
     'stretch':  dict(la=(-160, -175), ra=(160, 175), ll=(-4, 0), rl=(4, 0), hand_l='open', hand_r='open'),
 }
@@ -268,14 +270,20 @@ def torso(p, c, shY, hipY):
     elif kind == 'suit':
         p.poly([(CX - 24, shY - 24), (CX + 24, shY - 24), (CX, shY + 60)], WHITE, 4); p.poly([(CX - 7, shY - 10), (CX + 7, shY - 10), (CX, shY + 50)], c.get('tie', (180, 40, 50)))
 
+def _chair(p, hipY):
+    wood = (240, 190, 60)
+    p.poly([(CX - 90, hipY + 6), (CX + 160, hipY + 6), (CX + 160, hipY + 30), (CX - 90, hipY + 30)], wood, OW)
+    p.poly([(CX - 112, hipY - 200), (CX - 86, hipY - 200), (CX - 86, hipY + 20), (CX - 112, hipY + 20)], wood, OW)
+    for x in (CX - 76, CX + 140): p.ln([(x, hipY + 30), (x, GROUND)], INK, 9)
+
+def chair():
+    """The empty chair of the sit poses (same canvas as figure()), e.g. after a character stands up."""
+    p = Pen(); _chair(p, HIPY + POSES['sit']['dy']); return p.out()
+
 def figure(key='mo', pose='idle', mood='idle', prop=True):
     c = cast.CAST[key]; P = POSES[pose]; p = Pen(); dy = P.get('dy', 0) - P.get('jump', 0)
     shY, hipY = SHY + dy, HIPY + dy
-    if P.get('chair'):
-        wood = (240, 190, 60)
-        p.poly([(CX - 90, hipY + 6), (CX + 160, hipY + 6), (CX + 160, hipY + 30), (CX - 90, hipY + 30)], wood, OW)
-        p.poly([(CX - 112, hipY - 200), (CX - 86, hipY - 200), (CX - 86, hipY + 20), (CX - 112, hipY + 20)], wood, OW)
-        for x in (CX - 76, CX + 140): p.ln([(x, hipY + 30), (x, GROUND)], INK, 9)
+    if P.get('chair'): _chair(p, hipY)
     # legs + shoes
     shoe = c.get('sc', (240, 240, 240))
     for (a1, a2), hip, side in ((P['ll'], (CX - 30, hipY - 6), -1), (P['rl'], (CX + 30, hipY - 6), 1)):
