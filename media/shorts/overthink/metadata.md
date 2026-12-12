@@ -1,5 +1,5 @@
 # Video 12 - "How to stop overthinking" (YOU ASKED) - publish Mon 14 Dec 03:00 Istanbul (= Sun 7 PM New York)
-Files: `overthink.mp4`, `overthink_cover.jpg`, `overthink_voice.mp3`. Spec `skills/reel-studio/reels/overthink.yaml`.
+Files: `overthink.mp4` (71.4 s, 1080x1920), `overthink_cover.jpg`, `overthink_voice.mp3`. Spec `skills/reel-studio/reels/overthink.yaml`.
 Post it as a REPLY to @oolly234's comment on video 11 (Instagram: comment > Reply > reel icon), or post normally + reply to the comment with the link.
 
 ## Instagram caption

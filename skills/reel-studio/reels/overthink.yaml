@@ -3,7 +3,7 @@
 name: overthink
 series: "YOU ASKED"
 voice: ../../../media/shorts/overthink/overthink_voice.mp3
-bright_from: 15
+bright_from: 13
 scenes:
 - say: You don't overthink. You just never close the decision.
   bg: dark
@@ -220,14 +220,14 @@ scenes:
   - - shake
     - never
 - say: So this week, one rule. 10 minutes of movement a day. Nothing else.
-  bg: light
+  bg: dark
   keys:
   - '10'
   - nothing
   blocks:
   - block: place
     place: gym
-    time: day
+    time: night
     people:
     - who: dee
       x: 540
