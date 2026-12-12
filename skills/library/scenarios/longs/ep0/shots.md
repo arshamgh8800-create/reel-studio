@@ -28,3 +28,9 @@ File names for Drive folder `66days`: EP0_01 ... EP0_19.
 
 Film plan (2 days): NIGHT set 01 02 07 12 (one evening, ~2 min raw) · DESK set 03 04 09 10 11 15 16 17 18 19 (~4.5 min) ·
 OUTSIDE 08 (~40 s) · SCREEN RECORDINGS 05 06 13 14 (~2.5 min, no camera needed).
+
+## Text on paper (user 12 Dec: write it in ENGLISH, the channel is English) - block capitals, thick black pen, write slowly, top-down
+- 03 "five-year plans" (same page is torn + crumpled in 04):
+  `5-YEAR PLAN` / `2027 - LEARN A REAL SKILL` / `2028 - START MY OWN THING` / `2029 - MOVE TO A NEW CITY` / `2030 - MY OWN HOUSE`
+  (he may swap lines for his own real goals - in English, max 5 lines, no money / numbers of money)
+- 18 notebook, new clean page: `DAY 1 / 66` / `13 DEC` / `90 MIN - CONTENT ONLY` (tick ✓ after the 90 min, can be shot later)
