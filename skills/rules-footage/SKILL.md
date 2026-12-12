@@ -30,6 +30,14 @@ description: Rules for the user's REAL footage in Voidmind_SRD videos - how he m
 - Every clip: denoise + light sharpen + colour grade to the scene mood; trim to the best 3-12 s; slow push-in allowed.
 - Until clips exist, the glass window shows a striped "YOUR CLIP" placeholder with the shot name (see `scripts/ep0_sample.py`).
 
+## Real clips in SHORTS too (user decision 12 Dec)
+- Why: the niche is full of faceless animation channels giving tips; his real clips = PROOF, nobody can copy them.
+- Hybrid, never a replacement: Dee + animation stay the brand; 1-2 real clips per Short (~20-30% of the runtime).
+- Same pattern as the longs: Dee does the action -> his real clip appears as proof in the glass window, pill "● REAL · DAY n".
+- No extra filming: reuse the 66-day series footage (action in the centre third so it crops to 9:16); faceless rules above.
+- Test, don't guess: first ones as 2 versions (with / without real clip) via IG Trial Reels, compare watch time after 48 h.
+- First one: "How to stop overthinking" (`skills/library/ideas.md`) - ~5 s clip of his hand writing the brain-dump on paper.
+
 ## Stock footage / AI clips
 - `vidiq_find_broll` (landscape, credit the photographer in the description) or his own stock; AI images / clips only where no
   footage exists (they cost credits). No clips of other creators.
