@@ -38,3 +38,10 @@ OUTSIDE 08 (~40 s) · SCREEN RECORDINGS 05 06 13 14 (~2.5 min, no camera needed)
 ## Status (12 Dec): FILMED 03, 04, 18. To film: 01 02 05-17 19.
 Typed / on-screen text for the rest (English): 10 type "Day one of something new." -> delete, "I'm finally starting" -> delete;
 14 AI prompt "Write a 60-second script: why we quit on day 3"; 16 timer 90:00; 05/06 thumbnail of the video he stops on gets blurred in the edit.
+
+## Footage check (12 Dec, Drive `66days`)
+Received: 09 (a-e), 10, 11, 15 (+a), 16 (a-c), 17 (+a, b), IMG_9261-9267 + 9278 (= shots 03/04/18, not renamed). Used in
+`media/longs/ep0/ep0_sample_real.mp4`: IMG_9266 (03, 5-year plan written in English - good) + EP0_09b (09 desk pan).
+Fix list: IMG_9261 shows ear / beard / neck tattoo -> not faceless, do not use (re-shoot top-down like IMG_9263-66);
+EP0_17a only 1.3 s and tilted -> re-shoot 17 (>= 60 s, level, from behind); monitor text visible at the top of the desk shots
+(Persian chat) -> cropped in edit, keep the monitor out of frame next time. Files > 10 MB cannot be pulled by the Drive connector.

@@ -73,6 +73,30 @@ def glass(bg, box, label, pilltxt, warm=False):
     p = pill(pilltxt, bg=(14, 14, 18, 200), dot=RED, size=24); out.alpha_composite(p, (24, 24))
     return out
 
+# ---------- his REAL clips inside the glass window (12 Dec: first footage; raw files stay outside the repo) ----------
+CLIPDIR = os.environ.get('EP0_CLIPS', '')
+def load_clip(name, w, h, crop=None, speed=1.0, dur=8.0):
+    """Decode one clip to frames (w x h, 30 fps): crop 'cw:ch:x:y', light grade, optional slow-down. None if missing."""
+    path = os.path.join(CLIPDIR, name)
+    if not CLIPDIR or not os.path.exists(path): return None
+    vf = (f"crop={crop}," if crop else "") + f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}," \
+         f"hqdn3d=2:2:4:4,eq=contrast=1.05:saturation=0.92:gamma=0.97,setpts=PTS/{speed},fps={FPS}"
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-t', str(dur / speed if speed < 1 else dur), '-vf', vf,
+                          '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3)
+
+def real_glass(frames, t, pilltxt, w, h):
+    """Frosted-glass window with the real clip at clip time t (holds the last frame)."""
+    f = Image.fromarray(frames[min(len(frames) - 1, max(0, int(t * FPS)))]).convert('RGBA')
+    m = Image.new('L', (w, h), 0); rr(ImageDraw.Draw(m), (0, 0, w - 1, h - 1), 34, fill=255)
+    out = Image.new('RGBA', (w + 8, h + 8), (0, 0, 0, 0)); g = Image.new('RGBA', (w, h)); g.paste(f, (0, 0), m)
+    rr(ImageDraw.Draw(out), (0, 0, w + 7, h + 7), 38, outline=(255, 255, 255, 150), width=3)
+    out.alpha_composite(g, (4, 4))
+    hl = Image.new('RGBA', (w, h), (0, 0, 0, 0)); rr(ImageDraw.Draw(hl), (2, 2, w - 3, h // 4), 32, fill=(255, 255, 255, 14))
+    out.alpha_composite(hl, (4, 4))
+    out.alpha_composite(pill(pilltxt, bg=(14, 14, 18, 200), dot=RED, size=24), (24, 24))
+    return out
+
 # ---------- rooms ----------
 def bedroom(dim=1.0):
     im = Image.new('RGBA', (W, H), (16, 18, 34, 255)); d = ImageDraw.Draw(im)
@@ -188,18 +212,22 @@ def sc_plan(fr, t):          # 19.3 - 29.0  writing plans
     n = 1 + int(max(0, t - 20.3) / 0.45) if t < 23.4 else 7
     for i in range(min(n, 7)):  # pile of drafts on the desk
         rnd = random.Random(i); paste_a(fr, PAPER, 860 + rnd.randint(-40, 40), 590 - i * 7, 1.0)
-    a = k(t, 19.6, 0.5); c = plan_card(n).copy(); d = ImageDraw.Draw(c)
-    for j, (t0, s) in enumerate(PLAN_ITEMS):
-        if t > t0:
-            kk = k(t, t0, 0.3); y = 200 + j * 100
-            d.rounded_rectangle((44, y - 30, 104, y + 30), 12, outline=(200, 196, 186), width=4)
-            d.text((130, y), s, font=F('s', 38), fill=(30, 30, 34, int(255 * kk)), anchor='lm')
-    if t > 24.8:
-        pk = k(t, 24.8, 0.25); paste_a(c, pill("BIG", bg=RED + (255,), size=26), 590, 70, pk)
-    put_card(fr, c, 1420, 520 + 40 * (1 - a), a)
+    a = k(t, 19.6, 0.5)
+    if CL_PLAN is not None:
+        gw = real_glass(CL_PLAN, t - 19.6, "REAL · DAY 0 · 5-YEAR PLAN", 860, 516)
+        if t > 24.8: pk = k(t, 24.8, 0.25); paste_a(gw, pill("BIG", bg=RED + (255,), size=30), 780, 60, pk)
+        put_card(fr, gw, 1420, 500 + 40 * (1 - a), a)
+    else:
+        c = plan_card(n).copy(); d = ImageDraw.Draw(c)
+        for j, (t0, s_) in enumerate(PLAN_ITEMS):
+            if t > t0:
+                kk = k(t, t0, 0.3); y = 200 + j * 100
+                d.rounded_rectangle((44, y - 30, 104, y + 30), 12, outline=(200, 196, 186), width=4)
+                d.text((130, y), s_, font=F('s', 38), fill=(30, 30, 34, int(255 * kk)), anchor='lm')
+        put_card(fr, c, 1420, 520 + 40 * (1 - a), a)
     if 21.8 < t < 23.4:
-        paste_a(fr, text_im("again", 'i', 64, (255, 214, 10)), 1420, 140, k(t, 21.8, 0.2))
-    if t > 22.6 and t < 23.4: paste_a(fr, text_im("and again", 'i', 64, (255, 214, 10)), 1420, 210, k(t, 22.6, 0.2))
+        paste_a(fr, text_im("again", 'i', 64, (255, 214, 10)), 1180, 175, k(t, 21.8, 0.2))
+    if t > 22.6 and t < 23.4: paste_a(fr, text_im("and again", 'i', 64, (255, 214, 10)), 1560, 175, k(t, 22.6, 0.2))
 
 def sc_cal(fr, t):           # 29.0 - 33.0  two weeks
     fr.alpha_composite(GRID)
@@ -233,16 +261,20 @@ def sc_end(fr, t):           # 43.1 - end  not lazy, tired
     fr.alpha_composite(GRID)
     pose = DEE_SHRUG if t < 46.0 else DEE_SAD
     paste_a(fr, pose, 520, 590)
-    if t > 43.8:
+    if t > 43.8 and not (CL_DESK is not None and t > 46.4):
         im = text_im("lazy", 'x', 120, (150, 150, 160)); d = ImageDraw.Draw(im)
         if t > 44.4: sk = k(t, 44.4, 0.25); d.line([(8, im.height / 2), (8 + (im.width - 16) * sk, im.height / 2)], fill=RED, width=12)
         paste_a(fr, im, 1250, 350, k(t, 43.8, 0.2))
-    if t > 45.1:
+    if t > 45.1 and not (CL_DESK is not None and t > 46.4):
         paste_a(fr, text_im("tired.", 'i', 150, (250, 250, 250)), 1250, 520, k(t, 45.1, 0.3))
+    if CL_DESK is not None and t > 46.4:
+        a = k(t, 46.4, 0.5); put_card(fr, real_glass(CL_DESK, t - 46.4, "REAL · DAY 0 · MY DESK", 760, 428), 1250, 470 + 30 * (1 - a), a)
     if t > 48.9:
-        paste_a(fr, text_im("where do I even start?", 'm', 50, (180, 180, 190)), 1250, 720, k(t, 48.9, 0.4))
+        paste_a(fr, text_im("where do I even start?", 'm', 50, (220, 220, 230)), 1250, 760 if CL_DESK is not None else 720, k(t, 48.9, 0.4))
 
 YT = yt_tile(); CAL = calendar(0)
+CL_PLAN = load_clip('IMG_9266.mov', 860, 516, crop='1300:780:250:300', dur=9.7)     # shot 03 (writing the 5-year plan)
+CL_DESK = load_clip('EP0_09b.mov', 760, 428, speed=0.7, dur=5.3)                    # shot 09 (pan over unfinished things)
 PAPER = card(260, 40, (245, 243, 236), 6)
 ST_MADE = stat_card("PLANS MADE THIS YEAR", "lost count", (40, 40, 44))
 ST_KEPT_Q = stat_card("PLANS KEPT", "?", (150, 150, 160)); ST_KEPT = stat_card("PLANS KEPT", "0", RED)
