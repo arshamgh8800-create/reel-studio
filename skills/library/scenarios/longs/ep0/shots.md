@@ -62,3 +62,19 @@ EP0_17a only 1.3 s and tilted -> re-shoot 17 (>= 60 s, level, from behind); moni
 | EP0_17a (1.3 s, tilted) | - | _REJECTED | unusable |
 | IMG_9299 (11:22, 673 MB) | from behind at the desk, timer on desk screen then BIG countdown on the monitor (1:29 -> ~0:34), real work | EP0_19 | OK = shot 19 (daylight; push-in done in edit) + timelapse material. Side profile / ear / neck tattoo at moments when he turns -> use only back-of-head parts |
 All good files -> folder `EP0/`. STILL TO FILM: 01 02 07 08 12 13.
+
+## Last 6 shots - exact directions (13 Dec)
+All: landscape, 1080p 30 fps, phone locked on something (no hand-held), AE/AF lock, no zoom, Do Not Disturb on,
+3 s still at start + end, 2-3 takes. No face / ear / neck in frame. Name `EP0_01a`, `EP0_01b`... -> folder `EP0/`.
+Continuity: the video he watched was on the TV (EP0_05-06) -> 07 + 12 use the same TV.
+- 01 (30 s x2): real night, all lights off, in bed. Camera at bed level beside him, frame = hands + phone + blanket only.
+  Scroll Instagram/YouTube slowly, stop, scroll again. Screen light on the hands is the shot. Phone brightness max.
+- 02 (15 s x3): same set-up. Lock the phone, put it face-down on the blanket, hand stays 1 s, then leaves frame. Hold 5 s.
+- 07 (30 s x2): camera behind him at head height, slightly to the side: back of head + shoulders, TV playing the
+  Khashayar video (same as 05). Room dark, only TV light. He does not move, then leans forward a little at the end.
+- 12 (30 s x2): TV turned off (black), room dark, one small lamp on. Very slow pan (or phone sliding on the desk)
+  from the dark TV to him sitting still from behind / or empty chair. 10 s of no movement inside.
+- 13 (60 s, screen recording, phone or PC): his OLD channel page -> Videos -> sort Oldest -> scroll slowly ->
+  open one old discipline animation -> let it play 10-15 s. English UI, no notifications, no Persian chats.
+- 08 (40 s x3, daytime, busy pavement): camera low (knee height or pointing down) = his feet walking + feet/legs of
+  people passing. No faces of others. One take walking towards camera on a fixed phone, one POV down at his shoes.
