@@ -1,5 +1,5 @@
 # Video 14 - VERSUS "Perfectionist me vs Action me" - publish Wed 16 Dec 03:00 Istanbul (= Tue 7 PM New York) - DAY 4/66
-Files: `perfect14.mp4`, `perfect14_cover.jpg`, `perfect14_voice.mp3`. Spec `skills/reel-studio/reels/perfect14.yaml`.
+Files: `perfect14.mp4` (52.1 s, 1080x1920, -16.9 LUFS), `perfect14_cover.jpg`, `perfect14_voice.mp3`. Spec `skills/reel-studio/reels/perfect14.yaml`.
 BEFORE POSTING: check the view count of "4 Types" (the "one got four views" line). If it moved a lot, tell Claude -> 1 scene re-render.
 
 ## Instagram caption

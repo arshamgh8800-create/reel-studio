@@ -31,9 +31,9 @@ scenes:
     bg: dark
     keys: [typed, deleted]
     block: footage
-    args: {path: /tmp/claude-0/s/826857750193/scratchpad/clips/p10b.mp4, start: 0, glass: "REAL · MY SCREEN", at: 0, y: 1000}
+    args: {path: /tmp/claude-0/s/826857750193/scratchpad/clips/p10b.mp4, start: 0, speed: 1.3, glass: "REAL · MY SCREEN", at: 0, y: 1000}
     sfx: [["deleted", thud]]
-    fx: [[hold, "deleted", {amt: 0.06, cx: 0.3, cy: 0.35}]]
+    fx: [[hold, "typed", {amt: 0.12, cx: 0.35, cy: 0.5}]]
   - say: "My own words: if I start something, it has to be perfect from day one. So most of the time, I never started."
     bg: dark
     keys: [perfect, never]
