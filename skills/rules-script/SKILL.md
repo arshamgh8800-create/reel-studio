@@ -15,6 +15,8 @@ Originality check before voicing: `python3 skills/reel-studio/scripts/originalit
 ## 2. Scenario (never skip, 8 Dec)
 - Design with `skills/scenario-architect/SKILL.md`: hook -> body -> open loop -> re-hook -> ... -> payoff;
   cut filler, cliches, boring beats; hook score (best of several); critic pass on the text; never ask for approval.
+- HOOKS: pick from `references/hooks.md` first (Tier A / B templates + rules, user 13 Dec): 3 options from 3 families ->
+  `hookscore.py` -> best; write the template number in the scenario (`hook: T25`); never the same template twice in a row.
 - Final table = one beat = one scene (Shorts 2-5 s; longs 3-8 s) with its line, visual, edit FX + SFX.
 - Formats: pick first from `references/formats.md` (race, versus, fable, list, quote, experiment, explainer, SILENT STORY).
   Weekly series grid: Mon RACE / Tue BRAIN LAB / Wed VERSUS / Thu LU FILES / Fri RULES / Sat FABLE / Sun EXPERIMENT.
