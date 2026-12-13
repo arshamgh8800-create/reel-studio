@@ -78,3 +78,10 @@ Continuity: the video he watched was on the TV (EP0_05-06) -> 07 + 12 use the sa
   open one old discipline animation -> let it play 10-15 s. English UI, no notifications, no Persian chats.
 - 08 (40 s x3, daytime, busy pavement): camera low (knee height or pointing down) = his feet walking + feet/legs of
   people passing. No faces of others. One take walking towards camera on a fixed phone, one POV down at his shoes.
+
+## Check 13 Dec (2) - he moved files into `EP0/` himself; IMG_9299 now = EP0_19a
+| file | content | verdict |
+|---|---|---|
+| EP0_13.mp4 (1:44, 1920x1032 screen rec) | desktop -> Google -> YouTube home -> HIS channel page (Mind Engineering playlist, Shorts) -> opens "Rewrite Your Life: 10 Best Habits", plays full screen | OK = shot 13. Use from the channel page on; YouTube home part shows other creators' thumbnails -> skip. The old video has anime clips -> max 3-4 s of it, inside the glass window (Content ID risk) |
+| EP0_19.MOV (5:28) | top-down over the desk: big countdown on monitor 34:39 -> 00:07, writing in notebook | OK. Use 21:45 -> 00:07 (writing, then timer runs out) = END of Day 1 / shot 18-19 bridge. Skip 34:39-22:00: phone in his hand during "full focus" |
+STILL TO FILM: 01 02 07 08 12.
