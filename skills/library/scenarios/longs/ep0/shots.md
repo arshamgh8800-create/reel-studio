@@ -45,3 +45,7 @@ Received: 09 (a-e), 10, 11, 15 (+a), 16 (a-c), 17 (+a, b), IMG_9261-9267 + 9278 
 Fix list: IMG_9261 shows ear / beard / neck tattoo -> not faceless, do not use (re-shoot top-down like IMG_9263-66);
 EP0_17a only 1.3 s and tilted -> re-shoot 17 (>= 60 s, level, from behind); monitor text visible at the top of the desk shots
 (Persian chat) -> cropped in edit, keep the monitor out of frame next time. Files > 10 MB cannot be pulled by the Drive connector.
+
+## Footage check (13 Dec, Drive `66days`)
+New today: EP0_05.MOV (05), EP0_14.mp4 (14), EP0_17c.MOV (17 re-shoot), IMG_9298.MOV (unknown - ask him which shot).
+Still to film: 01 02 06 07 08 12 13 19 (06 may be inside EP0_05 - check when editing).
