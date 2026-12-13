@@ -16,6 +16,7 @@ description: The project's memory and filing system (Voidmind_SRD). Use at the S
 | current status (what is done / next / pending posts / credits) | `README.md` -> STATUS |
 | every request he makes (video or not), numbered videos | `requests.md` |
 | idea not made yet (Short or long) | `ideas.md` |
+| THE VIDEO LIST: every video, number, YouTube date, ready-by, status (the ONE list, edit directly) | `video-list.md` |
 | topic plans, dated roadmap, trend research | `topics/` (`topic-plan.md`, `roadmap.md`, `trends-YYYY-MM.md`) |
 | list of Shorts made + details | `shorts/made.md` |
 | 66-day series: plan / story bible (facts, loops, episode log) | `longs/66-days/plan.md`, `longs/66-days/story-bible.md` |
