@@ -3,15 +3,20 @@ name: rules-animation
 description: Visual rules for Voidmind_SRD videos - the UI-explainer look, the 4 fixed characters (A LINE / pixel), scenes and places, problem-object clarity, editing techniques (zooms, whips, cuts, pace), covers and thumbnails, brand signatures. Use when designing, animating, editing or checking any visual.
 ---
 
-# Animation, look & editing rules
+# Chapter 5 - Animation, look & editing
+> Contents: 5.1 Look · 5.2 The cast = 4 fixed characters, TWO looks only · 5.3 Places · 5.4 Clarity of the problem object · 5.5 Editing - Shorts · 5.6 Editing - long videos · 5.7 Cover / thumbnail · 5.8 Check before delivering
+> Index of all chapters: `skills/RULEBOOK.md`
 
-## Look (UI-explainer, engine `skills/reel-studio/scripts/ui.py`)
+
+## 5.1 Look
+_UI-explainer, engine `skills/reel-studio/scripts/ui.py`_
 Dark / cream grid backgrounds switched per section, rounded cards with soft shadow, Inter font, key word in italic serif
 inside a blue selection box, counters / bars / pills, cursor clicks. Palette = constants in `ui.py` (never invent brand colours).
 Style card `references/style-ui-explainer.md`; 7 brand signatures (>= 5 per video) + banned look in `references/brand-style.md`.
 Footage only inside UI windows (never full screen) - see `skills/rules-footage/SKILL.md`.
 
-## The cast = 4 fixed characters, TWO looks only (user 11 Dec)
+## 5.2 The cast = 4 fixed characters, TWO looks only
+_user 11 Dec_
 - Mo / Dee / Ob / Lu keep names, looks, roles and personalities forever (card `references/cast.md`). Dee = the viewer's avatar
   (and the user's avatar in the 66-day series). Other people = extras (`cast.EXTRAS`), never new named leads. No voices (speech bubbles only).
 - Cast in at least half of the scenes of every Short and on the cover.
@@ -26,31 +31,38 @@ Footage only inside UI windows (never full screen) - see `skills/rules-footage/S
   after 48 h (3-s hold, avg watch %, shares + saves per 1k); log in `skills/library/README.md`; decide after 3 reels.
 - TODO: rebuild the 5-alarms skit (`reels/onemore.yaml`) with fixed-length cast5 arms (bed arms in `b_bed` still stretch).
 
-## Places (user 10 Dec - "why always the same scene?")
+## 5.3 Places
+_user 10 Dec - "why always the same scene?"_
 - Every video moves through >= 3 places / times of day (`scripts/scenes.py`, block `place`: 20 places x morning/day/sunset/night x alone/crowd).
 - 50 ready vertical scenes `scenes.FIFTY` (catalogue `skills/reel-studio/assets/scenes_50.png`). Horizontal scenes are built with the first long that needs them (new layouts, not crops).
 - A missing place -> add it to the library (reusable), never a one-off.
 
-## Clarity of the problem object (user 10 Dec on video 10)
+## 5.4 Clarity of the problem object
+_user 10 Dec on video 10_
 In the first 3 s the viewer must SEE the distraction: it acts (phone `buzz`: shakes, light, arcs, sound), the character reacts
 (`glance`, gaze suffix), his mind shows it (`think` bubble). Props readable in 0.5 s (phone = camera bump with 3 lenses).
 Characters never sit frozen: typing bob, glances, mood change every 2-3 s.
 
-## Editing (Shorts, user 8 Dec)
+## 5.5 Editing - Shorts
+_Shorts, user 8 Dec_
 - One real edit technique every 2-3 s, each with its SFX: `ui.punch_zoom` (key word / reveal), `ui.hold_zoom` (cut-in to a detail),
   `ui.ken_burns` (no static shot ever), `ui.shake` (fail), `ui.whip` (scene change), `ui.glitch` (temptation), `ui.flash` (payoff),
   `ui.vignette` (tense beat), hard cuts on the beat, jump-cut zoom on repeated words. No shot over 3 s without a change.
 - SILENT STORY: pace changes on purpose (slow holds in the trap, 0.5-0.8 s montage cuts in the grind, 3-5 s hold at the payoff);
   `DAY n` counter top-left; first shot = last shot changed.
 
-## Editing (long videos, CALM STYLE, user 10 Dec, ref youtu.be/80Xk-RqnDJA)
+- SERIES IDENTITY ON EVERY SHORT (user 13 Dec): DAY n/66 meter in a top corner (same style as the longs); 1 real clip
+  only where it fits (`rules-footage`). End card max ~1 s (no long silent tail).
+
+## 5.6 Editing - long videos
+_long videos, CALM STYLE, user 10 Dec, ref youtu.be/80Xk-RqnDJA_
 Shots 3-5 s (one visual per 4-8 s) with holds and slow pans; Ken Burns 1.0->1.04/1.1; punch zoom ONLY on the 1-2 key moments of a
 chapter; soft dip cuts; alternate 3 scene types (real footage window -> clean card / chart -> cast story moment), never 3 of one type
 in a row; ONE running meter for the whole video (`DAY n / 66`, "FOCUS %").
 
-## Cover / thumbnail
+## 5.7 Cover / thumbnail
 - Shorts: adapt `scripts/thumb4.py` (newest: `thumb_wolf10.py`), 9:16, check the grid crop (3x4). Long: 1280x720 from a 2560x1440
   render, 3-4 big words, one cast character or one object. Never reveal the payoff.
 
-## Check before delivering
+## 5.8 Check before delivering
 `skills/reel-critic` on the rendered video (ONE contact sheet, first 3 s, sound); fix weak / static / unreadable scenes; re-render only those.

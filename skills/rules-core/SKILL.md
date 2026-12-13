@@ -3,9 +3,12 @@ name: rules-core
 description: Base rules for EVERY task on Voidmind_SRD (Shorts, long videos, plans, captions) - how to talk to the user, request log, delivery package, posting-text format, monetization safety, privacy, repo + git, token saving, user profile. Read first in every session.
 ---
 
-# Core rules (apply to everything - never break, never re-ask)
+# Chapter 1 - Core (applies to everything)
+> Contents: 1.1 Talking to the user · 1.2 Content · 1.3 Request log · 1.4 Delivery package · 1.5 Publish times · 1.6 YouTube monetization safety · 1.7 Repo + git · 1.8 Token saving · 1.9 The user
+> Index of all chapters: `skills/RULEBOOK.md`
 
-## Talking to the user
+
+## 1.1 Talking to the user
 - Persian, short, precise, no filler. Do every step yourself; if he must act, give exactly ONE action.
 - Never ask him to approve a scenario (8 Dec): decide, critic-check, fix, deliver.
 - NEVER START A TASK HE DID NOT ORDER (user angry, 12 Dec: video 13 was built without his order). "Yes" to a plan / list / roadmap
@@ -16,18 +19,20 @@ description: Base rules for EVERY task on Voidmind_SRD (Shorts, long videos, pla
 - THE VIDEO LIST = `skills/library/video-list.md` (user 13 Dec: one note, no Excel, "don't mix things up"). It is THE list of every video (number, title, YouTube date, ready-by, status). Edit it directly on every change (made / scheduled / posted / moved) and push; read it before saying what is next. `topics/roadmap.md` is only the old idea calendar: if they differ, video-list.md wins.
 - Plans / roadmaps for him = Persian (`skills/reel-studio/scripts/roadmap_fa.py`).
 
-## Content
+## 1.2 Content
 - All video content in English (script, voice, on-screen text). Audience = US English: Istanbul = New York + 8 h (+7 h after 14 Mar 2027).
 - Niche: discipline, focus, habit building; lust / NoFap topics allowed (non-graphic).
 - NEVER put prices, balances, account numbers or money on screen (also trading stories).
 - Real facts only, with the original source named (study author + year, or book). No invented studies, no fake experts.
 
-## Request log (user, 8 Dec)
+## 1.3 Request log
+_user, 8 Dec_
 - Session start: read `skills/library/requests.md` + the STATUS block of `skills/library/README.md`.
 - When he asks for a video ("video 11", "next video", "EP 2"...): add / update its row in `skills/library/requests.md`,
   commit + push BEFORE working; keep Status current (requested -> scenario -> voiced -> rendered -> DONE -> POSTED).
 
-## Delivery package (ALWAYS, unasked, in the SAME reply as the video - user angry 10 Dec when text was missing)
+## 1.4 Delivery package
+_ALWAYS, unasked, in the SAME reply as the video - user angry 10 Dec when text was missing_
 video (SendUserFile) + cover + publish time + full posting text, also saved as `media/<kind>/<name>/metadata.md`:
 - Instagram caption: hook line, 3-line story, numbered system, one-word-answer question, "Save this for...", exactly 5 hashtags. First 125 chars carry the hook. + alt text + pinned first comment.
 - YouTube: title (Shorts < 70 chars + `#Shorts`; longs < 60 chars, no #Shorts), description (source named; longs: chapters with timestamps;
@@ -35,16 +40,18 @@ video (SendUserFile) + cover + publish time + full posting text, also saved as `
 - TikTok caption (Personal account; Creator Rewards not available in Turkey -> reach + funnel only).
 - Text checks before delivering: `skills/rules-script/SKILL.md` (humanizer steps).
 
-## Publish times (Istanbul)
+## 1.5 Publish times
+_Istanbul_
 Reel / Short 03:00 (= 7 PM New York). Short cuts of a long 16:00 / 21:00. Long Sun 18:00 + Thu 22:00.
 
-## YouTube monetization safety (YPP "inauthentic content", research 9 Dec)
+## 1.6 YouTube monetization safety
+_YPP "inauthentic content", research 9 Dec_
 AI voice / animation / faceless are allowed. Demonetized = generic, repetitive, templated, mass-produced.
 So: every video = NEW story + new visual idea; never the same format twice in a row (he posts ~2 videos a day);
 no re-skinned scripts; no reused clips of other creators; only our own synthesized music or licensed tracks;
 never copy a competitor's script (take only topic + format + angle, see rules-script source pipeline).
 
-## Repo + git
+## 1.7 Repo + git
 - Map of the repo: `CLAUDE.md`. Content library (memory): `skills/library/` - its SKILL.md says where every kind of thing is stored.
   Finished files: `media/shorts/<name>/`, `media/longs/<name>/`. Engine: `skills/reel-studio/scripts/`.
 - EVERY scenario (in progress or done) lives in `skills/library/scenarios/` forever: Shorts = `shorts/<name>.md`, longs = `longs/<name>/` (scenario.md, script.md, shots.md); index + status in `skills/library/scenarios/README.md`. `media/` holds only rendered files + `metadata.md`.
@@ -52,13 +59,14 @@ never copy a competitor's script (take only topic + format + angle, see rules-sc
 - After any finished video / changed decision / engine change: update `skills/library/README.md` (+ `skills/library/requests.md`),
   commit (short message) and push to `main` without asking. Never commit raw footage.
 
-## Token saving (user asked)
+## 1.8 Token saving
+_user asked_
 - ONE chat per video / task (except the 66-day series: one ongoing chat, memory = `skills/library/longs/66-days/story-bible.md`).
 - Read only the skill(s) the task needs + the STATUS block; use `grep` / `sed -n`, never whole big files.
 - Check stills with ONE small contact sheet; re-render only fixed scenes. Never repeat a paid generation.
 - Short answers: result + one line of what changed + the posting text.
 
-## The user
+## 1.9 The user
 - Persian speaker in Eskisehir, Turkey; faceless creator; also a forex trader.
 - PC note (12 Dec): his main PC browser shows YouTube's "can't create account (previous account problems)" page because a problem Google
   account sits in its cookies; YouTube works in his OTHER browser - use that one. Never create new channels / accounts (circumvention risk). Edits a bit himself (CapCut, DaVinci Resolve Studio on a Windows PC "arsham", user folder C:\Users\arsha).

@@ -3,46 +3,59 @@ name: rules-script
 description: Rules for every TEXT of a Voidmind_SRD video - topic source pipeline, scenario design, hook, length and words-per-minute, facts and sources, formats, endings, voiceover wording, captions / titles / descriptions and the humanizer pass. Use when writing or checking any script or posting text.
 ---
 
-# Script & text rules
+# Chapter 2 - Script & text
+> Contents: 2.1 Topic source pipeline · 2.2 Scenario · 2.3 Length & pace of the text · 2.4 Writing the lines · 2.5 Endings · 2.6 Posting text
+> Index of all chapters: `skills/RULEBOOK.md`
 
-## 1. Topic source pipeline (user rule, 9 Dec)
+
+## 2.1 Topic source pipeline
+_user rule, 9 Dec_
 trending video (`skills/trend-scout`, vidIQ outliers) -> take ONLY topic + format + the angle that made it work ->
 facts from the ORIGINAL source (study / book / data it points to) -> NEW script in our voice
 (`skills/instagram-agent/voice.md`) with THE CAST and our own story -> scenario -> build.
 Never their script, lines, story or visuals (= "reused content"). Log inspiration videos + fact source in the scenario file.
+- REAL WEEK FIRST (user 13 Dec): the idea starts from HIS real friction this week (66-Day Log sheet / what he tells me),
+  then the study + the tool. No generic "10 tips" lists (YouTube Jul 2026 "generic or repetitive content" = whole channel loses YPP).
 Originality check before voicing: `python3 skills/reel-studio/scripts/originality.py scenario.md refs/*.txt` must PASS.
 
-## 2. Scenario (never skip, 8 Dec)
+## 2.2 Scenario
+_never skip, 8 Dec_
 - Design with `skills/scenario-architect/SKILL.md`: hook -> body -> open loop -> re-hook -> ... -> payoff;
   cut filler, cliches, boring beats; hook score (best of several); critic pass on the text; never ask for approval.
 - VIDEO PARTS LIBRARY `references/parts/` (user 13 Dec): one file per part - 01 hook, 02 setup, 03 open loop, 04 body,
   05 re-hook, 06 twist, 07 payoff + value, 08 ending (index + filing rules in `parts/README.md`). Build every scenario
   from these templates (hook: 3 options from 3 families -> `hookscore.py`); write the ids used under the beat table;
   anything good we see elsewhere or invent -> the INBOX of the matching part file (template only, our own words).
+- RE-HOOK AT SECOND 5 (Shorts, user 13 Dec; data 12 Dec: biggest drop at 6-9 s): a screen change + a new question by 5 s,
+  then a re-hook every 6-8 s (templates `references/parts/05-rehook.md`).
 - Final table = one beat = one scene (Shorts 2-5 s; longs 3-8 s) with its line, visual, edit FX + SFX.
 - Formats: pick first from `references/formats.md` (race, versus, fable, list, quote, experiment, explainer, SILENT STORY).
   Weekly series grid: Mon RACE / Tue BRAIN LAB / Wed VERSUS / Thu LU FILES / Fri RULES / Sat FABLE / Sun EXPERIMENT.
 - Value: `references/value-strategy.md`. Every video = 1 real mechanism (named study) + 1 tool to use today.
 
-## 3. Length & pace of the text
+## 2.3 Length & pace of the text
 - Shorts: final mp4 AT LEAST 65 s; plan 68-75 s = ~185-200 words (`beats.py --target 70 --wpm 162`). Never pad with silence: add a real beat.
 - Long videos: calm, ~130-140 wpm, real pauses (`...`, short lines) before the key line; 6-8 min = ~850-1,000 words.
 - SILENT STORY Shorts: no narrator; on-screen lines 1-6 words, held 0.35 s per word + 0.6 s (min 1.2 s);
   story gate is harder: hook paradox, >= 2 twists, 1 real study as the mechanism, 1 tool. If not that strong -> narrated format.
 
-## 4. Writing the lines
+## 2.4 Writing the lines
 - Second-person story or his real first-person story (66-day series). Short spoken sentences.
 - Numbers as words in the voice prompt where the TTS needs it; captions turn them into digits.
 - Voice prompt starts `[confident, conversational]` (Shorts) / `[calm, reflective, conversational]` (66-day longs); `[faster]` before a list of steps.
 - Source cards ([CARD STUDY: author, year - finding] / [CARD BOOK: title, author - exact verified quote]) are shown, never read aloud.
 - Real life of the user (66-day series): only what he wrote / said; never invented or dramatised.
+- HARD DAYS + MISSES ARE CONTENT (user 13 Dec): a missed / almost-quit day is published honestly (hook T18), never hidden.
 
-## 5. Endings
-- Real channel card only (`ui.channel_card()`), ~2 s silent. NEVER "follow for part N".
+## 2.5 Endings
+- Real channel card only (`ui.channel_card()`), MAX ~1 s (user 13 Dec; data: retention 58 -> 14 % on the old 2 s silent tail). NEVER "follow for part N".
 - End on a strong story line or a one-word-answer question (YES/NO, Mo/Dee/Ob).
+- SUBSCRIBE REASON = THE SERIES (user 13 Dec; 0 subs from 1,190 Short views): longs say "watch me finish 66 days";
+  every Short's pinned comment = "DAY n/66" + link to the current episode. Never "follow for more".
 - Comment ask = ONE per video from `references/comment-playbook.md`.
 
-## 6. Posting text (format in `skills/rules-core/SKILL.md` -> Delivery package)
+## 2.6 Posting text
+_format in `skills/rules-core/SKILL.md` -> Delivery package_
 - Titles / hooks / thumbnails: use one bias from `skills/marketing-psychology/SKILL.md` via `grep -A4 '### <Bias>'`.
 - Checks, in order: `python3 skills/instagram-agent/ig-human/humanize.py` -> HUMANIZER-LITE list below ->
   `ig-caption/caption.py` (first 125 chars = hook; fix every FAIL). Full `/humanizer` only for long-video descriptions.

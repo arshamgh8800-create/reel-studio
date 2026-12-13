@@ -1,6 +1,7 @@
 # reel-studio (Voidmind_SRD: Instagram / YouTube / TikTok, discipline + habit niche, faceless animation)
 
 Reply to the user in Persian, short and precise. All video text and voice in English.
+RULES = ONE BOOK: `skills/RULEBOOK.md` (chapters 1-6, numbered sections, which chapter for which task, change log).
 Session start (new chat): read `skills/library/SKILL.md` (3 steps + filing table: where every kind of thing is stored), then ONLY the skill(s) the task needs.
 
 ## Repo map
@@ -37,4 +38,4 @@ Session start (new chat): read `skills/library/SKILL.md` (3 steps + filing table
 ## Keep the repo up to date (user asked - do not wait to be told)
 After any finished video, changed decision or engine change: update `skills/library/README.md` STATUS, `skills/library/requests.md`
 and the rule skill that changed; commit (short message) + push to `main`. New rule from the user -> put it in the ONE
-matching `skills/rules-*` file (not in several places).
+matching numbered section of a `skills/rules-*` file (not in several places) + one row in the RULEBOOK change log.

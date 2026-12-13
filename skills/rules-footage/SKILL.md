@@ -3,9 +3,12 @@ name: rules-footage
 description: Rules for the user's REAL footage in Voidmind_SRD videos - how he must film (phone, light, angles, faceless, lengths), how clips are named and delivered (Drive 66days), and how they are edited into the animation (frosted glass window, grade, denoise), plus stock footage and DaVinci Resolve. Use when giving him a shot list or editing his clips.
 ---
 
-# Real footage rules (filming + editing his clips)
+# Chapter 6 - Real footage
+> Contents: 6.1 How he films · 6.2 Files · 6.3 How his clips are edited in · 6.4 Real clips in SHORTS too · 6.5 Stock footage / AI clips · 6.6 DaVinci Resolve
+> Index of all chapters: `skills/RULEBOOK.md`
 
-## How he films
+
+## 6.1 How he films
 - Faceless: hands, desk, screens, room, feet; never his face, never private data (blur prices, names, balances).
 - LANDSCAPE 16:9 for long videos (action in the centre third, so it also crops to 9:16); highest resolution, 30 fps.
 - Weak phone camera (user 11 Dec) - the fix is light, not a new phone: wipe the lens; lamp ~50 cm from hands / desk; "dark room"
@@ -17,7 +20,7 @@ description: Rules for the user's REAL footage in Voidmind_SRD videos - how he m
   of both, and groups by location (night / desk / outside / screen recording) so he films in few sessions.
 - Real footage in a long video = ~35-40% of the runtime (EP0: ~2:40 of ~7:00); the rest is animation + cards.
 
-## Files
+## 6.2 Files
 - Google Drive folder `66days` (id 1Is2Kf47_RB66_f9YcbE3QFzsKDweGwC_). Folders (13 Dec): one per episode `EP0/`, `EP1/`...
   (EP0 id 1N-AP8tar0fVqIXMvIe4XitoSa2AlqgLV), `DAILY/` for day clips, `_REJECTED/` (id 18Lg_3TPiSeAL-HFwzjf5BJz3SGziMfjJ)
   for unusable takes (face / tilt / too short) - never delete raw. Nothing loose in the root; no `IMG_xxxx` names left.
@@ -28,13 +31,14 @@ description: Rules for the user's REAL footage in Voidmind_SRD videos - how he m
 - His own stock / SFX library on his PC (`reel-assets/footage`, `reel-assets/sfx`): reach it through Remote Control
   (`list_computer_folders` / `request_computer_folder`); catalogue once with `skills/reel-studio/scripts/footage_catalog.py` -> `skills/reel-studio/references/assets.md`.
 
-## How his clips are edited in
+## 6.3 How his clips are edited in
 - Clip plays inside a frosted GLASS window (rounded, blur behind, white rim, ~40% of the frame), pill "● REAL · DAY n · hh:mm:ss".
   Animation first: Dee does the same action, then the real clip appears as proof. Never full-screen footage.
 - Every clip: denoise + light sharpen + colour grade to the scene mood; trim to the best 3-12 s; slow push-in allowed.
 - Until clips exist, the glass window shows a striped "YOUR CLIP" placeholder with the shot name (see `scripts/ep0_sample.py`).
 
-## Real clips in SHORTS too (user decision 12 Dec)
+## 6.4 Real clips in SHORTS too
+_user decision 12 Dec_
 - Why: the niche is full of faceless animation channels giving tips; his real clips = PROOF, nobody can copy them.
 - GRADUALLY and ONLY WHERE THE STORY NEEDS IT (user 12 Dec): NOT in every Short, no quota. When used: 1-2 clips (~20-30% of the runtime);
   don't reuse the same clip in back-to-back Shorts. Hybrid, never a replacement: Dee + animation stay the brand.
@@ -44,11 +48,12 @@ description: Rules for the user's REAL footage in Voidmind_SRD videos - how he m
   across consecutive Shorts (avg % watched, 6-9 s drop, end drop) in YouTube Studio analytics; switch to Trial Reels at 200.
 - First one: "How to stop overthinking" (`skills/library/ideas.md`) - ~5 s clip of his hand writing the brain-dump on paper.
 
-## Stock footage / AI clips
+## 6.5 Stock footage / AI clips
 - `vidiq_find_broll` (landscape, credit the photographer in the description) or his own stock; AI images / clips only where no
   footage exists (they cost credits). No clips of other creators.
 
-## DaVinci Resolve (he has Studio, Windows)
+## 6.6 DaVinci Resolve
+_he has Studio, Windows_
 - No MCP by default. For hand-tuning a long video: deliver a DaVinci-ready package (rendered scenes + voice + music + SFX stems +
   FCPXML/EDL). Live control is possible via Remote Control + Resolve scripting API (Preferences > General > External scripting: Local).
 - PC-only tools (GPU): Real-ESRGAN upscale, RIFE slow-mo.

@@ -1,0 +1,87 @@
+# RULEBOOK - Voidmind_SRD (the book of rules)
+User 13 Dec: the rules are ONE book with chapters and numbered sections. Every rule lives in exactly ONE section.
+Cite rules by number ("rule 2.5"). New rule from the user -> the matching section (or a new numbered section at the
+end of the matching chapter) + a line in the change log below. Never the same rule in two places.
+
+## Chapters and sections
+
+### Chapter 1 - Core (applies to everything)  (`skills/rules-core/SKILL.md`, `/rules-core`)
+- 1.1 Talking to the user
+- 1.2 Content
+- 1.3 Request log
+- 1.4 Delivery package
+- 1.5 Publish times
+- 1.6 YouTube monetization safety
+- 1.7 Repo + git
+- 1.8 Token saving
+- 1.9 The user
+
+### Chapter 2 - Script & text  (`skills/rules-script/SKILL.md`, `/rules-script`)
+- 2.1 Topic source pipeline
+- 2.2 Scenario
+- 2.3 Length & pace of the text
+- 2.4 Writing the lines
+- 2.5 Endings
+- 2.6 Posting text
+
+### Chapter 3 - Voice & sound  (`skills/rules-voice/SKILL.md`, `/rules-voice`)
+- 3.1 Narrator
+- 3.2 Voice file + word timings
+- 3.3 Pace
+- 3.4 Mix
+- 3.5 SFX
+- 3.6 Music
+
+### Chapter 4 - Captions  (`skills/rules-captions/SKILL.md`, `/rules-captions`)
+- 4.1 Default = KARAOKE
+- 4.2 SILENT STORY text
+- 4.3 Persian text
+- 4.4 Labels and cards
+
+### Chapter 5 - Animation, look & editing  (`skills/rules-animation/SKILL.md`, `/rules-animation`)
+- 5.1 Look
+- 5.2 The cast = 4 fixed characters, TWO looks only
+- 5.3 Places
+- 5.4 Clarity of the problem object
+- 5.5 Editing - Shorts
+- 5.6 Editing - long videos
+- 5.7 Cover / thumbnail
+- 5.8 Check before delivering
+
+### Chapter 6 - Real footage  (`skills/rules-footage/SKILL.md`, `/rules-footage`)
+- 6.1 How he films
+- 6.2 Files
+- 6.3 How his clips are edited in
+- 6.4 Real clips in SHORTS too
+- 6.5 Stock footage / AI clips
+- 6.6 DaVinci Resolve
+
+## Appendices (reference files, read only the one needed)
+- A1 Video parts library (hook, setup, open loop, body, re-hook, twist, payoff, ending): `skills/rules-script/references/parts/` (index `parts/README.md`)
+- A2 Formats: `skills/rules-script/references/formats.md`
+- A3 Value strategy (5 checks): `skills/rules-script/references/value-strategy.md`
+- A4 Comment playbook: `skills/rules-script/references/comment-playbook.md`
+- A5 Cast sheet / brand style: `skills/rules-animation/references/cast.md`, `brand-style.md`, `style-ui-explainer.md`
+- A6 Niche analysis + benchmarks (targets per metric): `skills/library/topics/niche-analysis-2026-12.md`
+
+## Which chapters for which task
+| task | read |
+|---|---|
+| any task | Ch 1 |
+| write a scenario / script / posting text | Ch 2 + A1 + A3 |
+| make a Short (full build) | Ch 1, 2, 3, 4, 5 (+ 6 if a real clip) -> workflow `/reel-studio` |
+| make a long / 66-day episode | Ch 1, 2, 3, 4, 5, 6 -> workflow `/series-66` or `/longform-studio` |
+| filming list for him / check his clips | Ch 6 |
+| voice only / mix | Ch 3 |
+| captions only | Ch 4 |
+| cover / thumbnail / look | Ch 5 |
+
+## Change log (newest first)
+| date | rule | change |
+|---|---|---|
+| 13 Dec | 2.1 | Real week first: ideas from his real friction, then study + tool; no generic lists |
+| 13 Dec | 2.2 | Re-hook at second 5 (Shorts) |
+| 13 Dec | 2.4 | Hard days + misses are published honestly |
+| 13 Dec | 2.5 | End card max ~1 s; subscribe reason = the series (DAY n/66 + episode link in pinned comment) |
+| 13 Dec | 5.5 | Series identity on every Short: DAY n/66 meter |
+| 13 Dec | 2.2 + A1 | Video parts library (8 part files) |

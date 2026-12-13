@@ -17,7 +17,7 @@
   3. Mon 14 after video 12 goes live: reply to @oolly234 on video 11 + send him the reel by DM.
   4. Drive `EP0_11.mp4`, `EP0_16b.MOV` were set to "Anyone with the link" for download -> remind him to set back to Restricted.
   5. (closed 13 Dec: he checked video 8, no restriction)
-  6. Analytics proposals (`topics/analytics-2026-12.md`): re-hook by 5 s, end card ~1 s, follow reason in pinned comment -
+  6. Analytics proposals: CONFIRMED by him 13 Dec -> rules 2.2 (re-hook at 5 s), 2.5 (end card ~1 s, subscribe reason), 5.5 (DAY n/66 meter).
      used in video 13 but NOT yet confirmed by him as rules; ask once.
   7. vidIQ credits: 4 left (analytics + Studio access work, more needs a paid top-up). ElevenLabs Starter ~29.2k left.
   8. EP0 (66-day long) planned Sun 13 Dec 18:00: check where it stands (his clips + full voice) before anything else on longs.
