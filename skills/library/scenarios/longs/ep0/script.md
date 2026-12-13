@@ -70,7 +70,9 @@ He said: test your goal in a short window first.
 And I'm impatient. I want results fast. So that fits me.
 Two months. One rule. So simple I can't find an excuse.
 Ninety minutes a day. Full focus. Only on making content.
-...That's it.
+...That's where it starts.
+Every time real life breaks it, I'll fix that one thing... and add it to the plan.
+One problem. One new piece. By day sixty-six, it's not one habit anymore. It's a system.
 [CARD BOOK: Atomic Habits, James Clear - "You do not rise to the level of your goals. You fall to the level of your systems."]
 And the monkey?
 The monkey is the normal person. Same day. Same habits. Every day... forever.
@@ -81,9 +83,10 @@ I'll show you every day. The good days... and the bad ones.
 Day one is today. Right after this video.
 Do you think I make it to sixty-six?
 Yes... or no.
-> دیگه برنامه‌ی ۵ ساله نه. هدف رو توی یه بازه‌ی کوتاه تست کن؛ من عجولم، پس این به من میاد. دو ماه، یه قانون: روزی ۹۰ دقیقه تمرکز کامل فقط روی ساخت محتوا. همین. میمون یعنی آدم معمولی که هر روز همون کارهای عادی رو تکرار می‌کنه. اون من بودم؛ از امروز دیگه نه. ۶۶ روز چون یه تحقیق نشون داد ساختن عادت به‌طور میانگین ۶۶ روز طول کشید. روز اول همین امروزه. فکر می‌کنی به ۶۶ می‌رسم؟
+> دیگه برنامه‌ی ۵ ساله نه. هدف رو توی یه بازه‌ی کوتاه تست کن؛ من عجولم، پس این به من میاد. دو ماه، یه قانون: روزی ۹۰ دقیقه تمرکز کامل فقط روی ساخت محتوا. این فقط شروعه؛ هر بار زندگی واقعی خرابش کرد، همون یه مشکل رو حل می‌کنم و به برنامه اضافه‌ش می‌کنم. یه مشکل، یه قطعه‌ی جدید. روز ۶۶ دیگه یه عادت نیست؛ یه سیستمه. میمون یعنی آدم معمولی که هر روز همون کارهای عادی رو تکرار می‌کنه. اون من بودم؛ از امروز دیگه نه. ۶۶ روز چون یه تحقیق نشون داد ساختن عادت به‌طور میانگین ۶۶ روز طول کشید. روز اول همین امروزه. فکر می‌کنی به ۶۶ می‌رسم؟
 
 ## Edit notes (what changed from v1)
+- 13 Dec (user): the promise = BUILD A SYSTEM in 66 days; 90 min is the core, each real problem adds one piece (CH6 end).
 - Tightened from ~1,100 to ~900 words (calm long pace, ~7 min); removed repeats; every chapter ends on a turn.
 - Monkey (user, 11 Dec) = an ordinary person doing the same ordinary things every day.
 - Title corrected: "How not to be a monkey" (Persian: چگونه میمون نباشیم!).

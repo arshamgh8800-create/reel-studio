@@ -79,6 +79,7 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 ## Change log (newest first)
 | date | rule | change |
 |---|---|---|
+| 13 Dec | series-66 | Promise = build a SYSTEM in 66 days: 90 min core + one piece per real problem; episode topic = biggest real problem; theme table = reserve; EP0 CH6 end changed |
 | 13 Dec | 1.4 | Posting text for IG + YouTube + TikTok written in the chat reply itself, not only in metadata.md |
 | 13 Dec | 2.3 | Shorts 45-55 s (~50 s, ~135 words) instead of >= 65 s |
 | 13 Dec | 2.1 | Own creativity + his real life for topics and scripts (Shorts + longs); trends only a demand check; cliche ban list |

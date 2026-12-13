@@ -2,6 +2,18 @@
 Story memory: `story-bible.md` (update after every episode). Workflow: `skills/series-66/SKILL.md`. Filming + editing rules: `skills/rules-footage/SKILL.md`.
 Origin: Lally et al. 2009 (Eur. J. Social Psychology): habits took 66 days on average (range 18-254). The habit = 90 min full focus a day on making content, phone in another room.
 
+## THE PROMISE = BUILD A SYSTEM (user 13 Dec, replaces "one habit")
+- Start: ONE rule, 90 min full focus a day on content (the core habit, Lally 66 days).
+- Each episode = the BIGGEST REAL PROBLEM of those days (from his log), live, not planned ahead:
+  the problem -> the fix he tries -> it becomes ONE new piece of his system (rule / routine). Result shown at the start
+  of the next episode; each episode ends on the next real problem (open loop to the next one).
+- Areas come in only when real life brings them (sleep / health, family, trading = rule-keeping only, phone, energy).
+  Max ONE new piece every 1-2 weeks, so each one is shown working, not listed.
+- Day 66 delivers: his whole system on one page + before/after numbers (focus hours, sleep, Screen Time, uploads,
+  trading-rule adherence %). Never money, never "fully successful" - the claim is "no system -> a system that runs".
+- The THEME TABLE below is now a RESERVE pool for quiet days only, never the plan.
+- Running visual: "MY SYSTEM" card that grows one line per new piece (shown at the end of every episode).
+
 ## ALL long videos = this series (user 12 Dec)
 No separate long videos any more. Each episode keeps its own theme (table below), but because it is his REAL life, the
 episode's angle/title is picked from the old long-topic list (`skills/library/ideas.md` L1-L14) by what is CLOSEST to what
@@ -13,7 +25,7 @@ Day 1 = Sun 13 Dec 2026 (EP0 upload moved to Tue 15 Dec 18:00, user 13 Dec; day 
 TWO longs a week, each 6-8 min, each = 3-4 of his days. Upload Sun 18:00 + Thu 22:00 Istanbul.
 Cut-offs: Thu episode = days up to Tue night; Sun episode = days up to Fri night; the day between = production day
 (he sends "EP n done", I write the scenario from his log + send 3-5 extra shots, he films them in ~10 min, I build).
-Every episode = ONE theme + ONE small EXPERIMENT he does on camera (so quiet days still have a story):
+RESERVE themes (quiet days only; the real problem of the days always wins) + ONE small EXPERIMENT he does on camera:
 | EP | upload | days | theme | experiment / key shot |
 |---|---|---|---|---|
 | 0 | Tue 15 Dec | origin | "How not to be a monkey" -> the rule | `skills/library/scenarios/longs/ep0/` (script.md, shots.md) |

@@ -22,3 +22,8 @@ If the context is ever lost / summarized, this file is the memory: update it aft
 | EP | days | real events / challenges | numbers (urges, focus, screen time) | source card(s) | loops |
 |---|---|---|---|---|---|
 | 0 | origin | see Facts | none | Lally 2009 (66 days) | opens L0, L1 monkey (closed in EP0) |
+
+## MY SYSTEM (grows one piece per real problem - user 13 Dec)
+| # | piece | added | the real problem that caused it |
+|---|---|---|---|
+| 1 | 90 min full focus on content, phone in another room | Day 1 (EP0) | 'I never started' (perfectionism, 146-day gap) |

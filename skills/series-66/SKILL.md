@@ -11,6 +11,8 @@ Scenario talks happen in ONE ongoing chat with the user (chain); if context is l
 Rules used: `skills/rules-core`, `rules-script`, `rules-voice`, `rules-captions`, `rules-animation`, `rules-footage`, `skills/longform-studio` (long-video engine).
 
 ## Each episode (production day = the day before upload)
+RULE (user 13 Dec): topic = the BIGGEST REAL PROBLEM in his log for those days -> fix -> ONE new piece of MY SYSTEM
+(`story-bible.md` table + growing card). Plan's theme table = reserve only. End on the next real problem.
 1. He says "EP n done" (or sends his log). Read his Drive sheet / folder `66days` for those days (Drive connector).
 2. Write the scenario in `skills/library/scenarios/longs/ep<n>/`: `scenario.md` (beats with time, voice line, visual, edit, loops),
    `script.md` (final voice text + Persian check under each block + source cards), `shots.md` (extra shots: on-screen s / film s / total, grouped by place).
