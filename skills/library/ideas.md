@@ -30,3 +30,9 @@ Old L1-L14 plan (9 Dec). Since 12 Dec they are ANGLES for the 66-day episodes (c
 
 ## Short cuts from the 66-day series
 4 cuts per episode (order: 1 shock fact, 2 cast story, 3 'you' moment, 4 the system; never the big payoff; link to the long with YouTube "Related video").
+
+## Short topics from dropped series (13 Dec: grid now BRAIN LAB / VERSUS / RACE / EPISODE CUT) - use as angles
+LU FILES: Lu lives in your bed (phone at night) · Lu works for a company · Lu vs boredom: who wins · How Dee beats Lu without willpower
+RULES: My 12 daily rules (day 59 checklist) · How to lock in: a 5-step protocol · 5 things to delete before 2027 · For the next 90 days, disappear · Dee's room: the night-before checklist · The 3-rule morning · Winter Arc: the last 30 days
+FABLE: The farmer who checked the seed every hour · Do you need motivation to brush your teeth? · The curse of discipline · The boy who saved one brick a day · The candle and the lighter · The man who left on January 8 · The bridge built one plank a night · The river and the rock
+EXPERIMENT (now inside the 66-day episodes): Become unrecognizable by 2027 · 20 push-ups a day, day 1 to 180 · No sugar for 14 days · Phone in the kitchen for 30 nights · Fix your whole life in 1 night · 1 hour without a screen after waking · Cold walk instead of the phone

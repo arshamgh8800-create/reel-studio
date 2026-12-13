@@ -30,7 +30,12 @@ _never skip, 8 Dec_
   then a re-hook every 6-8 s (templates `references/parts/05-rehook.md`).
 - Final table = one beat = one scene (Shorts 2-5 s; longs 3-8 s) with its line, visual, edit FX + SFX.
 - Formats: pick first from `references/formats.md` (race, versus, fable, list, quote, experiment, explainer, SILENT STORY).
-  Weekly series grid: Mon RACE / Tue BRAIN LAB / Wed VERSUS / Thu LU FILES / Fri RULES / Sat FABLE / Sun EXPERIMENT.
+  Weekly grid (user 13 Dec, dates in rule 1.5): BRAIN LAB, VERSUS, MINDSET RACE + 2 EPISODE CUTS. Topics = a POOL in
+  `skills/library/video-list.md`, picked by his real week (2.1), not strict list order. LU FILES / RULES / FABLE / EXPERIMENT topics
+  -> `skills/library/ideas.md` as angles.
+- EPISODE CUT (new format, user 13 Dec): 60-70 s Short from the strongest moment of that week's long (its voice + clips, ~0 credits),
+  own hook in the first 2 s (re-cut, not a trimmed intro), DAY n/66 meter, pinned comment = link to the full episode.
+- LONGS: cold open (0-15 s) = the strongest moment of the episode, not chronology; target first-30-s retention >= 65 %.
 - Value: `references/value-strategy.md`. Every video = 1 real mechanism (named study) + 1 tool to use today.
 
 ## 2.3 Length & pace of the text

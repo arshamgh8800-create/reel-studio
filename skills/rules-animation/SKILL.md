@@ -63,6 +63,8 @@ in a row; ONE running meter for the whole video (`DAY n / 66`, "FOCUS %").
 ## 5.7 Cover / thumbnail
 - Shorts: adapt `scripts/thumb4.py` (newest: `thumb_wolf10.py`), 9:16, check the grid crop (3x4). Long: 1280x720 from a 2560x1440
   render, 3-4 big words, one cast character or one object. Never reveal the payoff.
+- Longs (user 13 Dec): 2-3 thumbnail / title versions for YouTube Studio "Test & compare" (winner = watch time); log the winner
+  in the episode's `metadata.md`.
 
 ## 5.8 Check before delivering
 `skills/reel-critic` on the rendered video (ONE contact sheet, first 3 s, sound); fix weak / static / unreadable scenes; re-render only those.

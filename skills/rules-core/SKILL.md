@@ -38,11 +38,17 @@ video (SendUserFile) + cover + publish time + full posting text, also saved as `
 - YouTube: title (Shorts < 70 chars + `#Shorts`; longs < 60 chars, no #Shorts), description (source named; longs: chapters with timestamps;
   ALWAYS end with 3-5 hashtags on the last line, the first 3 show above the title; Shorts include #shorts - user 12 Dec), tags, settings: People & Blogs, not made for kids, Altered or synthetic content: **Yes**.
 - TikTok caption (Personal account; Creator Rewards not available in Turkey -> reach + funnel only).
+- Longs extra (user 13 Dec): playlist "66 Days" (in order), end screen -> next / latest episode, chapters in the description.
 - Text checks before delivering: `skills/rules-script/SKILL.md` (humanizer steps).
 
 ## 1.5 Publish times
 _Istanbul_
-Reel / Short 03:00 (= 7 PM New York). Short cuts of a long 16:00 / 21:00. Long Sun 18:00 + Thu 22:00.
+Shorts 03:00 (= 7 PM New York). Longs Sun 18:00 (= 10 AM NY) + Thu 22:00 (= 2 PM NY).
+- Why (research 13 Dec): Sunday = best day for long videos in Buffer (1.8M videos, best slot Sun 10 AM) and vidIQ (40M US uploads);
+  2-4 PM ET = vidIQ's default US window, Wed-Fri afternoons strongest (SocialPilot). Sun + Thu keeps episodes even (3-4 days each).
+  YouTube: publish time barely affects long-term results -> after ~4 weeks check Studio "When your viewers are on YouTube" and post 1-2 h before the peak.
+- WEEKLY GRID (user 13 Dec): Mon EPISODE CUT · Tue BRAIN LAB · Wed VERSUS · Thu LONG · Fri EPISODE CUT · Sat MINDSET RACE · Sun LONG
+  (5 Shorts + 2 longs; Shorts ~70 % of uploads instead of ~80 %). The dated list: `skills/library/video-list.md`.
 
 ## 1.6 YouTube monetization safety
 _YPP "inauthentic content", research 9 Dec_
@@ -73,5 +79,6 @@ _user asked_
 - Channels: Instagram @voidmind_srd, YouTube Voidmind_SRD, TikTok @voidmind_srd. Profile picture `skills/reel-studio/assets/profile.png`.
 - Wants the fastest route to the goal; frustrated by manual steps.
 - Connected tools: ElevenLabs (voice, transcription), vidIQ (outliers, trends, watch videos), Google Drive (folder `66days`), Figma, HyperFrames, PostFast (needs paid plan).
-- ElevenLabs: free tier (10k credits / month, resets 7 Jan). Daily reels + 2 longs a week need a paid plan (Creator at least, Pro for the full plan).
+- ElevenLabs: STARTER since 12 Dec (30,290 credits / month). New grid needs ~60k / month (longs ~50k + 3 original Shorts a week ~7k;
+  episode cuts reuse the long's voice) -> CREATOR plan (100k) before EP1, or longs ~5 min.
 - Tool verdicts already checked: `skills/reel-studio/references/external-tools.md` (never re-vet what is listed).

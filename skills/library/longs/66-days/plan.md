@@ -9,14 +9,14 @@ really happened in those days (his log). Tentative matches are in `skills/reel-s
 final pick when writing the episode - the real story always wins, never bend the days to fit a topic.
 
 ## Schedule (user decision 11 Dec)
-Day 1 = Sun 13 Dec 2026 = EP0 upload day; Day 66 = Tue 16 Feb 2027. Drive sheet labels (D01 = 11 Dec) are 2 days early.
+Day 1 = Sun 13 Dec 2026 (EP0 upload moved to Tue 15 Dec 18:00, user 13 Dec; day count unchanged); Day 66 = Tue 16 Feb 2027. Drive sheet labels (D01 = 11 Dec) are 2 days early.
 TWO longs a week, each 6-8 min, each = 3-4 of his days. Upload Sun 18:00 + Thu 22:00 Istanbul.
 Cut-offs: Thu episode = days up to Tue night; Sun episode = days up to Fri night; the day between = production day
 (he sends "EP n done", I write the scenario from his log + send 3-5 extra shots, he films them in ~10 min, I build).
 Every episode = ONE theme + ONE small EXPERIMENT he does on camera (so quiet days still have a story):
 | EP | upload | days | theme | experiment / key shot |
 |---|---|---|---|---|
-| 0 | Sun 13 Dec | origin | "How not to be a monkey" -> the rule | `skills/library/scenarios/longs/ep0/` (script.md, shots.md) |
+| 0 | Tue 15 Dec | origin | "How not to be a monkey" -> the rule | `skills/library/scenarios/longs/ep0/` (script.md, shots.md) |
 | 1 | Thu 17 Dec | 1-3 | the first 90 minutes | tally mark on paper at every phone urge (film the paper) |
 | 2 | Sun 20 Dec | 4-6 | novelty is gone | phone in a drawer vs another room: compare urges |
 | 3 | Thu 24 Dec | 7-10 | week-1 numbers | grayscale phone for 3 days, Screen Time before/after |
@@ -45,6 +45,7 @@ B) FILM THE MOMENT when it happens (phone on the stand, 5-10 s): a strong urge /
 C) The episode EXPERIMENT (table above): set it up on the first day of the episode, film the before + after.
 D) Production day: 3-5 extra shots I send after reading the log (re-enactments are fine).
 Files: Drive `66days`, names `D05_timer.mp4`, `D05_urge.mp4`, `EP2_extra1.mp4`.
+Each episode -> 1 EPISODE CUT Short (Mon / Fri 03:00, rule 2.2) + A/B thumbnails (5.7) + playlist / end screen / chapters (1.4).
 Load: ~16 min of voice a week -> ElevenLabs Creator plan needed (free tier cannot voice even EP0).
 
 ## EPISODE LOOK (user 11 Dec, CONFIRMED idea) - mockup `skills/reel-studio/assets/ep_mock_glass.png`

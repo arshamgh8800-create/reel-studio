@@ -79,6 +79,11 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 ## Change log (newest first)
 | date | rule | change |
 |---|---|---|
+| 13 Dec | 1.5 | New weekly grid (5 Shorts + 2 longs); longs Sun 18:00 + Thu 22:00 kept, with the data why |
+| 13 Dec | 1.4 | Longs: playlist, end screen, chapters |
+| 13 Dec | 1.9 | Voice budget: Creator plan before EP1 |
+| 13 Dec | 2.2 | Grid = BRAIN LAB / VERSUS / RACE + EPISODE CUT; topics = pool by his week; cold open = strongest moment |
+| 13 Dec | 5.7 | A/B test 2-3 thumbnails / titles per long |
 | 13 Dec | 2.1 | Real week first: ideas from his real friction, then study + tool; no generic lists |
 | 13 Dec | 2.2 | Re-hook at second 5 (Shorts) |
 | 13 Dec | 2.4 | Hard days + misses are published honestly |

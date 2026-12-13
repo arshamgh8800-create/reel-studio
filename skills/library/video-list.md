@@ -2,6 +2,8 @@
 Edit THIS file directly when anything changes (made / scheduled / posted / moved). No other list is the truth.
 Rules: YouTube only counts. Times = Istanbul. Every video READY 2 days before publish, then he schedules it on YouTube.
 Videos 1-4 were Instagram-only (not counted).
+WEEKLY GRID (user 13 Dec): Mon EPISODE CUT (of Sun long) · Tue BRAIN LAB · Wed VERSUS · Thu LONG 22:00 · Fri EPISODE CUT (of Thu long) · Sat MINDSET RACE · Sun LONG 18:00.
+Short topics = a POOL: swap any not-made topic for one closer to his real week (rule 2.1). Dropped series (LU FILES, RULES, FABLE, EXPERIMENT) -> `ideas.md`.
 
 ## Shorts
 | # | Video | Series | YouTube publish | Ready by | Status |
@@ -16,63 +18,57 @@ Videos 1-4 were Instagram-only (not counted).
 | 12 | How to stop overthinking (answer to a comment, real clips) | YOU ASKED | Mon 14 Dec 03:00 | – | ⏰ Made, schedule it |
 | 13 | Why your brain quits on day 3 | BRAIN LAB | Tue 15 Dec 03:00 | – | ⏰ Made, schedule it |
 | 14 | Perfectionist vs Action Taker | VERSUS | Wed 16 Dec 03:00 | Mon 14 Dec | ○ Not made |
-| 15 | Lu's 3 tricks (variable reward) | LU FILES | Thu 17 Dec 03:00 | Tue 15 Dec | ○ Not made |
-| 16 | My 12 daily rules (day 59 checklist) | RULES | Fri 18 Dec 03:00 | Wed 16 Dec | ○ Not made |
-| 17 | The farmer who checked the seed every hour | FABLE | Sat 19 Dec 03:00 | Thu 17 Dec | ○ Not made |
-| 18 | Become unrecognizable by 2027 (identity shift) | EXPERIMENT | Sun 20 Dec 03:00 | Fri 18 Dec | ○ Not made |
-| 19 | EP 3 The Bar: who hangs on longest (+ Rage) | MINDSET RACE | Mon 21 Dec 03:00 | Sat 19 Dec | ○ Not made |
-| 20 | Cheap dopamine vs earned dopamine | BRAIN LAB | Tue 22 Dec 03:00 | Sun 20 Dec | ○ Not made |
-| 21 | "I have to win" vs "I need to win" | VERSUS | Wed 23 Dec 03:00 | Mon 21 Dec | ○ Not made |
-| 22 | Why 2 AM scrolling feels good | LU FILES | Thu 24 Dec 03:00 | Tue 22 Dec | ○ Not made |
-| 23 | How to lock in: a 5-step protocol | RULES | Fri 25 Dec 03:00 | Wed 23 Dec | ○ Not made |
-| 24 | Do you need motivation to brush your teeth? | FABLE | Sat 26 Dec 03:00 | Thu 24 Dec | ○ Not made |
-| 25 | 20 push-ups every day: day 1 to day 180 | EXPERIMENT | Sun 27 Dec 03:00 | Fri 25 Dec | ○ Not made |
-| 26 | EP 4 The Escape Room: who gets out first | MINDSET RACE | Mon 28 Dec 03:00 | Sat 26 Dec | ○ Not made |
-| 27 | The 47-second attention span | BRAIN LAB | Tue 29 Dec 03:00 | Sun 27 Dec | ○ Not made |
-| 28 | Busy vs Productive | VERSUS | Wed 30 Dec 03:00 | Mon 28 Dec | ○ Not made |
-| 29 | Day 1 of quitting porn: your brain | LU FILES | Thu 31 Dec 03:00 | Tue 29 Dec | ○ Not made |
-| 30 | 5 things to delete before 2027 | RULES | Fri 01 Jan 03:00 | Wed 30 Dec | ○ Not made |
-| 31 | The curse of discipline: every day looks the same | FABLE | Sat 02 Jan 03:00 | Thu 31 Dec | ○ Not made |
-| 32 | No sugar for 14 days | EXPERIMENT | Sun 03 Jan 03:00 | Fri 01 Jan | ○ Not made |
-| 33 | EP 5 Born Rich: he starts at the finish line | MINDSET RACE | Mon 04 Jan 03:00 | Sat 02 Jan | ○ Not made |
-| 34 | The 2 things that erase your goals (sleep + comfort) | BRAIN LAB | Tue 05 Jan 03:00 | Sun 03 Jan | ○ Not made |
-| 35 | Same 2 boys, 2 habit sets: 2027 vs 2032 | VERSUS | Wed 06 Jan 03:00 | Mon 04 Jan | ○ Not made |
-| 36 | Why streaks break on day 7 | LU FILES | Thu 07 Jan 03:00 | Tue 05 Jan | ○ Not made |
-| 37 | For the next 90 days, disappear | RULES | Fri 08 Jan 03:00 | Wed 06 Jan | ○ Not made |
-| 38 | The boy who saved one brick a day | FABLE | Sat 09 Jan 03:00 | Thu 07 Jan | ○ Not made |
-| 39 | Phone in the kitchen for 30 nights | EXPERIMENT | Sun 10 Jan 03:00 | Fri 08 Jan | ○ Not made |
-| 40 | EP 6 The Mountain: who reaches the top | MINDSET RACE | Mon 11 Jan 03:00 | Sat 09 Jan | ○ Not made |
-| 41 | Why you crave junk after a bad day | BRAIN LAB | Tue 12 Jan 03:00 | Sun 10 Jan | ○ Not made |
-| 42 | Talent vs Dee | VERSUS | Wed 13 Jan 03:00 | Mon 11 Jan | ○ Not made |
-| 43 | Lu lives in your bed (phone at night) | LU FILES | Thu 14 Jan 03:00 | Tue 12 Jan | ○ Not made |
-| 44 | Stop adding habits, remove 3 | RULES | Fri 15 Jan 03:00 | Wed 13 Jan | ○ Not made |
-| 45 | The candle and the lighter | FABLE | Sat 16 Jan 03:00 | Thu 14 Jan | ○ Not made |
-| 46 | Fix your whole life in 1 night | EXPERIMENT | Sun 17 Jan 03:00 | Fri 15 Jan | ○ Not made |
-| 47 | EP 7 The Last One Awake (sleep vs scroll) | MINDSET RACE | Mon 18 Jan 03:00 | Sat 16 Jan | ○ Not made |
-| 48 | The 20-second rule (friction) | BRAIN LAB | Tue 19 Jan 03:00 | Sun 17 Jan | ○ Not made |
-| 49 | Planner vs Starter | VERSUS | Wed 20 Jan 03:00 | Mon 18 Jan | ○ Not made |
-| 50 | Lu works for a company | LU FILES | Thu 21 Jan 03:00 | Tue 19 Jan | ○ Not made |
-| 51 | Dee's room: the night-before checklist | RULES | Fri 22 Jan 03:00 | Wed 20 Jan | ○ Not made |
-| 52 | The man who left on January 8 | FABLE | Sat 23 Jan 03:00 | Thu 21 Jan | ○ Not made |
-| 53 | 1 hour without a screen after waking, 21 days | EXPERIMENT | Sun 24 Jan 03:00 | Fri 22 Jan | ○ Not made |
-| 54 | EP 8 The 365-Day Rope | MINDSET RACE | Mon 25 Jan 03:00 | Sat 23 Jan | ○ Not made |
-| 55 | Why unfinished tasks haunt you (Zeigarnik) | BRAIN LAB | Tue 26 Jan 03:00 | Sun 24 Jan | ○ Not made |
-| 56 | Tired-day Mo vs tired-day Dee | VERSUS | Wed 27 Jan 03:00 | Mon 25 Jan | ○ Not made |
-| 57 | Lu vs boredom: who wins | LU FILES | Thu 28 Jan 03:00 | Tue 26 Jan | ○ Not made |
-| 58 | The 3-rule morning | RULES | Fri 29 Jan 03:00 | Wed 27 Jan | ○ Not made |
-| 59 | The bridge built one plank a night | FABLE | Sat 30 Jan 03:00 | Thu 28 Jan | ○ Not made |
-| 60 | Cold walk instead of the phone | EXPERIMENT | Sun 31 Jan 03:00 | Fri 29 Jan | ○ Not made |
-| 61 | EP 9 Who Finishes the Book | MINDSET RACE | Mon 01 Feb 03:00 | Sat 30 Jan | ○ Not made |
-| 62 | The 66-day myth and truth | BRAIN LAB | Tue 02 Feb 03:00 | Sun 31 Jan | ○ Not made |
-| 63 | Phone on the desk vs phone in the kitchen | VERSUS | Wed 03 Feb 03:00 | Mon 01 Feb | ○ Not made |
-| 64 | How Dee beats Lu without willpower | LU FILES | Thu 04 Feb 03:00 | Tue 02 Feb | ○ Not made |
-| 65 | Winter Arc: the last 30 days | RULES | Fri 05 Feb 03:00 | Wed 03 Feb | ○ Not made |
-| 66 | The river and the rock | FABLE | Sat 06 Feb 03:00 | Thu 04 Feb | ○ Not made |
+| 15 | Cut from EP1 (strongest moment, 60-70 s) | EPISODE CUT | Fri 18 Dec 03:00 | Wed 16 Dec | ○ Not made |
+| 16 | EP 3 The Bar: who hangs on longest (+ Rage) | MINDSET RACE | Sat 19 Dec 03:00 | Thu 17 Dec | ○ Not made |
+| 17 | Cut from EP2 (strongest moment, 60-70 s) | EPISODE CUT | Mon 21 Dec 03:00 | Sat 19 Dec | ○ Not made |
+| 18 | Cheap dopamine vs earned dopamine | BRAIN LAB | Tue 22 Dec 03:00 | Sun 20 Dec | ○ Not made |
+| 19 | "I have to win" vs "I need to win" | VERSUS | Wed 23 Dec 03:00 | Mon 21 Dec | ○ Not made |
+| 20 | Cut from EP3 (strongest moment, 60-70 s) | EPISODE CUT | Fri 25 Dec 03:00 | Wed 23 Dec | ○ Not made |
+| 21 | EP 4 The Escape Room: who gets out first | MINDSET RACE | Sat 26 Dec 03:00 | Thu 24 Dec | ○ Not made |
+| 22 | Cut from EP4 (strongest moment, 60-70 s) | EPISODE CUT | Mon 28 Dec 03:00 | Sat 26 Dec | ○ Not made |
+| 23 | The 47-second attention span | BRAIN LAB | Tue 29 Dec 03:00 | Sun 27 Dec | ○ Not made |
+| 24 | Busy vs Productive | VERSUS | Wed 30 Dec 03:00 | Mon 28 Dec | ○ Not made |
+| 25 | Cut from EP5 (strongest moment, 60-70 s) | EPISODE CUT | Fri 01 Jan 03:00 | Wed 30 Dec | ○ Not made |
+| 26 | EP 5 Born Rich: he starts at the finish line | MINDSET RACE | Sat 02 Jan 03:00 | Thu 31 Dec | ○ Not made |
+| 27 | Cut from EP6 (strongest moment, 60-70 s) | EPISODE CUT | Mon 04 Jan 03:00 | Sat 02 Jan | ○ Not made |
+| 28 | The 2 things that erase your goals (sleep + comfort) | BRAIN LAB | Tue 05 Jan 03:00 | Sun 03 Jan | ○ Not made |
+| 29 | Same 2 boys, 2 habit sets: 2027 vs 2032 | VERSUS | Wed 06 Jan 03:00 | Mon 04 Jan | ○ Not made |
+| 30 | Cut from EP7 (strongest moment, 60-70 s) | EPISODE CUT | Fri 08 Jan 03:00 | Wed 06 Jan | ○ Not made |
+| 31 | EP 6 The Mountain: who reaches the top | MINDSET RACE | Sat 09 Jan 03:00 | Thu 07 Jan | ○ Not made |
+| 32 | Cut from EP8 (strongest moment, 60-70 s) | EPISODE CUT | Mon 11 Jan 03:00 | Sat 09 Jan | ○ Not made |
+| 33 | Why you crave junk after a bad day | BRAIN LAB | Tue 12 Jan 03:00 | Sun 10 Jan | ○ Not made |
+| 34 | Talent vs Dee | VERSUS | Wed 13 Jan 03:00 | Mon 11 Jan | ○ Not made |
+| 35 | Cut from EP9 (strongest moment, 60-70 s) | EPISODE CUT | Fri 15 Jan 03:00 | Wed 13 Jan | ○ Not made |
+| 36 | EP 7 The Last One Awake (sleep vs scroll) | MINDSET RACE | Sat 16 Jan 03:00 | Thu 14 Jan | ○ Not made |
+| 37 | Cut from EP10 (strongest moment, 60-70 s) | EPISODE CUT | Mon 18 Jan 03:00 | Sat 16 Jan | ○ Not made |
+| 38 | The 20-second rule (friction) | BRAIN LAB | Tue 19 Jan 03:00 | Sun 17 Jan | ○ Not made |
+| 39 | Planner vs Starter | VERSUS | Wed 20 Jan 03:00 | Mon 18 Jan | ○ Not made |
+| 40 | Cut from EP11 (strongest moment, 60-70 s) | EPISODE CUT | Fri 22 Jan 03:00 | Wed 20 Jan | ○ Not made |
+| 41 | EP 8 The 365-Day Rope | MINDSET RACE | Sat 23 Jan 03:00 | Thu 21 Jan | ○ Not made |
+| 42 | Cut from EP12 (strongest moment, 60-70 s) | EPISODE CUT | Mon 25 Jan 03:00 | Sat 23 Jan | ○ Not made |
+| 43 | Why unfinished tasks haunt you (Zeigarnik) | BRAIN LAB | Tue 26 Jan 03:00 | Sun 24 Jan | ○ Not made |
+| 44 | Tired-day Mo vs tired-day Dee | VERSUS | Wed 27 Jan 03:00 | Mon 25 Jan | ○ Not made |
+| 45 | Cut from EP13 (strongest moment, 60-70 s) | EPISODE CUT | Fri 29 Jan 03:00 | Wed 27 Jan | ○ Not made |
+| 46 | EP 9 Who Finishes the Book | MINDSET RACE | Sat 30 Jan 03:00 | Thu 28 Jan | ○ Not made |
+| 47 | Cut from EP14 (strongest moment, 60-70 s) | EPISODE CUT | Mon 01 Feb 03:00 | Sat 30 Jan | ○ Not made |
+| 48 | Why 2 AM scrolling feels good | BRAIN LAB | Tue 02 Feb 03:00 | Sun 31 Jan | ○ Not made |
+| 49 | Phone on the desk vs phone in the kitchen | VERSUS | Wed 03 Feb 03:00 | Mon 01 Feb | ○ Not made |
+| 50 | Cut from EP15 (strongest moment, 60-70 s) | EPISODE CUT | Fri 05 Feb 03:00 | Wed 03 Feb | ○ Not made |
+| 51 | EP 10 The 66-Day Race (finale) | MINDSET RACE | Sat 06 Feb 03:00 | Thu 04 Feb | ○ Not made |
+| 52 | Cut from EP16 (strongest moment, 60-70 s) | EPISODE CUT | Mon 08 Feb 03:00 | Sat 06 Feb | ○ Not made |
+| 53 | Why streaks break on day 7 | BRAIN LAB | Tue 09 Feb 03:00 | Sun 07 Feb | ○ Not made |
+| 54 | Adding habits vs removing 3 | VERSUS | Wed 10 Feb 03:00 | Mon 08 Feb | ○ Not made |
+| 55 | Cut from EP17 (strongest moment, 60-70 s) | EPISODE CUT | Fri 12 Feb 03:00 | Wed 10 Feb | ○ Not made |
+| 56 | EP 11 (new - pick) | MINDSET RACE | Sat 13 Feb 03:00 | Thu 11 Feb | ○ Not made |
+| 57 | Cut from EP18 (strongest moment, 60-70 s) | EPISODE CUT | Mon 15 Feb 03:00 | Sat 13 Feb | ○ Not made |
+| 58 | The 66-day myth and truth | BRAIN LAB | Tue 16 Feb 03:00 | Sun 14 Feb | ○ Not made |
+| 59 | 5-year plan vs 2-week plan | VERSUS | Wed 17 Feb 03:00 | Mon 15 Feb | ○ Not made |
+| 60 | Cut from EP19 (strongest moment, 60-70 s) | EPISODE CUT | Fri 19 Feb 03:00 | Wed 17 Feb | ○ Not made |
 
 ## Long videos (66-day series)
 | Episode | Title [closest old topic] | YouTube publish | Ready by | Status |
 |---|---|---|---|---|
-| EP0 | Day 0 of 66: How not to be a monkey (origin) | Sun 13 Dec 18:00 | Fri 11 Dec | ○ check |
+| EP0 | Day 0 of 66: How not to be a monkey (origin) | Tue 15 Dec 18:00 (moved from 13 Dec) | Mon 14 Dec | ○ in progress (5 shots + voice left) |
 | EP1 | Days 1-3: the first 90 minutes [L2 Why you can't stop scrolling] | Thu 17 Dec 22:00 | Tue 15 Dec | ○ check |
 | EP2 | Days 4-6: novelty is gone [L1 What 7 days of monk mode does to your brain] | Sun 20 Dec 18:00 | Fri 18 Dec | ○ check |
 | EP3 | Days 7-10: week-1 numbers [L5 Cheap vs earned dopamine] | Thu 24 Dec 22:00 | Tue 22 Dec | ○ check |
@@ -88,3 +84,7 @@ Videos 1-4 were Instagram-only (not counted).
 | EP13 | Days 42-45: the plateau [L11 The curse of discipline: every day looks the same] | Thu 28 Jan 22:00 | Tue 26 Jan | ○ check |
 | EP14 | Days 46-48: discipline under pressure | Sun 31 Jan 18:00 | Fri 29 Jan | ○ check |
 | EP15 | Days 49-52: energy and sleep [L10 Sleep and comfort erase your goals] | Thu 04 Feb 22:00 | Tue 02 Feb | ○ check |
+| EP16 | Days 53-55: judgment (EP0 callback) | Sun 07 Feb 18:00 | Fri 05 Feb | ○ check |
+| EP17 | Days 56-59: what changed in the brain | Thu 11 Feb 22:00 | Tue 09 Feb | ○ check |
+| EP18 | Days 60-62: almost there | Sun 14 Feb 18:00 | Fri 12 Feb | ○ check |
+| EP19 | Days 63-66: DAY 66, results + what's next | Thu 18 Feb 22:00 | Tue 16 Feb | ○ check |
