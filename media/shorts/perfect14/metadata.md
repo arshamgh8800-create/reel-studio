@@ -3,23 +3,27 @@ Files: `perfect14.mp4` (52.1 s, 1080x1920, -16.9 LUFS), `perfect14_cover.jpg`, `
 BEFORE POSTING: check the view count of "4 Types" (the "one got four views" line). If it moved a lot, tell Claude -> 1 scene re-render.
 
 ## Instagram caption
-Perfectionist me: 0 videos in 146 days.
-Action me: 7 Shorts in 6 days.
+Perfectionist me: 0 videos in 146 days. Action me: 7 Shorts in 6 days. Same guy.
 
-Same guy. Same laptop.
-I typed "I'm finally starting" into Google. Then I deleted it. That's a real clip from my screen.
-
+I typed "I'm finally starting" into Google. Then I deleted it.
+That's a real clip from my screen. My old channel went quiet from July 15 to December 8.
 The new ones aren't perfect. One got 4 views. I posted the next one anyway.
-The rule now: every video gets its publish date first. When the date comes, it goes out as it is.
 
-Study: Sirois, Molnar & Hirsch, 2017 (European Journal of Personality), worry about mistakes goes with more procrastination.
+What changed:
+1. Every video gets its publish date first
+2. When the date comes, it goes out as it is
+3. A low number is data, not a reason to stop
 
-This week you are... perfect, or posted?
-Day 4 of 66. The full story is on YouTube.
+Study: Sirois, Molnar & Hirsch, 2017. The more people worry about mistakes, the more they put things off.
+
+This week you are... perfect or posted? One word.
+Save this for the next time you type something and delete it.
 
 #perfectionism #procrastination #discipline #consistency #66days
 
 Alt text: Split screen of two cartoon versions of the same man, red "0 videos in 146 days" vs green "7 Shorts in 6 days", and real screen clips of a Google search box and an old YouTube channel page.
+
+Pinned comment: DAY 4/66. The 146 days were real, so is the 4-view Short. Full story in Episode 0 (link in bio). Perfect or posted?
 
 ## YouTube Shorts
 Title: Perfectionist Me vs Action Me (Same Guy, 146 Days Apart) #Shorts

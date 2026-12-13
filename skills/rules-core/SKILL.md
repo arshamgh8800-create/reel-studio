@@ -33,7 +33,8 @@ _user, 8 Dec_
 
 ## 1.4 Delivery package
 _ALWAYS, unasked, in the SAME reply as the video - user angry 10 Dec when text was missing_
-video (SendUserFile) + cover + publish time + full posting text, also saved as `media/<kind>/<name>/metadata.md`:
+video (SendUserFile) + cover + publish time + full posting text for ALL 3 platforms WRITTEN IN THE CHAT MESSAGE ITSELF
+(not only as a file - user 13 Dec, video 14), also saved as `media/<kind>/<name>/metadata.md`:
 - Instagram caption: hook line, 3-line story, numbered system, one-word-answer question, "Save this for...", exactly 5 hashtags. First 125 chars carry the hook. + alt text + pinned first comment.
 - YouTube: title (Shorts < 70 chars + `#Shorts`; longs < 60 chars, no #Shorts), description (source named; longs: chapters with timestamps;
   ALWAYS end with 3-5 hashtags on the last line, the first 3 show above the title; Shorts include #shorts - user 12 Dec), tags, settings: People & Blogs, not made for kids, Altered or synthetic content: **Yes**.
