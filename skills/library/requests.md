@@ -95,3 +95,4 @@ Posted so far (user, 10 Dec): videos 1-8 ALL POSTED. When the user says one was 
 | 13 Dec | full sorted list of all videos + rule: ready 2 days before publish | FULL LIST in roadmap.md (numbered 1-…, ready-by column); rule in rules-core; video 8 checked OK by him | DONE | `topics/roadmap.md` |
 | 13 Dec | YouTube is the only rule | posted list = YouTube only (5-11); plan shifted 1 day: 14 Dec = 12, 15 Dec = 13, 16 Dec = 14 VERSUS | DONE | rules-core, roadmap.py |
 | 13 Dec | the video list as an Excel file on GitHub, editable | `media/plans/video-list.xlsx` (Shorts + Long videos + Read me), generator `roadmap_xlsx.py` keeps his Notes | DONE | media/plans |
+| 13 Dec | no Excel: save the English list as one note I can edit in GitHub | `skills/library/video-list.md` = THE list; Excel + roadmap_xlsx.py removed; rule in rules-core + library filing table | DONE | video-list.md |

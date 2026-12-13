@@ -9,8 +9,8 @@
   | reel | line: 3s hold / avg % / shares+saves per 1k | pixel: same | winner |
   |---|---|---|---|
 
-- EXCEL copy he can edit: `media/plans/video-list.xlsx` (`scripts/roadmap_xlsx.py`).
-- FULL NUMBERED LIST (posted + scheduled + planned, with "ready by" = 2 days early): `topics/roadmap.md` top section. YOUTUBE = the source of truth (13 Dec): Mon 14 = video 12, Tue 15 = video 13 (made, not on YT yet), Wed 16 = video 14 VERSUS (ready by Mon 14), then the list one a day.
+- THE VIDEO LIST (the only one, edit it directly): `video-list.md`.
+- YOUTUBE = the source of truth (13 Dec): Mon 14 = video 12, Tue 15 = video 13 (made, not on YT yet), Wed 16 = video 14 VERSUS (ready by Mon 14), then the list one a day.
 - NEXT CHAT (handoff 12 Dec): start with `/library`. Open items:
   1. Tue 15 Dec 03:00 = VERSUS "Perfectionist vs Action Taker" - NOT made; build ONLY when he orders it.
   2. Video 13 pinned comment = the "Today is day 1 of my own 66-day test" version (`media/shorts/day3/metadata.md`).

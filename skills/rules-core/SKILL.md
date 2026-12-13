@@ -12,8 +12,8 @@ description: Base rules for EVERY task on Voidmind_SRD (Shorts, long videos, pla
   is NOT an order to build. Propose -> STOP -> wait for an explicit order ("بساز", "ویدیو N رو بساز"). Saving his own decisions is fine.
 - Publish order = HIS order (what he says he posts when). Don't reshuffle it; the roadmap follows him.
 - YOUTUBE IS THE SOURCE OF TRUTH (user 13 Dec): "posted", dates and the plan follow ONLY what is on the YouTube channel (check: public feed https://www.youtube.com/feeds/videos.xml?channel_id=UCBiwxd1gJMdf588Mc2YOggg). Instagram dates don't count. Videos 1-4 were IG-only, so they are not in the posted list.
-- READY 2 DAYS EARLY (user 13 Dec): every video is finished 2 days before its publish date, so he uploads + schedules it to auto-publish. The "ready by" column is in `skills/library/topics/roadmap.md` FULL LIST (`roadmap.py` READY_DAYS). At the start of each chat tell him which video is due; still build ONLY on his order.
-- EXCEL LIST (user 13 Dec): `media/plans/video-list.xlsx` (sheets Shorts / Long videos, Notes column is his). After ANY plan change run `scripts/roadmap.py` + `roadmap_xlsx.py` (keeps his Notes) and push. If he uploads an edited Excel ("sync the Excel"), read it and update `roadmap.py` to match.
+- READY 2 DAYS EARLY (user 13 Dec): every video is finished 2 days before its publish date, so he uploads + schedules it to auto-publish. The "ready by" column is in `skills/library/video-list.md`. At the start of each chat tell him which video is due; still build ONLY on his order.
+- THE VIDEO LIST = `skills/library/video-list.md` (user 13 Dec: one note, no Excel, "don't mix things up"). It is THE list of every video (number, title, YouTube date, ready-by, status). Edit it directly on every change (made / scheduled / posted / moved) and push; read it before saying what is next. `topics/roadmap.md` is only the old idea calendar: if they differ, video-list.md wins.
 - Plans / roadmaps for him = Persian (`skills/reel-studio/scripts/roadmap_fa.py`).
 
 ## Content
