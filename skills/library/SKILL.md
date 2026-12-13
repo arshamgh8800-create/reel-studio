@@ -27,6 +27,7 @@ description: The project's memory and filing system (Voidmind_SRD). Use at the S
 | reelkit spec of a Short | `skills/reel-studio/reels/<name>.yaml` |
 | finished video files (mp4, cover, voice, words json) + posting text | `media/shorts/<name>/`, `media/longs/<name>/` (`metadata.md`) |
 | roadmap pages (HTML) | `media/plans/roadmap/` |
+| a hook / setup / loop / body beat / re-hook / twist / payoff / ending idea (ours or seen elsewhere) | INBOX of the matching file in `skills/rules-script/references/parts/` (index `parts/README.md`) |
 | a RULE (how to make things) | the ONE matching `skills/rules-*` (core / script / voice / captions / animation / footage) |
 | engine code, assets, fonts, cast sheets | `skills/reel-studio/scripts/`, `skills/reel-studio/assets/` |
 | old memory files (full history) | `archive/` (read only when something is missing) |

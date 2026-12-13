@@ -1,4 +1,6 @@
-# Hook library (user 13 Dec) - pick from HERE first
+# 01 HOOK - library (user 13 Dec) - pick from HERE first
+Part 1 of 8 (index: `README.md`). Job: stop the thumb in 0-2 s (Shorts) / 0-15 s (longs) and open the BIG LOOP.
+Three layers at once: VISUAL (first frame strange / moving), TEXT on screen (sound off), VOICE (first line).
 
 Source: 50 hook templates (Instagram carousel by swastik.nandakumar, 12 slides), reviewed for OUR niche
 (discipline / habits / focus, faceless animation, the 66-day series). Only the ones that fit are kept, rewritten as our examples.
@@ -55,3 +57,11 @@ Templates are formulas only; every line we use is our own words.
 T6, T45 (about Reels / creators, wrong audience), T42 (free tools), T47 (steal this template), T4 (buy before),
 T39 (salary / phone by time), T49 (what to say when), T12 (start from zero - weak), T35 / T36 / T38 (meme formats, weak with a narrator).
 T43 "Save this before you [next action]" = use as the SAVE line at the end, not as a hook.
+
+## Used in (log: template -> video)
+| template | video | 3 s hold % |
+|---|---|---|
+
+## INBOX (new hooks from outside or our ideas, not reviewed yet)
+| date | hook / template | source | why it might work |
+|---|---|---|---|

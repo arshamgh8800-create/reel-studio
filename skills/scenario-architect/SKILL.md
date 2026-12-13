@@ -14,6 +14,7 @@ Before the hook, the idea must pass all 5 checks in `skills/rules-script/referen
 SHARE, SERIES). Write the 5 answers at the top of `scenario.md`. Fails one -> change the idea, do not polish it.
 
 ## 1. Core: the loop chain (the user's structure)
+Templates for every part: `skills/rules-script/references/parts/` (pick there first).
 `HOOK -> body -> OPEN LOOP -> body -> close old loop + OPEN NEW LOOP -> body -> ... -> BIG PAYOFF -> END`
 - **Hook (0-2 s):** the first frame + first words must stop the thumb WITH SOUND OFF. Use one of: a strange visual
   (4 characters, 1 treasure), a number that hurts ("You lose 4h 12m a day"), a bold claim against common belief,
