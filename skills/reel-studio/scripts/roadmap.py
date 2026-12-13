@@ -41,8 +41,8 @@ TOPICS = {
 }
 OVERRIDE = {  # date -> (series key, title, status, note)   (user 10 Dec: videos 1-8 all POSTED)
     dt.date(2026, 12, 10): ('lab', "Video 8: The 4 types who never finish (psychology)", 'done', 'posted 10 Dec'),
-    dt.date(2026, 12, 11): ('vs', "Video 9: Day 8 vs Day 48", 'done', '03:00 = 7 PM New York'),
-    dt.date(2026, 12, 12): ('fable', "Video 10: Two wolves (the version nobody tells)", 'done', 'silent story, 03:00 = 7 PM New York'),
+    dt.date(2026, 12, 11): ('vs', "Video 9: Day 8 vs Day 48 + Video 10: Two wolves", 'done', 'YT 01:46 + 18:27 (real, from the channel)'),
+    dt.date(2026, 12, 12): ('exp', "Video 11: The wall", 'done', 'IG 12 Dec, YT 13 Dec 04:00'),
     dt.date(2026, 12, 13): ('lab', "Video 13: Why your brain quits on day 3", 'sched', 'he posts Sun 13 Dec 03:00'),
     dt.date(2026, 12, 14): ('ask', "Video 12: How to stop overthinking (answer to a comment, real clips)", 'sched', 'Instagram scheduled Mon 14 Dec 03:00'),
 }
@@ -74,6 +74,14 @@ T_LONG = {6: '18:00', 3: '22:00'}
 LIST_FROM = dt.date(2026, 12, 15)
 ORDER = ['race', 'lab', 'vs', 'lu', 'rules', 'fable', 'exp']  # Sun 10 AM ET, Thu 2 PM ET
 ICON = {'done': '✅', 'sched': '⏰', 'next': '▶', 'plan': '○'}
+# real publish log (checked on the channel 13 Dec). (number, title, where/when)
+POSTED = [(1, 'The Winter Arc', 'IG only'), (2, 'Locked In: Your Next 6 Months', 'IG only'),
+          (3, 'Motivation vs Discipline vs Obsession', 'IG only'), (4, '7 Days in Monk Mode', 'IG only'),
+          (5, 'MINDSET RACE EP 1 The Treasure', 'YT Tue 08 Dec 20:24'), (6, 'MINDSET RACE EP 2 The Fall', 'YT Wed 09 Dec 14:09'),
+          (7, 'Your 2027 Resolution Is Already Dead', 'YT Wed 09 Dec 19:02'), (8, 'The 4 types who never finish', 'YT Thu 10 Dec 13:57'),
+          (9, 'Day 8 vs Day 48', 'YT Fri 11 Dec 01:46'), (10, 'Two wolves', 'YT Fri 11 Dec 18:27'),
+          (11, 'The wall', 'IG Sat 12 Dec, YT Sun 13 Dec 04:00')]
+READY_DAYS = 2   # user 13 Dec: every video ready 2 days before its publish date, so he schedules it (auto-publish)
 
 def build():
     days, used = [], {k: 0 for k in TOPICS}
@@ -106,6 +114,25 @@ def md(days):
            "Istanbul times. New reel every day 03:00 (scheduled; = 7 PM New York). LONG Sun 18:00 + Thu 22:00.",
            "4 Short cuts after every long at 16:00 (= 8 AM New York; a 2nd one that day at 21:00). ✅ done  ▶ next  ○ planned", "", "## Tree", "```",
            "Voidmind_SRD", "├── DONE (posted)"]
+    full = ["## FULL LIST (every video, numbered: posted + scheduled + planned)",
+            f"Rule (user 13 Dec): a video is READY {READY_DAYS} days before its publish date (he uploads + schedules it). "
+            "Build only on his order; Claude reminds him on the ready-by date.", "",
+            "| # | video | series | publish (Istanbul) | ready by | status |", "|---|---|---|---|---|---|"]
+    for num, t, w in POSTED: full.append(f"| {num} | {t} | | {w} | | ✅ posted |")
+    num = POSTED[-1][0]
+    for x in days:
+        if x['status'] == 'done': continue
+        if x['title'].startswith('Video '):
+            vn = int(x['title'].split(':')[0].split()[1]); t = x['title'].split(': ', 1)[1]
+        else:
+            num = max(num, 13) + 1; vn = num; t = x['title']
+        st = {'sched': '⏰ made, scheduled', 'plan': '○ not made', 'next': '▶ next'}[x['status']]
+        rd = x['date'] - dt.timedelta(days=READY_DAYS)
+        full.append(f"| {vn} | {t} | {name(x['key'])} | {x['date']:%a %d %b} {T_REEL} | {'' if x['status']=='sched' else f'{rd:%a %d %b}'} | {st} |")
+    full += ["", "### Long videos (66-day series)", "| episode | publish | ready by |", "|---|---|---|"]
+    for d, t, s_, cl in LONG:
+        full.append(f"| {t} | {d:%a %d %b} {T_LONG[d.weekday()]} | {d - dt.timedelta(days=READY_DAYS):%a %d %b} |")
+    out = out[:5] + full + [""] + out[5:]
     for x in DONE_POSTED: out.append(f"│   ├── ✅ {x}")
     out.append("├── LONG YOUTUBE = 66-DAY SERIES (16:9, 6-8 min)")
     for d, t, s, cl in LONG:

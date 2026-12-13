@@ -11,6 +11,7 @@ description: Base rules for EVERY task on Voidmind_SRD (Shorts, long videos, pla
 - NEVER START A TASK HE DID NOT ORDER (user angry, 12 Dec: video 13 was built without his order). "Yes" to a plan / list / roadmap
   is NOT an order to build. Propose -> STOP -> wait for an explicit order ("بساز", "ویدیو N رو بساز"). Saving his own decisions is fine.
 - Publish order = HIS order (what he says he posts when). Don't reshuffle it; the roadmap follows him.
+- READY 2 DAYS EARLY (user 13 Dec): every video is finished 2 days before its publish date, so he uploads + schedules it to auto-publish. The "ready by" column is in `skills/library/topics/roadmap.md` FULL LIST (`roadmap.py` READY_DAYS). At the start of each chat tell him which video is due; still build ONLY on his order.
 - Plans / roadmaps for him = Persian (`skills/reel-studio/scripts/roadmap_fa.py`).
 
 ## Content
