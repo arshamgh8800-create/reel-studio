@@ -14,6 +14,13 @@ Origin: Lally et al. 2009 (Eur. J. Social Psychology): habits took 66 days on av
 - The THEME TABLE below is now a RESERVE pool for quiet days only, never the plan.
 - Running visual: "MY SYSTEM" card that grows one line per new piece (shown at the end of every episode).
 
+## DAILY CHECK-IN (user 13 Dec) = the source of every episode
+Drive `66days` > Google Sheet `66-Day Check-in (هر شب ۲ دقیقه)` id 12fxaGGKDmSJVnDJW9a9XFkD00Mp6xL6GxZ1Qs4fpeas
+(D01 = Sun 13 Dec ... D66 = Tue 16 Feb; 2 pre-day rows 11-12 Dec copied from the old log 12JRjK3a...). He fills it every night (~2 min).
+Columns: done? · minutes · start time · focus 1-10 · phone urges · Screen Time · worked on · ⭐ BIGGEST PROBLEM today ·
+what he did about it · sleep h · mood 1-10 · filmed what? · one sentence of his own. Production day: read it with
+`read_file_content`, the ⭐ column picks the episode topic + the next MY SYSTEM piece; his sentence = his real words for the script.
+
 ## ALL long videos = this series (user 12 Dec)
 No separate long videos any more. Each episode keeps its own theme (table below), but because it is his REAL life, the
 episode's angle/title is picked from the old long-topic list (`skills/library/ideas.md` L1-L14) by what is CLOSEST to what
