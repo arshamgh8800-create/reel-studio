@@ -18,8 +18,12 @@ description: Rules for the user's REAL footage in Voidmind_SRD videos - how he m
 - Real footage in a long video = ~35-40% of the runtime (EP0: ~2:40 of ~7:00); the rest is animation + cards.
 
 ## Files
-- Google Drive folder `66days` (id 1Is2Kf47_RB66_f9YcbE3QFzsKDweGwC_). Names: `EP0_01.mp4`..., daily `D05_timer.mp4`,
-  extras `EP2_extra1.mp4`. Several takes of one shot = letters: `EP0_10a.mp4`, `EP0_10b.mp4`, `EP0_10c.mp4` (a = first take);
+- Google Drive folder `66days` (id 1Is2Kf47_RB66_f9YcbE3QFzsKDweGwC_). Folders (13 Dec): one per episode `EP0/`, `EP1/`...
+  (EP0 id 1N-AP8tar0fVqIXMvIe4XitoSa2AlqgLV), `DAILY/` for day clips, `_REJECTED/` (id 18Lg_3TPiSeAL-HFwzjf5BJz3SGziMfjJ)
+  for unusable takes (face / tilt / too short) - never delete raw. Nothing loose in the root; no `IMG_xxxx` names left.
+  The connector can NOT rename or move his files (only ones it made) -> I give him a rename table, he renames + drags.
+  Names: `EP0_01.mp4`..., one clip holding 2 shots = `EP0_05-06`, daily `D05_timer.mp4`,
+  extra take not in the list = `EP0_X1`, `EP0_X2`... (+ one line in `shots.md` saying what it is). Several takes of one shot = letters: `EP0_10a.mp4`, `EP0_10b.mp4`, `EP0_10c.mp4` (a = first take);
   his favourite take gets `_best` (`EP0_10b_best.mp4`) - optional, I pick myself otherwise. Read / list with the Drive connector before each episode. Never commit raw footage to the repo.
 - His own stock / SFX library on his PC (`reel-assets/footage`, `reel-assets/sfx`): reach it through Remote Control
   (`list_computer_folders` / `request_computer_folder`); catalogue once with `skills/reel-studio/scripts/footage_catalog.py` -> `skills/reel-studio/references/assets.md`.
