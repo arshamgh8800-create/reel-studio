@@ -3,7 +3,7 @@ name: reel-studio
 description: Use for the user's Instagram reels / YouTube Shorts / TikToks (9:16, Voidmind_SRD, discipline niche) - making the next Short step by step with the REELKIT engine, covers, and the engine code itself. Rules live in the skills/rules-* skills.
 ---
 
-# Reel Studio: Shorts workflow + engine (9:16, 1080x1920, >= 65 s)
+# Reel Studio: Shorts workflow + engine (9:16, 1080x1920, 45-55 s - rule 2.3)
 
 Rules are split by topic - read only the ones the step needs:
 `skills/rules-core` (always) · `rules-script` (text) · `rules-voice` (voice + sound) · `rules-captions` · `rules-animation` (look, cast, editing, cover) · `rules-footage` (real clips).
@@ -22,7 +22,7 @@ Long videos: `skills/longform-studio`; the 66-day series: `skills/series-66`.
 2. `python3 reelkit.py ../reels/X.yaml timing --fake` + `stills` -> ONE contact sheet -> fix (free, before the voice).
 3. `reelkit.py SPEC script` -> voice (rules-voice, one take) -> words json -> `reelkit.py SPEC timing words.json`.
 4. `reelkit.py SPEC render --work <scratch>` (run in the background) -> critic -> fix single scenes with `scene N` + `render --reuse`.
-   A/B cast: add `--cast pixel --work DIR2`. reelkit warns when a render is < 65 s.
+   A/B cast: add `--cast pixel --work DIR2`. reelkit warns when a render is outside 45-55 s.
 5. Cover: adapt `scripts/thumb4.py` / newest `thumb_*.py`.
 Commands run from `skills/reel-studio/scripts/`.
 

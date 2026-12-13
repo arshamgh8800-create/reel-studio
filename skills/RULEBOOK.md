@@ -79,6 +79,8 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 ## Change log (newest first)
 | date | rule | change |
 |---|---|---|
+| 13 Dec | 2.3 | Shorts 45-55 s (~50 s, ~135 words) instead of >= 65 s |
+| 13 Dec | 2.1 | Own creativity + his real life for topics and scripts (Shorts + longs); trends only a demand check; cliche ban list |
 | 13 Dec | 1.5 | New weekly grid (5 Shorts + 2 longs); longs Sun 18:00 + Thu 22:00 kept, with the data why |
 | 13 Dec | 1.4 | Longs: playlist, end screen, chapters |
 | 13 Dec | 1.9 | Voice budget: Creator plan before EP1 |

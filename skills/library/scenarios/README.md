@@ -8,6 +8,7 @@ New scenario: copy `TEMPLATE.md`. Rendered files + posting text are in `media/<s
 | `longs/long1/` | Monk Mode long (old L1) | long | scenario ready, NOT made (idea) |
 | `shorts/day3.md` | video 13 Why your brain quits on day 3 (BRAIN LAB) | Short | DONE |
 | `shorts/overthink.md` | video 12 How to stop overthinking (from a comment on video 11) | Short | DONE |
+| `shorts/perfect14.md` | video 14 VERSUS Perfectionist me vs Action me (his real data + EP0_10/13 clips, ~52 s) | Short | DONE |
 | `shorts/wall11.md` | video 11 The wall (EXPERIMENT) | Short | DONE |
 | `shorts/wolf10.md` | video 10 Two wolves | Short | DONE |
 | `shorts/vs9.md` | video 9 Day 8 vs Day 48 | Short | DONE |

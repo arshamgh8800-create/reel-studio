@@ -16,6 +16,11 @@ facts from the ORIGINAL source (study / book / data it points to) -> NEW script 
 Never their script, lines, story or visuals (= "reused content"). Log inspiration videos + fact source in the scenario file.
 - REAL WEEK FIRST (user 13 Dec): the idea starts from HIS real friction this week (66-Day Log sheet / what he tells me),
   then the study + the tool. No generic "10 tips" lists (YouTube Jul 2026 "generic or repetitive content" = whole channel loses YPP).
+- OUR OWN CREATIVITY, REAL, NO CLICHES (user 13 Dec, Shorts AND longs): topic + script come from his real life, his real
+  data (views, dates, clips, what he typed / said) and our own angles - NOT from YouTube's repeated topics. Trend data
+  (above) is only a demand check, never the source. Ban list: "10 habits", "wake up at 5", "weak men / strong men",
+  "dopamine detox", "1% better", "nobody is coming to save you", anime / gym-montage motivation. Every claim = his real
+  fact or a named study; nothing invented, nothing dramatised.
 Originality check before voicing: `python3 skills/reel-studio/scripts/originality.py scenario.md refs/*.txt` must PASS.
 
 ## 2.2 Scenario
@@ -39,7 +44,9 @@ _never skip, 8 Dec_
 - Value: `references/value-strategy.md`. Every video = 1 real mechanism (named study) + 1 tool to use today.
 
 ## 2.3 Length & pace of the text
-- Shorts: final mp4 AT LEAST 65 s; plan 68-75 s = ~185-200 words (`beats.py --target 70 --wpm 162`). Never pad with silence: add a real beat.
+- Shorts: final mp4 45-55 s (~50 s) = ~130-145 words (`beats.py --target 50 --wpm 162`) (user 13 Dec; was >= 65 s).
+  Why: % viewed + rewatch drive the Shorts feed; our 59 s Short held 67.9% with a drop at 6-9 s. Cut beats, never add filler.
+  EPISODE CUT stays 60-70 s. Never pad with silence.
 - Long videos: calm, ~130-140 wpm, real pauses (`...`, short lines) before the key line; 6-8 min = ~850-1,000 words.
 - SILENT STORY Shorts: no narrator; on-screen lines 1-6 words, held 0.35 s per word + 0.6 s (min 1.2 s);
   story gate is harder: hook paradox, >= 2 twists, 1 real study as the mechanism, 1 tool. If not that strong -> narrated format.

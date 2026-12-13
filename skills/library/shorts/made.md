@@ -74,3 +74,7 @@ Numbering = the user's count in `skills/library/requests.md`.
    7 days? Yes or no?" with YES/NO buttons + channel card (~2 s silent). Voice prompt `[confident, conversational]`,
    one take, 896 credits. Made 7 Dec. Publish 18 Dec. Files in `media/shorts/reel4/`.
 
+## Video 14 - VERSUS "Perfectionist me vs Action me" (perfect14)
+- His real data: 0 uploads Jul 15 -> Dec 8 (146 days) vs 7 Shorts in 6 days; one at 4 views, the other six 4,490. His words from EP0. Study Sirois, Molnar & Hirsch 2017.
+- Real clips: EP0_10 (typed 'im finally starting', deleted; suggestions masked) + EP0_13 (old channel page, '7mo ago'). First Short with the DAY n/66 meter (rule 5.5) and the 45-55 s length (rule 2.3).
+- Voice: Declan Sage eleven_v4, one take, ~400 credits. Made 13 Dec. Publish Wed 16 Dec 03:00. Files in `media/shorts/perfect14/`.

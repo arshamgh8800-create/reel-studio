@@ -1,0 +1,83 @@
+# Video 14 - VERSUS "Perfectionist me vs Action me" (scenario: skills/library/scenarios/shorts/perfect14.md)
+# His real data (YouTube RSS 13 Dec) + his real clips: EP0_10 (typed "im finally starting", deleted it), EP0_13 (old channel page).
+name: perfect14
+series: "VERSUS"
+voice: ../../../media/shorts/perfect14/perfect14_voice.mp3
+day66: 4
+tail: 1.0
+bright_from: 8
+scenes:
+  - say: "Perfectionist me: zero videos in 146 days."
+    bg: dark
+    keys: [zero, "146"]
+    blocks:
+      - {block: versus, vs_at: 0.9, left: {who: mo, title: "PERFECTIONIST ME", color: red, pose: down, at: 0.05, lines: [{text: "0 videos", at: zero, good: false}, {text: "146 days", at: "146", good: false}]}, right: {who: dee, title: "ACTION ME", color: green, pose: calm, at: 0.6, lines: []}}
+    sfx: [["zero", impact]]
+    fx: [[shake, "zero"]]
+  - say: "Action me: seven Shorts in six days."
+    bg: dark
+    keys: [seven, six]
+    blocks:
+      - {block: versus, vs_at: 0.0, left: {who: mo, title: "PERFECTIONIST ME", color: red, pose: down, at: 0.0, lines: [{text: "0 videos", at: 0.0, good: false}, {text: "146 days", at: 0.0, good: false}]}, right: {who: dee, title: "ACTION ME", color: green, pose: calm, at: 0.0, lines: [{text: "7 Shorts", at: seven, good: true}, {text: "6 days", at: six, good: true}]}}
+    sfx: [["seven", ding]]
+    fx: [[punch, "seven", {amt: 0.08}]]
+  - say: "Same guy. Same laptop. So what changed?"
+    bg: light
+    keys: [same, changed]
+    block: quote
+    args: {lines: ["Same guy.", "Same laptop.", "What CHANGED?"], at: [0.0, laptop, changed], hi: ["CHANGED?"], size: 96, y: 960}
+    sfx: [["changed", riser]]
+  - say: "My real screen. I typed: I'm finally starting. Then I deleted it."
+    bg: dark
+    keys: [typed, deleted]
+    block: footage
+    args: {path: /tmp/claude-0/s/826857750193/scratchpad/clips/p10b.mp4, start: 0, glass: "REAL · MY SCREEN", at: 0, y: 1000}
+    sfx: [["deleted", thud]]
+    fx: [[hold, "deleted", {amt: 0.06, cx: 0.3, cy: 0.35}]]
+  - say: "My own words: if I start something, it has to be perfect from day one. So most of the time, I never started."
+    bg: dark
+    keys: [perfect, never]
+    block: quote
+    args: {lines: ["It has to be PERFECT", "from day one.", "So I never started."], at: [0.3, day, never], hi: ["PERFECT"], size: 84, y: 980}
+    sfx: [["never", impact]]
+    fx: [[punch, "never", {amt: 0.1}], [vignette]]
+  - say: "A 2017 meta-analysis: the more people worry about mistakes, the more they put things off."
+    bg: light
+    keys: [worry, "off"]
+    pill: "Sirois, Molnar & Hirsch, 2017"
+    blocks:
+      - {block: cards, y0: 700, items: [{title: "worry about mistakes", sub: "goes up", at: worry, color: red}, {title: "putting things off", sub: "goes up too", at: "off", color: red}]}
+      - {block: hero, who: mo, pose: think, scale: 12, y: 1780}
+  - say: "My old channel. Last upload: July 15. Then nothing until December 8."
+    bg: dark
+    keys: [july, nothing]
+    block: footage
+    args: {path: /tmp/claude-0/s/826857750193/scratchpad/clips/p13.mp4, start: 0, glass: "REAL · MY CHANNEL", at: 0, y: 1000}
+    sfx: [["nothing", thud]]
+  - say: "The new ones aren't perfect. One got four views."
+    bg: light
+    keys: [perfect, four]
+    blocks:
+      - {block: cards, y0: 700, items: [{title: "not perfect", sub: "the new Shorts", at: perfect}, {title: "4 views", sub: "one of them", at: four, color: red}]}
+      - {block: hero, who: dee, pose: tired, scale: 12, y: 1780}
+    sfx: [["four", thud]]
+  - say: "I posted the next one anyway. The other six: over four thousand views."
+    bg: light
+    keys: [anyway, thousand]
+    blocks:
+      - {block: cards, y0: 700, items: [{title: "posted anyway", at: anyway, color: green, check: anyway}, {title: "4,000+ views", sub: "the other six", at: thousand, color: green}]}
+      - {block: hero, who: dee, pose: happy, scale: 12, y: 1780}
+    sfx: [["thousand", ding]]
+    fx: [[punch, "thousand", {amt: 0.08}]]
+  - say: "What changed? Every video gets its publish date first. When the date comes, it goes out. As it is."
+    bg: dark
+    keys: [date, goes]
+    block: quote
+    args: {lines: ["DATE first.", "Video second.", "It goes out as it is."], at: [0.3, comes, goes], hi: ["DATE"], size: 90, y: 980}
+    sfx: [["goes", impact]]
+    fx: [[punch, "goes", {amt: 0.08}]]
+  - say: "Which one are you this week? Perfectionist, or posted?"
+    bg: dark
+    keys: [perfectionist, posted]
+    block: end
+    args: {question: "This week you are...", options: ["PERFECT", "POSTED"], colors: [red, green], at: 0.05, follow_at: posted}

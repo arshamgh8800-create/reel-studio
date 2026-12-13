@@ -777,6 +777,13 @@ def day_pill(fr, t, sc):
     p = pill(tr("DAY {n}").format(n=n), True, dot=col(sc['spec'].get('day_color', 'red')), size=40)
     fr.alpha_composite(p, (40, 190))
 
+def day66_meter(fr):
+    """Rule 5.5 (user 13 Dec): every Short carries the series - top-level `day66: n` -> 'DAY n/66' pill top-right, all scenes."""
+    n = SPEC.get('day66')
+    if n is None: return
+    p = pill(f"DAY {n}/66", True, dot=col('green'), size=38)
+    fr.alpha_composite(p, (40, 120))   # top-left, above the caption row (scene-0 series pill sits centre)
+
 def b_place(fr, t, sc, place='bedroom', time=None, people=(), crowd=0, seed=1, scale=9, **_):
     """A real place from the backdrop library (scripts/scenes.py, user 10 Dec: vary the places).
     place: bedroom kitchen office study living dining bathroom gym library cafe bus street park beach forest mountain
@@ -1196,6 +1203,7 @@ def draw_content(fr, t, sc):
         b = dict(b); name = b.pop('block'); BLOCKS[name](fr, t, sc, **b)
     if s.get('pill'): pop(fr, sc, pill(s['pill'], sc['bg'] == 'dark', dot=col(s.get('pill_color')), size=40), W / 2, s.get('pill_y', 560), t, 0.05)
     if silent(): story_text(fr, t, sc); day_pill(fr, t, sc)
+    day66_meter(fr)
     if sc['i'] == 0 and SPEC.get('series'):
         pop(fr, sc, pill(SPEC['series'], sc['bg'] == 'dark', dot=BLUE, size=36), W / 2, 150, t, 0.05, sfx=None)
 
@@ -1331,7 +1339,7 @@ def cmd_render(reuse=False):
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', out, '-c:v', 'copy', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
                         '-ar', '44100', '-c:a', 'aac', '-b:a', '192k', tmp], check=True); os.replace(tmp, out)
     print(out, f'{total} s, {len(S)} scenes, sfx events: {sum(len(v) for v in sfx.values())}')
-    if total < 65: print(f'WARNING: {total} s < 65 s minimum (user rule 9 Dec) - add a real beat, never padding')
+    if not 44 <= total <= 58: print(f'WARNING: {total} s outside 45-55 s (rule 2.3, user 13 Dec) - cut or add a REAL beat')
 
 if __name__ == '__main__':
     args = sys.argv[1:]

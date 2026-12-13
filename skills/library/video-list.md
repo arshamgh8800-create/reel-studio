@@ -17,7 +17,7 @@ Short topics = a POOL: swap any not-made topic for one closer to his real week (
 | 11 | The wall | EXPERIMENT | Sun 13 Dec 04:00 | – | ✅ Posted |
 | 12 | How to stop overthinking (answer to a comment, real clips) | YOU ASKED | Mon 14 Dec 03:00 | – | ⏰ Made, schedule it |
 | 13 | Why your brain quits on day 3 | BRAIN LAB | Tue 15 Dec 03:00 | – | ⏰ Made, schedule it |
-| 14 | Perfectionist vs Action Taker | VERSUS | Wed 16 Dec 03:00 | Mon 14 Dec | ○ Not made |
+| 14 | Perfectionist me vs Action me (his real 146-day gap + clips) | VERSUS | Wed 16 Dec 03:00 | Mon 14 Dec | ✓ DONE 13 Dec `media/shorts/perfect14/` |
 | 15 | Cut from EP1 (strongest moment, 60-70 s) | EPISODE CUT | Fri 18 Dec 03:00 | Wed 16 Dec | ○ Not made |
 | 16 | EP 3 The Bar: who hangs on longest (+ Rage) | MINDSET RACE | Sat 19 Dec 03:00 | Thu 17 Dec | ○ Not made |
 | 17 | Cut from EP2 (strongest moment, 60-70 s) | EPISODE CUT | Mon 21 Dec 03:00 | Sat 19 Dec | ○ Not made |
