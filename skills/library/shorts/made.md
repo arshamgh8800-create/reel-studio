@@ -17,17 +17,31 @@ Numbering = the user's count in `skills/library/requests.md`.
 
 | # | title | format | folder | status |
 |---|---|---|---|---|
-| 10 | Two wolves (the version nobody tells) | SILENT STORY (Ward 2017 Brain Drain), 87 s | `media/shorts/wolf10/` (+ Persian `wolf10_fa.mp4`) | DONE, publish 12 Dec 03:00 |
-| 9 | Day 8 vs Day 48 | VERSUS (Lally UCL study), 73 s | `media/shorts/vs9/` | DONE (post 11 Dec 03:00) |
-| 8 | The 4 types who never finish | BRAIN LAB, 83 s | `media/shorts/brain8/` | POSTED |
-| 7 | Your 2027 Resolution Is Already Dead | VERSUS, 75 s | `media/shorts/resolution/` | POSTED |
-| 6 | MINDSET RACE EP 2 The Fall | RACE, 62 s | `media/shorts/race2/` | POSTED |
-| 5 | MINDSET RACE EP 1 The Treasure | RACE, 58 s | `media/shorts/race1/` | POSTED |
-| 4 | 7 Days in Monk Mode | UI explainer, 67 s | `media/shorts/reel4/` | POSTED |
-| 3 | Motivation vs Discipline vs Obsession | UI explainer, 60 s | `media/shorts/reel3/` | POSTED |
-| 2 | Locked In: Your Next 6 Months | pixel, 66 s | `media/shorts/reel2/` | POSTED |
-| 1 | The Winter Arc | pixel | (not stored) | POSTED |
+| 10 | Two wolves (the version nobody tells) | SILENT STORY (Ward 2017 Brain Drain), 87 s | `media/shorts/wolf10/` (+ Persian `wolf10_fa.mp4`) | POSTED (YT Fri 11 Dec 18:27) |
+| 9 | Day 8 vs Day 48 | VERSUS (Lally UCL study), 73 s | `media/shorts/vs9/` | POSTED (YT Fri 11 Dec 01:46) |
+| 8 | The 4 types who never finish | BRAIN LAB, 83 s | `media/shorts/brain8/` | POSTED (YT Thu 10 Dec 13:57) |
+| 7 | Your 2027 Resolution Is Already Dead | VERSUS, 75 s | `media/shorts/resolution/` | POSTED (YT Wed 09 Dec 19:02) |
+| 6 | MINDSET RACE EP 2 The Fall | RACE, 62 s | `media/shorts/race2/` | POSTED (YT Wed 09 Dec 14:09) |
+| 5 | MINDSET RACE EP 1 The Treasure | RACE, 58 s | `media/shorts/race1/` | POSTED (YT Tue 08 Dec 20:24) |
+| 4 | 7 Days in Monk Mode | UI explainer, 67 s | `media/shorts/reel4/` | POSTED (IG only, not on YT) |
+| 3 | Motivation vs Discipline vs Obsession | UI explainer, 60 s | `media/shorts/reel3/` | POSTED (IG only, not on YT) |
+| 2 | Locked In: Your Next 6 Months | pixel, 66 s | `media/shorts/reel2/` | POSTED (IG only, not on YT) |
+| 1 | The Winter Arc | pixel | (not stored) | POSTED (IG only, not on YT) |
 | test | 5 alarms ("one more") skit | cast test, rejected twice | `media/shorts/onemore/` | TODO rebuild (see rules-animation) |
+
+## Posted log - YouTube (checked on the channel 13 Dec, public feed; times Istanbul = UTC+3)
+| # | YouTube title (as posted) | YT published | views 13 Dec |
+|---|---|---|---|
+| 5 | 4 Diggers, 1 Treasure - Who Gets It? | Tue 08 Dec 20:24 | 1351 |
+| 6 | All 4 Fall. Only 1 Gets Back Up. | Wed 09 Dec 14:09 | 1395 |
+| 7 | Your 2027 Resolution Is Already Dead | Wed 09 Dec 19:02 | 908 |
+| 8 | 4 Types Who Never Finish Anything (#4 Is You) | Thu 10 Dec 13:57 | 4 (stuck) |
+| 9 | Day 8 vs Day 48 of the Same Habit | Fri 11 Dec 01:46 | 278 |
+| 10 | He Never Touched His Phone. He Still Lost. (Two wolves) | Fri 11 Dec 18:27 | 485 |
+| 11 | Most Men Chose a Shock Over 15 Minutes of This (The wall) | Sun 13 Dec 04:00 | 28 |
+- Videos 1-4 are NOT on the YouTube channel (Instagram only). Older YouTube uploads (Jun-Jul 2026) are pre-project.
+- Video 13 (day3): not public on YouTube yet. Video 12: Instagram scheduled Mon 14 Dec 03:00.
+- Real order differs from the old plan: 9 went out 01:46 (not 03:00), 10 went out 11 Dec (not 12 Dec).
 
 ## Details of each (from the project history)
 - **Video 7 = "Your 2027 Resolution Is Already Dead"** (9 Dec, topic 6, VERSUS format): Mo 3 resolutions vs Dee 1 line

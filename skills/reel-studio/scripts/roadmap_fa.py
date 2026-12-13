@@ -143,7 +143,16 @@ FA = {
  'The single-task hour': 'ساعت تک‌کاره',
  'The slot-machine refresh': 'رفرش ماشین شانسی',
  'The warm-bed trap': 'تله‌ی تخت گرم',
+ 'Video 9: Day 8 vs Day 48 + Video 10: Two wolves': 'ویدیو ۹: روز ۸ در برابر روز ۴۸ + ویدیو ۱۰: دو گرگ',
+ 'YT 01:46 + 18:27 (real, from the channel)': 'یوتیوب ۰۱:۴۶ و ۱۸:۲۷ (واقعی، از کانال)',
+ 'IG 12 Dec, YT 13 Dec 04:00': 'اینستاگرام ۱۲ دسامبر، یوتیوب ۱۳ دسامبر ۰۴:۰۰',
+ 'made; not on YouTube yet (YouTube = the rule, 13 Dec)': 'ساخته شده؛ هنوز در یوتیوب نیست (ملاک یوتیوب است)',
+ 'IG scheduled 03:00; YouTube: he confirms': 'اینستاگرام زمان‌بندی ۰۳:۰۰؛ یوتیوب: تأیید با خودش',
+ '(no YouTube post this day)': '(این روز پستی در یوتیوب نبود)',
+ 'YT 04:00': 'یوتیوب ۰۴:۰۰',
+ 'Video 11: The wall (YT 13 Dec 04:00)': 'ویدیو ۱۱: دیوار (یوتیوب ۱۳ دسامبر ۰۴:۰۰)',
  'Video 1: The Winter Arc': 'ویدیو ۱: آرک زمستانی',
+ 'Video 11: The wall': 'ویدیو ۱۱: دیوار',
  'Video 2: Locked In': 'ویدیو ۲: قفل شو',
  'Video 8: The 4 types who never finish': 'ویدیو ۸: ۴ تیپی که هیچ\u200cوقت تمام نمی\u200cکنند',
  'Video 9: Perfectionist vs Action Taker': 'ویدیو ۹: کمال\u200cگرا در برابر اهل عمل',
@@ -208,6 +217,10 @@ ICON = {'done': '✅', 'sched': '⏰', 'next': '▶', 'plan': '○'}
 def fa(s):
     m = re.match(r'^EP(\d+) cut (\d+): (.*)$', s)
     if m and m.group(3) in FA: return f'قسمت {n(m.group(1))} · شورت {n(m.group(2))}: {FA[m.group(3)]}'
+    m = re.match(r'^(Video \d+: .*?) \((IG only|YT .*|IG .*)\)$', s)
+    if m and m.group(1) in FA:
+        t = m.group(2).replace('IG only', 'فقط اینستاگرام').replace('YT', 'یوتیوب').replace('IG', 'اینستاگرام').replace('Dec', 'دسامبر')
+        return f'{fa(m.group(1))} ({n(t)})'
     if s not in FA: raise SystemExit(f'missing Persian for: {s!r} (add it to FA in roadmap_fa.py)')
     return re.sub(r'\b(Lu|Mo|Dee|Ob)\b', '\u2068\\1\u2069', FA[s])  # isolate Latin names (RTL bidi)
 def n(s): return str(s).translate(DIG)
@@ -220,7 +233,7 @@ def page():
     days = R.build(); e = html.escape
     sk = {v[0]: v for v in list(R.SERIES.values()) + list(R.EXTRA.values())}
     li = lambda s, t, extra='': f'<li class="{s}"><span class="i">{ICON[s]}</span><div>{t}{extra}</div></li>'
-    tree = ['<details open><summary><b>ساخته و منتشر شده</b><em>۲</em></summary><ul>'] + [li('done', item(x)) for x in R.DONE_POSTED] + ['</ul></details>']
+    tree = [f'<details open><summary><b>ساخته و منتشر شده</b><em>{n(len(R.DONE_POSTED))}</em></summary><ul>'] + [li('done', item(x)) for x in R.DONE_POSTED] + ['</ul></details>']
     tree.append(f'<details open><summary><span class="dot" style="background:#fff"></span><b>ویدیوهای بلند = سری ۶۶ روزه</b> <small>۱۶:۹، ۶ تا ۸ دقیقه</small><em>{n(len(R.LONG))}</em></summary><ul>')
     for d, t, s, cl in R.LONG:
         cuts = ''.join(f'<li>↲ {day(d + dt.timedelta(days=i + 1))} · شورت {n(i + 1)}: {e(fa(c))}</li>' for i, c in enumerate(cl))

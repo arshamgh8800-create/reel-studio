@@ -41,13 +41,14 @@ TOPICS = {
 }
 OVERRIDE = {  # date -> (series key, title, status, note)   (user 10 Dec: videos 1-8 all POSTED)
     dt.date(2026, 12, 10): ('lab', "Video 8: The 4 types who never finish (psychology)", 'done', 'posted 10 Dec'),
-    dt.date(2026, 12, 11): ('vs', "Video 9: Day 8 vs Day 48", 'done', '03:00 = 7 PM New York'),
-    dt.date(2026, 12, 12): ('fable', "Video 10: Two wolves (the version nobody tells)", 'done', 'silent story, 03:00 = 7 PM New York'),
-    dt.date(2026, 12, 13): ('lab', "Video 13: Why your brain quits on day 3", 'sched', 'he posts Sun 13 Dec 03:00'),
-    dt.date(2026, 12, 14): ('ask', "Video 12: How to stop overthinking (answer to a comment, real clips)", 'sched', 'Instagram scheduled Mon 14 Dec 03:00'),
+    dt.date(2026, 12, 11): ('vs', "Video 9: Day 8 vs Day 48 + Video 10: Two wolves", 'done', 'YT 01:46 + 18:27 (real, from the channel)'),
+    dt.date(2026, 12, 12): ('fable', "(no YouTube post this day)", 'done', ''),
+    dt.date(2026, 12, 13): ('exp', "Video 11: The wall", 'done', 'YT 04:00'),
+    dt.date(2026, 12, 14): ('ask', "Video 12: How to stop overthinking (answer to a comment, real clips)", 'sched', 'IG scheduled 03:00; YouTube: he confirms'),
+    dt.date(2026, 12, 15): ('lab', "Video 13: Why your brain quits on day 3", 'sched', 'made; not on YouTube yet (YouTube = the rule, 13 Dec)'),
 }
 EXTRA = {'ask': ('ask', 'YOU ASKED', '#FFFFFF', 'video answer to a viewer comment (one-off slot)')}
-DONE_POSTED = ["Video 1: The Winter Arc", "Video 2: Locked In", "Video 3: Motivation vs Discipline vs Obsession", "Video 4: 7 Days in Monk Mode", "Video 5: MINDSET RACE EP 1 The Treasure", "Video 6: MINDSET RACE EP 2 The Fall", "Video 7: Your 2027 Resolution Is Already Dead", "Video 8: The 4 types who never finish", "Video 9: Day 8 vs Day 48", "Video 10: Two wolves", "Video 11: The wall (IG posted 12 Dec, YouTube 13 Dec 04:00)"]
+DONE_POSTED = ["Video 5: MINDSET RACE EP 1 The Treasure (YT 08 Dec 20:24)", "Video 6: MINDSET RACE EP 2 The Fall (YT 09 Dec 14:09)", "Video 7: Your 2027 Resolution Is Already Dead (YT 09 Dec 19:02)", "Video 8: The 4 types who never finish (YT 10 Dec 13:57)", "Video 9: Day 8 vs Day 48 (YT 11 Dec 01:46)", "Video 10: Two wolves (YT 11 Dec 18:27)", "Video 11: The wall (YT 13 Dec 04:00)"]  # YouTube only; 1-4 = IG only
 LONG = [  # 66-DAY SERIES (user 12 Dec: ALL longs = the 66-day episodes, plan skills/library/longs/66-days/plan.md).
     # Title = his real days; the old L-topic in [] = the CLOSEST angle, used only if his log fits it (real story wins).
     (dt.date(2026, 12, 13), 'EP0 Day 0 of 66: How not to be a monkey (origin)', 'next', ['shock fact', 'cast story', "'you' moment", 'the system']),
@@ -71,9 +72,16 @@ LONG = [  # 66-DAY SERIES (user 12 Dec: ALL longs = the 66-day episodes, plan sk
 T_REEL, T_CUT, T_CUT2 = '03:00', '16:00', '21:00'
 T_LONG = {6: '18:00', 3: '22:00'}
 # user 12 Dec: from Tue 15 Dec the reels follow the LIST order (next item each day), not a fixed weekday
-LIST_FROM = dt.date(2026, 12, 15)
+LIST_FROM = dt.date(2026, 12, 16)  # moved 1 day: YouTube is the source of truth (user 13 Dec), video 13 not on YT yet
 ORDER = ['race', 'lab', 'vs', 'lu', 'rules', 'fable', 'exp']  # Sun 10 AM ET, Thu 2 PM ET
 ICON = {'done': '✅', 'sched': '⏰', 'next': '▶', 'plan': '○'}
+# real publish log (checked on the channel 13 Dec). (number, title, where/when)
+POSTED = [  # YouTube ONLY (user 13 Dec: YouTube is the rule). Videos 1-4 were Instagram-only, not counted here.
+          (5, 'MINDSET RACE EP 1 The Treasure', 'YT Tue 08 Dec 20:24'), (6, 'MINDSET RACE EP 2 The Fall', 'YT Wed 09 Dec 14:09'),
+          (7, 'Your 2027 Resolution Is Already Dead', 'YT Wed 09 Dec 19:02'), (8, 'The 4 types who never finish', 'YT Thu 10 Dec 13:57'),
+          (9, 'Day 8 vs Day 48', 'YT Fri 11 Dec 01:46'), (10, 'Two wolves', 'YT Fri 11 Dec 18:27'),
+          (11, 'The wall', 'YT Sun 13 Dec 04:00')]
+READY_DAYS = 2   # user 13 Dec: every video ready 2 days before its publish date, so he schedules it (auto-publish)
 
 def build():
     days, used = [], {k: 0 for k in TOPICS}
@@ -106,6 +114,25 @@ def md(days):
            "Istanbul times. New reel every day 03:00 (scheduled; = 7 PM New York). LONG Sun 18:00 + Thu 22:00.",
            "4 Short cuts after every long at 16:00 (= 8 AM New York; a 2nd one that day at 21:00). ✅ done  ▶ next  ○ planned", "", "## Tree", "```",
            "Voidmind_SRD", "├── DONE (posted)"]
+    full = ["## FULL LIST (every video, numbered: posted + scheduled + planned)",
+            f"Rule (user 13 Dec): a video is READY {READY_DAYS} days before its publish date (he uploads + schedules it). "
+            "Build only on his order; Claude reminds him on the ready-by date.", "",
+            "| # | video | series | publish (Istanbul) | ready by | status |", "|---|---|---|---|---|---|"]
+    for num, t, w in POSTED: full.append(f"| {num} | {t} | | {w} | | ✅ posted |")
+    num = POSTED[-1][0]
+    for x in days:
+        if x['status'] == 'done': continue
+        if x['title'].startswith('Video '):
+            vn = int(x['title'].split(':')[0].split()[1]); t = x['title'].split(': ', 1)[1]
+        else:
+            num = max(num, 13) + 1; vn = num; t = x['title']
+        st = {'sched': '⏰ made (schedule on YouTube)', 'plan': '○ not made', 'next': '▶ next'}[x['status']]
+        rd = x['date'] - dt.timedelta(days=READY_DAYS)
+        full.append(f"| {vn} | {t} | {name(x['key'])} | {x['date']:%a %d %b} {T_REEL} | {'' if x['status']=='sched' else f'{rd:%a %d %b}'} | {st} |")
+    full += ["", "### Long videos (66-day series)", "| episode | publish | ready by |", "|---|---|---|"]
+    for d, t, s_, cl in LONG:
+        full.append(f"| {t} | {d:%a %d %b} {T_LONG[d.weekday()]} | {d - dt.timedelta(days=READY_DAYS):%a %d %b} |")
+    out = out[:5] + full + [""] + out[5:]
     for x in DONE_POSTED: out.append(f"│   ├── ✅ {x}")
     out.append("├── LONG YOUTUBE = 66-DAY SERIES (16:9, 6-8 min)")
     for d, t, s, cl in LONG:
@@ -126,7 +153,7 @@ def md(days):
 def page(days):
     e = html.escape
     li = lambda s, t, extra='': f'<li class="{s}"><span class="i">{ICON[s]}</span>{t}{extra}</li>'
-    tree = ['<details open><summary><b>DONE · posted</b> <em>2</em></summary><ul>'] + [li('done', e(x)) for x in DONE_POSTED] + ['</ul></details>']
+    tree = [f'<details open><summary><b>DONE · posted</b> <em>{len(DONE_POSTED)}</em></summary><ul>'] + [li('done', e(x)) for x in DONE_POSTED] + ['</ul></details>']
     tree.append(f'<details open><summary><span class="dot" style="background:#fff"></span><b>LONG YOUTUBE</b> <em>{len(LONG)}</em></summary><ul>')
     for d, t, s, cl in LONG:
         tree.append(li(s, f'<b>{d:%a %d %b} {T_LONG[d.weekday()]}</b> {e(t)}', '<ul class="cuts">' + ''.join(f'<li>↳ {(d + dt.timedelta(days=i + 1)):%a} · Short {i + 1}: {e(c)}</li>' for i, c in enumerate(cl)) + '</ul>'))
