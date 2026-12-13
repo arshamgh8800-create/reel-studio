@@ -47,7 +47,7 @@ OVERRIDE = {  # date -> (series key, title, status, note)   (user 10 Dec: videos
     dt.date(2026, 12, 14): ('ask', "Video 12: How to stop overthinking (answer to a comment, real clips)", 'sched', 'Instagram scheduled Mon 14 Dec 03:00'),
 }
 EXTRA = {'ask': ('ask', 'YOU ASKED', '#FFFFFF', 'video answer to a viewer comment (one-off slot)')}
-DONE_POSTED = ["Video 1: The Winter Arc", "Video 2: Locked In", "Video 3: Motivation vs Discipline vs Obsession", "Video 4: 7 Days in Monk Mode", "Video 5: MINDSET RACE EP 1 The Treasure", "Video 6: MINDSET RACE EP 2 The Fall", "Video 7: Your 2027 Resolution Is Already Dead", "Video 8: The 4 types who never finish", "Video 9: Day 8 vs Day 48", "Video 10: Two wolves", "Video 11: The wall (IG posted 12 Dec, YouTube 13 Dec 04:00)"]
+DONE_POSTED = ["Video 1: The Winter Arc (IG only)", "Video 2: Locked In (IG only)", "Video 3: Motivation vs Discipline vs Obsession (IG only)", "Video 4: 7 Days in Monk Mode (IG only)", "Video 5: MINDSET RACE EP 1 The Treasure (YT 08 Dec 20:24)", "Video 6: MINDSET RACE EP 2 The Fall (YT 09 Dec 14:09)", "Video 7: Your 2027 Resolution Is Already Dead (YT 09 Dec 19:02)", "Video 8: The 4 types who never finish (YT 10 Dec 13:57)", "Video 9: Day 8 vs Day 48 (YT 11 Dec 01:46)", "Video 10: Two wolves (YT 11 Dec 18:27)", "Video 11: The wall (IG 12 Dec, YT 13 Dec 04:00)"]
 LONG = [  # 66-DAY SERIES (user 12 Dec: ALL longs = the 66-day episodes, plan skills/library/longs/66-days/plan.md).
     # Title = his real days; the old L-topic in [] = the CLOSEST angle, used only if his log fits it (real story wins).
     (dt.date(2026, 12, 13), 'EP0 Day 0 of 66: How not to be a monkey (origin)', 'next', ['shock fact', 'cast story', "'you' moment", 'the system']),
@@ -126,7 +126,7 @@ def md(days):
 def page(days):
     e = html.escape
     li = lambda s, t, extra='': f'<li class="{s}"><span class="i">{ICON[s]}</span>{t}{extra}</li>'
-    tree = ['<details open><summary><b>DONE · posted</b> <em>2</em></summary><ul>'] + [li('done', e(x)) for x in DONE_POSTED] + ['</ul></details>']
+    tree = [f'<details open><summary><b>DONE · posted</b> <em>{len(DONE_POSTED)}</em></summary><ul>'] + [li('done', e(x)) for x in DONE_POSTED] + ['</ul></details>']
     tree.append(f'<details open><summary><span class="dot" style="background:#fff"></span><b>LONG YOUTUBE</b> <em>{len(LONG)}</em></summary><ul>')
     for d, t, s, cl in LONG:
         tree.append(li(s, f'<b>{d:%a %d %b} {T_LONG[d.weekday()]}</b> {e(t)}', '<ul class="cuts">' + ''.join(f'<li>↳ {(d + dt.timedelta(days=i + 1)):%a} · Short {i + 1}: {e(c)}</li>' for i, c in enumerate(cl)) + '</ul>'))
