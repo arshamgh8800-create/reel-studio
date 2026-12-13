@@ -42,12 +42,13 @@ TOPICS = {
 OVERRIDE = {  # date -> (series key, title, status, note)   (user 10 Dec: videos 1-8 all POSTED)
     dt.date(2026, 12, 10): ('lab', "Video 8: The 4 types who never finish (psychology)", 'done', 'posted 10 Dec'),
     dt.date(2026, 12, 11): ('vs', "Video 9: Day 8 vs Day 48 + Video 10: Two wolves", 'done', 'YT 01:46 + 18:27 (real, from the channel)'),
-    dt.date(2026, 12, 12): ('exp', "Video 11: The wall", 'done', 'IG 12 Dec, YT 13 Dec 04:00'),
-    dt.date(2026, 12, 13): ('lab', "Video 13: Why your brain quits on day 3", 'sched', 'he posts Sun 13 Dec 03:00'),
-    dt.date(2026, 12, 14): ('ask', "Video 12: How to stop overthinking (answer to a comment, real clips)", 'sched', 'Instagram scheduled Mon 14 Dec 03:00'),
+    dt.date(2026, 12, 12): ('fable', "(no YouTube post this day)", 'done', ''),
+    dt.date(2026, 12, 13): ('exp', "Video 11: The wall", 'done', 'YT 04:00'),
+    dt.date(2026, 12, 14): ('ask', "Video 12: How to stop overthinking (answer to a comment, real clips)", 'sched', 'IG scheduled 03:00; YouTube: he confirms'),
+    dt.date(2026, 12, 15): ('lab', "Video 13: Why your brain quits on day 3", 'sched', 'made; not on YouTube yet (YouTube = the rule, 13 Dec)'),
 }
 EXTRA = {'ask': ('ask', 'YOU ASKED', '#FFFFFF', 'video answer to a viewer comment (one-off slot)')}
-DONE_POSTED = ["Video 1: The Winter Arc (IG only)", "Video 2: Locked In (IG only)", "Video 3: Motivation vs Discipline vs Obsession (IG only)", "Video 4: 7 Days in Monk Mode (IG only)", "Video 5: MINDSET RACE EP 1 The Treasure (YT 08 Dec 20:24)", "Video 6: MINDSET RACE EP 2 The Fall (YT 09 Dec 14:09)", "Video 7: Your 2027 Resolution Is Already Dead (YT 09 Dec 19:02)", "Video 8: The 4 types who never finish (YT 10 Dec 13:57)", "Video 9: Day 8 vs Day 48 (YT 11 Dec 01:46)", "Video 10: Two wolves (YT 11 Dec 18:27)", "Video 11: The wall (IG 12 Dec, YT 13 Dec 04:00)"]
+DONE_POSTED = ["Video 5: MINDSET RACE EP 1 The Treasure (YT 08 Dec 20:24)", "Video 6: MINDSET RACE EP 2 The Fall (YT 09 Dec 14:09)", "Video 7: Your 2027 Resolution Is Already Dead (YT 09 Dec 19:02)", "Video 8: The 4 types who never finish (YT 10 Dec 13:57)", "Video 9: Day 8 vs Day 48 (YT 11 Dec 01:46)", "Video 10: Two wolves (YT 11 Dec 18:27)", "Video 11: The wall (YT 13 Dec 04:00)"]  # YouTube only; 1-4 = IG only
 LONG = [  # 66-DAY SERIES (user 12 Dec: ALL longs = the 66-day episodes, plan skills/library/longs/66-days/plan.md).
     # Title = his real days; the old L-topic in [] = the CLOSEST angle, used only if his log fits it (real story wins).
     (dt.date(2026, 12, 13), 'EP0 Day 0 of 66: How not to be a monkey (origin)', 'next', ['shock fact', 'cast story', "'you' moment", 'the system']),
@@ -71,16 +72,15 @@ LONG = [  # 66-DAY SERIES (user 12 Dec: ALL longs = the 66-day episodes, plan sk
 T_REEL, T_CUT, T_CUT2 = '03:00', '16:00', '21:00'
 T_LONG = {6: '18:00', 3: '22:00'}
 # user 12 Dec: from Tue 15 Dec the reels follow the LIST order (next item each day), not a fixed weekday
-LIST_FROM = dt.date(2026, 12, 15)
+LIST_FROM = dt.date(2026, 12, 16)  # moved 1 day: YouTube is the source of truth (user 13 Dec), video 13 not on YT yet
 ORDER = ['race', 'lab', 'vs', 'lu', 'rules', 'fable', 'exp']  # Sun 10 AM ET, Thu 2 PM ET
 ICON = {'done': '✅', 'sched': '⏰', 'next': '▶', 'plan': '○'}
 # real publish log (checked on the channel 13 Dec). (number, title, where/when)
-POSTED = [(1, 'The Winter Arc', 'IG only'), (2, 'Locked In: Your Next 6 Months', 'IG only'),
-          (3, 'Motivation vs Discipline vs Obsession', 'IG only'), (4, '7 Days in Monk Mode', 'IG only'),
+POSTED = [  # YouTube ONLY (user 13 Dec: YouTube is the rule). Videos 1-4 were Instagram-only, not counted here.
           (5, 'MINDSET RACE EP 1 The Treasure', 'YT Tue 08 Dec 20:24'), (6, 'MINDSET RACE EP 2 The Fall', 'YT Wed 09 Dec 14:09'),
           (7, 'Your 2027 Resolution Is Already Dead', 'YT Wed 09 Dec 19:02'), (8, 'The 4 types who never finish', 'YT Thu 10 Dec 13:57'),
           (9, 'Day 8 vs Day 48', 'YT Fri 11 Dec 01:46'), (10, 'Two wolves', 'YT Fri 11 Dec 18:27'),
-          (11, 'The wall', 'IG Sat 12 Dec, YT Sun 13 Dec 04:00')]
+          (11, 'The wall', 'YT Sun 13 Dec 04:00')]
 READY_DAYS = 2   # user 13 Dec: every video ready 2 days before its publish date, so he schedules it (auto-publish)
 
 def build():
@@ -126,7 +126,7 @@ def md(days):
             vn = int(x['title'].split(':')[0].split()[1]); t = x['title'].split(': ', 1)[1]
         else:
             num = max(num, 13) + 1; vn = num; t = x['title']
-        st = {'sched': '⏰ made, scheduled', 'plan': '○ not made', 'next': '▶ next'}[x['status']]
+        st = {'sched': '⏰ made (schedule on YouTube)', 'plan': '○ not made', 'next': '▶ next'}[x['status']]
         rd = x['date'] - dt.timedelta(days=READY_DAYS)
         full.append(f"| {vn} | {t} | {name(x['key'])} | {x['date']:%a %d %b} {T_REEL} | {'' if x['status']=='sched' else f'{rd:%a %d %b}'} | {st} |")
     full += ["", "### Long videos (66-day series)", "| episode | publish | ready by |", "|---|---|---|"]
