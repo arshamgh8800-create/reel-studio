@@ -94,3 +94,4 @@ Posted so far (user, 10 Dec): videos 1-8 ALL POSTED. When the user says one was 
 | 13 Dec | check the YouTube channel, fix the posted list by real dates | 1-4 IG only; 5-11 on YT with real times (9 = 11 Dec 01:46, 10 = 11 Dec 18:27, 11 = 13 Dec 04:00); 13 not public on YT yet | DONE | `shorts/made.md` Posted log, roadmap |
 | 13 Dec | full sorted list of all videos + rule: ready 2 days before publish | FULL LIST in roadmap.md (numbered 1-…, ready-by column); rule in rules-core; video 8 checked OK by him | DONE | `topics/roadmap.md` |
 | 13 Dec | YouTube is the only rule | posted list = YouTube only (5-11); plan shifted 1 day: 14 Dec = 12, 15 Dec = 13, 16 Dec = 14 VERSUS | DONE | rules-core, roadmap.py |
+| 13 Dec | the video list as an Excel file on GitHub, editable | `media/plans/video-list.xlsx` (Shorts + Long videos + Read me), generator `roadmap_xlsx.py` keeps his Notes | DONE | media/plans |
