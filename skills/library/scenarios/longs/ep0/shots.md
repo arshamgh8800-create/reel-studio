@@ -60,4 +60,5 @@ EP0_17a only 1.3 s and tilted -> re-shoot 17 (>= 60 s, level, from behind); moni
 | EP0_10, 11, 14, 15, 15a, 16, 16a-c | as planned (14 = Gemini on phone, 16c = timer 1:30:00) | keep | OK |
 | EP0_17 (72 s), 17b (61 s, walks in + sits), 17c (2:02) | from behind at the desk | keep | OK - 17 done, no re-shoot |
 | EP0_17a (1.3 s, tilted) | - | _REJECTED | unusable |
-All good files -> folder `EP0/`. STILL TO FILM: 01 02 07 08 12 13 19.
+| IMG_9299 (11:22, 673 MB) | from behind at the desk, timer on desk screen then BIG countdown on the monitor (1:29 -> ~0:34), real work | EP0_19 | OK = shot 19 (daylight; push-in done in edit) + timelapse material. Side profile / ear / neck tattoo at moments when he turns -> use only back-of-head parts |
+All good files -> folder `EP0/`. STILL TO FILM: 01 02 07 08 12 13.
