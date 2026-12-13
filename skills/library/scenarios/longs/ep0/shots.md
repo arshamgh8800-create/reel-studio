@@ -45,3 +45,20 @@ Received: 09 (a-e), 10, 11, 15 (+a), 16 (a-c), 17 (+a, b), IMG_9261-9267 + 9278 
 Fix list: IMG_9261 shows ear / beard / neck tattoo -> not faceless, do not use (re-shoot top-down like IMG_9263-66);
 EP0_17a only 1.3 s and tilted -> re-shoot 17 (>= 60 s, level, from behind); monitor text visible at the top of the desk shots
 (Persian chat) -> cropped in edit, keep the monitor out of frame next time. Files > 10 MB cannot be pulled by the Drive connector.
+
+## Footage check (13 Dec, every clip looked at frame by frame)
+| file now | real content | rename to | verdict |
+|---|---|---|---|
+| EP0_05.MOV (62 s) | TV: YouTube feed scroll, stops, plays the video = shots 05 + 06 | EP0_05-06 | OK |
+| EP0_09a (27 s) | green notebook: writes 5-year plan, crosses it out, TEARS the page = shots 03 + 04 | EP0_03-04 | OK, best 04 |
+| IMG_9262 / 9263 / 9264 / 9265 / 9266 | top-down writing the plan | EP0_03a / b / c / d / e | OK (9266 = best) |
+| IMG_9267 (25 s) | writing, side angle, monitor in frame | EP0_03f | spare |
+| IMG_9261 | ear / neck tattoo visible | _REJECTED | not faceless |
+| IMG_9278 (36 s) | writes DAY 1 / 66 | EP0_18 | OK |
+| IMG_9298 (41 s) | top-down desk: picks phone up, takes it away, starts typing | EP0_X1 | extra for 15 -> 17 |
+| EP0_09b-e | pan over desk / notebooks | keep | OK |
+| EP0_10, 11, 14, 15, 15a, 16, 16a-c | as planned (14 = Gemini on phone, 16c = timer 1:30:00) | keep | OK |
+| EP0_17 (72 s), 17b (61 s, walks in + sits), 17c (2:02) | from behind at the desk | keep | OK - 17 done, no re-shoot |
+| EP0_17a (1.3 s, tilted) | - | _REJECTED | unusable |
+| IMG_9299 (11:22, 673 MB) | from behind at the desk, timer on desk screen then BIG countdown on the monitor (1:29 -> ~0:34), real work | EP0_19 | OK = shot 19 (daylight; push-in done in edit) + timelapse material. Side profile / ear / neck tattoo at moments when he turns -> use only back-of-head parts |
+All good files -> folder `EP0/`. STILL TO FILM: 01 02 07 08 12 13.
