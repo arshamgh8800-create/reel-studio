@@ -22,8 +22,12 @@ ui.disp = _disp_ep0
 def _phrases_ep0(words, maxw=6):   # critic 14 Dec: a phrase never carries a word over a sentence end ("year Now I have...")
     out, sent = [], []
     def flush(sent):
-        n = len(sent); k_ = max(1, -(-n // maxw)); size = -(-n // k_)
-        for i in range(0, n, size): out.append(sent[i:i + size])
+        n = len(sent); k_ = max(1, -(-n // maxw))
+        while True:   # QA 14 Dec: a phrase must fit ONE caption line (<= 38 chars), never wrap
+            size = -(-n // k_); ch = [sent[i:i + size] for i in range(0, n, size)]
+            if size == 1 or all(len(' '.join(w for w, _ in c)) <= 38 for c in ch): break
+            k_ += 1
+        out.extend(ch)
     for w, t in words:
         sent.append((w, t))
         if w.endswith(('.', '?', '!')) and not w.endswith('...'): flush(sent); sent = []
@@ -122,7 +126,7 @@ CLIPS = {   # key: (file, start s, dur s, crop 'w:h:x:y' after auto-rotate, spee
     'timer':   ('EP0_16c.MOV', 6.0, 5.0, '1080:608:0:830', 1.0),      # 16 timer 1:30:00 (portrait -> band)
     'work':    ('EP0_17b.MOV', 11.0, 8.0, None, 1.0),                  # 17 from behind at the desk
     'day1':    ('EP0_18.MOV', 12.0, 7.0, '1080:608:0:600', 1.0),      # 18 writes DAY 1 / 66 (portrait -> band)
-    'countdn': ('EP0_19.MOV', 318.5, 8.5, None, 1.0),                  # 19 the 90-min countdown runs out
+    'countdn': ('EP0_19.MOV', 318.5, 8.5, '1440:810:240:250', 1.0),   # QA: crop off the half-cut digits at the top                 # 19 the 90-min countdown runs out
 }
 # grades (user 14 Dec: 'own clips look flat, colours off, low quality'): night = clean noise, pull the red LED cast,
 # lift mids, S-curve, sharpen, soft vignette; day = light clean + clarity. Default before was one weak grade for all.
@@ -299,6 +303,7 @@ SRC_P = source_card('STUDY', '"I must not get it wrong"', ["A review of dozens o
                     "Sirois, Molnar & Hirsch, 2017 · European Journal of Personality")
 SRC_L = source_card('STUDY', 'How long a new habit takes', ["Average: 66 days.", "Anywhere from 18 to 254 days."], "Lally et al., 2009 · European Journal of Social Psychology")
 WALL_R, WALL_J = wall("FEAR OF\nRISK"), wall("FEAR OF\nBEING JUDGED")
+WALL_Q = wall("?")   # QA 14 Dec: walls shown hidden first = visual open loop (no empty frame)
 
 # ---------- scenes (voice-timed, see script.md + ep0_words.json) ----------
 def sc_open(fr, t):          # 0 - 7.0  bed: night scroll
@@ -418,15 +423,16 @@ def sc_short(fr, t):         # 79.9 - 87.6  short plan -> study card -> he's tal
         if t > 81.0: put_card(fr, SRC_G, W / 2, 640, k(t, 81.0, 0.4))
     else:
         put_card(fr, SRC_G, W / 2, 640, 1 - k(t, 84.7, 0.3))
-        paste_a(fr, DEE_SHOCK, W / 2, 560, k(t, 84.9, 0.3))
-        if t > 85.9: paste_a(fr, text_im("he's talking about me.", 'i', 60, (250, 250, 250)), W / 2, 880, k(t, 85.9, 0.3))
+        paste_a(fr, DEE_SHOCK, W / 2, 520, k(t, 84.9, 0.3), 1.0 + 0.35 * k(t, 84.9, 1.2))   # QA: punch-in, frame was empty
+        if t > 85.9: paste_a(fr, text_im("he's talking about me.", 'i', 84, (250, 250, 250)), W / 2, 880, k(t, 85.9, 0.3))
 
 def sc_walls(fr, t):         # 87.6 - 95.8  two walls
     fr.alpha_composite(GRID)
-    if t > 90.3: put_card(fr, WALL_R, 640, 470, k(t, 92.0, 0.35))
-    if t > 93.0: put_card(fr, WALL_J, 1280, 470, k(t, 94.5, 0.35))
+    for x, wl, t0 in ((640, WALL_R, 92.0), (1280, WALL_J, 94.5)):
+        if t < t0 + 0.35: put_card(fr, WALL_Q, x, 470, 0.55 * k(t, 88.6, 0.4))   # hidden walls first
+        if t > t0: put_card(fr, wl, x, 470, k(t, t0, 0.35))
     paste_a(fr, DEE_SCARED, W / 2, 600, 1.0, 0.8)
-    if t < 90.3: paste_a(fr, text_im("the part that hit hardest", 'i', 60, (220, 220, 230)), W / 2, 220, k(t, 88.0, 0.3))
+    if t < 90.3: paste_a(fr, text_im("the part that hit hardest", 'i', 72, (235, 235, 240)), W / 2, 120, k(t, 88.0, 0.3))
 
 def sc_judged(fr, t):        # 95.8 - 107.3  100% sure / people would see it (real, outside)
     fr.alpha_composite(STREET if t > 101.3 else GRID)

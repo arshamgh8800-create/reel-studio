@@ -36,7 +36,7 @@ Do you think I make it to 66? Yes or no.
 #66days #discipline #buildinpublic
 
 ### Tags
-66 days challenge, 66 day habit, day 0, discipline, building a system, 90 minutes focus, deep work, habit building, perfectionism, procrastination, fear of failure, how not to be a monkey, self improvement journey, faceless channel, build in public
+66 days challenge, 66 day habit, day 0, discipline, building a system, 90 minutes focus, deep work, habit building, perfectionism, procrastination, fear of failure, how not to be a monkey, faceless channel, build in public
 
 ### Settings
 Category People & Blogs · Not made for kids · Altered or synthetic content: **Yes** (AI voice, animation) · Language English · Playlist **"66 Days"** (first video) ·

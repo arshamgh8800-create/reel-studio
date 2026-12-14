@@ -38,7 +38,7 @@ He said the two biggest walls are fear of risk... and fear of being judged.
 That was me. I only wanted to start things I was one hundred percent sure I'd win.
 Because if I tried and failed, people would see it. And I didn't want to be the guy who failed.
 [CARD STUDY: Gilovich, Medvec & Savitsky, 2000 - people guessed about half the room noticed their embarrassing shirt. About a quarter did.]
-Here's the thing. One hundred percent doesn't exist. It only lives in your head.
+One hundred percent doesn't exist. It only lives in your head.
 Then he said: failing while you move... is worth more than standing still.
 I'd failed at a lot of things. And I quit every one of them.
 But I still carry what each one taught me.
