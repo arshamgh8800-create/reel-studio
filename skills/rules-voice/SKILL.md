@@ -31,7 +31,8 @@ _all formats except SILENT STORY - FIXED_
 ## 3.4 Mix
 _approved 8 Dec, "عالی بود"_
 - `skills/reel-studio/scripts/mix.sh`: voice +6 dB, music+SFX `BGVOL` 0.6 (default), light sidechain ducking (ratio 2.5), limiter.
-- Longs with the calm synth score: `BGVOL` 1.8 (critic 14 Dec: 0.9 left the bed ~16 dB under the voice = empty); soft pop SFX on every pop-in.
+- Longs with the calm synth score: `BGVOL` 3.2 (user 14 Dec: 1.8 still too quiet; 0.9 before = empty). Target: music-only
+  stretches about 0-2 dB under the voice RMS, ducked under speech.
 - Music must be clearly heard but never cover a word. SFX +6 dB on top (`ui.build_audio(sfx_gain=2.0)`).
 - THREE TRACKS (user 14 Dec, "the whole video has no SFX"): voice + music (ducked under the voice) + SFX on its OWN track
   (`mix.sh` 6th arg `sfx.wav`, `SFXVOL`), never ducked - otherwise the voice pushes every SFX down to nothing.

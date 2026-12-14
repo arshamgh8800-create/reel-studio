@@ -108,3 +108,4 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 | 14 Dec | 6.3 | Footage engine + gate: footage_engine.py (face / length / blur / exposure checks, raw-vs-graded sheet, critic >= 8, sign) |
 | 14 Dec | 3.4 / 3.5 | SFX on their own un-ducked track; every edit: music + transition sound on every cut + SFX on every pop-in + impact / riser / logo chime |
 | 14 Dec | 5.6 | End screen = empty page + channel logo centred only; a video we talk about = his real footage of it, never a placeholder tile |
+| 14 Dec | 3.4 | Longs music BGVOL 1.8 -> 3.2 (+5 dB), user: "background music too quiet" |

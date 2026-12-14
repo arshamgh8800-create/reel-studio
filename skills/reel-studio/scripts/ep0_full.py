@@ -720,5 +720,5 @@ if __name__ == '__main__':
         score(f'{out}/bg.wav'); sfx_track(f'{out}/sfx.wav')
         here = os.path.dirname(os.path.abspath(__file__))
         subprocess.run(['bash', os.path.join(here, 'mix.sh'), f'{out}/v.mp4', VOICE, f'{out}/bg.wav', f'{out}/ep0.mp4', str(TOTAL), f'{out}/sfx.wav'], cwd=out, check=True,
-                       env=dict(os.environ, BGVOL='1.8'))   # critic 14 Dec: bed was ~16 dB under the voice
+                       env=dict(os.environ, BGVOL='3.2'))   # user 14 Dec: 1.8 still too quiet -> 3.2 (+5 dB)
         print('done', f'{out}/ep0.mp4')
