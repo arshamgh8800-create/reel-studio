@@ -58,11 +58,11 @@ while the internet hands out chances every single day.
 ## CH5 THE OLD CHANNEL (4:15-5:05)
 When the video ended, I just sat there.
 Then I remembered something.
-A year ago, I started a YouTube channel. A few animations about discipline.
+Earlier this year, I started a YouTube channel. A few animations about discipline.
 I opened it. Watched them again. And something clicked.
 Why not this?
 Making videos used to take heavy software and months of learning. Now, with AI, the hard part is gone.
-> ویدیو که تموم شد رفتم تو فکر. یاد کانالی افتادم که پارسال چند انیمیشن دیسیپلین روش گذاشته بودم. بازش کردم و جرقه زد: چرا همین نه؟ با هوش مصنوعی دیگه ابزارهای سنگین لازم نیست.
+> ویدیو که تموم شد رفتم تو فکر. یاد کانالی افتادم که اوایل امسال چند انیمیشن دیسیپلین روش گذاشته بودم. بازش کردم و جرقه زد: چرا همین نه؟ با هوش مصنوعی دیگه ابزارهای سنگین لازم نیست.
 
 ## CH6 THE RULE (5:05-6:40)
 But I wasn't going to make another five-year plan.
@@ -80,12 +80,13 @@ That was me. And today I stop being one.
 Why sixty-six days? One study followed people building a new habit. On average, it took sixty-six.
 [CARD STUDY: Lally et al., 2009 - average 66 days; anywhere from 18 to 254.]
 I'll show you every day. The good days... and the bad ones.
-Day one is today. Right after this video.
+Day one started on Sunday, December thirteenth. The next episode is the first three days.
 Do you think I make it to sixty-six?
 Yes... or no.
-> دیگه برنامه‌ی ۵ ساله نه. هدف رو توی یه بازه‌ی کوتاه تست کن؛ من عجولم، پس این به من میاد. دو ماه، یه قانون: روزی ۹۰ دقیقه تمرکز کامل فقط روی ساخت محتوا. این فقط شروعه؛ هر بار زندگی واقعی خرابش کرد، همون یه مشکل رو حل می‌کنم و به برنامه اضافه‌ش می‌کنم. یه مشکل، یه قطعه‌ی جدید. روز ۶۶ دیگه یه عادت نیست؛ یه سیستمه. میمون یعنی آدم معمولی که هر روز همون کارهای عادی رو تکرار می‌کنه. اون من بودم؛ از امروز دیگه نه. ۶۶ روز چون یه تحقیق نشون داد ساختن عادت به‌طور میانگین ۶۶ روز طول کشید. روز اول همین امروزه. فکر می‌کنی به ۶۶ می‌رسم؟
+> دیگه برنامه‌ی ۵ ساله نه. هدف رو توی یه بازه‌ی کوتاه تست کن؛ من عجولم، پس این به من میاد. دو ماه، یه قانون: روزی ۹۰ دقیقه تمرکز کامل فقط روی ساخت محتوا. این فقط شروعه؛ هر بار زندگی واقعی خرابش کرد، همون یه مشکل رو حل می‌کنم و به برنامه اضافه‌ش می‌کنم. یه مشکل، یه قطعه‌ی جدید. روز ۶۶ دیگه یه عادت نیست؛ یه سیستمه. میمون یعنی آدم معمولی که هر روز همون کارهای عادی رو تکرار می‌کنه. اون من بودم؛ از امروز دیگه نه. ۶۶ روز چون یه تحقیق نشون داد ساختن عادت به‌طور میانگین ۶۶ روز طول کشید. روز اول یکشنبه ۱۳ دسامبر شروع شد؛ اپیزود بعد سه روز اوله. فکر می‌کنی به ۶۶ می‌رسم؟
 
 ## Edit notes (what changed from v1)
+- 14 Dec fact fixes: old channel = 'earlier this year' (his uploads Apr-Jul 2026, not a year ago); EP0 now uploads on Day 3 -> ending says Day 1 = Sun 13 Dec + next episode = first 3 days.
 - 13 Dec (user): the promise = BUILD A SYSTEM in 66 days; 90 min is the core, each real problem adds one piece (CH6 end).
 - Tightened from ~1,100 to ~900 words (calm long pace, ~7 min); removed repeats; every chapter ends on a turn.
 - Monkey (user, 11 Dec) = an ordinary person doing the same ordinary things every day.

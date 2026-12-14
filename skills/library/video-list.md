@@ -68,7 +68,7 @@ Short topics = a POOL: swap any not-made topic for one closer to his real week (
 ## Long videos (66-day series)
 | Episode | Title [closest old topic] | YouTube publish | Ready by | Status |
 |---|---|---|---|---|
-| EP0 | Day 0 of 66: How not to be a monkey (origin) | Tue 15 Dec 18:00 (moved from 13 Dec) | Mon 14 Dec | ○ in progress (5 shots + voice left) |
+| EP0 | Day 0 of 66: How not to be a monkey (origin) | Tue 15 Dec 18:00 (moved from 13 Dec) | Mon 14 Dec | ✅ DONE 14 Dec `media/longs/ep0/` (4:06) |
 | EP1 | Days 1-3: the first 90 minutes [L2 Why you can't stop scrolling] | Thu 17 Dec 22:00 | Tue 15 Dec | ○ check |
 | EP2 | Days 4-6: novelty is gone [L1 What 7 days of monk mode does to your brain] | Sun 20 Dec 18:00 | Fri 18 Dec | ○ check |
 | EP3 | Days 7-10: week-1 numbers [L5 Cheap vs earned dopamine] | Thu 24 Dec 22:00 | Tue 22 Dec | ○ check |

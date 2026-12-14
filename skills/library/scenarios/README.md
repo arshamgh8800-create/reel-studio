@@ -4,7 +4,7 @@ New scenario: copy `TEMPLATE.md`. Rendered files + posting text are in `media/<s
 
 | name | video | kind | status |
 |---|---|---|---|
-| `longs/ep0/` | 66-day EP0 "How not to be a monkey" (upload Sun 13 Dec 18:00) | long | script + 19-shot list DONE, 52-s sample; waiting for his clips + paid voice |
+| `longs/ep0/` | 66-day EP0 "How not to be a monkey" (upload Tue 15 Dec 18:00) | long | DONE 14 Dec `media/longs/ep0/ep0.mp4` (4:06, 23 real windows) |
 | `longs/long1/` | Monk Mode long (old L1) | long | scenario ready, NOT made (idea) |
 | `shorts/day3.md` | video 13 Why your brain quits on day 3 (BRAIN LAB) | Short | DONE |
 | `shorts/overthink.md` | video 12 How to stop overthinking (from a comment on video 11) | Short | DONE |
