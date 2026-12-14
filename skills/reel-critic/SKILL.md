@@ -6,6 +6,8 @@ description: Use after a reel is rendered, or when the user asks for honest feed
 # Reel critic: the impatient viewer
 
 Answer in Persian, short and direct. No praise padding: lead with the problems that cost views.
+SELF-PASS MODE (rule 1.10): before every delivery run this skill on your own render, score hook, retention, originality,
+clarity, shareability, edit, script, closing; anything < 7 = fix + re-render, then `qa_gate.py VIDEO --sign manual.json`.
 
 ## 1. Watch it like a viewer
 - Frames: `ffmpeg -i reel.mp4 -vf "fps=2,scale=270:480" f_%03d.png`, tile them in contact sheets of 20 (PIL) and look at

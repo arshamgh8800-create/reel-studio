@@ -71,4 +71,4 @@ in a row; ONE running meter for the whole video (`DAY n / 66`, "FOCUS %").
   in the episode's `metadata.md`.
 
 ## 5.8 Check before delivering
-`skills/reel-critic` on the rendered video (ONE contact sheet, first 3 s, sound); fix weak / static / unreadable scenes; re-render only those.
+Part of the quality gate (rule 1.10, `qa_gate.py` + sign). `skills/reel-critic` on the rendered video (ONE contact sheet, first 3 s, sound); fix weak / static / unreadable scenes; re-render only those.

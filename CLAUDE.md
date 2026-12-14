@@ -2,6 +2,7 @@
 
 Reply to the user in Persian, short and precise. All video text and voice in English.
 RULES = ONE BOOK: `skills/RULEBOOK.md` (chapters 1-6, numbered sections, which chapter for which task, change log).
+BEFORE DELIVERING ANY VIDEO: quality gate rule 1.10 (`skills/reel-studio/scripts/qa_gate.py` -> critic -> sign); a hook blocks sending without PASS.
 Session start (new chat): read `skills/library/SKILL.md` (3 steps + filing table: where every kind of thing is stored), then ONLY the skill(s) the task needs.
 
 ## Repo map

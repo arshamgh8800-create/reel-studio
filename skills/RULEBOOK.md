@@ -15,6 +15,7 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 - 1.7 Repo + git
 - 1.8 Token saving
 - 1.9 The user
+- 1.10 Quality gate before ANY delivery (qa_gate.py + critic + sign; hook-enforced)
 
 ### Chapter 2 - Script & text  (`skills/rules-script/SKILL.md`, `/rules-script`)
 - 2.1 Topic source pipeline
@@ -97,3 +98,4 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 | 14 Dec | 6.3 | Clip grades NIGHT / DAY presets (strong clean + colour fix); faceless re-check after grading |
 | 14 Dec | 5.6 | Long-video critic rules: no still > 4 s, real clips in hook, big source cards, no black first frame, 15 s end-screen hold |
 | 14 Dec | 3.4 | Longs: BGVOL 1.8 + pop SFX on every pop-in |
+| 14 Dec | 1.10 | Quality gate: qa_gate.py auto checks + reel-critic self-pass (all >= 7) + sign; hook blocks sending a video without PASS |

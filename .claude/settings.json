@@ -1,13 +1,39 @@
 {
   "extraKnownMarketplaces": {
-    "ponytail": { "source": { "source": "github", "repo": "DietrichGebert/ponytail" } },
-    "egm": { "source": { "source": "github", "repo": "google/elephant-goldfish-model" } }
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "egm": {
+      "source": {
+        "source": "github",
+        "repo": "google/elephant-goldfish-model"
+      }
+    }
   },
   "enabledPlugins": {
     "ponytail@ponytail": true,
     "egm@egm": true
   },
   "permissions": {
-    "allow": ["mcp__claude-code-remote__add_repo"]
+    "allow": [
+      "mcp__claude-code-remote__add_repo"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "SendUserFile",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/qa_guard.py\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
   }
 }

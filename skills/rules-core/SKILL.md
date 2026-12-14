@@ -4,7 +4,7 @@ description: Base rules for EVERY task on Voidmind_SRD (Shorts, long videos, pla
 ---
 
 # Chapter 1 - Core (applies to everything)
-> Contents: 1.1 Talking to the user · 1.2 Content · 1.3 Request log · 1.4 Delivery package · 1.5 Publish times · 1.6 YouTube monetization safety · 1.7 Repo + git · 1.8 Token saving · 1.9 The user
+> Contents: 1.1 Talking to the user · 1.2 Content · 1.3 Request log · 1.4 Delivery package · 1.5 Publish times · 1.6 YouTube monetization safety · 1.7 Repo + git · 1.8 Token saving · 1.9 The user · 1.10 Quality gate before ANY delivery
 > Index of all chapters: `skills/RULEBOOK.md`
 
 
@@ -83,3 +83,18 @@ _user asked_
 - ElevenLabs: STARTER since 12 Dec (30,290 credits / month). New grid needs ~60k / month (longs ~50k + 3 original Shorts a week ~7k;
   episode cuts reuse the long's voice) -> CREATOR plan (100k) before EP1, or longs ~5 min.
 - Tool verdicts already checked: `skills/reel-studio/references/external-tools.md` (never re-vet what is listed).
+
+## 1.10 Quality gate before ANY delivery
+_user 14 Dec: "I should never have to tell you check the hook / body / closing again" - blocked by a hook_
+No video (Short, long, episode, re-cut) reaches the user before this gate says PASS for the EXACT file sent:
+1. AUTO: `python3 skills/reel-studio/scripts/qa_gate.py VIDEO --kind short|long --words words.json --script script.md --meta metadata.md`
+   checks resolution, length, black first frame, dead zones (still > 2.5 s Shorts / > 4 s longs), loudness, silent gaps,
+   end-screen hold (longs), caption tokens, banned topics + cliches (2.1), money (1.2), open loop in the hook,
+   hookscore, posting text for all 3 platforms + chapters (1.4). Makes a timestamped contact sheet + hook frames.
+2. CRITIC: run `/reel-critic` as a cold viewer on that sheet + hook frames + sound, AND go through the RULEBOOK
+   chapters for this kind of video (script 2, voice 3, captions 4, animation 5, footage 6): hook, body, re-hooks,
+   open loops paid off, closing, edit, parts-library ids, one new technique. Every score (hook, retention,
+   originality, clarity, shareability, edit, script, closing) >= 7 - else FIX and re-render, never deliver "as is".
+3. SIGN: `qa_gate.py VIDEO --sign manual.json` -> PASS report in `skills/library/qa/`. Re-encode = new sha = run again.
+`.claude/hooks/qa_guard.py` (PreToolUse on SendUserFile) refuses any video without a PASS report.
+In the delivery reply add one line: "QA: PASS (hook x/10, retention x/10 ...) + what I fixed".
