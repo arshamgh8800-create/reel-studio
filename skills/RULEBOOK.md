@@ -111,3 +111,4 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 | 14 Dec | 3.4 | Longs music BGVOL 1.8 -> 3.2 (+5 dB), user: "background music too quiet" |
 | 14 Dec | 2.3 / 5.6 | Pace: pauses <= 0.4 s + 1.08x via retime.py; shots 2-4 s, something new every 3-4 s; checklist of EP0 mistakes = skills/studio/checklist.md |
 | 14 Dec | - | Cleanup: old per-reel scripts, pixel engine, sample media, old skill copies removed (git history keeps them) |
+| 14 Dec | 2.6 | YouTube description: exactly 5 hashtags = core 3 (#discipline #selfimprovement #habits, every video, first) + 2 per video; meta_gate enforces |

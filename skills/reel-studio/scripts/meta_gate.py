@@ -60,6 +60,9 @@ def stem(w):
     return w
 
 
+CORE_TAGS = ['discipline', 'selfimprovement', 'habits']   # rule 2.6: on EVERY video, first, in this order
+
+
 def section(md, head, level='###'):
     m = re.search(rf'^{level} {re.escape(head)}[^\n]*\n(.*?)(?=^#{{2,3}} |\Z)', md, re.S | re.M)
     return m.group(1).strip() if m else None
@@ -191,7 +194,8 @@ def main():
         if tw and not (content(first) & tw): F('description', 'first 150 chars share no word with the title (no search / promise match)')
         tags_line = [l for l in d.splitlines() if l.strip()][-1]
         hs = re.findall(r'#(\w+)', d); info['hashtags'] = hs
-        if not (3 <= len(hs) <= 5): F('description', f'{len(hs)} hashtags (need 3-5; > 60 = YouTube ignores all + spam)')
+        if len(hs) != 5: F('description', f'{len(hs)} hashtags (rule 2.6, user 14 Dec: exactly 5 = 3 core + 2 for this video)')
+        if [h.lower() for h in hs[:3]] != CORE_TAGS: F('description', f'first 3 hashtags must be the core set #{" #".join(CORE_TAGS)} (same on every video, they show above the title)')
         if hs and not all(h in tags_line for h in hs): F('description', 'hashtags must sit together on the LAST line (first 3 show above the title)')
         if len(set(h.lower() for h in hs)) < len(hs): F('description', 'duplicate hashtag')
         if kind == 'short' and 'shorts' not in [h.lower() for h in hs]: F('description', 'Shorts: include #shorts')
@@ -216,7 +220,7 @@ def main():
         if MONEY.search(d): F('description', 'money (rule 1.2)')
         ai = [c for c in AI_TELLS + CLICKBAIT if c in d.lower()]
         if ai: F('description', f'AI-tell / clickbait words: {ai}')
-        hi = human_issues(d)
+        hi = [x for x in human_issues(d) if 'Hashtag wall' not in str(x)]   # rule 2.6: exactly 5 (user) wins
         if hi: F('description', f'humanizer finds: {hi}')
         if '?' not in '\n'.join(d.splitlines()[-4:]): F('description', 'no one-word-answer question near the end (comments)')
     if kind == 'long' and not re.search(r'Altered or synthetic content:\s*\**Yes', md):

@@ -37,7 +37,7 @@ video (SendUserFile) + cover + publish time + full posting text for ALL 3 platfo
 (not only as a file - user 13 Dec, video 14), also saved as `media/<kind>/<name>/metadata.md`:
 - Instagram caption: hook line, 3-line story, numbered system, one-word-answer question, "Save this for...", exactly 5 hashtags. First 125 chars carry the hook. + alt text + pinned first comment.
 - YouTube: title (Shorts < 70 chars + `#Shorts`; longs < 60 chars, no #Shorts), description (source named; longs: chapters with timestamps;
-  ALWAYS end with 3-5 hashtags on the last line, the first 3 show above the title; Shorts include #shorts - user 12 Dec), tags, settings: People & Blogs, not made for kids, Altered or synthetic content: **Yes**.
+  ALWAYS end with exactly 5 hashtags on the last line: core 3 `#discipline #selfimprovement #habits` first on EVERY video, then 2 for the video; Shorts: one = #shorts - user 14 Dec, rule 2.6), tags, settings: People & Blogs, not made for kids, Altered or synthetic content: **Yes**.
 - TikTok caption (Personal account; Creator Rewards not available in Turkey -> reach + funnel only).
 - Longs extra (user 13 Dec): playlist "66 Days" (in order), end screen -> next / latest episode, chapters in the description.
 - Text checks before delivering: `skills/rules-script/SKILL.md` (humanizer steps).

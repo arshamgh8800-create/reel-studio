@@ -35,7 +35,7 @@ Sources
 Next episode: days 1 to 3.
 Do you think I make it to 66? Yes or no.
 
-#66days #discipline #buildinpublic
+#discipline #selfimprovement #habits #66days #buildinpublic
 
 ### Tags
 66 days challenge, 66 day habit, day 0, discipline, building a system, 90 minutes focus, habit building, perfectionism, procrastination, fear of failure, how not to be a monkey, faceless channel, build in public

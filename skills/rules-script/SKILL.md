@@ -106,7 +106,8 @@ _format in `skills/rules-core/SKILL.md` -> Delivery package_
   2. DESCRIPTION: <= 5000 chars; longs >= 200 words, Shorts >= 40; first 150 chars = hook + a title word, no link /
      hashtag there; chapters (longs): 0:00 first, >= 3, each >= 10 s, ascending; every on-screen source named; creator
      credited with link; no shortened links; no keyword stuffing; humanizer clean; a one-word-answer question at the end;
-     3-5 hashtags together on the LAST line (> 60 = YouTube ignores them all); settings line "Altered or synthetic: Yes".
+     EXACTLY 5 hashtags together on the LAST line (user 14 Dec): first the 3 CORE ones on every video, in this order
+     `#discipline #selfimprovement #habits` (they show above the title), then 2 for this video (Shorts: one of them = #shorts); settings line "Altered or synthetic: Yes".
   3. TAGS: 8-15 (Shorts 5-12), <= 500 chars counted the YouTube way (multi-word tag +2 quotes); tag 1 = main keyword of
      title A; every tag must be about THIS video (its words appear in script / title / description) - misleading tags
      are spam; no duplicates, no "#", no banned / clickbait tags.
