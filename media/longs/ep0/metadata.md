@@ -2,7 +2,7 @@
 File: ep0.mp4 (3:55 incl. 15 s end-screen hold, pace-tightened 14 Dec, 2560x1440, 30 fps; frames drawn at 1920x1080 and upscaled with lanczos). Publish: **Tue 15 Dec 18:00 Istanbul** (= 10 AM New York).
 Voice: Declan Sage, eleven_v4, 7 parts joined (~1.78k credits + 362 for part 7 word timings). Script: `skills/library/scenarios/longs/ep0/script.md`.
 Real footage: 23 windows from his own clips (01d 01 02a 03e 03-04 05-06 07e 08 08a 09b 09c 10 11 12 13 14 15 16c 17b 18 19).
-Engine: `skills/reel-studio/scripts/ep0_full.py`, thumbnails `thumb_ep0.py`.
+Engine: `skills/reel-studio/scripts/ep0_full.py`, thumbnails `thumb_ep0b.py`.
 
 ## YouTube
 ### Titles (Test & compare: title A goes with thumbnail A, B with B, C with C; winner = watch time)

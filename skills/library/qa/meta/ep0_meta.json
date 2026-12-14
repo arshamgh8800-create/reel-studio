@@ -2,8 +2,8 @@
  "video": "ep0",
  "kind": "long",
  "meta": "/home/user/reel-studio/media/longs/ep0/metadata.md",
- "sha256": "f245804b24e90a92a91959e5fc679cf25e5bfe6649d34997b959e67dbf6ef755",
- "checked": "2026-12-14T16:04:17",
+ "sha256": "fd74a27484465e8b02a740479523e0f22eeb66cb35264cb8fd4b6fad4514058a",
+ "checked": "2026-12-14T16:16:35",
  "fails": {},
  "warns": [],
  "info": {
@@ -159,5 +159,5 @@
   }
  },
  "sign_errors": [],
- "signed": "2026-12-14T16:04:22"
+ "signed": "2026-12-14T16:16:35"
 }
