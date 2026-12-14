@@ -1,5 +1,5 @@
 # EP0 - "Day 0 of 66" (66-day series, long 16:9)
-File: ep0.mp4 (4:06, 2560x1440, 30 fps; frames drawn at 1920x1080 and upscaled with lanczos). Publish: **Tue 15 Dec 18:00 Istanbul** (= 10 AM New York).
+File: ep0.mp4 (4:23 incl. 15 s end-screen hold, 2560x1440, 30 fps; frames drawn at 1920x1080 and upscaled with lanczos). Publish: **Tue 15 Dec 18:00 Istanbul** (= 10 AM New York).
 Voice: Declan Sage, eleven_v4, 7 parts joined (~1.78k credits + 362 for part 7 word timings). Script: `skills/library/scenarios/longs/ep0/script.md`.
 Real footage: 23 windows from his own clips (01d 01 02a 03e 03-04 05-06 07e 08 08a 09b 09c 10 11 12 13 14 15 16c 17b 18 19).
 Engine: `skills/reel-studio/scripts/ep0_full.py`, thumbnails `thumb_ep0.py`.
@@ -28,7 +28,6 @@ Sources
 - Gollwitzer & Sheeran (2006), Implementation intentions and goal achievement: a meta-analysis of 94 studies. Advances in Experimental Social Psychology, 38.
 - Gilovich, Medvec & Savitsky (2000), The spotlight effect in social judgment. Journal of Personality and Social Psychology, 78(2).
 - Sirois, Molnar & Hirsch (2017), A meta-analysis of perfectionism and procrastination. European Journal of Personality, 31(2).
-- James Clear (2018), Atomic Habits.
 - Lally, van Jaarsveld, Potts & Wardle (2009), How are habits formed. European Journal of Social Psychology, 40(6).
 
 Next episode: days 1 to 3.
@@ -41,7 +40,7 @@ Do you think I make it to 66? Yes or no.
 
 ### Settings
 Category People & Blogs · Not made for kids · Altered or synthetic content: **Yes** (AI voice, animation) · Language English · Playlist **"66 Days"** (first video) ·
-End screen (last 20 s): subscribe + "latest upload" (switch to EP1 when it is out) · Chapters on (automatic from the description).
+End screen (last 15 s, empty frames are left for it): video element on the left box (latest upload -> EP1 when it is out) + subscribe on the circle · Chapters on (automatic from the description).
 
 ### Thumbnails (Test & compare, winner = watch time, log it here)
 - A `ep0_thumb_A.jpg` - "DAY 0 / I quit everything." + Dee tired

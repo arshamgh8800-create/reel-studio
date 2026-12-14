@@ -614,7 +614,7 @@ def sc_end(fr, tn):          # new clock: END0 - TOTAL. Empty frames where YouTu
     d.ellipse((1260, 374, 1600, 714), outline=(255, 255, 255, int(110 * a)), width=4)
     d.text((1430, 544), "subscribe", font=F('s', 40), fill=(255, 255, 255, int(120 * a)), anchor='mm')
     paste_a(fr, DEE_DET, 1780, 820, a, 0.6)
-    paste_a(fr, pill("DAY 1 / 66 is done. 65 to go.", bg=(255, 255, 255, 34), size=34), W / 2, 880, k(tn, END0 + 1.0, 0.4))
+    paste_a(fr, pill("Day 1: done ✓", bg=(255, 255, 255, 34), size=34), W / 2, 880, k(tn, END0 + 1.0, 0.4))
 
 SCENES = [(0, sc_open), (7.0, sc_video), (11.4, sc_day0), (19.5, sc_plan), (30.0, sc_tear), (33.9, sc_same), (39.8, sc_count),
           (44.6, sc_tired), (51.9, sc_scroll), (57.1, sc_title), (64.2, sc_world), (72.8, sc_watch), (79.9, sc_short),

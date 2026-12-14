@@ -95,3 +95,5 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 | 13 Dec | 5.5 | Series identity on every Short: DAY n/66 meter |
 | 13 Dec | 2.2 + A1 | Video parts library (8 part files) |
 | 14 Dec | 6.3 | Clip grades NIGHT / DAY presets (strong clean + colour fix); faceless re-check after grading |
+| 14 Dec | 5.6 | Long-video critic rules: no still > 4 s, real clips in hook, big source cards, no black first frame, 15 s end-screen hold |
+| 14 Dec | 3.4 | Longs: BGVOL 1.8 + pop SFX on every pop-in |

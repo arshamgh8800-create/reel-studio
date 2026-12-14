@@ -60,6 +60,10 @@ Shots 3-5 s (one visual per 4-8 s) with holds and slow pans; Ken Burns 1.0->1.04
 chapter; soft dip cuts; alternate 3 scene types (real footage window -> clean card / chart -> cast story moment), never 3 of one type
 in a row; ONE running meter for the whole video (`DAY n / 66`, "FOCUS %").
 
+- Critic pass 14 Dec (EP0): no card / text scene may sit still > 4 s (animate it: fill, count, highlight; slow push on every scene);
+  the hook (first 30 s) shows real clips, not a title card; same card never twice; source cards >= 42 px body text at 1080p,
+  on screen >= 4 s; first frame is never black; leave a 15 s end-screen hold with empty boxes where YouTube puts its elements.
+
 ## 5.7 Cover / thumbnail
 - Shorts: adapt `scripts/thumb4.py` (newest: `thumb_wolf10.py`), 9:16, check the grid crop (3x4). Long: 1280x720 from a 2560x1440
   render, 3-4 big words, one cast character or one object. Never reveal the payoff.
