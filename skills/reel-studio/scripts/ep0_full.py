@@ -73,7 +73,7 @@ CLIPS = {   # key: (file, start s, dur s, crop 'w:h:x:y' after auto-rotate, spee
     'bed2':    ('EP0_01.MOV', 2.0, 7.0, '1280:720:520:0', 1.0),       # 01 alt: phone glow, back of head
     'tvfeed':  ('EP0_05-06.MOV', 8.5, 7.0, '1440:810:240:100', 1.0),  # 05 TV: his YouTube, lands on the channel
     'tvplay':  ('EP0_05-06.MOV', 46.0, 5.0, '1440:810:240:100', 1.0), # 06 the video plays (short, inside glass)
-    'watch':   ('EP0_07e.MOV', 14.0, 8.0, None, 1.0),                  # 07 from behind, TV light
+    'watch':   ('EP0_07e.MOV', 14.0, 8.0, '1440:810:0:150', 1.0),     # 07 from behind, TV light (right side cut: his profile)
     'plan':    ('EP0_03e.MOV', 0.0, 9.7, '1300:780:250:300', 1.0),    # 03 writes the 5-year plan
     'tear':    ('EP0_03-04.MOV', 17.5, 7.5, '1600:900:160:180', 1.0), # 04 crosses out + tears the page
     'phone':   ('EP0_02a.MOV', 3.8, 6.0, None, 1.0),                   # 02 phone screen goes dark
@@ -93,6 +93,13 @@ CLIPS = {   # key: (file, start s, dur s, crop 'w:h:x:y' after auto-rotate, spee
     'day1':    ('EP0_18.MOV', 12.0, 7.0, '1080:608:0:600', 1.0),      # 18 writes DAY 1 / 66 (portrait -> band)
     'countdn': ('EP0_19.MOV', 318.5, 8.5, None, 1.0),                  # 19 the 90-min countdown runs out
 }
+# grades (user 14 Dec: 'own clips look flat, colours off, low quality'): night = clean noise, pull the red LED cast,
+# lift mids, S-curve, sharpen, soft vignette; day = light clean + clarity. Default before was one weak grade for all.
+NIGHT = "hqdn3d=5:4:6:6,colorbalance=rs=-0.22:gs=0.02:bs=0.15:rm=-0.15:bm=0.08:rh=0.03,eq=contrast=1.15:gamma={g}:saturation=1.0," \
+        "curves=all='0/0 0.08/0.04 0.5/0.56 1/1',unsharp=7:7:1.0,vignette=PI/6"
+DAY = "hqdn3d=3:3:5:5,eq=contrast=1.08:saturation=1.08:gamma=1.02,curves=all='0/0 0.06/0.04 0.5/0.52 1/1',unsharp=5:5:0.8"
+GRADE = {'bed': NIGHT.format(g=1.4), 'bed2': NIGHT.format(g=1.4), 'phone': NIGHT.format(g=1.7), 'watch': NIGHT.format(g=1.3),
+         'dark': NIGHT.format(g=1.35)}
 _cache = OrderedDict()
 def clip(key):
     if key in _cache: _cache.move_to_end(key); return _cache[key]
@@ -100,7 +107,7 @@ def clip(key):
     path = f if f.startswith('/') else os.path.join(CLIPDIR, f)
     if not os.path.exists(path): _cache[key] = None; return None
     vf = (f"crop={crop}," if crop else "") + f"scale={GW}:{GH}:force_original_aspect_ratio=increase,crop={GW}:{GH}," \
-         f"hqdn3d=2:2:4:4,eq=contrast=1.05:saturation=0.92:gamma=0.97,setpts=PTS/{speed},fps={FPS}"
+         f"{GRADE.get(key, DAY)},setpts=PTS/{speed},fps={FPS}"
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(st), '-i', path, '-t', str(dur), '-vf', vf,
                           '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
     _cache[key] = np.frombuffer(raw, np.uint8).reshape(-1, GH, GW, 3)

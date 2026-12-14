@@ -94,3 +94,4 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 | 13 Dec | 2.5 | End card max ~1 s; subscribe reason = the series (DAY n/66 + episode link in pinned comment) |
 | 13 Dec | 5.5 | Series identity on every Short: DAY n/66 meter |
 | 13 Dec | 2.2 + A1 | Video parts library (8 part files) |
+| 14 Dec | 6.3 | Clip grades NIGHT / DAY presets (strong clean + colour fix); faceless re-check after grading |

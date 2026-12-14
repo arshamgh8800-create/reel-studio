@@ -35,6 +35,10 @@ description: Rules for the user's REAL footage in Voidmind_SRD videos - how he m
 - Clip plays inside a frosted GLASS window (rounded, blur behind, white rim, ~40% of the frame), pill "● REAL · DAY n · hh:mm:ss".
   Animation first: Dee does the same action, then the real clip appears as proof. Never full-screen footage.
 - Every clip: denoise + light sharpen + colour grade to the scene mood; trim to the best 3-12 s; slow push-in allowed.
+  Grades = `NIGHT` / `DAY` presets in `scripts/ep0_full.py` (user 14 Dec: weak grade looked flat, colours off, low quality).
+  NIGHT (bed / red LED / TV light): strong denoise, pull the red cast, lift mids (gamma 1.3-1.7), S-curve, sharpen, soft vignette.
+  DAY: light denoise, +contrast +saturation, clarity curve, sharpen. Check one graded still per clip before the full render.
+- Faceless check AFTER grading: lifting shadows can reveal a profile / ear (07e did) -> crop it out.
 - Until clips exist, the glass window shows a striped "YOUR CLIP" placeholder with the shot name (see `scripts/ep0_sample.py`).
 
 ## 6.4 Real clips in SHORTS too
