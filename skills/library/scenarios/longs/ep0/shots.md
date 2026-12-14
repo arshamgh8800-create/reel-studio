@@ -85,3 +85,24 @@ Continuity: the video he watched was on the TV (EP0_05-06) -> 07 + 12 use the sa
 | EP0_13.mp4 (1:44, 1920x1032 screen rec) | desktop -> Google -> YouTube home -> HIS channel page (Mind Engineering playlist, Shorts) -> opens "Rewrite Your Life: 10 Best Habits", plays full screen | OK = shot 13. Use from the channel page on; YouTube home part shows other creators' thumbnails -> skip. The old video has anime clips -> max 3-4 s of it, inside the glass window (Content ID risk) |
 | EP0_19.MOV (5:28) | top-down over the desk: big countdown on monitor 34:39 -> 00:07, writing in notebook | OK. Use 21:45 -> 00:07 (writing, then timer runs out) = END of Day 1 / shot 18-19 bridge. Skip 34:39-22:00: phone in his hand during "full focus" |
 STILL TO FILM: 01 02 07 08 12.
+
+## Check 14 Dec (3) - last 5 shots filmed (files in the ROOT of `66days`, not in `EP0/` yet)
+| file | content | verdict -> name |
+|---|---|---|
+| EP0_01d (41 s) | red room, in bed, scrolls, turns phone to a video | BEST shot 01. Crop to hands + phone (right half): at ~10 s cheek / ear lit red on the left |
+| EP0_01 (16 s), EP0_01a (20 s) | same, back of head + phone | OK, alt takes of 01 |
+| EP0_01c (26 s) | phone small in frame, lamp | backup only |
+| EP0_01e (3 s) | almost black | -> _REJECTED |
+| IMG_9315 (3 s), IMG_9316 (1.5 s) | portrait, red room, scrolling | extras -> EP0_01f, EP0_01g |
+| IMG_9314 (16 s) | FACE clearly lit by the phone | -> _REJECTED (faceless rule) |
+| EP0_02a (10.5 s) | red room, phone screen goes dark | = shot 02. Use this |
+| EP0_02.mp4 (4K, 12 s) | phone on wooden table + coffee; metadata "Coffee A008", artist Aleksey Sobchenko, 2020 = STOCK footage, not his | NEVER use (not real + copyright) -> _REJECTED |
+| EP0_07e (45 s) | behind him, silhouette, TV plays Khashayar's video, leans | BEST shot 07 (faceless OK). Khashayar on TV: short, inside glass |
+| EP0_07c (43 s) | TV ads first (car / FLO), then the video, hand waves | backup: only from ~8 s |
+| EP0_07a (38 s) | YouTube home (other creators' thumbnails) then videos | skip (others' thumbnails) |
+| EP0_07b (5 s) FLO ad, EP0_07 (2.4 s), EP0_07d (3.8 s black) | - | -> _REJECTED |
+| EP0_12 (43 s) | TV on (YouTube home) -> turned off ~8 s -> he sits still in the dark | = shot 12, use from ~9 s |
+| EP0_08 (33 s, portrait) | POV down at his shoes walking on the pavement | BEST shot 08 (crop 16:9 band) |
+| EP0_08a (36 s, portrait) | low camera, people walking away, far | OK as 2nd 08 shot (crop low, no faces) |
+| EP0_08b (17 s) | sideways, gloved hand in frame | -> _REJECTED |
+STATUS 14 Dec: ALL 19 SHOTS FILMED. EP0 = ready for voice + build (publish Tue 15 Dec 18:00).
