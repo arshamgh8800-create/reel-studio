@@ -25,13 +25,13 @@ PIPELINE: every Short runs through `/studio` (`scripts/studio.py`, rule 1.11) - 
 3. `reelkit.py SPEC script` -> voice (rules-voice, one take) -> words json -> `reelkit.py SPEC timing words.json`.
 4. `reelkit.py SPEC render --work <scratch>` (run in the background) -> critic -> fix single scenes with `scene N` + `render --reuse`.
    A/B cast: add `--cast pixel --work DIR2`. reelkit warns when a render is outside 45-55 s.
-5. Cover: adapt `scripts/thumb4.py` / newest `thumb_*.py`.
+5. Cover: adapt `scripts/thumb_wolf10.py` (Short template), then `thumb_gate.py` (rule 5.7).
 Commands run from `skills/reel-studio/scripts/`.
 
 ## Engine map (`skills/reel-studio/`)
 - `scripts/reelkit.py` (YAML -> video), `ui.py` (look, captions, FX, `build_audio`), `cast.py` (pixel + dispatcher) + `cast5.py` (A LINE),
-  `scenes.py` (places), `mix.sh` (final mix), `lui.py` (16:9 layer), `ep0_sample.py` (66-day episode template), `thumb*.py` (covers),
-  `originality.py`, `footage_catalog.py`, `cutout.py`, `roadmap.py` + `roadmap_fa.py`. Old per-reel scripts (`reel3.py`, `race1.py`...) = archive / templates.
+  `scenes.py` (places), `mix.sh` (final mix, 3 tracks), `ep0_full.py` (66-day episode template, 16:9), `thumb.py` / `thumb_wolf10.py` / `thumb_ep0b.py` (covers),
+  `retime.py` (tighten pauses + speed, rule 2.3), `originality.py`, `footage_catalog.py`, `roadmap.py` + `roadmap_fa.py`. Old per-reel scripts were removed 14 Dec (git history).
 - `reels/` YAML specs + timing json. `assets/` profile, fonts, cast sheets, scene catalogue, mockups.
 - `references/reelkit.md` (block table), `references/external-tools.md` (tool verdicts).
 - PC-only (his PC via Remote Control + GPU, ask once): ACE-Step music, Real-ESRGAN, RIFE, DaVinci Resolve.

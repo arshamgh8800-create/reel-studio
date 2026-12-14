@@ -32,6 +32,9 @@ then `--sign manual.json` on that gate. Only then the next engine starts. Never 
 - No footage in a video: set `"no_footage_reason"` in the manifest (stage = NONE), never just skip it.
 - Episode engine for a long: copy `ep0_full.py` -> `<name>_full.py`, set `"build_cmd"` (must write `{work}/<name>_hq.mp4`).
 - Cover candidates: copy `thumb_ep0b.py` (writes `spec.json` with text + boxes), set `"thumb_cmd"` + `"thumb_spec"`.
+- BEFORE signing the video gate: go through `skills/studio/checklist.md` (every EP0 mistake as a yes/no line).
+- Pace (rule 2.3): after the build, `retime.py in.mp4 voice.mp3 out.mp4 --max-pause 0.4 --speed 1.08` (cuts long pauses + 1.08x,
+  logo hold untouched), then re-run `meta_engine.py` for the new chapter times.
 - Delivery (rule 1.4) only after `export`: video + covers + publish time + full posting text IN the chat + one line
   "QA: PASS (script / footage / video / cover / metadata) + what I fixed".
 - Reports: `skills/library/qa/{script,footage,thumbs,meta}/` + `skills/library/qa/<video>.json`.

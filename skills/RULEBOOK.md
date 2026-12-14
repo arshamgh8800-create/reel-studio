@@ -109,3 +109,5 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 | 14 Dec | 3.4 / 3.5 | SFX on their own un-ducked track; every edit: music + transition sound on every cut + SFX on every pop-in + impact / riser / logo chime |
 | 14 Dec | 5.6 | End screen = empty page + channel logo centred only; a video we talk about = his real footage of it, never a placeholder tile |
 | 14 Dec | 3.4 | Longs music BGVOL 1.8 -> 3.2 (+5 dB), user: "background music too quiet" |
+| 14 Dec | 2.3 / 5.6 | Pace: pauses <= 0.4 s + 1.08x via retime.py; shots 2-4 s, something new every 3-4 s; checklist of EP0 mistakes = skills/studio/checklist.md |
+| 14 Dec | - | Cleanup: old per-reel scripts, pixel engine, sample media, old skill copies removed (git history keeps them) |

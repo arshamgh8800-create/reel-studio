@@ -56,7 +56,8 @@ _Shorts, user 8 Dec_
 
 ## 5.6 Editing - long videos
 _long videos, CALM STYLE, user 10 Dec, ref youtu.be/80Xk-RqnDJA_
-Shots 3-5 s (one visual per 4-8 s) with holds and slow pans; Ken Burns 1.0->1.04/1.1; punch zoom ONLY on the 1-2 key moments of a
+Shots 2-4 s (user 14 Dec "faster slide changes": something NEW on screen at least every 3-4 s - cut, pop-in, punch-in or
+caption change; never a still wait) with slow pans; Ken Burns 1.0->1.04/1.1; punch zoom ONLY on the 1-2 key moments of a
 chapter; soft dip cuts; alternate 3 scene types (real footage window -> clean card / chart -> cast story moment), never 3 of one type
 in a row; ONE running meter for the whole video (`DAY n / 66`, "FOCUS %").
 
@@ -70,7 +71,7 @@ in a row; ONE running meter for the whole video (`DAY n / 66`, "FOCUS %").
 _STRICT GATE (user 14 Dec: "very strict, only the best thumbnails come out"; longs = 3 finalists) - hook-enforced_
 - Shorts (same gate, `"kind": "short"`): >= 3 cover candidates -> 1 finalist, 1080x1920; every word inside the CENTRE 3:4
   crop (Instagram grid); headline >= 10 % of the width, smallest >= 6 %; feed mock = IG grid (dark + light) + Shorts tile +
-  grayscale. Adapt `scripts/thumb4.py` (newest: `thumb_wolf10.py`).
+  grayscale. Adapt `scripts/thumb_wolf10.py`.
 - Longs: make >= 6 candidates, 6 DIFFERENT ideas (question / receipt number / real-proof photo / pattern / series ...), template
   `scripts/thumb_ep0b.py` (it writes `spec.json` with every word + text box + object box). 1280x720 from 2560x1440.
 - Design rules (the gate FAILS any break): max 4 words; headline >= 14 % of height, smallest text >= 8 %; text vs its own

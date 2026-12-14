@@ -13,8 +13,8 @@ Other long ideas (old L1-L14, Monk Mode scenario ready) are in `skills/library/i
 
 ## Long-video rules (only here)
 - **Resolution:** render 2560x1440, 30 fps (YouTube gives 2K uploads the better VP9 codec); samples may be 1920x1080. Footage >= 1080p.
-- **Engine:** `skills/reel-studio/scripts/ui.py` with W, H overridden (`lui.py` for 2560x1440, fonts x1.33: `lui.caption_small`,
-  `lui.chapter_card`, `lui.ken_burns`). 66-day episodes: start from `scripts/ep0_sample.py` (frames piped to ffmpeg, background render).
+- **Engine:** `skills/reel-studio/scripts/ep0_full.py` is the 16:9 template (ui.py + cast5.py, 1920x1080 frames -> 2560x1440 lanczos,
+  `chunk I 4` parallel render, `final` = score + SFX + mix). Copy it for each new episode; `retime.py` tightens the pace (rule 2.3).
 - **Structure:** hook + promise in the first 10 s, intro under 30 s, chapters of 1-3 min, each opens with a chapter change
   (background switch / chapter card); every chapter has its own loop chain inside the big loop; re-hook every 45-60 s;
   mini-recap + reason to keep watching before each new chapter; ending = strong line + question + channel card.
@@ -28,5 +28,5 @@ Other long ideas (old L1-L14, Monk Mode scenario ready) are in `skills/library/i
 - **Optional tools:** Remotion plugin; vidIQ `youtube_video_idea`, `keyword_research`, `score_title`, `generate_video_chapters`, `score_thumbnail`.
 
 ## Samples made
-- `media/longs/long1/` Monk Mode 16:9 sample (39.6 s, `scripts/long1.py`), full scenario `scenario_full.md` (now an idea).
-- `media/longs/ep0/ep0_sample.mp4` 66-day EP0 sample (52 s, `scripts/ep0_sample.py`).
+- `media/longs/long1/` Monk Mode 16:9 sample (39.6 s; build script removed 14 Dec, in git history), full scenario `scenario_full.md` (now an idea).
+- `media/longs/ep0/ep0.mp4` EP0 final (`scripts/ep0_full.py`). Lessons: `skills/studio/checklist.md`.

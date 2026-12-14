@@ -2,8 +2,8 @@
  "video": "ep0",
  "kind": "long",
  "meta": "/home/user/reel-studio/media/longs/ep0/metadata.md",
- "sha256": "60749330085663f978cc11dc14e32ba222bf172134f0bb863b8cc096b0626344",
- "checked": "2026-12-14T13:59:55",
+ "sha256": "f245804b24e90a92a91959e5fc679cf25e5bfe6649d34997b959e67dbf6ef755",
+ "checked": "2026-12-14T16:04:17",
  "fails": {},
  "warns": [],
  "info": {
@@ -76,27 +76,27 @@
     "Day 0"
    ],
    [
-    "0:19",
+    "0:16",
     "The planner"
    ],
    [
-    "0:52",
+    "0:46",
     "The video"
    ],
    [
-    "1:28",
+    "1:17",
     "Two fears"
    ],
    [
-    "2:09",
+    "1:53",
     "The perfect excuse"
    ],
    [
-    "2:34",
+    "2:15",
     "The old channel"
    ],
    [
-    "2:58",
+    "2:36",
     "The rule"
    ]
   ],
@@ -120,7 +120,7 @@
  },
  "status": "PASS",
  "manual": {
-  "critic_notes": "Cold read as a viewer + as a misleading-metadata reviewer. Picked 3 big swings from 10 auto-PASS candidates, each paired with its thumbnail and adding to it: A story promise (quit everything -> 66 days) + MONKEY question thumb; B the rule (Day 0 of 66, one rule I can't run from = his exact script line) + PLANS KEPT 0 thumb; C reframe (not lazy, tired of the same day = CH1 line) + 2 WEEKS AGAIN thumb. Dropped: 'A Video Asked Me How Not to Be a Monkey' (repeats thumb A + borrows another creator's title), '90 Minutes a Day...' (flat, no gap), 'Plans Kept: Zero' (repeats thumb B). Bias: A Zeigarnik open loop, B commitment/consistency, C reframing of a self-label. Description: first 150 chars = hook + title words, 4 studies named, Khashayar credited with link, chapters valid, 3 hashtags last line. Tags: removed 'deep work' (never said in the video). TikTok cut to 4 hashtags (5 = hashtag wall). Weakest: title C search fit (browse-only title) = 8. vidIQ title scoring skipped: only 4 vidIQ credits left (needs 5 per title) - do it when credits renew.",
+  "critic_notes": "Cold read as a viewer + as a misleading-metadata reviewer. Picked 3 big swings from 10 auto-PASS candidates, each paired with its thumbnail and adding to it: A story promise (quit everything -> 66 days) + MONKEY question thumb; B the rule (Day 0 of 66, one rule I can't run from = his exact script line) + PLANS KEPT 0 thumb; C reframe (not lazy, tired of the same day = CH1 line) + 2 WEEKS AGAIN thumb. Dropped: 'A Video Asked Me How Not to Be a Monkey' (repeats thumb A + borrows another creator's title), '90 Minutes a Day...' (flat, no gap), 'Plans Kept: Zero' (repeats thumb B). Bias: A Zeigarnik open loop, B commitment/consistency, C reframing of a self-label. Description: first 150 chars = hook + title words, 4 studies named, Khashayar credited with link, chapters valid, 3 hashtags last line. Tags: removed 'deep work' (never said in the video). TikTok cut to 4 hashtags (5 = hashtag wall). Weakest: title C search fit (browse-only title) = 8. vidIQ title scoring skipped: only 4 vidIQ credits left (needs 5 per title) - do it when credits renew. | 14 Dec v6 (pace): only chapter times changed to the retimed clock (0:16/0:46/1:17/1:53/2:15/2:36, mapped by retime.py from the old 0:19/0:52/1:28/2:09/2:34/2:58; spot-checked: caption at 1:13.6 = \"something you can do this week\" inside Two fears/The planner order kept), length 3:55. Titles, description, tags unchanged.",
   "scores": {
    "title": {
     "curiosity_gap": 8,
@@ -159,5 +159,5 @@
   }
  },
  "sign_errors": [],
- "signed": "2026-12-14T14:00:09"
+ "signed": "2026-12-14T16:04:22"
 }

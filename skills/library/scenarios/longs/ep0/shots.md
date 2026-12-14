@@ -41,7 +41,7 @@ Typed / on-screen text for the rest (English): 10 type "Day one of something new
 
 ## Footage check (12 Dec, Drive `66days`)
 Received: 09 (a-e), 10, 11, 15 (+a), 16 (a-c), 17 (+a, b), IMG_9261-9267 + 9278 (= shots 03/04/18, not renamed). Used in
-`media/longs/ep0/ep0_sample_real.mp4`: IMG_9266 (03, 5-year plan written in English - good) + EP0_09b (09 desk pan).
+(sample removed 14 Dec): IMG_9266 (03, 5-year plan written in English - good) + EP0_09b (09 desk pan).
 Fix list: IMG_9261 shows ear / beard / neck tattoo -> not faceless, do not use (re-shoot top-down like IMG_9263-66);
 EP0_17a only 1.3 s and tilted -> re-shoot 17 (>= 60 s, level, from behind); monitor text visible at the top of the desk shots
 (Persian chat) -> cropped in edit, keep the monitor out of frame next time. Files > 10 MB cannot be pulled by the Drive connector.

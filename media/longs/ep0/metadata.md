@@ -1,5 +1,5 @@
 # EP0 - "Day 0 of 66" (66-day series, long 16:9)
-File: ep0.mp4 (4:23 incl. 15 s end-screen hold, 2560x1440, 30 fps; frames drawn at 1920x1080 and upscaled with lanczos). Publish: **Tue 15 Dec 18:00 Istanbul** (= 10 AM New York).
+File: ep0.mp4 (3:55 incl. 15 s end-screen hold, pace-tightened 14 Dec, 2560x1440, 30 fps; frames drawn at 1920x1080 and upscaled with lanczos). Publish: **Tue 15 Dec 18:00 Istanbul** (= 10 AM New York).
 Voice: Declan Sage, eleven_v4, 7 parts joined (~1.78k credits + 362 for part 7 word timings). Script: `skills/library/scenarios/longs/ep0/script.md`.
 Real footage: 23 windows from his own clips (01d 01 02a 03e 03-04 05-06 07e 08 08a 09b 09c 10 11 12 13 14 15 16c 17b 18 19).
 Engine: `skills/reel-studio/scripts/ep0_full.py`, thumbnails `thumb_ep0.py`.
@@ -17,12 +17,12 @@ Then one video asked me how not to be a monkey. This is day 0: what actually hap
 
 Chapters
 0:00 Day 0
-0:19 The planner
-0:52 The video
-1:28 Two fears
-2:09 The perfect excuse
-2:34 The old channel
-2:58 The rule
+0:16 The planner
+0:46 The video
+1:17 Two fears
+1:53 The perfect excuse
+2:15 The old channel
+2:36 The rule
 
 The video that started it: "How not to be a monkey!" by Khashayar Talks: https://youtu.be/QsKrl3Sc7eY
 

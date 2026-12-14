@@ -44,7 +44,7 @@ description: Rules for the user's REAL footage in Voidmind_SRD videos - how he m
   (night 38-200, day 45-200), > 5 % blown highlights, crushed black (> 40 % night / 30 % day), < 600 px short side.
   Then raw-vs-graded sheet -> critic by eye (profile / ear / neck tattoo, other faces, private info on screens) every
   score >= 8 -> `--sign`. The build stage of `/studio` refuses to start without this PASS.
-- Until clips exist, the glass window shows a striped "YOUR CLIP" placeholder with the shot name (see `scripts/ep0_sample.py`).
+- Until clips exist, the glass window shows a striped "YOUR CLIP" placeholder with the shot name (rule 5.6: never in a delivered video - use a real clip).
 
 ## 6.4 Real clips in SHORTS too
 _user decision 12 Dec_

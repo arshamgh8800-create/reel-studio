@@ -1,0 +1,60 @@
+{
+ "video": "/tmp/claude-0/s/826857750193/scratchpad/ep0out4/ep0_hq.mp4",
+ "kind": "long",
+ "sha256": "46fe4e5dc0a8053d6877e4c4d2a5227617655a859d72903b125f30c2302b782f",
+ "checked": "2026-12-14T16:05:59",
+ "auto": {
+  "fails": [],
+  "warns": [],
+  "info": {
+   "width": 2560,
+   "height": 1440,
+   "duration": 234.96,
+   "first_frame_luma": 33.5,
+   "still_runs": [],
+   "lufs": -14.19,
+   "silences": [],
+   "last_word_t": 217.27
+  }
+ },
+ "contact_sheet": "/tmp/claude-0/s/826857750193/scratchpad/ep0out4/ep0_hq_qa_sheet.jpg",
+ "hook_frames": "/tmp/claude-0/s/826857750193/scratchpad/ep0out4/ep0_hq_qa_hook.jpg",
+ "manual": {
+  "critic_notes": "v6 PACE (user 14 Dec: faster, no waiting): retime.py cut 59 mid-video voice pauses to <= 0.4 s (-10.6 s) and played the body at 1.08x, logo hold kept 15 s at 1x: 4:23 -> 3:55. Cold pass on the contact sheet: new visual every few seconds, no still runs (auto: still_runs []), no silences, -14.19 LUFS. Sync spot-check at 0:14 / 1:13 / 2:20 / 3:33: highlighted karaoke word = spoken word. Voice at 1.08x still natural (pitch kept by atempo). 2:36 1,825 -> 66 day countdown is an animation, ends on 66. Chapters re-timed in metadata (meta PASS). Earlier v5b notes stand: real monkey clip at 0:07, logo-only end, 3 tracks. v5 cold pass on the changed spots (0:06.8-0:11.6 + 4:06-4:23) and SFX levels. 0:07: his real TV clip of the monkey intro (monkey graphic at ~0:10, glass window, credit pill 'How not to be a monkey! - Khashayar Talks') replaces the empty placeholder tile. End 4:08-4:23: only the channel logo centred on the dark grid, no boxes / text / meter (user places the cards in YouTube Studio). SFX now on their own un-ducked track: whoosh on every cut (~-22 dB RMS vs voice -13), pop on every pop-in, impact on the 4 punches (~voice level), risers before DAY 0 and A SYSTEM, chime on the logo. Script gate not re-run: EP0 script was voiced before the gate existed (grandfathered, text unchanged); words json + metadata PASS unchanged. v5b (user 14 Dec: music too quiet): remix only, no re-render - BGVOL 1.8 -> 3.2 (+5 dB); music-only stretch now ~-14 dB RMS vs voice ~-13; voice still clear (ducking on), -14 LUFS.",
+  "scores": {
+   "hook": 8,
+   "retention": 8,
+   "originality": 8,
+   "clarity": 8,
+   "shareability": 7,
+   "edit": 8,
+   "script": 7,
+   "closing": 8
+  },
+  "checks": {
+   "faceless_no_face_ear_neck_tattoo": true,
+   "no_money_on_screen": true,
+   "facts_real_with_named_source": true,
+   "only_his_real_life_nothing_invented": true,
+   "open_loop_in_hook_paid_off_later": true,
+   "re_hook_every_6_8s_(shorts)_or_each_chapter_(longs)": true,
+   "parts_library_ids_used": true,
+   "captions_readable_no_overlap_no_cut_words": true,
+   "sound_voice_clear_music_audible_sfx": true,
+   "cover_thumbnail_ready": true,
+   "delivery_text_all_3_platforms_humanized": true,
+   "no_other_creators_clips_or_thumbs": true,
+   "new_technique_tried_or_named": true
+  },
+  "waived_auto": [],
+  "fixed": [
+   "0:07 real TV clip of the monkey video instead of an empty tile",
+   "end screen = logo only",
+   "SFX track (whoosh / pop / impact / riser / chime), not ducked",
+   "music +5 dB (BGVOL 3.2)"
+  ]
+ },
+ "status": "PASS",
+ "signed": "2026-12-14T16:06:22",
+ "sign_errors": []
+}

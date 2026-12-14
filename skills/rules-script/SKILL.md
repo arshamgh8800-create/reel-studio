@@ -63,7 +63,10 @@ _never skip, 8 Dec_
 - Shorts: final mp4 45-55 s (~50 s) = ~130-145 words (`beats.py --target 50 --wpm 162`) (user 13 Dec; was >= 65 s).
   Why: % viewed + rewatch drive the Shorts feed; our 59 s Short held 67.9% with a drop at 6-9 s. Cut beats, never add filler.
   EPISODE CUT stays 60-70 s. Never pad with silence.
-- Long videos: calm, ~130-140 wpm, real pauses (`...`, short lines) before the key line; 6-8 min = ~850-1,000 words.
+- Long videos: ~150 wpm voice, then TIGHTEN (user 14 Dec: "a bit faster, no empty scene that makes the viewer wait, get the point
+  across fast"): `retime.py` cuts every mid-video pause to <= 0.4 s and plays the body at 1.08x (logo hold untouched) -> ~160-165 wpm
+  heard. Only ONE pause > 0.4 s per chapter, right before the key line. No filler lines ("Here's the thing", "Let me explain").
+  6-8 min = ~850-1,000 words.
 - SILENT STORY Shorts: no narrator; on-screen lines 1-6 words, held 0.35 s per word + 0.6 s (min 1.2 s);
   story gate is harder: hook paradox, >= 2 twists, 1 real study as the mechanism, 1 tool. If not that strong -> narrated format.
 

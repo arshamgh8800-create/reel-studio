@@ -21,12 +21,12 @@ RULE (user 13 Dec): topic = the BIGGEST REAL PROBLEM in his log for those days -
    Only TRUE events from his log; each lesson carries ONE study or ONE verified book line; keep the episode theme + experiment.
 3. Send him: the Persian summary + `shots.md` list (3-5 extra shots, ~10 min of filming).
 4. Voice (Declan Sage, `[calm, reflective, conversational]`, speed 1.0, parts at chapter boundaries; credit alarm first).
-5. Build 16:9 (2560x1440 final; `skills/reel-studio/scripts/ep0_sample.py` is the current template: Dee animation, glass windows,
+5. Build 16:9 (2560x1440 final; `skills/reel-studio/scripts/ep0_full.py` is the current template: Dee animation, glass windows,
    `DAY n / 66` meter, karaoke captions, source cards, calm score). Clips into the glass windows when they arrive.
 6. Contact sheet check -> deliver with the full posting package (`skills/rules-core`) -> 4 Short cuts plan.
 7. Append the episode row to the story bible (days, challenges, numbers, sources, loops opened / closed); mark it DONE in
    `skills/library/scenarios/README.md`; update `skills/library/requests.md` + `skills/library/README.md`; commit + push.
 
 ## Status
-- EP0 (upload Sun 13 Dec 18:00): script + 19-shot list done (`skills/library/scenarios/longs/ep0/`), 52-s sample `media/longs/ep0/ep0_sample.mp4`.
+- EP0 (upload Sun 13 Dec 18:00): script + 19-shot list done (`skills/library/scenarios/longs/ep0/`), final `media/longs/ep0/ep0.mp4`. BEFORE every episode: `skills/studio/checklist.md`.
   He films the shots 11-12 Dec. Full voice (~6.2k credits) needs a paid ElevenLabs plan.
