@@ -2,6 +2,7 @@
 
 Reply to the user in Persian, short and precise. All video text and voice in English.
 RULES = ONE BOOK: `skills/RULEBOOK.md` (chapters 1-6, numbered sections, which chapter for which task, change log).
+EVERY VIDEO RUNS THROUGH `/studio` (rule 1.11): script -> footage -> voice + build -> package -> export, each engine gated.
 SCRIPT + HOOK: strict gate rule 2.2 (`script_gate.py`, Shorts + longs) BEFORE any voice credit; hook blocks ElevenLabs without PASS.
 BEFORE DELIVERING ANY VIDEO: quality gate rule 1.10 (`skills/reel-studio/scripts/qa_gate.py` -> critic -> sign); a hook blocks sending without PASS.
 THUMBNAILS: strict gate rule 5.7 (`thumb_gate.py`, >= 6 candidates -> 3 finalists for a long, critic >= 8, sign); hook-enforced.
@@ -28,6 +29,7 @@ Session start (new chat): read `skills/library/SKILL.md` (3 steps + filing table
 | on-screen captions / subtitles | `/rules-captions` |
 | look, cast, scenes, editing, cover | `/rules-animation` |
 | his real footage: filming lists + editing clips in | `/rules-footage` |
+| make ANY video: the 5-engine pipeline + its gates (start here) | `/studio` |
 | make a Short | `/reel-studio` |
 | make a long video | `/longform-studio` |
 | 66-day series episode (scenario chat, shots, build) | `/series-66` |

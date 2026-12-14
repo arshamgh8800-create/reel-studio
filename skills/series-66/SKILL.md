@@ -5,6 +5,8 @@ description: Use for the user's 66-day long-video series on YouTube (his real 90
 
 # 66-day series (long videos) - episode workflow
 
+PIPELINE: every long / episode runs through `/studio` (`skills/reel-studio/scripts/studio.py`, rule 1.11): script -> footage -> voice + build -> package -> export, each engine gated.
+
 Memory (read BEFORE writing anything): `skills/library/longs/66-days/story-bible.md` (facts, open loops, episode log) +
 `skills/library/longs/66-days/plan.md` (20-episode schedule, themes, experiments, filming system, episode look).
 Scenario talks happen in ONE ongoing chat with the user (chain); if context is lost, the story bible is the memory.

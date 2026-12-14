@@ -25,6 +25,8 @@ description: The project's memory and filing system (Voidmind_SRD). Use at the S
 | index of all scenarios + their status | `scenarios/README.md` |
 | scenario template | `scenarios/TEMPLATE.md` |
 | reelkit spec of a Short | `skills/reel-studio/reels/<name>.yaml` |
+| pipeline manifest of a video (paths, clips, build / cover commands) | `projects/<name>.json` (`/studio`) |
+| gate reports (script, footage, video, cover, metadata) | `qa/` (`qa/<video>.json`, `qa/{script,footage,thumbs,meta}/`) |
 | finished video files (mp4, cover, voice, words json) + posting text | `media/shorts/<name>/`, `media/longs/<name>/` (`metadata.md`) |
 | roadmap pages (HTML) | `media/plans/roadmap/` |
 | a hook / setup / loop / body beat / re-hook / twist / payoff / ending idea (ours or seen elsewhere) | INBOX of the matching file in `skills/rules-script/references/parts/` (index `parts/README.md`) |

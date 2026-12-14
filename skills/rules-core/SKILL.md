@@ -4,7 +4,7 @@ description: Base rules for EVERY task on Voidmind_SRD (Shorts, long videos, pla
 ---
 
 # Chapter 1 - Core (applies to everything)
-> Contents: 1.1 Talking to the user · 1.2 Content · 1.3 Request log · 1.4 Delivery package · 1.5 Publish times · 1.6 YouTube monetization safety · 1.7 Repo + git · 1.8 Token saving · 1.9 The user · 1.10 Quality gate before ANY delivery
+> Contents: 1.1 Talking to the user · 1.2 Content · 1.3 Request log · 1.4 Delivery package · 1.5 Publish times · 1.6 YouTube monetization safety · 1.7 Repo + git · 1.8 Token saving · 1.9 The user · 1.10 Quality gate before ANY delivery · 1.11 The studio pipeline
 > Index of all chapters: `skills/RULEBOOK.md`
 
 
@@ -101,3 +101,10 @@ No video (Short, long, episode, re-cut) reaches the user before this gate says P
 3. SIGN: `qa_gate.py VIDEO --sign manual.json` -> PASS report in `skills/library/qa/`. Re-encode = new sha = run again.
 `.claude/hooks/qa_guard.py` (PreToolUse on SendUserFile) refuses any video without a PASS report.
 In the delivery reply add one line: "QA: PASS (hook x/10, retention x/10 ...) + what I fixed".
+
+## 1.11 The studio pipeline (5 engines, in order)
+_user 14 Dec: "one engine for the script, one for edit + voice + sound, one for my raw footage, one for title / description / tags; switched on in order, raw material in, strong output out by our rules, export after the video steps"_
+Every video (Short, long, episode, re-cut) runs through `/studio` = `skills/reel-studio/scripts/studio.py`:
+1 SCRIPT (gate 2.2) -> 2 FOOTAGE (6.3) -> 3 VOICE + BUILD (1.10) -> 4 PACKAGE: cover (5.7) + metadata (2.6) -> 5 EXPORT (1.4).
+A stage refuses to start until every gate before it is PASS; a change upstream makes the reports downstream STALE.
+Manifest per video: `skills/library/projects/<name>.json`. Details + commands: `skills/studio/SKILL.md`.

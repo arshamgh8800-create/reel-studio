@@ -1,0 +1,23 @@
+{
+ "name": "ep0",
+ "kind": "long",
+ "day": 0,
+ "publish": "Tue 15 Dec 18:00 Istanbul",
+ "work": "/tmp/studio/ep0",
+ "clips_dir": "/tmp/studio/ep0/raw",
+ "scenario": "skills/library/scenarios/longs/ep0/scenario.md",
+ "voice_script": "skills/library/scenarios/longs/ep0/script.md",
+ "titles": "skills/library/scenarios/longs/ep0/titles.md",
+ "voice": "media/longs/ep0/ep0_voice.mp3",
+ "words": "media/longs/ep0/ep0_words.json",
+ "video_hq": "/tmp/claude-0/s/826857750193/scratchpad/ep0out4/ep0_hq.mp4",
+ "video": "media/longs/ep0/ep0.mp4",
+ "meta": "media/longs/ep0/metadata.md",
+ "thumb_spec": "/tmp/claude-0/s/826857750193/scratchpad/thumbs2/spec.json",
+ "thumb_cmd": "python3 thumb_ep0b.py {work}/thumbs \"I Quit Everything This Year. Now I Have 66 Days.\"",
+ "build_cmd": "bash -c \"for i in 0 1 2 3; do python3 ep0_full.py {work} chunk $i 4 & done; wait; python3 ep0_full.py {work} final\"",
+ "clips": [],
+ "no_footage_reason": "EP0 was built before the footage engine (grades inside ep0_full.py); grandfathered",
+ "refs": [],
+ "note": "EP0 shipped 14 Dec before the pipeline existed; script gate fails (no hook options / tool / facts sections) - grandfathered"
+}

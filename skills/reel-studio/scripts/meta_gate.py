@@ -143,6 +143,9 @@ def main():
 
     def F(group, msg): fails.setdefault(group, []).append(msg)
 
+    left = re.findall(r'<<WRITE[^>]*>>', md)
+    if left: F('skeleton', f'{len(left)} <<WRITE>> placeholders left from meta_engine.py')
+
     # ---------- titles ----------
     tsec = section(md, 'Titles') or section(md, 'Title')
     finals = re.findall(r'^\s*([A-C]):\s*(.+)$', tsec or '', re.M)

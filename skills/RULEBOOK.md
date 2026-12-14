@@ -16,6 +16,7 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 - 1.8 Token saving
 - 1.9 The user
 - 1.10 Quality gate before ANY delivery (qa_gate.py + critic + sign; hook-enforced)
+- 1.11 The studio pipeline: 5 engines in order (script, footage, voice + build, package, export) - `/studio`
 
 ### Chapter 2 - Script & text  (`skills/rules-script/SKILL.md`, `/rules-script`)
 - 2.1 Topic source pipeline
@@ -103,3 +104,5 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 | 14 Dec | 2.6 | Strict metadata gate: meta_gate.py (titles >= 8 candidates -> 3 finals, description, tags, captions) + critic >= 8 + sign; video gate requires it |
 | 14 Dec | 2.2 | Strict script + hook gate (Shorts + longs): script_gate.py + critic >= 8 + sign; hook blocks ElevenLabs speech without PASS |
 | 14 Dec | 1.10 / 5.7 / 2.6 | All 4 gates also for Shorts (9:16 cover in IG 3:4 crop, 1 finalist; >= 5 titles -> 1); order script -> video -> cover -> metadata |
+| 14 Dec | 1.11 | Studio pipeline: studio.py + footage_engine.py + meta_engine.py; 5 engines in order, each blocked until the gate before is PASS |
+| 14 Dec | 6.3 | Footage engine + gate: footage_engine.py (face / length / blur / exposure checks, raw-vs-graded sheet, critic >= 8, sign) |

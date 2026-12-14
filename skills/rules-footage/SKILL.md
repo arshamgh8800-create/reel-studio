@@ -39,6 +39,11 @@ description: Rules for the user's REAL footage in Voidmind_SRD videos - how he m
   NIGHT (bed / red LED / TV light): strong denoise, pull the red cast, lift mids (gamma 1.3-1.7), S-curve, sharpen, soft vignette.
   DAY: light denoise, +contrast +saturation, clarity curve, sharpen. Check one graded still per clip before the full render.
 - Faceless check AFTER grading: lifting shadows can reveal a profile / ear (07e did) -> crop it out.
+- ENGINE + GATE (user 14 Dec): `scripts/footage_engine.py project.json` does trim / crop / grade / clean for every clip and
+  FAILS any clip with a face (YuNet every 0.5 s), < 3 or > 12 s, blur (sharpness < 40), exposure out of range
+  (night 38-200, day 45-200), > 5 % blown highlights, crushed black (> 40 % night / 30 % day), < 600 px short side.
+  Then raw-vs-graded sheet -> critic by eye (profile / ear / neck tattoo, other faces, private info on screens) every
+  score >= 8 -> `--sign`. The build stage of `/studio` refuses to start without this PASS.
 - Until clips exist, the glass window shows a striped "YOUR CLIP" placeholder with the shot name (see `scripts/ep0_sample.py`).
 
 ## 6.4 Real clips in SHORTS too

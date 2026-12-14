@@ -5,6 +5,8 @@ description: Use for the user's long YouTube videos (16:9, 2K, 6-12 min) on Void
 
 # Longform Studio: long YouTube videos (16:9, 2560x1440, 6-12 min)
 
+PIPELINE: every long / episode runs through `/studio` (`skills/reel-studio/scripts/studio.py`, rule 1.11): script -> footage -> voice + build -> package -> export, each engine gated.
+
 Rules: `skills/rules-core` (always), `rules-script`, `rules-voice`, `rules-captions`, `rules-animation` (CALM long style), `rules-footage`.
 The running long series = the 66-day series -> `skills/series-66/SKILL.md` (episode workflow) + `skills/library/longs/66-days/`.
 Other long ideas (old L1-L14, Monk Mode scenario ready) are in `skills/library/ideas.md`.

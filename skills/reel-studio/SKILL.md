@@ -9,6 +9,8 @@ Rules are split by topic - read only the ones the step needs:
 `skills/rules-core` (always) · `rules-script` (text) · `rules-voice` (voice + sound) · `rules-captions` · `rules-animation` (look, cast, editing, cover) · `rules-footage` (real clips).
 Long videos: `skills/longform-studio`; the 66-day series: `skills/series-66`.
 
+PIPELINE: every Short runs through `/studio` (`scripts/studio.py`, rule 1.11) - the steps below are what its engines do.
+
 ## AUTOPILOT (new chat = do this without asking)
 1. `bash skills/reel-studio/scripts/setup.sh` once per session (scenedetect, rembg, voice.md; ~20 s).
 2. Read `skills/library/requests.md` + the STATUS block of `skills/library/README.md`. Today's slot: `grep "$(date +'%a %d %b')" skills/library/topics/roadmap.md`.
