@@ -81,3 +81,8 @@ Upload to Drive folder `66days` as `EP0_1_bed.mp4` ... `EP0_7_notes.mp4`.
 
 ## Blocker
 Voice ~8.5 min = ~7,600 ElevenLabs credits; account has ~2,100 (free tier). Needs the Creator plan before voicing.
+
+**Parts used (QA 14 Dec, `skills/rules-script/references/parts/`):** hook = own confession + numbers (closest T14) · setup S4 receipt (plans made: lost count / kept: 0) + S5 real moment ·
+open loop L5 (that night, a video) + L2 (the one rule I made) · body B2 studies as story + B4 real-clip proof + B8 timer zoom ·
+re-hook R2 ("that wasn't the part that hit hardest") + R8 chapter pills · twist W4 (spotlight study) + W5 (the monkey was me) ·
+payoff P5 (his real 90-min rule + clip) · ending E1 (do I make it to 66? yes / no). New technique: hidden "?" walls = visual open loop.

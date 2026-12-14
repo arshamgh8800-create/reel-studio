@@ -1,7 +1,7 @@
 # Content library - map + current status
 
 ## STATUS (update at the end of every session) - 13 Dec 2026
-- 14 DEC QUALITY GATE (rule 1.10): every video -> `qa_gate.py` auto checks -> reel-critic self-pass (all scores >= 7) -> `--sign` -> PASS report in `skills/library/qa/`. A PreToolUse hook blocks SendUserFile for a video without PASS (exact sha). EP0 v3 auto report: NEEDS_CRITIC (warns: "here's the thing" in script, "journey" tag).
+- 14 DEC QUALITY GATE (rule 1.10): qa_gate.py -> critic self-pass (all >= 7) -> sign; hook blocks SendUserFile without PASS. EP0 v4 = first video through it: PASS (fixed empty frame 1:25, cliche line 1:47, 2-line caption, cut timer digits, journey tag). Open: his real line for "internet hands out chances".
 - 14 DEC EP0 'Day 0 of 66' DONE `media/longs/ep0/ep0.mp4` (4:06, 2560x1440 upscaled from 1080p, 23 windows of his real clips, 3 A/B thumbnails, metadata.md). Publish Tue 15 Dec 18:00. Engine `scripts/ep0_full.py` (template for EP1+). ElevenLabs ~26.5k left. Drive files: remind him -> Restricted.
 - 13 DEC video 14 VERSUS 'Perfectionist me vs Action me' DONE `media/shorts/perfect14/` (~52 s, his real clips EP0_10 + EP0_13, DAY 4/66 meter, publish Wed 16 Dec 03:00; re-check the '4 views' line before posting). New rules: 2.3 Shorts 45-55 s; 2.1 own creativity + real life, no cliches. ElevenLabs ~28.7k left.
 - 13 DEC NEW PLAN (user approved): weekly grid Mon EP CUT / Tue BRAIN LAB / Wed VERSUS / Thu LONG 22:00 / Fri EP CUT / Sat RACE / Sun LONG 18:00. EP0 moved to Tue 15 Dec 18:00 (shots left: 01 02 07 08 12 + full voice). Next Short = 14 VERSUS Wed 16 Dec (ready Mon 14). ElevenLabs Creator plan needed before EP1. Rules book `skills/RULEBOOK.md`.
