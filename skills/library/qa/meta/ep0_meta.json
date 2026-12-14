@@ -1,0 +1,163 @@
+{
+ "video": "ep0",
+ "kind": "long",
+ "meta": "/home/user/reel-studio/media/longs/ep0/metadata.md",
+ "sha256": "60749330085663f978cc11dc14e32ba222bf172134f0bb863b8cc096b0626344",
+ "checked": "2026-12-14T13:59:55",
+ "fails": {},
+ "warns": [],
+ "info": {
+  "titles": [
+   [
+    "A",
+    "I Quit Everything This Year. Now I Have 66 Days."
+   ],
+   [
+    "B",
+    "Day 0 of 66: One Rule I Can't Run From"
+   ],
+   [
+    "C",
+    "I Wasn't Lazy. I Was Tired of the Same Day."
+   ]
+  ],
+  "title_candidates": 10,
+  "candidates": [
+   {
+    "title": "I Quit Everything This Year. Now I Have 66 Days.",
+    "fails": []
+   },
+   {
+    "title": "Every Plan I Made Lasted Two Weeks. So I Made One Rule.",
+    "fails": []
+   },
+   {
+    "title": "I Planned My Life Again and Again. Plans Kept: Zero.",
+    "fails": []
+   },
+   {
+    "title": "A Video Asked Me How Not to Be a Monkey",
+    "fails": []
+   },
+   {
+    "title": "Day 0 of 66: One Rule I Can't Run From",
+    "fails": []
+   },
+   {
+    "title": "90 Minutes a Day for 66 Days. Day 0.",
+    "fails": []
+   },
+   {
+    "title": "I Wasn't Lazy. I Was Tired of the Same Day.",
+    "fails": []
+   },
+   {
+    "title": "The Year I Quit Everything I Started",
+    "fails": []
+   },
+   {
+    "title": "I Made Five-Year Plans. I Kept None of Them.",
+    "fails": []
+   },
+   {
+    "title": "I Was Waiting for the Perfect Moment. It Never Came.",
+    "fails": []
+   }
+  ],
+  "desc_words": 220,
+  "hashtags": [
+   "66days",
+   "discipline",
+   "buildinpublic"
+  ],
+  "chapters": [
+   [
+    "0:00",
+    "Day 0"
+   ],
+   [
+    "0:19",
+    "The planner"
+   ],
+   [
+    "0:52",
+    "The video"
+   ],
+   [
+    "1:28",
+    "Two fears"
+   ],
+   [
+    "2:09",
+    "The perfect excuse"
+   ],
+   [
+    "2:34",
+    "The old channel"
+   ],
+   [
+    "2:58",
+    "The rule"
+   ]
+  ],
+  "tags": [
+   "66 days challenge",
+   "66 day habit",
+   "day 0",
+   "discipline",
+   "building a system",
+   "90 minutes focus",
+   "habit building",
+   "perfectionism",
+   "procrastination",
+   "fear of failure",
+   "how not to be a monkey",
+   "faceless channel",
+   "build in public"
+  ],
+  "tag_chars": 219,
+  "ig_caption": "READY"
+ },
+ "status": "PASS",
+ "manual": {
+  "critic_notes": "Cold read as a viewer + as a misleading-metadata reviewer. Picked 3 big swings from 10 auto-PASS candidates, each paired with its thumbnail and adding to it: A story promise (quit everything -> 66 days) + MONKEY question thumb; B the rule (Day 0 of 66, one rule I can't run from = his exact script line) + PLANS KEPT 0 thumb; C reframe (not lazy, tired of the same day = CH1 line) + 2 WEEKS AGAIN thumb. Dropped: 'A Video Asked Me How Not to Be a Monkey' (repeats thumb A + borrows another creator's title), '90 Minutes a Day...' (flat, no gap), 'Plans Kept: Zero' (repeats thumb B). Bias: A Zeigarnik open loop, B commitment/consistency, C reframing of a self-label. Description: first 150 chars = hook + title words, 4 studies named, Khashayar credited with link, chapters valid, 3 hashtags last line. Tags: removed 'deep work' (never said in the video). TikTok cut to 4 hashtags (5 = hashtag wall). Weakest: title C search fit (browse-only title) = 8. vidIQ title scoring skipped: only 4 vidIQ credits left (needs 5 per title) - do it when credits renew.",
+  "scores": {
+   "title": {
+    "curiosity_gap": 8,
+    "clarity_in_1s": 8,
+    "truthful_video_delivers_it": 9,
+    "search_or_browse_fit": 8,
+    "adds_to_thumbnail": 9
+   },
+   "description": {
+    "first_2_lines_hook": 8,
+    "value_and_honesty": 9,
+    "reads_human": 8
+   },
+   "tags": {
+    "relevance": 8
+   },
+   "captions": {
+    "ig_hook_first_line": 8,
+    "tiktok_hook": 8
+   }
+  },
+  "checks": {
+   "every_title_promise_is_in_the_video": true,
+   "no_misleading_metadata": true,
+   "sources_named": true,
+   "creator_credited_if_used": true,
+   "altered_content_yes_if_ai": true,
+   "one_bias_from_marketing_psychology_used": true,
+   "humanizer_pass_done": true,
+   "titles_are_big_swings_not_word_swaps": true
+  },
+  "vidiq_title_scores": {
+   "A": null,
+   "B": null,
+   "C": null
+  }
+ },
+ "sign_errors": [],
+ "signed": "2026-12-14T14:00:09"
+}

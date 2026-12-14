@@ -4,7 +4,7 @@ description: Rules for every TEXT of a Voidmind_SRD video - topic source pipelin
 ---
 
 # Chapter 2 - Script & text
-> Contents: 2.1 Topic source pipeline · 2.2 Scenario · 2.3 Length & pace of the text · 2.4 Writing the lines · 2.5 Endings · 2.6 Posting text
+> Contents: 2.1 Topic source pipeline · 2.2 Scenario · 2.3 Length & pace of the text · 2.4 Writing the lines · 2.5 Endings · 2.6 Posting text (strict metadata gate)
 > Index of all chapters: `skills/RULEBOOK.md`
 
 
@@ -75,3 +75,26 @@ _format in `skills/rules-core/SKILL.md` -> Delivery package_
   "the real question / at its core"; "let's dive in / here's the thing"; forced triads; em dashes; delve, crucial,
   pivotal, testament, landscape, robust, showcase, underscore; chatbot leftovers; fake first-person claims.
   Spoken punch lines that correct a real belief may stay ("Not willpower. Distance.").
+- STRICT METADATA GATE (user 14 Dec: "hellish gates for description, titles, tags") - nothing is posted without PASS:
+  1. TITLES: write >= 8 candidates (Shorts >= 5) in `skills/library/scenarios/<kind>/<name>/titles.md` ("- " lines).
+     Longs ship 3 finals for Test & compare ("A: / B: / C:" under `### Titles`; title A pairs with thumbnail A; winner =
+     watch time; never edit a title mid-test, it stops the test). Hard rules: longs <= 60 chars (Shorts <= 70 + #Shorts),
+     >= 20 chars, <= 12 words; a number or a concrete word from the video in the first 40 chars; no "!", ALL-CAPS words,
+     emoji, pipes, hashtags (longs); no clickbait / banned / AI-tell words; no money; EVERY promise word must be said in
+     the script (YouTube's misleading-metadata enforcement: a title the video doesn't deliver = strike risk); must not
+     repeat its thumbnail's words; the 3 finals must be big swings (<= 40 % shared words), not word swaps.
+  2. DESCRIPTION: <= 5000 chars; longs >= 200 words, Shorts >= 40; first 150 chars = hook + a title word, no link /
+     hashtag there; chapters (longs): 0:00 first, >= 3, each >= 10 s, ascending; every on-screen source named; creator
+     credited with link; no shortened links; no keyword stuffing; humanizer clean; a one-word-answer question at the end;
+     3-5 hashtags together on the LAST line (> 60 = YouTube ignores them all); settings line "Altered or synthetic: Yes".
+  3. TAGS: 8-15 (Shorts 5-12), <= 500 chars counted the YouTube way (multi-word tag +2 quotes); tag 1 = main keyword of
+     title A; every tag must be about THIS video (its words appear in script / title / description) - misleading tags
+     are spam; no duplicates, no "#", no banned / clickbait tags.
+  4. CAPTIONS: IG = `caption.py` READY, first line <= 125 chars, exactly 5 hashtags, "Save this for...", alt text,
+     humanizer clean; TikTok = 3-4 hashtags (5+ = hashtag wall), a question, humanizer clean.
+  Run: `python3 skills/reel-studio/scripts/meta_gate.py metadata.md --kind long|short --script script.md --titles titles.md
+  --thumbs skills/library/qa/thumbs/<video>_thumbs.json --dur SECONDS` -> critic pass (cold viewer + YouTube policy
+  reviewer; every score >= 8; name the bias used) -> `--sign manual.json` -> PASS in `skills/library/qa/meta/`.
+  vidIQ: when >= 15 credits, `vidiq_score_title` each final (5 credits each), put the scores in manual.json; any < 60 =
+  replace it with the next-best candidate. The video gate (`qa_gate.py --meta`) FAILS without this PASS for the exact
+  metadata.md, so the send hook blocks the video too.

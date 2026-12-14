@@ -195,6 +195,10 @@ def run_auto(a):
 
     if a.meta:
         m = open(a.meta, encoding='utf-8').read()
+        mr = os.path.join(QA_DIR, 'meta', os.path.basename(os.path.dirname(os.path.abspath(a.meta))) + '_meta.json')
+        mj = json.load(open(mr)) if os.path.exists(mr) else {}
+        if mj.get('status') != 'PASS' or mj.get('sha256') != hashlib.sha256(m.encode('utf-8')).hexdigest():
+            fails.append('metadata gate (rule 2.6) not PASS for this exact metadata.md - run meta_gate.py + critic + sign')
         ml = m.lower()
         for p in ['instagram', 'youtube', 'tiktok']:
             if p not in ml:

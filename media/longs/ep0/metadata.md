@@ -5,8 +5,10 @@ Real footage: 23 windows from his own clips (01d 01 02a 03e 03-04 05-06 07e 08 0
 Engine: `skills/reel-studio/scripts/ep0_full.py`, thumbnails `thumb_ep0.py`.
 
 ## YouTube
-### Title (A/B with the 3 thumbnails in "Test & compare")
-I Quit Everything This Year. Now I Have 66 Days.
+### Titles (Test & compare: title A goes with thumbnail A, B with B, C with C; winner = watch time)
+A: I Quit Everything This Year. Now I Have 66 Days.
+B: Day 0 of 66: One Rule I Can't Run From
+C: I Wasn't Lazy. I Was Tired of the Same Day.
 
 ### Description
 I quit everything I started this year. Five-year plans, new starts, all of it. Each one lasted about two weeks.
@@ -36,7 +38,7 @@ Do you think I make it to 66? Yes or no.
 #66days #discipline #buildinpublic
 
 ### Tags
-66 days challenge, 66 day habit, day 0, discipline, building a system, 90 minutes focus, deep work, habit building, perfectionism, procrastination, fear of failure, how not to be a monkey, faceless channel, build in public
+66 days challenge, 66 day habit, day 0, discipline, building a system, 90 minutes focus, habit building, perfectionism, procrastination, fear of failure, how not to be a monkey, faceless channel, build in public
 
 ### Settings
 Category People & Blogs · Not made for kids · Altered or synthetic content: **Yes** (AI voice, animation) · Language English · Playlist **"66 Days"** (first video) ·
@@ -76,4 +78,4 @@ Alt text: Animated character and real clips: night scrolling in a red-lit room, 
 Pinned first comment: Full Day 0 on YouTube (link in bio). Next: days 1 to 3.
 
 ## TikTok
-I quit everything I started this year. Now I have 66 days and one rule: 90 minutes of full focus a day. Day 0 is on my YouTube. Do I make it? Yes or no 👇 #66days #discipline #buildinpublic #habits #selfimprovement
+I quit everything I started this year. Now I have 66 days and one rule: 90 minutes of full focus a day. Day 0 is on my YouTube. Do I make it? Yes or no 👇 #66days #discipline #buildinpublic #habits

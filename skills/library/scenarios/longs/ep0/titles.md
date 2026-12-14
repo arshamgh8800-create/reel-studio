@@ -1,0 +1,11 @@
+# EP0 title candidates (meta gate input, rule 2.6) - one per line, "- " prefix
+- I Quit Everything This Year. Now I Have 66 Days.
+- Every Plan I Made Lasted Two Weeks. So I Made One Rule.
+- I Planned My Life Again and Again. Plans Kept: Zero.
+- A Video Asked Me How Not to Be a Monkey
+- Day 0 of 66: One Rule I Can't Run From
+- 90 Minutes a Day for 66 Days. Day 0.
+- I Wasn't Lazy. I Was Tired of the Same Day.
+- The Year I Quit Everything I Started
+- I Made Five-Year Plans. I Kept None of Them.
+- I Was Waiting for the Perfect Moment. It Never Came.
