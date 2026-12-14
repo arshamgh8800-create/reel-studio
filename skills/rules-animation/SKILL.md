@@ -62,7 +62,9 @@ in a row; ONE running meter for the whole video (`DAY n / 66`, "FOCUS %").
 
 - Critic pass 14 Dec (EP0): no card / text scene may sit still > 4 s (animate it: fill, count, highlight; slow push on every scene);
   the hook (first 30 s) shows real clips, not a title card; same card never twice; source cards >= 42 px body text at 1080p,
-  on screen >= 4 s; first frame is never black; leave a 15 s end-screen hold with empty boxes where YouTube puts its elements.
+  on screen >= 4 s; first frame is never black; leave a 15 s end-screen hold = ONLY an empty page with the channel logo in the centre (user 14 Dec: no boxes, text,
+  meter or character - he places the end-screen cards himself in YouTube Studio). A clip of a video we talk about is shown
+  as his REAL footage of it in the glass window (e.g. his TV playing it) with a credit pill, never an empty placeholder tile.
 
 ## 5.7 Cover / thumbnail
 _STRICT GATE (user 14 Dec: "very strict, only the best thumbnails come out"; longs = 3 finalists) - hook-enforced_

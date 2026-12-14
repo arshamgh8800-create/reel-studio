@@ -108,6 +108,7 @@ CLIPS = {   # key: (file, start s, dur s, crop 'w:h:x:y' after auto-rotate, spee
     'bed2':    ('EP0_01.MOV', 2.0, 7.0, '1280:720:520:0', 1.0),       # 01 alt: phone glow, back of head
     'tvfeed':  ('EP0_05-06.MOV', 8.5, 7.0, '1440:810:240:100', 1.0),  # 05 TV: his YouTube, lands on the channel
     'tvplay':  ('EP0_05-06.MOV', 46.0, 5.0, '1440:810:240:100', 1.0), # 06 the video plays (short, inside glass)
+    'tvintro': ('EP0_05-06.MOV', 42.0, 4.6, '1440:810:240:100', 1.0), # 06 the monkey intro on his TV (user 14 Dec: show it at 0:07)
     'watch':   ('EP0_07e.MOV', 14.0, 8.0, '1440:810:0:150', 1.0),     # 07 from behind, TV light (right side cut: his profile)
     'plan':    ('EP0_03e.MOV', 0.0, 9.7, '1300:780:250:300', 1.0),    # 03 writes the 5-year plan
     'tear':    ('EP0_03-04.MOV', 17.5, 7.5, '1600:900:160:180', 1.0), # 04 crosses out + tears the page
@@ -315,13 +316,12 @@ def sc_open(fr, t):          # 0 - 7.0  bed: night scroll
     if t > 3.6: paste_a(fr, pill("66 DAYS", bg=(255, 255, 255, 235), fg=INK, size=40), 1130, 770, k(t, 3.6, 0.3))
     if t > 5.2: paste_a(fr, pill("90 MIN / DAY", bg=BLUE + (255,), size=40), 1480, 770, k(t, 5.2, 0.3))
 
-def sc_video(fr, t):         # 7.0 - 11.4  the video
+def sc_video(fr, t):         # 7.0 - 11.4  the video: his REAL TV playing the monkey intro (user 14 Dec: not an empty tile)
     fr.alpha_composite(GRID)
-    a = k(t, 7.0, 0.4); put_card(fr, YT, 1200, 470 + 40 * (1 - a), a)
-    paste_a(fr, DEE_THINK, 430, 600, k(t, 7.2, 0.4))
-    if t > 8.6:
-        u = k(t, 8.6, 0.9); ui.cursor(fr, 1600 - 400 * u, 820 - 400 * u, click=max(0, 1 - abs(t - 9.7) / 0.15) if t > 9.5 else 0)
-    if t > 10.2: paste_a(fr, text_im("?", 'x', 120, (255, 214, 10)), 500, 270 - 10 * math.sin(t * 4), k(t, 10.2, 0.2))
+    win(fr, 'tvintro', t, 7.0, "REAL · THE VIDEO THAT STARTED IT", 1250, 430)
+    paste_a(fr, DEE_THINK, 400, 600, k(t, 7.2, 0.4))
+    if t > 7.8: paste_a(fr, pill('"How not to be a monkey!"  ·  Khashayar Talks', bg=(255, 255, 255, 235), fg=INK, size=34), 1250, 830, k(t, 7.8, 0.3))
+    if t > 10.2: paste_a(fr, text_im("?", 'x', 120, (255, 214, 10)), 470, 270 - 10 * math.sin(t * 4), k(t, 10.2, 0.2))
 
 def sc_day0(fr, t):          # 11.4 - 19.5  DAY 0 title -> montage of what is coming (real clips)
     fr.alpha_composite(GRID)
@@ -612,15 +612,10 @@ def sc_ask(fr, t):           # 240.0 - end  do you think I make it?
     if t > 243.0: paste_a(fr, pill("NO", bg=RED + (255,), size=60), W / 2 + 200, 580, k(t, 243.0, 0.25))
     if t > 243.6: paste_a(fr, text_im("comment below", 'i', 46, (200, 200, 210)), W / 2, 720, k(t, 243.6, 0.3))
 
-def sc_end(fr, tn):          # new clock: END0 - TOTAL. Empty frames where YouTube puts its end-screen elements
-    fr.alpha_composite(GRID); a = k(tn, END0, 0.5); d = ImageDraw.Draw(fr)
-    paste_a(fr, text_im("NEXT: DAYS 1-3", 'x', 80, (250, 250, 250)), W / 2, 170, a)
-    rr(d, (300, 330, 1060, 758), 30, outline=(255, 255, 255, int(110 * a)), width=4)
-    d.text((680, 544), "next episode", font=F('s', 40), fill=(255, 255, 255, int(120 * a)), anchor='mm')
-    d.ellipse((1260, 374, 1600, 714), outline=(255, 255, 255, int(110 * a)), width=4)
-    d.text((1430, 544), "subscribe", font=F('s', 40), fill=(255, 255, 255, int(120 * a)), anchor='mm')
-    paste_a(fr, DEE_DET, 1780, 820, a, 0.6)
-    paste_a(fr, pill("Day 1: done ✓", bg=(255, 255, 255, 34), size=34), W / 2, 880, k(tn, END0 + 1.0, 0.4))
+def sc_end(fr, tn):          # new clock: END0 - TOTAL. User 14 Dec: ONLY an empty page with the channel logo in the centre;
+    # he places the end-screen cards himself in YouTube Studio (no boxes, no text, no meter, no character)
+    fr.alpha_composite(GRID)
+    paste_a(fr, ui.avatar(360), W / 2, H / 2, k(tn, END0, 0.6))
 
 SCENES = [(0, sc_open), (7.0, sc_video), (11.4, sc_day0), (19.5, sc_plan), (30.0, sc_tear), (33.9, sc_same), (39.8, sc_count),
           (44.6, sc_tired), (51.9, sc_scroll), (57.1, sc_title), (64.2, sc_world), (72.8, sc_watch), (79.9, sc_short),
@@ -634,8 +629,7 @@ PUNCH = [43.55, 108.6, 169.05, 211.0]     # 1 key moment per chapter at most (ze
 def frame(tn):
     fr = Image.new('RGBA', (W, H), (0, 0, 0, 255))
     if tn >= END0:
-        sc_end(fr, tn); meter(fr, 1)
-        if tn > TOTAL - 1.5: fr = Image.blend(fr, Image.new('RGBA', (W, H), (0, 0, 0, 255)), min(1, (tn - (TOTAL - 1.5)) / 1.2))
+        sc_end(fr, tn)
         return fr.convert('RGB')
     t = t_old(tn)
     i = max(j for j, (s, _) in enumerate(SCENES) if t >= s); s0, fn = SCENES[i]; fn(fr, t)
@@ -652,6 +646,37 @@ def frame(tn):
     return fr.convert('RGB')
 
 # ---------- calm score: soft pad + low piano + small hits on cuts ----------
+def sfx_track(path):
+    # user 14 Dec: "the whole video has no SFX" -> own track (mix.sh 6th arg, never ducked): whoosh on every transition,
+    # pop on every pop-in, impact on the 4 punch moments, riser before reveals, soft chime when the logo appears
+    SR = 44100; N = int(TOTAL * SR); fx = np.zeros(N); rng = np.random.default_rng(7)
+    def add(t0, sig, g):
+        i = int(t0 * SR)
+        if 0 <= i < N: j = min(N, i + len(sig)); fx[i:j] += sig[:j - i] * g
+    def env(n, rel): e = np.exp(-np.arange(n) / (SR * rel)); a_ = min(n, 100); e[:a_] *= np.linspace(0, 1, a_); return e
+    def sine(f, d): x = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * f * x)
+    def whoosh(d=0.4):
+        n = int(d * SR); w = rng.uniform(-1, 1, n) * np.sin(np.linspace(0, np.pi, n)) ** 2
+        return np.convolve(w, np.ones(14) / 14, 'same') + 0.25 * sine(140, d) * np.sin(np.linspace(0, np.pi, n)) ** 2
+    def kick():
+        n = int(0.4 * SR); x = np.arange(n) / SR; return np.sin(2 * np.pi * (45 + 110 * np.exp(-x * 30)) * x) * np.exp(-x * 7)
+    import re
+    for c in CUTS: add(t_new(c) - 0.2, whoosh(), 0.55)
+    src = open(os.path.abspath(__file__)).read().split('SCENES = [')[0]
+    pops = sorted({round(float(x), 2) for x in re.findall(r"k\(t, (\d{1,3}\.\d+)", src)}); last = -9
+    for p_ in pops:
+        if p_ - last < 0.3 or any(abs(p_ - c) < 0.25 for c in CUTS): continue
+        last = p_; add(t_new(p_), sine(1300, 0.06) * env(int(0.06 * SR), 0.015), 0.5); add(t_new(p_), rng.uniform(-1, 1, 400) * env(400, 0.002), 0.25)
+    for p_ in PUNCH:
+        add(t_new(p_), kick(), 1.0); add(t_new(p_), rng.uniform(-1, 1, int(0.5 * SR)) * env(int(0.5 * SR), 0.12), 0.18)
+    for r_ in (10.4, 210.0):   # riser 1 s before DAY 0 and "a system"
+        n = int(SR); x = np.arange(n) / SR
+        add(t_new(r_), (np.convolve(rng.uniform(-1, 1, n), np.ones(6) / 6, 'same') + 0.4 * np.sin(2 * np.pi * (200 + 900 * x ** 2) * x)) * x ** 2, 0.3)
+    add(END0 + 0.1, (sine(1047, 1.2) + 0.5 * sine(1568, 1.2)) * env(int(1.2 * SR), 0.35), 0.18)
+    import wave
+    a = (np.clip(np.tanh(fx * 1.1) * 0.9, -1, 1) * 32767).astype(np.int16)
+    with wave.open(path, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(a.tobytes())
+
 def score(path):
     SR = 44100; N = int(TOTAL * SR); out = np.zeros(N); tt = np.arange(N) / SR
     mf = lambda m: 440 * 2 ** ((m - 69) / 12)
@@ -666,20 +691,6 @@ def score(path):
         f = mf(prog[b % 4][0] + 12); pe = np.exp(-seg * 2.5); out[i0:i1] += 0.06 * lift * pe * np.sin(2 * np.pi * f * seg)
         if b * 4 >= 177.9:
             f = mf(prog[b % 4][2] + 24); out[i0 + SR * 2:i1] += 0.025 * np.exp(-(seg[SR * 2:] - 2) * 3) * np.sin(2 * np.pi * f * (seg[SR * 2:] - 2))
-    import re
-    src = open(os.path.abspath(__file__)).read().split('SCENES = [')[0]
-    pops = sorted({round(float(x), 2) for x in re.findall(r"k\(t, (\d{1,3}\.\d+)", src)})
-    last = -9
-    for p_ in pops:
-        if p_ - last < 0.3 or p_ in CUTS: continue
-        last = p_; i0 = int(t_new(p_) * SR); n = int(0.12 * SR); seg = np.arange(n) / SR
-        pop = (np.sin(2 * np.pi * (900 + 500 * np.exp(-seg * 40)) * seg) * np.exp(-seg * 45) * 0.07
-               + np.random.default_rng(int(p_ * 10)).normal(0, 1, n) * np.exp(-seg * 90) * 0.012)
-        out[i0:i0 + n] += pop[:max(0, min(n, N - i0))]
-    for c in CUTS + PUNCH:
-        i0 = int(t_new(c) * SR); n = int(0.5 * SR); seg = np.arange(n) / SR
-        hit = np.sin(2 * np.pi * (60 + 80 * np.exp(-seg * 25)) * seg) * np.exp(-seg * 8) * (0.3 if c in PUNCH else 0.12)
-        out[i0:i0 + n] += hit[:max(0, min(n, N - i0))]
     out *= np.minimum(1, tt / 2) * np.minimum(1, np.maximum(0, TOTAL - tt) / 2.5)
     out = np.convolve(out, np.ones(6) / 6, 'same')
     import wave
@@ -706,8 +717,8 @@ if __name__ == '__main__':
         parts = sorted(f for f in os.listdir(out) if f.startswith('part_'))
         open(f'{out}/parts.txt', 'w').write(''.join(f"file '{out}/{f}'\n" for f in parts))
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{out}/parts.txt', '-c', 'copy', f'{out}/v.mp4'], check=True)
-        score(f'{out}/bg.wav')
+        score(f'{out}/bg.wav'); sfx_track(f'{out}/sfx.wav')
         here = os.path.dirname(os.path.abspath(__file__))
-        subprocess.run(['bash', os.path.join(here, 'mix.sh'), f'{out}/v.mp4', VOICE, f'{out}/bg.wav', f'{out}/ep0.mp4', str(TOTAL)], cwd=out, check=True,
+        subprocess.run(['bash', os.path.join(here, 'mix.sh'), f'{out}/v.mp4', VOICE, f'{out}/bg.wav', f'{out}/ep0.mp4', str(TOTAL), f'{out}/sfx.wav'], cwd=out, check=True,
                        env=dict(os.environ, BGVOL='1.8'))   # critic 14 Dec: bed was ~16 dB under the voice
         print('done', f'{out}/ep0.mp4')

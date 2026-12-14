@@ -404,7 +404,7 @@ def vignette(frame, k=0.55):
     fr = frame.copy(); fr.alpha_composite(dark); return fr
 
 # ---------- audio ----------
-def build_audio(total, starts, sections, sfx, out, bright_from, seed=4, music=1.0, cut_fx=True, sfx_gain=2.0, acts=None):
+def build_audio(total, starts, sections, sfx, out, bright_from, seed=4, music=1.0, cut_fx=True, sfx_gain=2.0, acts=None, fx_out=None):
     """sfx: {scene_i: [(t_in_scene, kind)]}. kinds: pop click ding thud tick whoosh whip snap impact riser
     glitch swipe type cash heartbeat. Put one on EVERY motion (pop-in, zoom, shake, slide, counter...)."""
     SR = 44100; N = int(total * SR); mus = np.zeros(N); fx = np.zeros(N); rng = np.random.default_rng(seed)
@@ -517,6 +517,14 @@ def build_audio(total, starts, sections, sfx, out, bright_from, seed=4, music=1.
             elif kind == 'rustle':    # blanket / sheets
                 n_ = noise(0.6, 0.25); add(fx, a, np.convolve(n_, np.ones(25) / 25, 'same'), 0.5)
     mus *= music; fx *= sfx_gain   # sfx_gain 2.0 = +6 dB (user, 8 Dec: SFX still too quiet)
+    import wave
+    if fx_out:   # user 14 Dec: SFX on their own track, never ducked under the voice (mix.sh 6th arg)
+        f = int(0.5 * SR); mus[-f:] *= np.linspace(1, 0, f)
+        for buf, path in ((mus, out), (fx, fx_out)):
+            m = np.tanh(buf * 1.2) * 0.8
+            with wave.open(path, 'w') as wf:
+                wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes((m * 32767).astype(np.int16).tobytes())
+        return
     mix = mus + fx
     f = int(0.5 * SR); mix[-f:] *= np.linspace(1, 0, f)
     mix = np.tanh(mix * 1.2) * 0.8

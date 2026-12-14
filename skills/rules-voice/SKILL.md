@@ -33,13 +33,22 @@ _approved 8 Dec, "عالی بود"_
 - `skills/reel-studio/scripts/mix.sh`: voice +6 dB, music+SFX `BGVOL` 0.6 (default), light sidechain ducking (ratio 2.5), limiter.
 - Longs with the calm synth score: `BGVOL` 1.8 (critic 14 Dec: 0.9 left the bed ~16 dB under the voice = empty); soft pop SFX on every pop-in.
 - Music must be clearly heard but never cover a word. SFX +6 dB on top (`ui.build_audio(sfx_gain=2.0)`).
+- THREE TRACKS (user 14 Dec, "the whole video has no SFX"): voice + music (ducked under the voice) + SFX on its OWN track
+  (`mix.sh` 6th arg `sfx.wav`, `SFXVOL`), never ducked - otherwise the voice pushes every SFX down to nothing.
+  `ui.build_audio(fx_out=...)` (Shorts) / the episode engine's `sfx_track()` (longs) write it. Check: transitions ~-10 dB
+  under the voice RMS, impacts about voice level.
 - Check loudness of the final file (~-17 LUFS / mean around -20 dB, peak below -1 dB).
 
 ## 3.5 SFX
 - Shorts: SFX on EVERY motion (pop-in, slide, zoom, shake, counter, reveal); `ui.build_audio` kinds: pop click ding
   thud tick whoosh whip snap impact riser glitch swipe type cash heartbeat; soft swish on every cut (automatic).
   Riser ~1 s before a reveal, impact on the reveal, glitch on temptation / phone, cash/ding on a win.
-- Long videos: diegetic / ambient SFX (clock, rain, steps, door, room tone), NOT a pop on every motion; silence (music drops) right before the realisation.
+- NEVER FORGET (user 14 Dec), Shorts AND longs - every edit has all four, checked in the video gate ("sound" check):
+  1. background music for the whole video (except a planned silence before the realisation);
+  2. a TRANSITION sound (whoosh / swish / whip) on EVERY scene cut;
+  3. short SFX on every pop-in / text / pill / card (pop, click, tick, ding) and on real actions (type, door, steps);
+  4. impact on the key moment of each chapter + riser ~1 s before reveals; a soft chime when the channel logo appears.
+- Long videos add diegetic / ambient SFX (clock, rain, steps, door, room tone) where it fits; silence (music drops) right before the realisation.
 
 ## 3.6 Music
 - Only our own synthesized music (`ui.build_audio`, `score_acts`) or properly licensed tracks.

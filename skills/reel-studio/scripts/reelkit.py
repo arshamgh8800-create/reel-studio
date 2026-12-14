@@ -1322,7 +1322,7 @@ def cmd_render(reuse=False):
                 acts.append((sc['start'] + T(sc, a[0]), a[1]))
         sections = set()
     ui.build_audio(total, tm['starts'], sections, sfx, bg, bright_from=tm['starts'][bf],
-                   cut_fx=False if silent() else not SPEC.get('auto_whip', True), acts=acts)
+                   cut_fx=False if silent() else not SPEC.get('auto_whip', True), acts=acts, fx_out=os.path.join(WORK, 'sfx.wav'))
     voice = SPEC.get('voice'); vp = os.path.join(SPEC_DIR, voice) if voice and not os.path.isabs(voice) else voice
     if silent(): vp = enemy_track(S, total)
     if not vp or not os.path.exists(vp):   # preview without a voice yet
@@ -1333,7 +1333,7 @@ def cmd_render(reuse=False):
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', vp, '-filter:a', f'atempo={speed()}', '-b:a', '192k', fast], check=True)
         vp = fast
     out = os.path.join(WORK, f'{NAME}.mp4')
-    subprocess.run(['bash', os.path.join(HERE, 'mix.sh'), vid, vp, bg, out, str(total)], check=True, cwd=WORK)
+    subprocess.run(['bash', os.path.join(HERE, 'mix.sh'), vid, vp, bg, out, str(total), os.path.join(WORK, 'sfx.wav')], check=True, cwd=WORK)
     if silent():   # no narrator -> the mix is quiet; bring it to the reels' level (~-16 LUFS)
         tmp = out + '.ln.mp4'
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', out, '-c:v', 'copy', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
