@@ -1,0 +1,62 @@
+{
+ "name": "perfect14",
+ "kind": "short",
+ "voice": "/home/user/reel-studio/skills/reel-studio/reels/perfect14.yaml",
+ "scenario": "/home/user/reel-studio/skills/library/scenarios/shorts/perfect14.md",
+ "voice_sha256": "4ed44568cb2026bdd73069d16a15a8b99cfa154cc88b52b739cc15a79b32f732",
+ "scenario_sha256": "9013e7db87ab13b35bcb5e24294371ea7e1addc3e53ee102c69edc7f005f985f",
+ "voice_text": "Perfectionist me: zero videos in 146 days. Action me: seven Shorts in six days. Same guy. Same laptop. So what changed? My real screen. I typed: I'm finally starting. Then I deleted it. My own words: if I start something, it has to be perfect from day one. So most of the time, I never started. A 2017 meta-analysis: the more people worry about mistakes, the more they put things off. My old channel. Last upload: July 15. Then nothing until December 8. The new ones aren't perfect. One got four views. I posted the next one anyway. The other six: over four thousand views. What changed? Every video gets its publish date first. When the date comes, it goes out. As it is. Which one are you this week? Perfectionist, or posted?",
+ "checked": "2026-12-14T14:04:39",
+ "fails": [
+  "hookscore 54.8 < 70 (weakest: STAKES) - rewrite or pick another",
+  "hook options name 0 template ids (need 3 different T.. ids)",
+  "no open loop in the first 15 %",
+  "no re-hook / new question by second 5 (found at 7.8 s, rule 2.2)",
+  "stretches without a re-hook / loop > 8 s: [(17.8, 13.0), (30.7, 8.9), (39.6, 8.5)]"
+ ],
+ "warns": [
+  "no --refs: originality not checked (fine only when nothing was used as inspiration)"
+ ],
+ "info": {
+  "words": 133,
+  "est_seconds": 49.3,
+  "lines": 11,
+  "hook": "Perfectionist me: zero videos in 146 days.",
+  "hookscore": 54.8,
+  "hook_weakest": "STAKES",
+  "hook_options": 3,
+  "hook_option_scores": [
+   [
+    58.6,
+    "I typed: im finally starting. Then I deleted it.",
+    false
+   ],
+   [
+    54.8,
+    "Perfectionist me: zero videos in 146 days.",
+    true
+   ],
+   [
+    50.6,
+    "Zero videos in 146 days. Same guy posted seven in six.",
+    false
+   ]
+  ],
+  "first_rehook_s": 7.8,
+  "rehook_gaps": [
+   [
+    17.8,
+    13.0
+   ],
+   [
+    30.7,
+    8.9
+   ],
+   [
+    39.6,
+    8.5
+   ]
+  ]
+ },
+ "status": "FAIL"
+}

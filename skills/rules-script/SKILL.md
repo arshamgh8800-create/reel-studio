@@ -43,6 +43,22 @@ _never skip, 8 Dec_
 - LONGS: cold open (0-15 s) = the strongest moment of the episode, not chronology; target first-30-s retention >= 65 %.
 - Value: `references/value-strategy.md`. Every video = 1 real mechanism (named study) + 1 tool to use today.
 
+- STRICT SCRIPT + HOOK GATE (user 14 Dec, Shorts AND longs) - BEFORE any voice credit; the hook blocks ElevenLabs speech
+  for text that is not in a PASS script (`estimate_only` is allowed):
+  `python3 skills/reel-studio/scripts/script_gate.py --kind short|long --voice <reels/name.yaml | script.md> --scenario scenario.md [--refs refs/*.txt]`
+  Hard FAILs - HOOK: first sentence <= 10 words (Shorts) / <= 12 (longs); no greeting / preamble; hookscore >= 70 (Shorts) /
+  >= 60 (longs, first 2 lines); scenario "## Hooks" with >= 3 options from 3 families (3 different T.. ids), one "<- PICKED".
+  LOOPS: an open loop in the first 15 %; Shorts: re-hook / new question by second 5 (+2 s grace), then never > 8 s without
+  one; longs: never > 45 s without a loop / question, every chapter should open with one (R8); the ending must call back
+  the hook (big loop closed). LENGTH: Shorts 120-150 words (~45-55 s), longs 500-1,100; sentences <= 16 words (Shorts) /
+  20 (longs). CONTENT: banned list + cliches + humanizer + money = FAIL; >= 1 named study / book with year; a "tool:" line;
+  every number in the voice backed in "## Real facts" or a card; a "parts:" line with template ids; originality.py PASS
+  when references were used. ENDING: no "follow for part / like and subscribe"; max 1 comment ask; last line = one-word-
+  answer question or a short strong line; Shorts tail <= 1 s.
+  Then CRITIC (cold viewer, sound on + off; every score >= 8: hook, loop, retention every beat, clarity, originality,
+  value = mechanism + tool, ending, honesty) -> `--sign manual.json` -> PASS in `skills/library/qa/script/`.
+  The video gate (`qa_gate.py --script`) FAILS without it.
+
 ## 2.3 Length & pace of the text
 - Shorts: final mp4 45-55 s (~50 s) = ~130-145 words (`beats.py --target 50 --wpm 162`) (user 13 Dec; was >= 65 s).
   Why: % viewed + rewatch drive the Shorts feed; our 59 s Short held 67.9% with a drop at 6-9 s. Cut beats, never add filler.
@@ -75,7 +91,8 @@ _format in `skills/rules-core/SKILL.md` -> Delivery package_
   "the real question / at its core"; "let's dive in / here's the thing"; forced triads; em dashes; delve, crucial,
   pivotal, testament, landscape, robust, showcase, underscore; chatbot leftovers; fake first-person claims.
   Spoken punch lines that correct a real belief may stay ("Not willpower. Distance.").
-- STRICT METADATA GATE (user 14 Dec: "hellish gates for description, titles, tags") - nothing is posted without PASS:
+- STRICT METADATA GATE (user 14 Dec: "hellish gates for description, titles, tags"; Shorts too: >= 5 title candidates -> 1 final
+  <= 70 chars with #Shorts, description >= 40 words + #shorts, 5-12 tags, no chapters) - nothing is posted without PASS:
   1. TITLES: write >= 8 candidates (Shorts >= 5) in `skills/library/scenarios/<kind>/<name>/titles.md` ("- " lines).
      Longs ship 3 finals for Test & compare ("A: / B: / C:" under `### Titles`; title A pairs with thumbnail A; winner =
      watch time; never edit a title mid-test, it stops the test). Hard rules: longs <= 60 chars (Shorts <= 70 + #Shorts),

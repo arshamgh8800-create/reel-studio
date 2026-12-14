@@ -66,7 +66,9 @@ in a row; ONE running meter for the whole video (`DAY n / 66`, "FOCUS %").
 
 ## 5.7 Cover / thumbnail
 _STRICT GATE (user 14 Dec: "very strict, only the best thumbnails come out"; longs = 3 finalists) - hook-enforced_
-- Shorts: adapt `scripts/thumb4.py` (newest: `thumb_wolf10.py`), 9:16, check the grid crop (3x4).
+- Shorts (same gate, `"kind": "short"`): >= 3 cover candidates -> 1 finalist, 1080x1920; every word inside the CENTRE 3:4
+  crop (Instagram grid); headline >= 10 % of the width, smallest >= 6 %; feed mock = IG grid (dark + light) + Shorts tile +
+  grayscale. Adapt `scripts/thumb4.py` (newest: `thumb_wolf10.py`).
 - Longs: make >= 6 candidates, 6 DIFFERENT ideas (question / receipt number / real-proof photo / pattern / series ...), template
   `scripts/thumb_ep0b.py` (it writes `spec.json` with every word + text box + object box). 1280x720 from 2560x1440.
 - Design rules (the gate FAILS any break): max 4 words; headline >= 14 % of height, smallest text >= 8 %; text vs its own

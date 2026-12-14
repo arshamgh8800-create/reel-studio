@@ -7,7 +7,27 @@ try:
     data = json.load(sys.stdin)
 except Exception:
     sys.exit(0)
-files = (data.get('tool_input') or {}).get('files') or []
+ti = data.get('tool_input') or {}
+root0 = os.environ.get('CLAUDE_PROJECT_DIR') or os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+if 'generate_speech' in str(data.get('tool_name', '')) and not ti.get('estimate_only'):
+    # SCRIPT GATE (rule 2.2): no voice credit for text that is not part of a PASS script
+    import re
+    said = re.findall(r"[a-z0-9']+", re.sub(r'\[[^\]]*\]', ' ', ti.get('prompt', '').lower()))
+    ok = False
+    for p in glob.glob(os.path.join(root0, 'skills', 'library', 'qa', 'script', '*.json')):
+        try:
+            r = json.load(open(p))
+        except Exception:
+            continue
+        if r.get('status') != 'PASS': continue
+        vw = set(re.findall(r"[a-z0-9']+", r.get('voice_text', '').lower()))
+        if said and sum(w in vw for w in said) / len(said) >= 0.95: ok = True; break
+    if not ok:
+        sys.stderr.write('SCRIPT GATE (rule 2.2): blocked - this voice text is not in a PASS script. Run '
+                         'skills/reel-studio/scripts/script_gate.py --kind .. --voice .. --scenario .., critic pass (>= 8), --sign.\n')
+        sys.exit(2)
+    sys.exit(0)
+files = ti.get('files') or []
 root = os.environ.get('CLAUDE_PROJECT_DIR') or os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 cwd = data.get('cwd') or root
 passed = {}

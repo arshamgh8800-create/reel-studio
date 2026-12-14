@@ -10,7 +10,7 @@ Step 3 (sign):  python3 qa_gate.py VIDEO --sign manual.json  -> status PASS.
 The hook .claude/hooks/qa_guard.py refuses SendUserFile for any .mp4 without a PASS report
 whose sha256 matches the exact file being sent.
 """
-import argparse, hashlib, json, os, re, subprocess, sys, datetime
+import argparse, glob, hashlib, json, os, re, subprocess, sys, datetime
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 QA_DIR = os.path.join(ROOT, 'skills', 'library', 'qa')
@@ -171,7 +171,18 @@ def run_auto(a):
             warns.append(f'voice starts at {wl[0][1]}s - hook should start < 0.5s')
 
     if a.script:
+        sraw = open(a.script, 'rb').read(); ssha = hashlib.sha256(sraw).hexdigest()
+        sp_ok = False
+        for pth in glob.glob(os.path.join(QA_DIR, 'script', '*.json')):
+            try:
+                j = json.load(open(pth)); sp_ok |= (j.get('status') == 'PASS' and j.get('voice_sha256') == ssha)
+            except Exception:
+                pass
+        if not sp_ok:
+            fails.append('script gate (rule 2.2) has no PASS for this exact script - run script_gate.py + critic + sign')
         raw = open(a.script, encoding='utf-8').read().splitlines()
+        if a.script.endswith(('.yaml', '.yml')):   # Shorts: the voice = the "say:" lines
+            raw = [m.group(1) for m in re.finditer(r'^\s*-?\s*say:\s*"(.*)"\s*$', '\n'.join(raw), re.M)]
         # voice lines only: no headings, notes, Persian, tables, cards
         t = '\n'.join(l for l in raw if l.strip() and not l.lstrip().startswith(('#', '>', '|', '[', '-', '*', '`'))
                       and not re.search(r'[\u0600-\u06FF]', l) and not re.match(r'^(True story|calm\.|Each line)', l))

@@ -1,0 +1,35 @@
+{
+ "name": "ep0",
+ "kind": "long",
+ "voice": "/home/user/reel-studio/skills/library/scenarios/longs/ep0/script.md",
+ "scenario": "/home/user/reel-studio/skills/library/scenarios/longs/ep0/scenario.md",
+ "voice_sha256": "e8cc80ac8c91d1162e5169295dc3fa8086369496fec0148f5798f4f88f56d449",
+ "scenario_sha256": "647d744656f2820b4af1f497bb8ac8dd3d59f217bd3b5fdaf8b3153b4e5cbf6f",
+ "voice_text": "I quit everything I started this year. Now I have sixty-six days... and ninety minutes a day. It started with a video... that asked me how not to be a monkey. This is day zero. No lecture. Just what actually happened... and the one rule I made, so I can't run from it. This year, I planned my life... again and again. Not small plans. Five-year plans. The house I wanted. The place I'd be living. And every single time... it lasted about two weeks. Then I slid back into the same day. Same phone. Same bed. Same scroll. Plans made this year? I lost count. Plans kept? Zero. I wasn't lazy. I was tired. Tired of the same life... and I had no idea where to start. One night, like always, I was scrolling YouTube. A title stopped me. \"How not to be a monkey.\" Who is this guy? What monkey? ...Fine. Two minutes. He started with how fast the world is changing. AI. Digital skills. And I thought: I know this stuff. So what? Then he said something I wasn't ready for. Long-term plans fail... because nothing connects them to today. A goal needs a short plan. Something you can do this week. Today. And I thought... he's talking about me. But that wasn't the part that hit hardest. He said the two biggest walls are fear of risk... and fear of being judged. That was me. I only wanted to start things I was one hundred percent sure I'd win. Because if I tried and failed, people would see it. And I didn't want to be the guy who failed. One hundred percent doesn't exist. It only lives in your head. Then he said: failing while you move... is worth more than standing still. I'd failed at a lot of things. And I quit every one of them. But I still carry what each one taught me. Maybe that's what a failure is worth... the lesson you keep. There was one more excuse. My favorite one. I'm a perfectionist. If I start something, it has to be perfect from day one. So most of the time... I never started. He called it negative perfectionism. \"Perfect\"... as a nice word for \"not yet\". Old beliefs. Waiting for the perfect moment... while the internet hands out chances every single day. When the video ended, I just sat there. Then I remembered something. Earlier this year, I started a YouTube channel. A few animations about discipline. I opened it. Watched them again. And something clicked. Why not this? Making videos used to take heavy software and months of learning. Now, with AI, the hard part is gone. But I wasn't going to make another five-year plan. He said: test your goal in a short window first. And I'm impatient. I want results fast. So that fits me. Two months. One rule. So simple I can't find an excuse. Ninety minutes a day. Full focus. Only on making content. ...That's where it starts. Every time real life breaks it, I'll fix that one thing... and add it to the plan. One problem. One new piece. By day sixty-six, it's not one habit anymore. It's a system. And the monkey? The monkey is anyone living the same day... on repeat. Same habits. Every day... forever. That was me. And today I stop being one. Why sixty-six days? One study followed people building a new habit. On average, it took sixty-six. I'll show you every day. The good days... and the bad ones. Day one started on Sunday, December thirteenth. The next episode is the first three days. Do you think I make it to sixty-six? Yes... or no.",
+ "checked": "2026-12-14T14:04:40",
+ "fails": [
+  "0 hook options in scenario (need >= 3 from 3 families, rule 01-hook)",
+  "hook options name 0 template ids (need 3 different T.. ids)",
+  "scenario has no \"tool:\" line (1 tool to use today)",
+  "no \"## Real facts\" section",
+  "no \"parts:\" line with template ids (rule 2.2)"
+ ],
+ "warns": [
+  "chapter \"COLD OPEN (0:00-0:30)\" opens without a loop / question (R8)",
+  "chapter \"CH1 THE PLANNER (0:30-1:05)\" opens without a loop / question (R8)",
+  "no --refs: originality not checked (fine only when nothing was used as inspiration)"
+ ],
+ "info": {
+  "words": 616,
+  "est_seconds": 273.8,
+  "lines": 56,
+  "hook": "I quit everything I started this year. Now I have sixty-six days...",
+  "hookscore": 76.4,
+  "hook_weakest": "STAKES",
+  "hook_options": 0,
+  "hook_option_scores": [],
+  "first_rehook_s": 13.8,
+  "rehook_gaps": []
+ },
+ "status": "FAIL"
+}

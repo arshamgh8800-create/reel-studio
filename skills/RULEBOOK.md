@@ -101,3 +101,5 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 | 14 Dec | 1.10 | Quality gate: qa_gate.py auto checks + reel-critic self-pass (all >= 7) + sign; hook blocks sending a video without PASS |
 | 14 Dec | 5.7 | Strict thumbnail gate: >= 6 candidates, thumb_gate.py hard checks + feed mock, critic scores >= 8, sign; hook blocks non-PASS thumbnails |
 | 14 Dec | 2.6 | Strict metadata gate: meta_gate.py (titles >= 8 candidates -> 3 finals, description, tags, captions) + critic >= 8 + sign; video gate requires it |
+| 14 Dec | 2.2 | Strict script + hook gate (Shorts + longs): script_gate.py + critic >= 8 + sign; hook blocks ElevenLabs speech without PASS |
+| 14 Dec | 1.10 / 5.7 / 2.6 | All 4 gates also for Shorts (9:16 cover in IG 3:4 crop, 1 finalist; >= 5 titles -> 1); order script -> video -> cover -> metadata |

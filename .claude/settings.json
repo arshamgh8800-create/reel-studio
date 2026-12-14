@@ -33,6 +33,16 @@
             "timeout": 60
           }
         ]
+      },
+      {
+        "matcher": "mcp__Elevenlabs_MCP__creative_generate_speech",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/qa_guard.py\"",
+            "timeout": 60
+          }
+        ]
       }
     ]
   }

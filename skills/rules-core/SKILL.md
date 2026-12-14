@@ -87,6 +87,9 @@ _user asked_
 ## 1.10 Quality gate before ANY delivery
 _user 14 Dec: "I should never have to tell you check the hook / body / closing again" - blocked by a hook_
 No video (Short, long, episode, re-cut) reaches the user before this gate says PASS for the EXACT file sent:
+0. ORDER OF THE 4 GATES (Shorts AND longs, all hook-enforced): SCRIPT + HOOK (2.2, before voice) -> VIDEO (this rule)
+   -> THUMBNAIL / COVER (5.7) -> TITLES + DESCRIPTION + TAGS + CAPTIONS (2.6). The video gate needs the script and
+   metadata PASS; no gate is skipped for "small" videos.
 1. AUTO: `python3 skills/reel-studio/scripts/qa_gate.py VIDEO --kind short|long --words words.json --script script.md --meta metadata.md`
    checks resolution, length, black first frame, dead zones (still > 2.5 s Shorts / > 4 s longs), loudness, silent gaps,
    end-screen hold (longs), caption tokens, banned topics + cliches (2.1), money (1.2), open loop in the hook,

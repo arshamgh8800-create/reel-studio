@@ -2,6 +2,7 @@
 
 Reply to the user in Persian, short and precise. All video text and voice in English.
 RULES = ONE BOOK: `skills/RULEBOOK.md` (chapters 1-6, numbered sections, which chapter for which task, change log).
+SCRIPT + HOOK: strict gate rule 2.2 (`script_gate.py`, Shorts + longs) BEFORE any voice credit; hook blocks ElevenLabs without PASS.
 BEFORE DELIVERING ANY VIDEO: quality gate rule 1.10 (`skills/reel-studio/scripts/qa_gate.py` -> critic -> sign); a hook blocks sending without PASS.
 THUMBNAILS: strict gate rule 5.7 (`thumb_gate.py`, >= 6 candidates -> 3 finalists for a long, critic >= 8, sign); hook-enforced.
 TITLES / DESCRIPTION / TAGS / CAPTIONS: strict gate rule 2.6 (`meta_gate.py` -> critic >= 8 -> sign); the video gate requires it.

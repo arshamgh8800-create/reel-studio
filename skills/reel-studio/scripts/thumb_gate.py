@@ -47,26 +47,31 @@ def words(lines):
     return [w for w in re.findall(r"[A-Za-z0-9%']+", ' '.join(lines))]
 
 
-def check(c, title):
+SIZE = {'long': (1280, 720), 'short': (1080, 1920)}   # short = 9:16 Reel / Shorts cover
+MOBILE = {'long': (168, 94), 'short': (120, 213)}       # smallest real feed size
+
+
+def check(c, title, kind='long'):
     fails, info = [], {}
+    OW, OH = SIZE[kind]
     p = c['file']
     im = Image.open(p)
     info['size'] = im.size
-    if im.size != (1280, 720):
-        fails.append(f'size {im.size} != 1280x720')
+    if im.size != (OW, OH):
+        fails.append(f'size {im.size} != {OW}x{OH}')
     if os.path.getsize(p) > 2 * 1024 * 1024:
         fails.append('file > 2 MB (YouTube limit)')
-    rgb = np.asarray(im.convert('RGB').resize((1280, 720)), dtype=np.uint8)
+    rgb = np.asarray(im.convert('RGB').resize((OW, OH)), dtype=np.uint8)
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
     hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
 
     # 1 contrast at full size and at the mobile feed size
-    std = float(gray.std()); small = cv2.resize(gray, (168, 94), interpolation=cv2.INTER_AREA); std_s = float(small.std())
+    std = float(gray.std()); small = cv2.resize(gray, MOBILE[kind], interpolation=cv2.INTER_AREA); std_s = float(small.std())
     info.update(contrast=round(std, 1), contrast_168=round(std_s, 1))
     if std < 38: fails.append(f'flat image, no pop (luma std {std:.0f} < 38)')
     if std_s < 34: fails.append(f'flat at 168 px (luma std {std_s:.0f} < 34, mush on phones)')
     # text legibility: WCAG contrast of ink vs background INSIDE every text box (strict 4.5:1, also at 168 px)
-    k = 1280 / (c.get('src_h', 720) * 16 / 9)
+    src_w = c.get('src_w') or c.get('src_h', OH) * OW / OH; k = OW / src_w
     tb = [[int(v * k) for v in b] for b in c.get('text_boxes', [])]
     ob = [dict(kind=o['kind'], box=[int(v * k) for v in o['box']]) for o in c.get('objects', [])]
     lin = (rgb / 255.0); lin = np.where(lin <= 0.03928, lin / 12.92, ((lin + 0.055) / 1.055) ** 2.4)
@@ -80,16 +85,20 @@ def check(c, title):
     info['text_contrast'] = ratios
     if not tb: fails.append('text_boxes missing (gate cannot check legibility / collisions)')
     def inter(a, b): return max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
-    m = int(1280 * 0.02)
+    m = int(OW * 0.02)
+    if kind == 'short':   # Instagram profile grid shows the CENTER 3:4 crop: every word must live inside it
+        g0 = (OH - OW * 4 / 3) / 2
+        for (x0, y0, x1, y1), line in zip(tb, c.get('text', [])):
+            if y0 < g0 + m or y1 > OH - g0 - m: fails.append(f'text "{line}" outside the IG grid 3:4 crop')
     for (x0, y0, x1, y1), line in zip(tb, c.get('text', [])):
-        if x0 < m or y0 < m or x1 > 1280 - m or y1 > 720 - m: fails.append(f'text "{line}" touches / leaves the frame edge')
+        if x0 < m or y0 < m or x1 > OW - m or y1 > OH - m: fails.append(f'text "{line}" touches / leaves the frame edge')
         for o in ob:
             if inter([x0, y0, x1, y1], o['box']) > 0.01 * (x1 - x0) * (y1 - y0): fails.append(f'text "{line}" collides with a {o["kind"]}')
     for i in range(len(tb)):
         for j in range(i + 1, len(tb)):
             if inter(tb[i], tb[j]) > 0: fails.append('two text lines overlap')
     # 2 feed pop: the outer ring must not melt into dark (#0f0f0f) or light (#f9f9f9) mode
-    b = int(720 * 0.04)
+    b = int(min(OW, OH) * 0.04)
     ring = np.concatenate([gray[:b].ravel(), gray[-b:].ravel(), gray[:, :b].ravel(), gray[:, -b:].ravel()]).astype(float)
     rm = float(ring.mean()); info['edge_ring_luma'] = round(rm, 1)
     if abs(rm - 15) < 22: fails.append(f'edges melt into DARK mode (ring luma {rm:.0f}): add a coloured bg / frame / light area')
@@ -102,14 +111,14 @@ def check(c, title):
     nh = int((hues > 0.12).sum()); info['main_hues'] = nh
     if nh > 3: fails.append(f'{nh} competing colours (> 3)')
     # 4 clutter + the timestamp corner
-    e = cv2.Canny(cv2.resize(gray, (320, 180), interpolation=cv2.INTER_AREA), 80, 180) > 0
+    e = cv2.Canny(cv2.resize(gray, (320, 180) if kind == 'long' else (180, 320), interpolation=cv2.INTER_AREA), 80, 180) > 0
     ed = float(e.mean()); info['edge_density'] = round(ed, 3)
     if ed > 0.14: fails.append(f'cluttered (edge density {ed:.2f} > 0.14)')
-    corner = float(e[int(180 * 0.84):, int(320 * 0.80):].mean()); info['corner_edges'] = round(corner, 3)
-    if corner > 0.05: fails.append(f'something important under the timestamp corner ({corner:.2f})')
+    corner = float(e[int(e.shape[0] * 0.84):, int(e.shape[1] * 0.80):].mean()); info['corner_edges'] = round(corner, 3)
+    if kind == 'long' and corner > 0.05: fails.append(f'something important under the timestamp corner ({corner:.2f})')
     # 5 faces (faceless channel)
     faces = []   # YuNet (opencv_zoo, MIT) - also run on the real face frames of a 'faceless' check
-    det = cv2.FaceDetectorYN.create(os.path.join(CV, 'yunet.onnx'), '', (1280, 720), 0.7)
+    det = cv2.FaceDetectorYN.create(os.path.join(CV, 'yunet.onnx'), '', (OW, OH), 0.7)
     _, fc = det.detect(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
     if fc is not None: faces = [[int(v) for v in f[:4]] + [round(float(f[-1]), 2)] for f in fc]
     cart = [o['box'] for o in ob if o['kind'] == 'cartoon']   # our own cast (Dee) is allowed, a real face never
@@ -120,11 +129,12 @@ def check(c, title):
     t = c.get('text', []); ws = words(t); info['words'] = len(ws)
     if len(ws) > 4: fails.append(f'{len(ws)} words on the thumbnail (max 4): {" ".join(t)}')
     if not ws: fails.append('no text spec given (list every word printed on it)')
-    px = c.get('text_px', []); h0 = c.get('src_h', 720)
+    px = c.get('text_px', []); base = c.get('src_h', OH) if kind == 'long' else src_w
+    lim = (0.14, 0.08) if kind == 'long' else (0.10, 0.06)   # long: share of height; short: share of width
     if px:
-        r = [x / h0 for x in px]; info['text_ratio'] = [round(x, 3) for x in r]
-        if max(r) < 0.14: fails.append(f'headline too small ({max(r):.0%} of height, need >= 14%)')
-        if min(r) < 0.08: fails.append(f'smallest text {min(r):.0%} of height (need >= 8%, unreadable on phones)')
+        r = [x / base for x in px]; info['text_ratio'] = [round(x, 3) for x in r]
+        if max(r) < lim[0]: fails.append(f'headline too small ({max(r):.0%}, need >= {lim[0]:.0%})')
+        if min(r) < lim[1]: fails.append(f'smallest text {min(r):.0%} (need >= {lim[1]:.0%}, unreadable on phones)')
     else:
         fails.append('text_px missing (sizes of each text line)')
     low = ' '.join(t).lower()
@@ -138,6 +148,25 @@ def check(c, title):
     score = min(std, 90) / 90 * 30 + min(std_s, 80) / 80 * 20 + min(acc, 0.2) / 0.2 * 15 + (1 - min(ed, 0.2) / 0.2) * 15 \
         + min(abs(rm - 15), 80) / 80 * 10 + (1 - ov) * 10 - 4 * max(0, len(ws) - 3)
     return fails, info, round(score, 1)
+
+
+def short_mock(fin, out):
+    # Instagram profile grid (centre 3:4 crop, dark + light) + Shorts shelf tile 9:16 + grayscale, at real phone sizes
+    rng = np.random.default_rng(3); rows = []
+    def noise(w, h): return Image.fromarray((rng.random((8, 6, 3)) * 255).astype(np.uint8)).resize((w, h), Image.NEAREST)
+    for bg in ((15, 15, 15), (249, 249, 249)):
+        row = Image.new('RGB', (40 + 3 * 132 + 60 + 3 * 130, 210), bg)
+        for f in fin[:1]:
+            im = Image.open(f['file']).convert('RGB'); g = im.crop((0, (im.height - im.width * 4 // 3) // 2, im.width, (im.height + im.width * 4 // 3) // 2))
+            for i, tile in enumerate([noise(128, 170), g.resize((128, 170), Image.LANCZOS), noise(128, 170)]):
+                row.paste(tile, (20 + i * 132, 20))
+            sh = im.resize((100, 178), Image.LANCZOS)
+            row.paste(noise(100, 178), (40 + 3 * 132 + 40, 16)); row.paste(sh, (40 + 3 * 132 + 150, 16))
+            row.paste(ImageOps.grayscale(sh).convert('RGB'), (40 + 3 * 132 + 260, 16))
+        rows.append(row)
+    sheet = Image.new('RGB', (rows[0].width, sum(r.height for r in rows))); y = 0
+    for r in rows: sheet.paste(r, (0, y)); y += r.height
+    sheet.save(out, quality=92); return out
 
 
 def feed_mock(fin, title, out):
@@ -204,7 +233,7 @@ def main():
 
     res = []
     for c in spec['candidates']:
-        fails, info, score = check(c, title)
+        fails, info, score = check(c, title, kind)
         waived = [w for w in c.get('waive', []) if w.get('reason')]
         fails = [f for f in fails if not any(w['match'] in f for w in waived)]
         res.append(dict(file=os.path.abspath(c['file']), concept=c.get('concept', '?'), text=c.get('text'), fails=fails,
@@ -221,7 +250,8 @@ def main():
         if len(fin) == FINALISTS[kind]: break
     if len(fin) < FINALISTS[kind]:
         errs.append(f'only {len(fin)} finalists passed (need {FINALISTS[kind]} with different concepts) - make better candidates')
-    mock = feed_mock(fin or ok[:3] or res[:3], title, os.path.join(os.path.dirname(os.path.abspath(a.spec)), f'{vid}_feedmock.jpg'))
+    mp = os.path.join(os.path.dirname(os.path.abspath(a.spec)), f'{vid}_feedmock.jpg'); pick = fin or ok[:3] or res[:3]
+    mock = short_mock(pick, mp) if kind == 'short' else feed_mock(pick, title, mp)
     rep = dict(video=vid, kind=kind, title=title, checked=datetime.datetime.now().isoformat(timespec='seconds'),
                candidates=res, finalists=[dict(file=f['file'], sha256=f['sha256'], concept=f['concept'], score=f['score']) for f in fin],
                errors=errs, feed_mock=mock, status='FAIL' if errs else 'NEEDS_CRITIC')
