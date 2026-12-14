@@ -14,14 +14,45 @@ W, H, FPS = 1920, 1080, 30
 ui.W, ui.H = W, H
 _disp = ui.disp
 def _disp_ep0(w, prev=None):   # "my favorite one" / "every one" / "being one" stay words (pronoun), numbers stay digits
+    if w.rstrip('.,:?!;').lower() in ('first', 'second', 'third'): return w.replace('.', '')
     if w.rstrip('.,:?!;').lower() == 'one' and prev and prev.rstrip('.,:?!;').lower() in ('favorite', 'every', 'each', 'being'):
         return w.replace('.', '')
     return _disp(w, prev)
 ui.disp = _disp_ep0
+def _phrases_ep0(words, maxw=6):   # critic 14 Dec: a phrase never carries a word over a sentence end ("year Now I have...")
+    out, sent = [], []
+    def flush(sent):
+        n = len(sent); k_ = max(1, -(-n // maxw)); size = -(-n // k_)
+        for i in range(0, n, size): out.append(sent[i:i + size])
+    for w, t in words:
+        sent.append((w, t))
+        if w.endswith(('.', '?', '!')) and not w.endswith('...'): flush(sent); sent = []
+    if sent: flush(sent)
+    return out
+ui.phrases = _phrases_ep0
+
+# ---------- voice v2 (14 Dec): 2 lines re-recorded and spliced -> map new (video) time <-> old (scene) time ----------
+A1, B1, L1N = 11.36, 14.40, 3.30          # "This is day zero. No lecture." replaced "...No speech."
+A2, B2, L2N = 213.25, 223.18, 11.73       # monkey line: "anyone living the same day... on repeat"
+D1, D2 = L1N - (B1 - A1), L2N - (B2 - A2); A2N = A2 + D1
+def t_old(tn):
+    if tn < A1: return tn
+    if tn < A1 + L1N: return A1 + (tn - A1) * (B1 - A1) / L1N
+    if tn < A2N: return tn - D1
+    if tn < A2N + L2N: return A2 + (tn - A2N) * (B2 - A2) / L2N
+    return tn - D1 - D2
+def t_new(to):
+    if to < A1: return to
+    if to < B1: return A1 + (to - A1) * L1N / (B1 - A1)
+    if to < A2: return to + D1
+    if to < B2: return A2N + (to - A2) * L2N / (B2 - A2)
+    return to + D1 + D2
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
 WORDS = json.load(open(os.path.join(ROOT, 'media/longs/ep0/ep0_words.json')))
 VOICE = os.path.join(ROOT, 'media/longs/ep0/ep0_voice.mp3')
-TOTAL = 246.5
+OLD_END = 246.0            # last scene time (old clock); then a 15 s end-screen hold for YouTube elements
+END0 = OLD_END + 0.26 + 1.80
+TOTAL = round(END0 + 15.0, 2)
 F = ui.font
 INK = (20, 20, 24); CREAM = (240, 236, 226); BLUE = ui.BLUE; RED = ui.RED; GREEN = ui.GREEN; GOLD = (255, 196, 60)
 GW, GH = 900, 506          # glass window size (~42% of the frame width)
@@ -189,14 +220,14 @@ def chapter_tag(fr, t):
             a = min(k(t, t0, 0.35), 1 - k(t, t0 + 2.8, 0.4)); p = pill(s, bg=(255, 255, 255, 235), fg=INK, size=28)
             paste_a(fr, p, 48 + p.width / 2, 40 + p.height / 2, a)
 
-def source_card(tag, title, lines, cite, w=1180):
-    f = F('m', 34); h = 150 + 50 * len(lines) + 90
+def source_card(tag, title, lines, cite, w=1400):
+    f = F('m', 42); h = 170 + 58 * len(lines) + 100
     c = card(w, h); d = ImageDraw.Draw(c)
     rr(d, (44, 40, 44 + F('s', 24).getlength(tag) + 40, 84), 22, fill=BLUE if tag == 'STUDY' else (40, 40, 44))
     d.text((64, 62), tag, font=F('s', 24), fill=(255, 255, 255), anchor='lm')
-    d.text((44, 130), title, font=F('x', 44), fill=INK, anchor='lm')
-    for i, s in enumerate(lines): d.text((44, 190 + 50 * i), s, font=f, fill=(60, 60, 66), anchor='lm')
-    d.text((44, h - 50), cite, font=F('r', 26), fill=(140, 136, 126), anchor='lm')
+    d.text((44, 140), title, font=F('x', 56), fill=INK, anchor='lm')
+    for i, s in enumerate(lines): d.text((44, 215 + 58 * i), s, font=f, fill=(60, 60, 66), anchor='lm')
+    d.text((44, h - 52), cite, font=F('r', 30), fill=(140, 136, 126), anchor='lm')
     return c
 
 def yt_tile():
@@ -237,6 +268,26 @@ def system_card(n_lit, glow=0.0):
             d.text((x + 117, y + 85), "?", font=F('x', 60), fill=(110 + int(80 * glow), 110 + int(80 * glow), 120 + int(80 * glow)), anchor='mm')
     return c
 
+def system_card2(t):
+    c = card(1100, 560, (24, 25, 30)); d = ImageDraw.Draw(c)
+    d.text((50, 70), "MY SYSTEM", font=F('x', 52), fill=(250, 250, 250), anchor='lm')
+    d.text((1050, 70), "DAY 66", font=F('s', 30), fill=(140, 140, 150), anchor='rm')
+    for i in range(8):
+        x, y = 50 + (i % 4) * 255, 150 + (i // 4) * 190; box = (x, y, x + 235, y + 170); cx_, cy_ = x + 117, y + 85
+        if i == 0:
+            rr(d, box, 22, fill=BLUE); d.text((cx_, y + 62), "90 MIN", font=F('x', 40), fill=(255, 255, 255), anchor='mm')
+            d.text((cx_, y + 112), "FOCUS", font=F('s', 28), fill=(220, 230, 255), anchor='mm')
+            if t > 199.0: d.ellipse((x + 190, y + 10, x + 225, y + 45), fill=GREEN)
+        elif i == 1 and t > 200.0:
+            if t < 202.3: rr(d, box, 22, outline=RED, width=6, fill=(60, 30, 32)); d.text((cx_, cy_ - 14), "!", font=F('x', 70), fill=RED, anchor='mm'); d.text((cx_, y + 140), "REAL LIFE", font=F('s', 24), fill=(240, 170, 170), anchor='mm')
+            elif t < 204.3: rr(d, box, 22, outline=GOLD, width=6, fill=(60, 52, 30)); d.text((cx_, cy_), "FIX", font=F('x', 52), fill=GOLD, anchor='mm')
+            else: rr(d, box, 22, fill=BLUE); d.text((cx_, cy_ - 12), "+1", font=F('x', 56), fill=(255, 255, 255), anchor='mm'); d.text((cx_, y + 135), "NEW PIECE", font=F('s', 24), fill=(220, 230, 255), anchor='mm')
+        else:
+            lit = t > 207.7 + (i - 2) * 0.45
+            g = 52; rr(d, box, 22, outline=(BLUE if lit else (g + 20, g + 20, g + 30)), width=4, fill=((40, 56, 100) if lit else (g, g, g + 8)))
+            d.text((cx_, cy_), "?", font=F('x', 60), fill=((200, 215, 255) if lit else (110, 110, 120)), anchor='mm')
+    return c
+
 YT = yt_tile()
 ST_MADE = stat_card("PLANS MADE THIS YEAR", "lost count", (40, 40, 44))
 ST_KEPT_Q = stat_card("PLANS KEPT", "?", (150, 150, 160)); ST_KEPT = stat_card("PLANS KEPT", "0", RED)
@@ -246,7 +297,6 @@ SRC_S = source_card('STUDY', 'The spotlight effect', ["People wearing an embarra
                     "Gilovich, Medvec & Savitsky, 2000 · J. of Personality and Social Psychology")
 SRC_P = source_card('STUDY', '"I must not get it wrong"', ["A review of dozens of studies: this kind of", "perfectionism goes with MORE procrastination,", "not less."],
                     "Sirois, Molnar & Hirsch, 2017 · European Journal of Personality")
-SRC_A = source_card('BOOK', 'Atomic Habits', ['"You do not rise to the level of your goals.', 'You fall to the level of your systems."'], "James Clear, 2018")
 SRC_L = source_card('STUDY', 'How long a new habit takes', ["Average: 66 days.", "Anywhere from 18 to 254 days."], "Lally et al., 2009 · European Journal of Social Psychology")
 WALL_R, WALL_J = wall("FEAR OF\nRISK"), wall("FEAR OF\nBEING JUDGED")
 
@@ -268,13 +318,17 @@ def sc_video(fr, t):         # 7.0 - 11.4  the video
         u = k(t, 8.6, 0.9); ui.cursor(fr, 1600 - 400 * u, 820 - 400 * u, click=max(0, 1 - abs(t - 9.7) / 0.15) if t > 9.5 else 0)
     if t > 10.2: paste_a(fr, text_im("?", 'x', 120, (255, 214, 10)), 500, 270 - 10 * math.sin(t * 4), k(t, 10.2, 0.2))
 
-def sc_day0(fr, t):          # 11.4 - 19.5  DAY 0 title + promise
+def sc_day0(fr, t):          # 11.4 - 19.5  DAY 0 title -> montage of what is coming (real clips)
     fr.alpha_composite(GRID)
-    a = k(t, 11.4, 0.5); paste_a(fr, text_im("DAY 0", 'x', 220, (250, 250, 250)), W / 2, 360, a, 0.9 + 0.1 * a)
-    paste_a(fr, text_im("no speech.", 'i', 70, (180, 180, 190)), W / 2, 540, k(t, 13.3, 0.4))
-    for i, (t0, s, bg, fg) in enumerate([(15.0, "what actually happened", (255, 255, 255, 235), INK), (17.3, "the one rule", BLUE + (255,), (255, 255, 255))]):
-        if t > t0: paste_a(fr, pill(s, bg=bg, fg=fg, size=40), W / 2 - 260 + i * 520, 690, k(t, t0, 0.3))
-    if t > 18.4: z = k(t, 18.4, 0.25); paste_a(fr, pill("no way out", bg=RED + (255,), size=30), W / 2 + 260, 780, z, 0.7 + 0.3 * z)
+    if t < 14.5:
+        a = k(t, 11.4, 0.5); paste_a(fr, text_im("DAY 0", 'x', 220, (250, 250, 250)), W / 2, 400, a, 0.9 + 0.1 * a)
+        paste_a(fr, text_im("no lecture.", 'i', 70, (180, 180, 190)), W / 2, 580, k(t, 13.1, 0.4))
+        return
+    m = k(t, 14.5, 0.4); paste_a(fr, text_im("DAY 0", 'x', 220, (250, 250, 250)), W / 2 - 610 * m, 400 - 250 * m, 1.0, 1 - 0.5 * m)
+    for t0, t1, key, lab in [(14.5, 16.1, 'tear', "REAL · THE PLAN I TORE"), (16.1, 17.6, 'drawer', "REAL · DAY 1 · PHONE AWAY"), (17.6, 19.6, 'timer', "REAL · DAY 1 · 1:30:00")]:
+        if t0 <= t < t1: put_card(fr, glass(key, t - t0, lab), W / 2 + 120, 470, k(t, 14.5, 0.3), 0.96 + 0.04 * k(t, t0, 0.3))
+    for i, (t0, s_, bg, fg) in enumerate([(14.8, "what actually happened", (255, 255, 255, 235), INK), (16.9, "the one rule", BLUE + (255,), (255, 255, 255))]):
+        if t > t0: paste_a(fr, pill(s_, bg=bg, fg=fg, size=38), W / 2 - 140 + i * 520, 830, k(t, t0, 0.3))
 
 def sc_plan(fr, t):          # 19.5 - 30.0  writing 5-year plans (real)
     fr.alpha_composite(DESK)
@@ -320,18 +374,25 @@ def sc_scroll(fr, t):        # 51.9 - 57.1  scrolling YouTube on the TV (real)
     win(fr, 'tvfeed', t, 52.0, "REAL · DAY 0 · ONE NIGHT", 1300, 430)
     if t > 55.4: paste_a(fr, pill("a title stopped me", bg=(255, 255, 255, 235), fg=INK, size=36), 1300, 790, k(t, 55.4, 0.25))
 
-def sc_title(fr, t):         # 57.1 - 64.2  "How not to be a monkey" -> who? what monkey? fine, 2 min
-    fr.alpha_composite(GRID)
-    a = k(t, 57.1, 0.4); put_card(fr, YT, 1200, 470 + 40 * (1 - a), a)
-    paste_a(fr, DEE_THINK, 430, 600)
-    for i, (t0, s) in enumerate([(59.4, "who is this guy?"), (60.8, "what monkey?")]):
-        if t > t0 and t < 62.0: paste_a(fr, pill(s, bg=(255, 255, 255, 235), fg=INK, size=32), 480, 220 + i * 80, k(t, t0, 0.2))
+def sc_title(fr, t):         # 57.1 - 64.2  the title on the TV (3 s glimpse) -> who? what monkey? fine, 2 min
+    fr.alpha_composite(BED_DIM if t < 59.6 else GRID)
+    if t < 59.6:
+        paste_a(fr, DEE_PHONE, 480, 660)
+        win(fr, 'tvplay', t, 57.1, "REAL · THE TITLE", 1300, 430, rise=False)
+        paste_a(fr, pill("\"How not to be a monkey!\"", bg=(255, 255, 255, 235), fg=INK, size=38), 1300, 790, k(t, 57.2, 0.25))
+        return
+    paste_a(fr, DEE_THINK, 460, 600)
+    for i, (t0, s_) in enumerate([(59.6, "Who is this guy?"), (60.8, "What monkey?")]):
+        if t > t0: paste_a(fr, text_im(s_, 'x', 84, (250, 250, 250) if t < 62.0 else (120, 120, 130)), 1250, 300 + i * 140, k(t, t0, 0.25))
     if t > 62.0:
-        u = k(t, 62.0, 0.8); ui.cursor(fr, 1600 - 400 * u, 820 - 400 * u, click=max(0, 1 - abs(t - 63.0) / 0.15) if t > 62.8 else 0)
-        paste_a(fr, pill("fine. 2 minutes.", bg=BLUE + (255,), size=32), 480, 260, k(t, 62.1, 0.2))
+        z = k(t, 62.0, 0.25); paste_a(fr, pill("fine.  2:00", bg=BLUE + (255,), size=56), 1250, 640, z, 0.85 + 0.15 * z)
 
 def sc_world(fr, t):         # 64.2 - 72.8  world changing, AI, digital skills... so what?
     fr.alpha_composite(GRID)
+    x0 = 1700 - (t - 64.2) * 420; d = ImageDraw.Draw(fr)
+    for i, yr in enumerate(range(2016, 2040)):
+        x = x0 + i * 260
+        if -100 < x < W + 100: d.text((x, 160), str(yr), font=F('x', 44), fill=(255, 255, 255, 60 if yr != 2026 else 200), anchor='mm')
     paste_a(fr, DEE_CROSS if t > 69.5 else DEE_THINK, 460, 600)
     for i, (t0, s, bg) in enumerate([(64.4, "the world is changing fast", (255, 255, 255, 235)), (67.3, "AI", BLUE + (255,)), (68.3, "digital skills", BLUE + (255,))]):
         if t > t0: paste_a(fr, pill(s, bg=bg, fg=INK if i == 0 else (255, 255, 255), size=44), 1250, 300 + i * 130, k(t, t0, 0.25))
@@ -477,6 +538,9 @@ def sc_window(fr, t):        # 177.9 - 188.9  no 5-year plan, short window, impa
     paste_a(fr, im, 1250, 280, k(t, 178.0, 0.3))
     if t > 181.0: z = k(t, 181.0, 0.3); paste_a(fr, pill("TEST IT IN A SHORT WINDOW", bg=BLUE + (255,), size=46), 1250, 460, z, 0.85 + 0.15 * z)
     paste_a(fr, DEE_DET if t > 187.5 else DEE_CROSS, 460, 600)
+    if 181.4 < t < 184.5:
+        u = ui.ease((t - 181.6) / 2.2); n = int(round(1825 - (1825 - 66) * u))
+        paste_a(fr, text_im(f"{n:,} days", 'x', 120, (250, 250, 250) if n > 66 else GREEN), 1250, 640, k(t, 181.4, 0.25))
     if t > 184.5: paste_a(fr, pill("I'm impatient. I want results fast.", bg=(255, 255, 255, 235), fg=INK, size=32), 1250, 620, k(t, 184.5, 0.25))
     if t > 187.5: paste_a(fr, text_im("that fits me.", 'i', 56, (255, 214, 10)), 1250, 740, k(t, 187.5, 0.25))
 
@@ -495,24 +559,21 @@ def sc_rule(fr, t):          # 188.9 - 198.5  2 months, 1 rule (real: phone into
 
 def sc_system(fr, t):        # 198.5 - 212.2  one problem, one new piece -> a system (+ Atomic Habits)
     fr.alpha_composite(GRID)
-    glow = k(t, 207.7, 1.5) if t > 207.7 else 0.0
-    if t < 211.0:
-        put_card(fr, system_card(1, glow), W / 2, 450, k(t, 198.6, 0.4))
-        if t > 200.0: paste_a(fr, pill("real life breaks it  →  fix it  →  add a piece", bg=(255, 255, 255, 235), fg=INK, size=32), W / 2, 800, k(t, 200.0, 0.3))
-    else:
-        put_card(fr, system_card(1, 1.0), W / 2, 330, 1.0, 0.7)
-        put_card(fr, SRC_A, W / 2, 760, k(t, 211.1, 0.4))
+    put_card(fr, system_card2(t), W / 2, 450, k(t, 198.6, 0.4))
+    steps = [(200.0, "real life breaks it", RED), (202.3, "fix it", GOLD), (204.3, "add a piece", BLUE)]
+    for i, (t0, s_, col) in enumerate(steps):
+        if t > t0: paste_a(fr, pill(s_, bg=col + (255,), fg=INK if col == GOLD else (255, 255, 255), size=34), W / 2 - 400 + i * 400, 830, k(t, t0, 0.25))
+    if t > 211.0: z = k(t, 211.0, 0.25); paste_a(fr, pill("A SYSTEM", bg=GREEN + (255,), size=48), W / 2, 150, z, 0.85 + 0.15 * z)
 
 def sc_monkey(fr, t):        # 212.2 - 223.2  the monkey = the normal person; that was me; today I stop
     fr.alpha_composite(GRID if t < 215.6 else BED_DIM)
     if t < 215.6:
-        put_card(fr, SRC_A, W / 2, 760, 1 - k(t, 212.3, 0.3))
         paste_a(fr, text_im("the monkey?", 'x', 120, (250, 250, 250)), W / 2, 330, k(t, 212.4, 0.3))
-        if t > 213.4: paste_a(fr, text_im("= the normal person", 'i', 64, (220, 220, 230)), W / 2, 480, k(t, 213.4, 0.3))
+        if t > 214.0: paste_a(fr, text_im("= the same day, on repeat", 'i', 64, (220, 220, 230)), W / 2, 480, k(t, 214.0, 0.3))
     elif t < 219.8:
         win(fr, 'bed', t, 215.6, "REAL · SAME DAY, FOREVER", 1300, 420)
         paste_a(fr, DEE_PHONE, 480, 660)
-        for i, (t0, s) in enumerate([(215.6, "same day"), (216.6, "same habits"), (217.8, "forever")]):
+        for i, (t0, s) in enumerate([(215.8, "same day"), (216.85, "same habits"), (218.85, "forever")]):
             if t > t0: paste_a(fr, pill(s, bg=(255, 255, 255, 235), fg=INK, size=34), 1010 + i * 300, 790, k(t, t0, 0.2))
     else:
         fr.alpha_composite(DESK)
@@ -535,6 +596,7 @@ def sc_day1(fr, t):          # 230.2 - 240.0  every day, good + bad; Day 1 start
     else:
         win(fr, 'countdn', t, 234.4, "REAL · DAY 1 · 90 MIN DONE", 1250, 420, rise=False)
         paste_a(fr, DEE_DET, 420, 600)
+        if t > 235.0: paste_a(fr, pill("1:30:00  →  0:00  ✓", bg=GREEN + (255,), size=40), 1250, 600, k(t, 235.0, 0.3))
         if t > 237.4: paste_a(fr, pill("NEXT: DAYS 1-3", bg=(255, 255, 255, 235), fg=INK, size=38), 1250, 790, k(t, 237.4, 0.25))
 
 def sc_ask(fr, t):           # 240.0 - end  do you think I make it?
@@ -543,6 +605,16 @@ def sc_ask(fr, t):           # 240.0 - end  do you think I make it?
     if t > 242.2: paste_a(fr, pill("YES", bg=GREEN + (255,), size=60), W / 2 - 200, 580, k(t, 242.2, 0.25))
     if t > 243.0: paste_a(fr, pill("NO", bg=RED + (255,), size=60), W / 2 + 200, 580, k(t, 243.0, 0.25))
     if t > 243.6: paste_a(fr, text_im("comment below", 'i', 46, (200, 200, 210)), W / 2, 720, k(t, 243.6, 0.3))
+
+def sc_end(fr, tn):          # new clock: END0 - TOTAL. Empty frames where YouTube puts its end-screen elements
+    fr.alpha_composite(GRID); a = k(tn, END0, 0.5); d = ImageDraw.Draw(fr)
+    paste_a(fr, text_im("NEXT: DAYS 1-3", 'x', 80, (250, 250, 250)), W / 2, 170, a)
+    rr(d, (300, 330, 1060, 758), 30, outline=(255, 255, 255, int(110 * a)), width=4)
+    d.text((680, 544), "next episode", font=F('s', 40), fill=(255, 255, 255, int(120 * a)), anchor='mm')
+    d.ellipse((1260, 374, 1600, 714), outline=(255, 255, 255, int(110 * a)), width=4)
+    d.text((1430, 544), "subscribe", font=F('s', 40), fill=(255, 255, 255, int(120 * a)), anchor='mm')
+    paste_a(fr, DEE_DET, 1780, 820, a, 0.6)
+    paste_a(fr, pill("DAY 1 / 66 is done. 65 to go.", bg=(255, 255, 255, 34), size=34), W / 2, 880, k(tn, END0 + 1.0, 0.4))
 
 SCENES = [(0, sc_open), (7.0, sc_video), (11.4, sc_day0), (19.5, sc_plan), (30.0, sc_tear), (33.9, sc_same), (39.8, sc_count),
           (44.6, sc_tired), (51.9, sc_scroll), (57.1, sc_title), (64.2, sc_world), (72.8, sc_watch), (79.9, sc_short),
@@ -553,18 +625,24 @@ SCENES = [(0, sc_open), (7.0, sc_video), (11.4, sc_day0), (19.5, sc_plan), (30.0
 CUTS = [s for s, _ in SCENES[1:]]
 PUNCH = [43.55, 108.6, 169.05, 211.0]     # 1 key moment per chapter at most (zero, 100% struck, why not this, it's a system)
 
-def frame(t):
+def frame(tn):
     fr = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+    if tn >= END0:
+        sc_end(fr, tn); meter(fr, 1)
+        if tn > TOTAL - 1.5: fr = Image.blend(fr, Image.new('RGBA', (W, H), (0, 0, 0, 255)), min(1, (tn - (TOTAL - 1.5)) / 1.2))
+        return fr.convert('RGB')
+    t = t_old(tn)
     i = max(j for j, (s, _) in enumerate(SCENES) if t >= s); s0, fn = SCENES[i]; fn(fr, t)
+    s1 = SCENES[i + 1][0] if i + 1 < len(SCENES) else OLD_END
+    fr = ui.ken_burns(fr, t - s0, s1 - s0, 1.0, 1.03)                          # slow push: no frame is ever fully still
     meter(fr, 1 if t >= 234.4 else 0)
     chapter_tag(fr, t)
-    ui.karaoke(fr, t, WORDS, True, y=985, size=44, maxw=6)
+    ui.karaoke(fr, tn, WORDS, True, y=985, size=44, maxw=7)
     lt = t - s0
     if i > 0 and lt < 0.25: fr = Image.blend(fr, Image.new('RGBA', (W, H), (0, 0, 0, 255)), 0.6 * (1 - lt / 0.25))   # soft dip cut
     for p_ in PUNCH:
         if p_ - 0.05 <= t < p_ + 0.6: fr = ui.punch_zoom(fr, t, p_, amt=0.05, d=0.35)
-    if t > TOTAL - 1.8: fr = Image.blend(fr, Image.new('RGBA', (W, H), (0, 0, 0, 255)), min(1, (t - (TOTAL - 1.8)) / 1.4))
-    if t < 0.4: fr = Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 255)), fr, t / 0.4)
+    if t > OLD_END - 0.6: fr = Image.blend(fr, Image.new('RGBA', (W, H), (0, 0, 0, 255)), min(1, (t - (OLD_END - 0.6)) / 0.6) * 0.6)
     return fr.convert('RGB')
 
 # ---------- calm score: soft pad + low piano + small hits on cuts ----------
@@ -582,8 +660,18 @@ def score(path):
         f = mf(prog[b % 4][0] + 12); pe = np.exp(-seg * 2.5); out[i0:i1] += 0.06 * lift * pe * np.sin(2 * np.pi * f * seg)
         if b * 4 >= 177.9:
             f = mf(prog[b % 4][2] + 24); out[i0 + SR * 2:i1] += 0.025 * np.exp(-(seg[SR * 2:] - 2) * 3) * np.sin(2 * np.pi * f * (seg[SR * 2:] - 2))
+    import re
+    src = open(os.path.abspath(__file__)).read().split('SCENES = [')[0]
+    pops = sorted({round(float(x), 2) for x in re.findall(r"k\(t, (\d{1,3}\.\d+)", src)})
+    last = -9
+    for p_ in pops:
+        if p_ - last < 0.3 or p_ in CUTS: continue
+        last = p_; i0 = int(t_new(p_) * SR); n = int(0.12 * SR); seg = np.arange(n) / SR
+        pop = (np.sin(2 * np.pi * (900 + 500 * np.exp(-seg * 40)) * seg) * np.exp(-seg * 45) * 0.07
+               + np.random.default_rng(int(p_ * 10)).normal(0, 1, n) * np.exp(-seg * 90) * 0.012)
+        out[i0:i0 + n] += pop[:max(0, min(n, N - i0))]
     for c in CUTS + PUNCH:
-        i0 = int(c * SR); n = int(0.5 * SR); seg = np.arange(n) / SR
+        i0 = int(t_new(c) * SR); n = int(0.5 * SR); seg = np.arange(n) / SR
         hit = np.sin(2 * np.pi * (60 + 80 * np.exp(-seg * 25)) * seg) * np.exp(-seg * 8) * (0.3 if c in PUNCH else 0.12)
         out[i0:i0 + n] += hit[:max(0, min(n, N - i0))]
     out *= np.minimum(1, tt / 2) * np.minimum(1, np.maximum(0, TOTAL - tt) / 2.5)
@@ -595,7 +683,8 @@ def score(path):
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True); mode = sys.argv[2] if len(sys.argv) > 2 else 'chunk'
     if mode == 'stills':
-        ts = [s + 2.2 for s, _ in SCENES] + [p + 0.1 for p in PUNCH] + [48.5, 101.0, 104.0, 135.5, 166.0, 175.5, 195.5, 217.0, 221.5, 236.0]
+        ts = [t_new(s + 2.2) for s, _ in SCENES] + [END0 + 3] + [p + 0.1 for p in PUNCH] + [48.5, 101.0, 104.0, 135.5, 166.0, 175.5, 195.5, 217.0, 221.5, 236.0]
+        ts += [t_new(x) for x in (12.5, 15.0, 16.8, 18.5, 58.0, 61.0, 63.0, 66.0, 182.5, 183.5, 200.5, 203.0, 205.0, 209.0, 211.5, 214.5, 236.0)]
         for t in sorted(ts): frame(t).save(f'{out}/s_{t:06.1f}.png')
         sys.exit()
     if mode == 'chunk':
@@ -614,5 +703,5 @@ if __name__ == '__main__':
         score(f'{out}/bg.wav')
         here = os.path.dirname(os.path.abspath(__file__))
         subprocess.run(['bash', os.path.join(here, 'mix.sh'), f'{out}/v.mp4', VOICE, f'{out}/bg.wav', f'{out}/ep0.mp4', str(TOTAL)], cwd=out, check=True,
-                       env=dict(os.environ, BGVOL='0.9'))
+                       env=dict(os.environ, BGVOL='1.8'))   # critic 14 Dec: bed was ~16 dB under the voice
         print('done', f'{out}/ep0.mp4')
