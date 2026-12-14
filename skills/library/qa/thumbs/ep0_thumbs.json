@@ -1,0 +1,342 @@
+{
+ "video": "ep0",
+ "kind": "long",
+ "title": "I Quit Everything This Year. Now I Have 66 Days.",
+ "checked": "2026-12-14T13:52:12",
+ "candidates": [
+  {
+   "file": "/tmp/claude-0/s/826857750193/scratchpad/thumbs2/ep0_thumb_kept0.jpg",
+   "concept": "receipt-zero",
+   "text": [
+    "PLANS KEPT:",
+    "0"
+   ],
+   "fails": [],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 52.6,
+    "contrast_168": 49.0,
+    "text_contrast": [
+     12.54,
+     12.21
+    ],
+    "edge_ring_luma": 198.0,
+    "accent_share": 0.89,
+    "main_hues": 1,
+    "edge_density": 0.04,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 3,
+    "text_ratio": [
+     0.106,
+     0.397
+    ],
+    "title_overlap": 0.0
+   },
+   "score": 76.8,
+   "sha256": "3addf6defdd07bfc990a05a3a9c6625d65bbcf31abfd1ce26d083a0d3b833766",
+   "waived": []
+  },
+  {
+   "file": "/tmp/claude-0/s/826857750193/scratchpad/thumbs2/ep0_thumb_monkey.jpg",
+   "concept": "question-monkey",
+   "text": [
+    "AM I THE",
+    "MONKEY?"
+   ],
+   "fails": [],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 48.7,
+    "contrast_168": 45.0,
+    "text_contrast": [
+     5.72,
+     5.84
+    ],
+    "edge_ring_luma": 91.0,
+    "accent_share": 0.877,
+    "main_hues": 1,
+    "edge_density": 0.053,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 4,
+    "text_ratio": [
+     0.116,
+     0.15
+    ],
+    "title_overlap": 0.0
+   },
+   "score": 69.0,
+   "sha256": "d3d4012b786a5c9cb040d5eac2cbad464aa4d75478e2999ae6022261dec5a17b",
+   "waived": []
+  },
+  {
+   "file": "/tmp/claude-0/s/826857750193/scratchpad/thumbs2/ep0_thumb_torn.jpg",
+   "concept": "pattern-two-weeks",
+   "text": [
+    "2 WEEKS.",
+    "AGAIN."
+   ],
+   "fails": [],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 49.6,
+    "contrast_168": 46.8,
+    "text_contrast": [
+     5.02,
+     4.87
+    ],
+    "edge_ring_luma": 96.0,
+    "accent_share": 0.616,
+    "main_hues": 1,
+    "edge_density": 0.065,
+    "corner_edges": 0.006,
+    "faces": [],
+    "words": 3,
+    "text_ratio": [
+     0.128,
+     0.157
+    ],
+    "title_overlap": 0.0
+   },
+   "score": 73.4,
+   "sha256": "0104c6e9ebeb25cfaa89de387abe754ce78fbc3da452adc074948ca367e71994",
+   "waived": []
+  },
+  {
+   "file": "/tmp/claude-0/s/826857750193/scratchpad/thumbs2/ep0_thumb_day0.jpg",
+   "concept": "series-day0",
+   "text": [
+    "DAY 0",
+    "OF 66"
+   ],
+   "fails": [],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 78.8,
+    "contrast_168": 77.0,
+    "text_contrast": [
+     12.35,
+     12.47
+    ],
+    "edge_ring_luma": 198.0,
+    "accent_share": 0.713,
+    "main_hues": 1,
+    "edge_density": 0.057,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 4,
+    "text_ratio": [
+     0.199,
+     0.157
+    ],
+    "title_overlap": 0.33
+   },
+   "score": 83.9,
+   "sha256": "1ba98ccc52099f660c06d70bd6a699d941d41c68710cddb7b5a38561d4c1d3f8",
+   "waived": []
+  },
+  {
+   "file": "/tmp/claude-0/s/826857750193/scratchpad/thumbs2/ep0_thumb_rule.jpg",
+   "concept": "one-rule",
+   "text": [
+    "ONE",
+    "RULE."
+   ],
+   "fails": [],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 55.7,
+    "contrast_168": 53.4,
+    "text_contrast": [
+     5.74,
+     5.7
+    ],
+    "edge_ring_luma": 81.0,
+    "accent_share": 0.611,
+    "main_hues": 1,
+    "edge_density": 0.058,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 2,
+    "text_ratio": [
+     0.198,
+     0.194
+    ],
+    "title_overlap": 0.0
+   },
+   "score": 75.8,
+   "sha256": "f1bdf05edf82d22b4ec8e36750252cb9a82bcc6c32d9edb60513eade5f5e19a7",
+   "waived": []
+  },
+  {
+   "file": "/tmp/claude-0/s/826857750193/scratchpad/thumbs2/ep0_thumb_fiveyear.jpg",
+   "concept": "crossed-plan",
+   "text": [
+    "5-YEAR",
+    "PLAN"
+   ],
+   "fails": [],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 38.6,
+    "contrast_168": 35.9,
+    "text_contrast": [
+     8.88,
+     8.9
+    ],
+    "edge_ring_luma": 151.0,
+    "accent_share": 0.898,
+    "main_hues": 1,
+    "edge_density": 0.04,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 3,
+    "text_ratio": [
+     0.169,
+     0.167
+    ],
+    "title_overlap": 0.33
+   },
+   "score": 65.5,
+   "sha256": "de6e08e0343f13e3d6b20612b68375c235903f161b3c7c3321e355db85374a6b",
+   "waived": []
+  },
+  {
+   "file": "/tmp/claude-0/s/826857750193/scratchpad/thumbs2/ep0_thumb_tired.jpg",
+   "concept": "lazy-vs-tired",
+   "text": [
+    "LAZY?",
+    "TIRED."
+   ],
+   "fails": [],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 39.7,
+    "contrast_168": 36.5,
+    "text_contrast": [
+     19.03,
+     6.8
+    ],
+    "edge_ring_luma": 147.0,
+    "accent_share": 0.883,
+    "main_hues": 1,
+    "edge_density": 0.042,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 2,
+    "text_ratio": [
+     0.171,
+     0.169
+    ],
+    "title_overlap": 0.0
+   },
+   "score": 69.2,
+   "sha256": "53d683ce307e497fe8b049e873786c556198028e762ccd00857ec9e847dce4aa",
+   "waived": []
+  }
+ ],
+ "finalists": [
+  {
+   "file": "/tmp/claude-0/s/826857750193/scratchpad/thumbs2/ep0_thumb_monkey.jpg",
+   "sha256": "d3d4012b786a5c9cb040d5eac2cbad464aa4d75478e2999ae6022261dec5a17b",
+   "concept": "question-monkey",
+   "score": 69.0
+  },
+  {
+   "file": "/tmp/claude-0/s/826857750193/scratchpad/thumbs2/ep0_thumb_kept0.jpg",
+   "sha256": "3addf6defdd07bfc990a05a3a9c6625d65bbcf31abfd1ce26d083a0d3b833766",
+   "concept": "receipt-zero",
+   "score": 76.8
+  },
+  {
+   "file": "/tmp/claude-0/s/826857750193/scratchpad/thumbs2/ep0_thumb_torn.jpg",
+   "sha256": "0104c6e9ebeb25cfaa89de387abe754ce78fbc3da452adc074948ca367e71994",
+   "concept": "pattern-two-weeks",
+   "score": 73.4
+  }
+ ],
+ "errors": [],
+ "feed_mock": "/tmp/claude-0/s/826857750193/scratchpad/thumbs2/ep0_feedmock.jpg",
+ "status": "PASS",
+ "manual": {
+  "finalists": [
+   "ep0_thumb_monkey.jpg",
+   "ep0_thumb_kept0.jpg",
+   "ep0_thumb_torn.jpg"
+  ],
+  "why_not_auto_top3": "auto rank put day0 + rule first. day0: brand is clear but no curiosity gap (curiosity 6) and the red night photo is a dark blob at 168 px. rule: drawer photo is motion-blurred, unreadable (clarity 5). Replaced by monkey (strongest question) + torn (real proof).",
+  "ep0_thumb_monkey.jpg": {
+   "critic_notes": "Feed mock dark+light+168px+gray: reads in under 1 s, blue wins against busy neighbours. Odd question = curiosity, title answers half (I quit everything) so the thumb adds instead of repeating. True: the video asks exactly this and says 'that was me'.",
+   "scores": {
+    "clarity_in_1s_at_mobile_size": 9,
+    "curiosity_gap": 9,
+    "emotion": 8,
+    "feed_pop_dark_and_light": 9,
+    "title_synergy_not_repeat": 9,
+    "truthful_shown_in_video": 9,
+    "series_brand": 8,
+    "different_from_niche": 9
+   }
+  },
+  "ep0_thumb_kept0.jpg": {
+   "critic_notes": "Giant 0 + shrug readable even in grayscale at 168 px. The receipt idea (plans kept: zero) is said and shown in CH1. Curiosity: why zero, what changed? Slight overlap of meaning with the title (quit) but adds the number.",
+   "scores": {
+    "clarity_in_1s_at_mobile_size": 9,
+    "curiosity_gap": 8,
+    "emotion": 8,
+    "feed_pop_dark_and_light": 8,
+    "title_synergy_not_repeat": 8,
+    "truthful_shown_in_video": 9,
+    "series_brand": 8,
+    "different_from_niche": 8
+   }
+  },
+  "ep0_thumb_torn.jpg": {
+   "critic_notes": "Red pops in both modes; real torn page = proof it is his real life, readable at 168 px (notebook + hand). 'Again' = the relatable loop. Each plan lasted about two weeks is in the script. Hand tattoo only (not face / ear / neck).",
+   "scores": {
+    "clarity_in_1s_at_mobile_size": 8,
+    "curiosity_gap": 8,
+    "emotion": 8,
+    "feed_pop_dark_and_light": 9,
+    "title_synergy_not_repeat": 8,
+    "truthful_shown_in_video": 9,
+    "series_brand": 8,
+    "different_from_niche": 8
+   }
+  },
+  "checks": {
+   "faceless_no_face_ear_neck_tattoo": true,
+   "payoff_not_revealed": true,
+   "no_money": true,
+   "readable_at_168px": true,
+   "timestamp_corner_clear": true,
+   "finalists_test_different_ideas": true,
+   "looked_at_feed_mock": true
+  },
+  "vidiq_after_upload": {}
+ },
+ "sign_errors": [],
+ "signed": "2026-12-14T13:52:28"
+}

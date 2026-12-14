@@ -99,3 +99,4 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 | 14 Dec | 5.6 | Long-video critic rules: no still > 4 s, real clips in hook, big source cards, no black first frame, 15 s end-screen hold |
 | 14 Dec | 3.4 | Longs: BGVOL 1.8 + pop SFX on every pop-in |
 | 14 Dec | 1.10 | Quality gate: qa_gate.py auto checks + reel-critic self-pass (all >= 7) + sign; hook blocks sending a video without PASS |
+| 14 Dec | 5.7 | Strict thumbnail gate: >= 6 candidates, thumb_gate.py hard checks + feed mock, critic scores >= 8, sign; hook blocks non-PASS thumbnails |

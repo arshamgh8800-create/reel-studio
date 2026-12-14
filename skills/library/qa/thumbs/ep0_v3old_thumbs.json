@@ -1,0 +1,138 @@
+{
+ "video": "ep0_v3old",
+ "kind": "long",
+ "title": "I Quit Everything This Year. Now I Have 66 Days.",
+ "checked": "2026-12-14T13:49:19",
+ "candidates": [
+  {
+   "file": "/home/user/reel-studio/media/longs/ep0/ep0_thumb_A.jpg",
+   "concept": "confession",
+   "text": [
+    "DAY 0",
+    "I quit",
+    "everything."
+   ],
+   "fails": [
+    "edges melt into DARK mode (ring luma 10): add a coloured bg / frame / light area",
+    "no strong accent colour (3.4% < 6%)",
+    "face-like area found [[954, 201, 135, 149, 0.83]] - real face = never; cartoon = waive with reason",
+    "5 words on the thumbnail (max 4): DAY 0 I quit everything."
+   ],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 64.4,
+    "contrast_168": 61.2,
+    "edge_ring_luma": 10.0,
+    "accent_share": 0.034,
+    "main_hues": 2,
+    "edge_density": 0.045,
+    "corner_edges": 0.005,
+    "faces": [
+     [
+      954,
+      201,
+      135,
+      149,
+      0.83
+     ]
+    ],
+    "words": 5,
+    "text_ratio": [
+     0.278,
+     0.16,
+     0.16
+    ],
+    "title_overlap": 0.5
+   },
+   "score": 48.6,
+   "sha256": "866094cea18726070c256cb11687a8975681eb9feb3eab47476bc413a726bab5",
+   "waived": []
+  },
+  {
+   "file": "/home/user/reel-studio/media/longs/ep0/ep0_thumb_B.jpg",
+   "concept": "numbers",
+   "text": [
+    "66",
+    "DAYS",
+    "90 MIN / DAY"
+   ],
+   "fails": [
+    "edges melt into DARK mode (ring luma 10): add a coloured bg / frame / light area",
+    "5 words on the thumbnail (max 4): 66 DAYS 90 MIN / DAY",
+    "smallest text 6% of height (need >= 8%, unreadable on phones)"
+   ],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 65.8,
+    "contrast_168": 61.2,
+    "edge_ring_luma": 9.8,
+    "accent_share": 0.067,
+    "main_hues": 2,
+    "edge_density": 0.056,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 5,
+    "text_ratio": [
+     0.361,
+     0.167,
+     0.056
+    ],
+    "title_overlap": 0.4
+   },
+   "score": 51.7,
+   "sha256": "20980086e095ea6aae74cdb4b67416d71ce67262d321d6050823d98c9d95c1a5",
+   "waived": []
+  },
+  {
+   "file": "/home/user/reel-studio/media/longs/ep0/ep0_thumb_C.jpg",
+   "concept": "plan-vs-rule",
+   "text": [
+    "5-YEAR PLAN",
+    "1 RULE.",
+    "66 days."
+   ],
+   "fails": [
+    "edges melt into DARK mode (ring luma 10): add a coloured bg / frame / light area",
+    "no strong accent colour (2.7% < 6%)",
+    "7 words on the thumbnail (max 4): 5-YEAR PLAN 1 RULE. 66 days."
+   ],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 58.2,
+    "contrast_168": 54.9,
+    "edge_ring_luma": 10.2,
+    "accent_share": 0.027,
+    "main_hues": 3,
+    "edge_density": 0.043,
+    "corner_edges": 0.019,
+    "faces": [],
+    "words": 7,
+    "text_ratio": [
+     0.146,
+     0.229,
+     0.132
+    ],
+    "title_overlap": 0.43
+   },
+   "score": 37.2,
+   "sha256": "e0e271e491e6e074d956ba05b3928057281026471dadd64b0437afb7a6e03a0e",
+   "waived": []
+  }
+ ],
+ "finalists": [],
+ "errors": [
+  "only 3 candidates - a long needs >= 6 so the best can win",
+  "only 0 finalists passed (need 3 with different concepts) - make better candidates"
+ ],
+ "feed_mock": "/tmp/claude-0/s/826857750193/scratchpad/thumbs1/ep0_v3old_thumb_feedmock.jpg",
+ "status": "FAIL"
+}

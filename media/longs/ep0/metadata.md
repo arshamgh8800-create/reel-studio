@@ -42,10 +42,11 @@ Do you think I make it to 66? Yes or no.
 Category People & Blogs · Not made for kids · Altered or synthetic content: **Yes** (AI voice, animation) · Language English · Playlist **"66 Days"** (first video) ·
 End screen (last 15 s, empty frames are left for it): video element on the left box (latest upload -> EP1 when it is out) + subscribe on the circle · Chapters on (automatic from the description).
 
-### Thumbnails (Test & compare, winner = watch time, log it here)
-- A `ep0_thumb_A.jpg` - "DAY 0 / I quit everything." + Dee tired
-- B `ep0_thumb_B.jpg` - "66 DAYS / 90 MIN / DAY" + real night-scroll frame
-- C `ep0_thumb_C.jpg` - "5-YEAR PLAN" struck / "1 RULE. 66 days." + Dee determined
+### Thumbnails (strict gate PASS 14 Dec, 7 candidates -> 3 finalists; Test & compare, winner = watch time)
+- A `ep0_thumb_A.jpg` - "AM I THE MONKEY?" + Dee on the phone (blue) - question
+- B `ep0_thumb_B.jpg` - "PLANS KEPT: 0" + Dee shrug (yellow) - receipt number
+- C `ep0_thumb_C.jpg` - "2 WEEKS. AGAIN." + real torn plan page (red) - real proof
+- Feed mock: `ep0_feedmock.jpg`. vidIQ score after scheduling: _(A ? / B ? / C ?)_
 - Winner: _(fill in after ~2 weeks)_
 
 ### Pinned comment

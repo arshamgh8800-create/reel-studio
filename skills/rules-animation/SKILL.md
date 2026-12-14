@@ -4,7 +4,7 @@ description: Visual rules for Voidmind_SRD videos - the UI-explainer look, the 4
 ---
 
 # Chapter 5 - Animation, look & editing
-> Contents: 5.1 Look · 5.2 The cast = 4 fixed characters, TWO looks only · 5.3 Places · 5.4 Clarity of the problem object · 5.5 Editing - Shorts · 5.6 Editing - long videos · 5.7 Cover / thumbnail · 5.8 Check before delivering
+> Contents: 5.1 Look · 5.2 The cast = 4 fixed characters, TWO looks only · 5.3 Places · 5.4 Clarity of the problem object · 5.5 Editing - Shorts · 5.6 Editing - long videos · 5.7 Cover / thumbnail (strict gate) · 5.8 Check before delivering
 > Index of all chapters: `skills/RULEBOOK.md`
 
 
@@ -65,10 +65,24 @@ in a row; ONE running meter for the whole video (`DAY n / 66`, "FOCUS %").
   on screen >= 4 s; first frame is never black; leave a 15 s end-screen hold with empty boxes where YouTube puts its elements.
 
 ## 5.7 Cover / thumbnail
-- Shorts: adapt `scripts/thumb4.py` (newest: `thumb_wolf10.py`), 9:16, check the grid crop (3x4). Long: 1280x720 from a 2560x1440
-  render, 3-4 big words, one cast character or one object. Never reveal the payoff.
-- Longs (user 13 Dec): 2-3 thumbnail / title versions for YouTube Studio "Test & compare" (winner = watch time); log the winner
-  in the episode's `metadata.md`.
+_STRICT GATE (user 14 Dec: "very strict, only the best thumbnails come out"; longs = 3 finalists) - hook-enforced_
+- Shorts: adapt `scripts/thumb4.py` (newest: `thumb_wolf10.py`), 9:16, check the grid crop (3x4).
+- Longs: make >= 6 candidates, 6 DIFFERENT ideas (question / receipt number / real-proof photo / pattern / series ...), template
+  `scripts/thumb_ep0b.py` (it writes `spec.json` with every word + text box + object box). 1280x720 from 2560x1440.
+- Design rules (the gate FAILS any break): max 4 words; headline >= 14 % of height, smallest text >= 8 %; text vs its own
+  background >= 4.5:1 (also at 168 px); text never touches the edge or collides with a photo / character; coloured
+  background (edges must not melt into YouTube dark #0f0f0f or light #f9f9f9 mode); one strong accent colour, max 3
+  colours; not cluttered; nothing under the timestamp corner (bottom-right); no real face (YuNet check; our cartoon
+  cast is allowed); no money, no clickbait words; it ADDS to the title, never repeats it (<= 50 % shared words);
+  never reveal the payoff; every idea must really be in the video.
+- Gate: `python3 skills/reel-studio/scripts/thumb_gate.py spec.json` (auto + rank + feed mock: dark / light mode,
+  168 px mobile, grayscale) -> critic pass on the feed mock as a cold viewer, may pick other auto-PASS finalists, every
+  score >= 8 (clarity in 1 s at phone size, curiosity gap, emotion, feed pop, title synergy, truthful, series brand,
+  different from the niche) -> `--sign manual.json` -> PASS report `skills/library/qa/thumbs/`. `.claude/hooks/qa_guard.py`
+  blocks sending any *thumb* image that is not a PASS finalist.
+- After upload (scheduled / private): `vidiq_score_thumbnail` each finalist with the real title (5 credits each), log the
+  scores in `manual.json` "vidiq_after_upload"; any < 60 -> replace it from the next-best candidate.
+- YouTube Studio "Test & compare" with the 3 finalists (winner = watch time); log the winner in the episode's `metadata.md`.
 
 ## 5.8 Check before delivering
 Part of the quality gate (rule 1.10, `qa_gate.py` + sign). `skills/reel-critic` on the rendered video (ONE contact sheet, first 3 s, sound); fix weak / static / unreadable scenes; re-render only those.

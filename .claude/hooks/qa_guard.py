@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""PreToolUse hook (SendUserFile): no video leaves without a PASS QA report (rule 1.10).
-Blocks (exit 2) any .mp4/.mov whose exact sha256 has no PASS report in skills/library/qa/."""
+"""PreToolUse hook (SendUserFile): no video leaves without a PASS QA report (rule 1.10) and no thumbnail
+without a PASS thumbnail-gate report (rule 5.7). Blocks (exit 2) by exact sha256."""
 import glob, hashlib, json, os, sys
 
 try:
@@ -18,8 +18,22 @@ for p in glob.glob(os.path.join(root, 'skills', 'library', 'qa', '*.json')):
             passed[r.get('sha256')] = p
     except Exception:
         pass
-bad = []
+thumbs = set()
+for p in glob.glob(os.path.join(root, 'skills', 'library', 'qa', 'thumbs', '*.json')):
+    try:
+        r = json.load(open(p))
+        if r.get('status') == 'PASS':
+            thumbs |= {x.get('sha256') for x in r.get('finalists', [])}
+    except Exception:
+        pass
+bad, badt = [], []
 for f in files:
+    low = os.path.basename(str(f)).lower()
+    if 'thumb' in low and low.endswith(('.jpg', '.jpeg', '.png', '.webp')):
+        path = f if os.path.isabs(f) else os.path.join(cwd, f)
+        if os.path.exists(path) and hashlib.sha256(open(path, 'rb').read()).hexdigest() not in thumbs:
+            badt.append(path)
+        continue
     if not str(f).lower().endswith(('.mp4', '.mov', '.m4v', '.webm')):
         continue
     path = f if os.path.isabs(f) else os.path.join(cwd, f)
@@ -31,6 +45,11 @@ for f in files:
             h.update(b)
     if h.hexdigest() not in passed:
         bad.append(path)
+if badt:
+    sys.stderr.write('THUMBNAIL GATE (rule 5.7): blocked - not a PASS finalist: ' + ', '.join(badt) + '\n'
+                     'Run: python3 skills/reel-studio/scripts/thumb_gate.py spec.json (>= 6 candidates for a long), critic pass on the feed mock '
+                     '(every score >= 8), then --sign manual.json.\n')
+    sys.exit(2)
 if bad:
     sys.stderr.write(
         'QA GATE (rule 1.10): blocked - no PASS report for: ' + ', '.join(bad) + '\n'
