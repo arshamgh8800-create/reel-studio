@@ -6,6 +6,7 @@ New scenario: copy `TEMPLATE.md`. Rendered files + posting text are in `media/<s
 |---|---|---|---|
 | `longs/ep0/` | 66-day EP0 "How not to be a monkey" (upload Tue 15 Dec 18:00) | long | DONE 14 Dec `media/longs/ep0/ep0.mp4` (4:06, 23 real windows) |
 | `longs/long1/` | Monk Mode long (old L1) | long | scenario ready, NOT made (idea) |
+| `shorts/glow16.md` | video 16 "The Glow" (silent story, no-narrator test 1/3) | Short | DONE 15 Dec `media/shorts/glow16/glow16.mp4` |
 | `shorts/day3.md` | video 13 Why your brain quits on day 3 (BRAIN LAB) | Short | DONE |
 | `shorts/overthink.md` | video 12 How to stop overthinking (from a comment on video 11) | Short | DONE |
 | `shorts/perfect14.md` | video 14 VERSUS Perfectionist me vs Action me (his real data + EP0_10/13 clips, ~52 s) | Short | DONE |

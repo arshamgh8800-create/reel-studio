@@ -1,6 +1,16 @@
 # Content library - map + current status
 
 ## STATUS (update at the end of every session) - 15 Dec 2026
+- HANDOFF 15 Dec (end of chat): #16 'LATER' APPROVED-candidate, posting pack ready (`media/shorts/glow16/metadata.md`, cover) - he schedules it Sat 19 Dec 03:00.
+  NEXT: (1) EP1 long - waits for his D01+D03 sheet rows + 'EP1 done' (upload Thu 17 Dec 22:00); (2) Short #18 BRAIN LAB = no-narrator test 2/3 -
+  read `archive/videos/short16/lessons.md` + rule 2.3 clarity checklist FIRST; engines `later16v3_build.py` (patch/remux = cheap fixes).
+- 15 DEC #16 FINAL candidate: washer removed, Voice reacts to every no, tally after each answer, 4-cue film score (music_d1-4). ElevenLabs ~23.8k left.
+- 15 DEC #16 v3 got a CUSTOM cinematic score (music_c, 412 cr) - audio swapped only (`later16v3_build.py remux`, no video render). Scribe check cost 302 cr (not free). ElevenLabs ~24.3k left.
+- 15 DEC video 16 v3 'LATER clear cut' DONE (55 s): goal sticky frame 1, dream bubble, LAST VIDEO counter x3, Dee HEARD (3 lines). Engine `scripts/later16v3_build.py`. Ref deep pass 2 in `archive/references/ill-start-tomorrow.md`. ElevenLabs ~25.1k left.
+- 15 DEC video 16 REBUILT as v2 'LATER' (his new order: pro script, clear story, the Voice speaks, Dee lines = white cloud text). Engine `scripts/later16_build.py`, scenario `scenarios/shorts/glow16.md` v2. ~155 credits (~25.2k left). Publish Sat 19 Dec 03:00.
+- 15 DEC video 16 EDIT v2 (his notes): Glow has NO cap, its lines are VOICED (ElevenLabs Grav, whisper) + black smoke cloud with red text, red grin when it talks/laughs, laughs + Dee's sigh + growl heard on screen (~190 credits; ~25.4k left). Re-rendered `media/shorts/glow16/glow16.mp4` (52 s, -15.0 LUFS).
+- 15 DEC video 16 'The Glow' DONE `media/shorts/glow16/` (52 s silent story, NEW STORY LOOK glow.py, ElevenLabs music + 9 SFX ~880 credits; ElevenLabs ~25.6k left). Publish Sat 19 Dec 03:00 = no-narrator test 1/3. Next: EP1 (Thu 17 Dec 22:00) needs his D01 + D03 sheet rows + 'EP1 done'.
+- 15 DEC EP0 POSTED on YouTube (~18:00). His verdict: music bad, SFX repetitive, animation/motion weak -> archived in `archive/videos/ep0/feedback/` (read ONLY when he asks; solve before EP1 Thu 17 Dec 22:00). EP1 clips D03 + EP1_01/02 in Drive `66days/EP1/`, shot list `scenarios/longs/ep1/shots.md`.
 - 15 DEC TOKEN SAVING (user approved 4 fixes): longs / episodes = ONE YAML `skills/reel-studio/episodes/<name>.yaml` -> `epkit.py` (EP0 ported, same frames), covers = `thumbs/<name>.yaml` -> `thumbkit.py` (EP0 7 covers identical); critic looks only at the ONE gate contact sheet + hook strip; per-gate yes/no lists `skills/studio/gates.md` (no RULEBOOK reading in a critic pass); NEW chat per 66-day episode (story bible = memory). ep0_full.py / thumb_ep0b.py = legacy, frozen.
 - 14 DEC PACE + CLEANUP: EP0 v6 = pauses <= 0.4 s + 1.08x (retime.py, rules 2.3/5.6). Checklist of every EP0 mistake: `skills/studio/checklist.md` (use before every video gate). Old scripts / samples / pixel engine removed.
 - 14 DEC QUALITY GATE (rule 1.10): qa_gate.py -> critic self-pass (all >= 7) -> sign; hook blocks SendUserFile without PASS. EP0 v4 = first video through it: PASS (fixed empty frame 1:25, cliche line 1:47, 2-line caption, cut timer digits, journey tag). Open: his real line for "internet hands out chances".

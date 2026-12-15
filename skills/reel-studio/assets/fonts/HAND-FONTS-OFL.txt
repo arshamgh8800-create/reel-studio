@@ -1,0 +1,1 @@
+PatrickHand + GochiHand: SIL Open Font License 1.1 (Google Fonts, via @fontsource npm).

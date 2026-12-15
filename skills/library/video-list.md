@@ -19,10 +19,10 @@ Short topics = a POOL: swap any not-made topic for one closer to his real week (
 | 13 | Why your brain quits on day 3 | BRAIN LAB | Tue 15 Dec 03:00 | – | ⏰ Made, schedule it |
 | 14 | Perfectionist me vs Action me (his real 146-day gap + clips) | VERSUS | Wed 16 Dec 03:00 | Mon 14 Dec | ⏰ Scheduled by him 13 Dec `media/shorts/perfect14/` |
 | 15 | Cut from EP1 (strongest moment, 60-70 s) | EPISODE CUT | Fri 18 Dec 03:00 | Wed 16 Dec | ○ Not made |
-| 16 | EP 3 The Bar: who hangs on longest (+ Rage) | MINDSET RACE | Sat 19 Dec 03:00 | Thu 17 Dec | ○ Not made |
+| 16 | The Glow (silent story, his real phone urge, NO NARRATOR test 1/3) `scenarios/shorts/glow16.md` | SILENT STORY | Sat 19 Dec 03:00 | Thu 17 Dec | ⏰ Made 15 Dec `media/shorts/glow16/`, schedule it |
 | 17 | Cut from EP2 (strongest moment, 60-70 s) | EPISODE CUT | Mon 21 Dec 03:00 | Sat 19 Dec | ○ Not made |
-| 18 | Cheap dopamine vs earned dopamine | BRAIN LAB | Tue 22 Dec 03:00 | Sun 20 Dec | ○ Not made |
-| 19 | "I have to win" vs "I need to win" | VERSUS | Wed 23 Dec 03:00 | Mon 21 Dec | ○ Not made |
+| 18 | Cheap dopamine vs earned dopamine (NO NARRATOR test) | BRAIN LAB | Tue 22 Dec 03:00 | Sun 20 Dec | ○ Not made |
+| 19 | "I have to win" vs "I need to win" (NO NARRATOR test) | VERSUS | Wed 23 Dec 03:00 | Mon 21 Dec | ○ Not made |
 | 20 | Cut from EP3 (strongest moment, 60-70 s) | EPISODE CUT | Fri 25 Dec 03:00 | Wed 23 Dec | ○ Not made |
 | 21 | EP 4 The Escape Room: who gets out first | MINDSET RACE | Sat 26 Dec 03:00 | Thu 24 Dec | ○ Not made |
 | 22 | Cut from EP4 (strongest moment, 60-70 s) | EPISODE CUT | Mon 28 Dec 03:00 | Sat 26 Dec | ○ Not made |
@@ -68,7 +68,7 @@ Short topics = a POOL: swap any not-made topic for one closer to his real week (
 ## Long videos (66-day series)
 | Episode | Title [closest old topic] | YouTube publish | Ready by | Status |
 |---|---|---|---|---|
-| EP0 | Day 0 of 66: How not to be a monkey (origin) | Tue 15 Dec 18:00 (moved from 13 Dec) | Mon 14 Dec | ⏰ Scheduled by him 14 Dec (title A, playlist 66 Days) `media/longs/ep0/` (3:55) |
+| EP0 | Day 0 of 66: How not to be a monkey (origin) | Tue 15 Dec 18:00 (moved from 13 Dec) | Mon 14 Dec | ✅ Posted 15 Dec `media/longs/ep0/` (4:06) |
 | EP1 | Days 1-3: the first 90 minutes [L2 Why you can't stop scrolling] | Thu 17 Dec 22:00 | Tue 15 Dec | ○ check |
 | EP2 | Days 4-6: novelty is gone [L1 What 7 days of monk mode does to your brain] | Sun 20 Dec 18:00 | Fri 18 Dec | ○ check |
 | EP3 | Days 7-10: week-1 numbers [L5 Cheap vs earned dopamine] | Thu 24 Dec 22:00 | Tue 22 Dec | ○ check |

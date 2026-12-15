@@ -14,6 +14,20 @@ Dark / cream grid backgrounds switched per section, rounded cards with soft shad
 inside a blue selection box, counters / bars / pills, cursor clicks. Palette = constants in `ui.py` (never invent brand colours).
 Style card `references/style-ui-explainer.md`; 7 brand signatures (>= 5 per video) + banned look in `references/brand-style.md`.
 Footage only inside UI windows (never full screen) - see `skills/rules-footage/SKILL.md`.
+- **STORY LOOK (user approved 15 Dec, #16 The Glow)** for silent stories (and next the longs' animation): engine `skills/reel-studio/scripts/glow.py`.
+  Warm paper texture + wobbly hand lines that boil every 3 frames, mood colours (dark blue night / warm beige day), bloom, vignette,
+  PatrickHand font, accents only phone-blue / notification-red / lamp-amber. Dee v2 = profile, filled body, face acts (tired / focus / closed).
+  The Glow (his phone urge) = a smoky dark copy of Dee (same cap + body, one red eye), legs melt into smoke from the phone; its SIZE = the habit's state.
+  Dee always IN FRONT of the Glow (`dee_mask`). Built from the 2 references in `skills/library/archive/references/`.
+- **STORY LOOK (user approved 15 Dec, #16 The Glow)** for silent stories (and next the longs' animation): engine `skills/reel-studio/scripts/glow.py`.
+  Warm paper texture + wobbly hand lines that boil every 3 frames, mood colours (dark blue night / warm beige day), bloom, vignette,
+  PatrickHand font, accents only phone-blue / notification-red / lamp-amber. Dee v2 = profile, filled body, face acts (tired / focus / closed).
+  The Glow (his phone urge) = a smoky dark copy of Dee (same cap + body, one red eye), legs melt into smoke from the phone; its SIZE = the habit's state.
+  Dee always IN FRONT of the Glow (`dee_mask`). Built from the 2 references in `skills/library/archive/references/`.
+
+_STORY LOOK - the Glow (user 15 Dec):_ the Glow = smoky dark copy of Dee with **NO cap** (bald round head), red eye; a red
+jagged GRIN shows while it speaks or laughs (`glow_char(grin=)`). Its lines = black smoke speech cloud + red words + puff-tail to
+it (`cloud()` in `glow16_build.py`); Dee's own lines stay plain ink text.
 
 ## 5.2 The cast = 4 fixed characters, TWO looks only
 _user 11 Dec_

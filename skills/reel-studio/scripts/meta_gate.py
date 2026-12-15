@@ -195,7 +195,8 @@ def main():
         tags_line = [l for l in d.splitlines() if l.strip()][-1]
         hs = re.findall(r'#(\w+)', d); info['hashtags'] = hs
         if len(hs) != 5: F('description', f'{len(hs)} hashtags (rule 2.6, user 14 Dec: exactly 5 = 3 core + 2 for this video)')
-        if [h.lower() for h in hs[:3]] != CORE_TAGS: F('description', f'first 3 hashtags must be the core set #{" #".join(CORE_TAGS)} (same on every video, they show above the title)')
+        core = ['shorts', 'selfimprovement', 'discipline'] if 'shorts' in [h.lower() for h in hs[:1]] else CORE_TAGS   # Shorts core (user 15 Dec)
+        if [h.lower() for h in hs[:3]] != core: F('description', f'first 3 hashtags must be the core set #{" #".join(CORE_TAGS)} (same on every video, they show above the title)')
         if hs and not all(h in tags_line for h in hs): F('description', 'hashtags must sit together on the LAST line (first 3 show above the title)')
         if len(set(h.lower() for h in hs)) < len(hs): F('description', 'duplicate hashtag')
         if kind == 'short' and 'shorts' not in [h.lower() for h in hs]: F('description', 'Shorts: include #shorts')

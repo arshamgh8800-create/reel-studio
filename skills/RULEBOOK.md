@@ -81,6 +81,12 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 ## Change log (newest first)
 | date | rule | change |
 |---|---|---|
+| 15 Dec | 2.6 | YT description: always 5 hashtags = #shorts #selfimprovement #discipline + 2 per video |
+| 15 Dec | 2.3 | Silent story clarity checklist (9 points) from all #16 mistakes; lessons file archive/videos/short16 |
+| 15 Dec | 3.1 | Silent story: Dee heard too (voice Lip, white cloud); clarity rules from ref deep pass |
+| 15 Dec | 3.1 + 5.1 | Glow: no cap; its lines voiced (Grav) + black cloud red text; laughs/sighs on screen are heard |
+| 15 Dec | 5.1 + 3.5 + 3.6 | STORY LOOK engine glow.py (paper, hand lines, the Glow = smoky dark Dee), real foley SFX + ElevenLabs Music with a timed arc (EP0 synth loop rejected) |
+| 15 Dec | 3.1 | No-narrator TEST on Shorts #16, #18, #19 (cuts keep voice); longs keep narrator with ~30% fewer words + wordless stretches; verdict by data |
 | 13 Dec | series-66 | Promise = build a SYSTEM in 66 days: 90 min core + one piece per real problem; episode topic = biggest real problem; theme table = reserve; EP0 CH6 end changed |
 | 13 Dec | 1.4 | Posting text for IG + YouTube + TikTok written in the chat reply itself, not only in metadata.md |
 | 13 Dec | 2.3 | Shorts 45-55 s (~50 s, ~135 words) instead of >= 65 s |

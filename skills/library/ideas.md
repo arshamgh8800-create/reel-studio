@@ -36,3 +36,5 @@ LU FILES: Lu lives in your bed (phone at night) · Lu works for a company · Lu 
 RULES: My 12 daily rules (day 59 checklist) · How to lock in: a 5-step protocol · 5 things to delete before 2027 · For the next 90 days, disappear · Dee's room: the night-before checklist · The 3-rule morning · Winter Arc: the last 30 days
 FABLE: The farmer who checked the seed every hour · Do you need motivation to brush your teeth? · The curse of discipline · The boy who saved one brick a day · The candle and the lighter · The man who left on January 8 · The bridge built one plank a night · The river and the rock
 EXPERIMENT (now inside the 66-day episodes): Become unrecognizable by 2027 · 20 push-ups a day, day 1 to 180 · No sugar for 14 days · Phone in the kitchen for 30 nights · Fix your whole life in 1 night · 1 hour without a screen after waking · Cold walk instead of the phone
+
+- MINDSET RACE EP 3 The Bar: who hangs on longest (+ Rage) - moved back to the pool 15 Dec (slot #16 given to 'The Glow').
