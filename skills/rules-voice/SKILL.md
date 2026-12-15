@@ -44,6 +44,8 @@ _approved 8 Dec, "عالی بود"_
   thud tick whoosh whip snap impact riser glitch swipe type cash heartbeat; soft swish on every cut (automatic).
   Riser ~1 s before a reveal, impact on the reveal, glitch on temptation / phone, cash/ding on a win.
 - Long videos: diegetic / ambient SFX (clock, rain, steps, door, room tone), NOT a pop on every motion; silence (music drops) right before the realisation.
+- STORY LOOK / silent stories (15 Dec): real recorded-style foley only on real events (pen, eraser, page flip, paper rip, door, timer, phone buzz),
+  made with ElevenLabs Sound Effects v3 (1-17 credits each), stored in `media/<kind>/<name>/audio/`; night shots get a quiet room tone.
 
 ## 3.6 Music
 - Only our own synthesized music (`ui.build_audio`, `score_acts`) or properly licensed tracks.

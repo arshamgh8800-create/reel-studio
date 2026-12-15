@@ -25,7 +25,11 @@ def _noise(n, seed, amp, freq=3.0):
     return out
 
 
+BOIL = 0
+
+
 def wobble(pts, seed, amp=1.6, closed=False):
+    seed = seed + BOIL * 7919
     """resample a polyline and push it sideways by smooth noise = the hand-drawn wobble."""
     p = np.array(pts, float)
     if closed: p = np.vstack([p, p[:1]])
@@ -79,12 +83,26 @@ POSES = {   # local coords, hip = (0,0), unit px at scale 1
                       kn=(8, 88), ft=(8, 172), phone=(128, -206)),
     'sit_write': dict(neck=(22, -148), head=(40, -206), sh=(16, -128), el=(52, -62), ha=(118, -74),
                       kn=(96, 2), ft=(104, 96), phone=None),
+    'hug': dict(neck=(20, -128), head=(56, -164), sh=(16, -110), el=(84, -66), ha=(62, -40),
+                kn=(76, -86), ft=(104, 0), phone=None),
+    'walkA': dict(neck=(8, -150), head=(20, -212), sh=(10, -130), el=(46, -94), ha=(88, -104),
+                  kn=(30, 80), ft=(20, 160), kn2=(-14, 82), ft2=(-46, 150), phone=(100, -112)),
+    'walkB': dict(neck=(8, -146), head=(20, -208), sh=(10, -126), el=(46, -90), ha=(88, -100),
+                  kn=(-6, 82), ft=(-34, 154), kn2=(22, 80), ft2=(34, 158), phone=(100, -108)),
+    # the Glow's pose: standing hunched over, no legs (they melt into smoke), arm reaching down
+    'loom': dict(neck=(34, -150), head=(62, -204), sh=(26, -128), el=(70, -82), ha=(118, -60),
+                 kn=(10, 80), ft=(10, 150), phone=None),
 }
 
 
-def dee(d, pose, x, y, sc=1.0, rot=0, face='tired', seed=1, draw_legs=True, upto=None):
-    P = POSES[pose]; ca, sa = math.cos(math.radians(rot)), math.sin(math.radians(rot))
-    T = lambda p: S(x + (p[0] * ca - p[1] * sa) * sc, y + (p[0] * sa + p[1] * ca) * sc)
+def dee(d, pose, x, y, sc=1.0, rot=0, face='tired', seed=1, draw_legs=True, upto=None, flip=False, col=None):
+    P = POSES[pose]; ca, sa = math.cos(math.radians(rot)), math.sin(math.radians(rot)); fx = -1 if flip else 1
+    T = lambda p: S(x + (p[0] * fx * ca - p[1] * sa) * sc, y + (p[0] * fx * sa + p[1] * ca) * sc)
+    if col:   # one-colour silhouette (used to build the Glow)
+        C0 = dict(C); [C.__setitem__(k, col) for k in ('ink', 'skin', 'hood', 'pants', 'cap')]
+    if draw_legs and 'kn2' in P:
+        stroke(d, [T((0, 0)), T(P['kn2']), T(P['ft2'])], (C['pants'] if isinstance(C['pants'], int) else tuple(int(c * 0.8) for c in C['pants'])), 30 * sc, seed + 11)
+        f = T(P['ft2']); d.ellipse([f[0] - 4 * SS, f[1] - 14 * SS * sc, f[0] + 34 * SS * sc, f[1] + 8 * SS * sc], fill=C['ink'])
     if draw_legs:
         stroke(d, [T((0, 0)), T(P['kn']), T(P['ft'])], C['pants'], 30 * sc, seed + 1)
         f = T(P['ft']); d.ellipse([f[0] - 4 * SS, f[1] - 14 * SS * sc, f[0] + 34 * SS * sc, f[1] + 8 * SS * sc], fill=C['ink'])
@@ -103,7 +121,7 @@ def dee(d, pose, x, y, sc=1.0, rot=0, face='tired', seed=1, draw_legs=True, upto
     # head
     hx, hy = hd
     shape(d, [(hx + px, hy + py) for px, py in ell(0, 0, r, r * 1.04)], C['skin'], seed + 4, 3.4)
-    rr = lambda ax, ay: (hx + (ax * ca - ay * sa) * r, hy + (ax * sa + ay * ca) * r)
+    rr = lambda ax, ay: (hx + (ax * fx * ca - ay * sa) * r, hy + (ax * fx * sa + ay * ca) * r)
     # cap: dome on top + brim to the front (right before rotation)
     dome = [rr(math.cos(math.radians(a)) * 1.04, math.sin(math.radians(a)) * 1.06 - 0.08) for a in np.linspace(185, 355, 20)]
     dome += [rr(0.98, -0.18), rr(-1.0, -0.12)]
@@ -111,7 +129,10 @@ def dee(d, pose, x, y, sc=1.0, rot=0, face='tired', seed=1, draw_legs=True, upto
     shape(d, [rr(0.55, -0.32), rr(1.42, -0.26), rr(1.40, -0.14), rr(0.55, -0.16)], C['cap'], seed + 6, 3.0)
     # face (profile): eye, lid, brow, mouth
     ex, ey = rr(0.52, 0.06); er = 0.1 * r
-    d.ellipse([ex - er * 0.8, ey - er, ex + er * 0.8, ey + er], fill=C['ink'])
+    if face != 'closed': d.ellipse([ex - er * 0.8, ey - er, ex + er * 0.8, ey + er], fill=C['ink'])
+    if face == 'closed':
+        d.line(wobble([rr(0.38, 0.08), rr(0.66, 0.12)], seed + 7, 0.6), fill=C['ink'], width=int(3.4 * SS))
+        d.line(wobble([rr(0.36, -0.16), rr(0.64, -0.24)], seed + 8, 0.6), fill=C['ink'], width=int(3.4 * SS))
     if face == 'tired':        # heavy lid over the top half of the eye
         d.chord([ex - er * 1.3, ey - er * 1.6, ex + er * 1.3, ey + er * 0.9], 180, 360, fill=C['skin'])
         d.line(wobble([rr(0.36, 0.0), rr(0.68, 0.02)], seed + 7, 0.6), fill=C['ink'], width=int(3 * SS))
@@ -120,10 +141,14 @@ def dee(d, pose, x, y, sc=1.0, rot=0, face='tired', seed=1, draw_legs=True, upto
         d.line(wobble([rr(0.34, -0.2), rr(0.7, -0.12)], seed + 8, 0.6), fill=C['ink'], width=int(4 * SS))
     d.line(wobble([rr(0.6, 0.48), rr(0.8, 0.44)], seed + 9, 0.5), fill=C['ink'], width=int(3 * SS))
     d.ellipse([*rr(-0.12, 0.05), *rr(0.02, 0.25)], outline=C['ink'], width=int(2.6 * SS)) if False else None
-    if P['phone']:
+    if P.get('phone'):
         p = T(P['phone']); pw, ph = 22 * sc * SS, 40 * sc * SS
-        d.rounded_rectangle([p[0] - pw, p[1] - ph, p[0] + pw, p[1] + ph], radius=int(7 * SS), fill=(20, 22, 30), outline=C['ink'], width=int(3 * SS))
-    return {k: (T(v)[0] / SS, T(v)[1] / SS) for k, v in P.items() if v}
+        d.rounded_rectangle([p[0] - pw, p[1] - ph, p[0] + pw, p[1] + ph], radius=int(7 * SS), fill=C['ink'] if isinstance(C['ink'], int) else (20, 22, 30), outline=C['ink'], width=int(3 * SS))
+    J = {k: (T(v)[0] / SS, T(v)[1] / SS) for k, v in P.items() if v}
+    ex, ey = rr(0.52, 0.06)
+    J['eye'] = (ex / SS, ey / SS)
+    if col: C.update(C0)
+    return J
 
 
 # ---------------- THE GLOW (numpy smoke) ----------------
@@ -170,6 +195,41 @@ def glow_layer(src, top, t=0.0, size=1.0, seed=7, eye=1.0, spread=1.0, bend=0.0,
         light += (core[..., None] * 1.8 + bloom[..., None] * 0.6) * eye * np.array([1.0, 0.22, 0.2], np.float32)
         soft = soft * (1 - np.clip(core * 1.5, 0, 1))
     return light, soft * 0.97
+
+
+def glow_char(anchor, src=None, sc=1.0, flip=True, pose='loom', t=0.0, seed=7, eye=1.0, melt=1.0, rot=0):
+    """the Glow as a CHARACTER: a smoky dark copy of Dee (same head, cap, hunched body), legs melt into a smoke tail
+    that ends in the phone (src). Returns (additive light, alpha) at final res + its eye position."""
+    m = Image.new('L', (W * SS, H * SS), 0); md = ImageDraw.Draw(m)
+    J = dee(md, pose, anchor[0], anchor[1], sc, rot=rot, face='none', seed=seed, draw_legs=False, flip=flip, col=255)
+    m = m.resize((W, H), Image.LANCZOS)
+    a = np.asarray(m, np.float32) / 255
+    # warp the silhouette with rising noise = smoke edges
+    n1 = _fbm(seed, t); n2 = _fbm(seed + 1, t * 0.8)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    dx = (n1 - 0.5) * 34 * sc; dy = (n2 - 0.5) * 24 * sc - 6
+    sx = np.clip(xx + dx, 0, W - 1).astype(np.int32); sy = np.clip(yy + dy, 0, H - 1).astype(np.int32)
+    a = a[sy, sx]
+    a = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.5)), np.float32) / 255
+    # smoke tail: from the hip down to the phone (the legs are smoke)
+    if src is not None:
+        tl, ta = glow_layer(src, (anchor[0], anchor[1] - 20 * sc), t=t, size=0.55 * sc, seed=seed + 3, eye=0, spread=0.55 * melt)
+        a = np.maximum(a, ta)
+    # wisps rising off the head and shoulders
+    up = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(10)), np.float32) / 255
+    a = np.clip(np.maximum(a, up * np.clip((n1 - 0.58) * 5, 0, 1) * 0.8), 0, 1)
+    ai = Image.fromarray((a * 255).astype(np.uint8))
+    rim = np.clip(np.asarray(ai.filter(ImageFilter.GaussianBlur(7)), np.float32) / 255 - a * 0.9, 0, 1)
+    halo = np.asarray(ai.filter(ImageFilter.GaussianBlur(60)), np.float32) / 255
+    inner = np.clip((n2 - 0.55) * 3, 0, 1) * a * 0.14
+    light = (rim[..., None] * 1.7 + (halo * (1 - a * 0.9))[..., None] * 0.25 + inner[..., None]) * np.array(C['blue'], np.float32) / 255
+    ex, ey = J['eye']
+    if eye > 0:
+        dd = (xx - ex) ** 2 + (yy - ey) ** 2
+        core = np.exp(-dd / (2 * (4.5 * sc) ** 2)); bloom = np.exp(-dd / (2 * (20 * sc) ** 2))
+        light += (core[..., None] * 1.9 + bloom[..., None] * 0.45) * eye * np.array([1.0, 0.22, 0.2], np.float32)
+        a = a * (1 - np.clip(core * 1.5, 0, 1))
+    return light, a * 0.97, (ex, ey)
 
 
 # ---------------- post: grade, bloom, paper, vignette, grain ----------------
@@ -260,8 +320,9 @@ def scene_night_bed(t=0.0, rise=1.0, whisper='Just one look.', size=1.0):
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     pl = np.exp(-((xx - ph[0]) ** 2 + (yy - ph[1] - 40) ** 2) / (2 * 110 ** 2))[..., None] * np.array([0.3, 0.5, 0.95], np.float32)
     cl = np.exp(-((xx - 115) ** 2 + (yy - 1090) ** 2) / (2 * 60 ** 2))[..., None] * np.array([0.5, 0.08, 0.06], np.float32)
-    top = (ph[0] + 40, ph[1] - 560 * rise)
-    gl, ga = glow_layer((ph[0], ph[1] - 18), top, t=t, size=size, bend=150, look=(-1.2, 1.0))
+    # the Glow stands up out of the phone, a dark smoky copy of him, hunched over his face
+    anc = (ph[0] + 250, ph[1] - 60 - 200 * rise)
+    gl, ga, _ = glow_char(anc, src=(ph[0], ph[1] - 16), sc=1.45 * size, flip=True, t=t, rot=-22)
     out = finish(im, light=pl + cl + gl, glow_alpha=ga, grade=(0.66, 0.7, 0.92), paper=0.5, vign=0.7, bloom=0.6)
     return text(out, whisper, 1500, 72) if whisper else out
 
