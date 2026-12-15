@@ -61,3 +61,7 @@ _approved 8 Dec, "عالی بود"_
 - PC-only options (need his PC + GPU via Remote Control): ACE-Step music.
 - EP0 synth loop was rejected (15 Dec). New default: ElevenLabs Music v2.5 instrumental, prompt written as a timed arc that matches the
   scenario (quiet -> silence at the low point -> beat on the turn -> calm end), 2 takes (~390 credits each), pick by loudness arc; cut visuals to the music.
+
+- FILM SCORE IN CUES (user 15 Dec, #16): one cue per emotion of the story (e.g. tempt -> sad -> silence -> BOOM on the hero's 'No' ->
+  build -> peak -> resolve), each a short ElevenLabs Music call (`instrumental: true`), placed with adelay + fades = exact sync.
+  One long prompt with timings drifts (#16 test: peak came 5 s late). Cost ~7.5 credits / second.

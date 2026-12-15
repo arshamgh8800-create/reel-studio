@@ -1,6 +1,7 @@
 # Content library - map + current status
 
 ## STATUS (update at the end of every session) - 15 Dec 2026
+- 15 DEC #16 FINAL candidate: washer removed, Voice reacts to every no, tally after each answer, 4-cue film score (music_d1-4). ElevenLabs ~23.8k left.
 - 15 DEC #16 v3 got a CUSTOM cinematic score (music_c, 412 cr) - audio swapped only (`later16v3_build.py remux`, no video render). Scribe check cost 302 cr (not free). ElevenLabs ~24.3k left.
 - 15 DEC video 16 v3 'LATER clear cut' DONE (55 s): goal sticky frame 1, dream bubble, LAST VIDEO counter x3, Dee HEARD (3 lines). Engine `scripts/later16v3_build.py`. Ref deep pass 2 in `archive/references/ill-start-tomorrow.md`. ElevenLabs ~25.1k left.
 - 15 DEC video 16 REBUILT as v2 'LATER' (his new order: pro script, clear story, the Voice speaks, Dee lines = white cloud text). Engine `scripts/later16_build.py`, scenario `scenarios/shorts/glow16.md` v2. ~155 credits (~25.2k left). Publish Sat 19 Dec 03:00.

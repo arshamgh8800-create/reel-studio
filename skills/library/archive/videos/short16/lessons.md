@@ -14,3 +14,8 @@
 12. Every villain line the hero beats needs an ANSWER + an action (Day 2: 'It counts.' + a tally line).
 13. Notebook date was 15 DEC on every day -> dates must match the day (13/14/15 Dec).
 14. Cheap fixes: change sound only = `remux`; change a few seconds = `patch A B` (renders only those frames).
+15. Washing machine scene did not belong (user): the Voice = HIS OWN laziness, every scene must be about that fight. Removed.
+16. The Voice must REACT to every 'no': shrink + growl (angry) or whimper (sad).
+17. Every time it tries to trick him: he answers (heard) -> then draws ONE line at URGES in the notebook.
+18. Music = film score in CUES per emotion (tempt / sad / silence -> boom on his 'No' / build / resolve), not one generic track.
+    One long prompt does not follow timings -> make 4 short cues and place them with adelay (exact sync).

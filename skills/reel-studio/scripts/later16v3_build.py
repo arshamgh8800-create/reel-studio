@@ -16,12 +16,17 @@ OFF = [0.0]                                  # current shot offset (old v2 time 
 # the Voice (black cloud, red) and Dee (white cloud, ink, HEARD): (file, voice start, bubble from, to, text)
 VL = [('r1', 1.9, 1.8, 4.6, 'Tomorrow. Do it properly.'), ('v1', 6.9, 6.8, 8.6, 'Just one look.'),
       ('v3', 13.7, 13.6, 17.9, 'It has to be perfect first.'), ('q4', 22.6, 22.5, 26.8, "You're tired. Rest."),
-      ('q5', 29.8, 29.7, 30.7, 'Tomorrow.'), ('v5', 33.4, 33.3, 35.4, 'Just check once.'),
-      ('q6', 40.7, 40.6, 42.2, "Today doesn't count."), ('r2', 48.5, 48.4, 49.9, 'Just check once?')]
-DEE = [('d1', 8.7, 8.6, 10.0, 'Okay... tomorrow.'), ('d2', 30.8, 30.7, 32.0, 'No. Today.'), ('d3', 50.2, 50.0, 52.0, 'Later.'), ('d4', 42.4, 42.3, 43.4, 'It counts.')]
+      ('q5', 29.8, 29.7, 30.7, 'Tomorrow.'), ('v5', 32.6, 32.5, 34.0, 'Just check once.'),
+      ('q6', 37.6, 37.5, 39.2, "Today doesn't count."), ('r2', 47.9, 47.8, 49.3, 'Just check once?')]
+DEE = [('d1', 8.7, 8.6, 10.0, 'Okay... tomorrow.'), ('d2', 30.8, 30.7, 32.0, 'No. Today.'), ('d5', 34.2, 34.1, 35.2, 'Not now.'),
+       ('d4', 39.4, 39.3, 40.6, 'It counts.'), ('d3', 49.5, 49.4, 50.8, 'Later.')]
+# every 'no' hurts the Voice: it shrinks + growls (angry) or whimpers (sad). After each answer Dee draws a line at URGES.
+HURT = [('growl', 31.3, 0.8), ('whimper', 34.9, 1.0), ('growl', 40.1, 0.7), ('whimper', 50.1, 1.0)]
+TALLY = {1: 35.8, 2: 41.0, 3: 51.2}
+hurt = lambda t, t0: ease((t - t0) / 0.5)
 LAUGH = [('laugh1', 11.7, 0.9)]
 L.TAILS = [(0, 3, (60, 1960)), (3, 6, (330, 700)), (6, 10, (300, 760)), (13, 18, (60, 1960)), (21, 27, (700, 960)),
-           (29, 32, (300, 820)), (32, 36, (560, 1500)), (40, 44, (170, 1300)), (48, 50, (640, 930))]
+           (29, 32, (300, 820)), (32, 35.2, (560, 1500)), (37, 40.6, (170, 1300)), (47.5, 50.8, (690, 930))]
 VDUR = {}
 
 
@@ -45,7 +50,7 @@ def at(fn, off, **kw):
 
 def talk(img, t):
     for n, v, a, b, s in VL:
-        if a <= t <= b: img = L.cloud(img, s, 1640 if 33 <= t < 36 else 1520, t, a, b, size=64 if n == 'v5' else 76)
+        if a <= t <= b: img = L.cloud(img, s, 1640 if 32 <= t < 35.2 else 1520, t, a, b, size=64 if n == 'v5' else 76)
     for n, v, a, b, s in DEE:
         if a <= t <= b: img = L.cloud(img, s, 1520, t, a, b, size=76, fill=(250, 247, 240), col=INK, tail=False)
     return img
@@ -145,28 +150,52 @@ def sh_rewrite(t, k):
     return L.label(finish(im, grade=(1, 0.96, 0.9), paper=1, vign=0.5, bloom=0.3), 'DECEMBER')
 
 
+def sh_door1(t, k):
+    """Day 1: door shut on the Voice; it begs, he says 'Not now.', it whimpers and shrinks."""
+    im, d = B.day_room(1500)
+    shape(d, rrect(*S(220, 180), *S(860, 1502), 8 * SS), (150, 112, 80), 800, 3.6)
+    shape(d, rrect(*S(270, 240), *S(810, 1470), 6 * SS), (166, 126, 92), 801, 2.8)
+    d.ellipse([*S(760, 860), *S(800, 900)], fill=C['ink']); d.rectangle([*S(230, 1484), *S(850, 1502)], fill=(14, 16, 26))
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); h = hurt(t, 34.9)
+    leak = np.exp(-((xx - 540) ** 2 / (2 * 300 ** 2) + (yy - 1510) ** 2 / (2 * 30 ** 2)))[..., None] * np.array([0.25, 0.45, 0.95], np.float32) * (1 - 0.6 * h)
+    gl, ga = G.glow_layer((420, 1500), (600 - 120 * h, 1494), t=t, size=0.3 * (1 - 0.6 * h), spread=0.4, eye=1.0 - 0.5 * h, look=(0.3, 0.1))
+    out = finish(im, light=leak + gl, glow_alpha=ga, grade=(1, 0.97, 0.92), paper=1, vign=0.5, bloom=0.4)
+    dd = ImageDraw.Draw(out); dd.rounded_rectangle([90, 170, 990, 310], radius=18, fill=(250, 247, 240), outline=INK, width=3)
+    dd.text((120, 182), 'Ward et al., 2017:', font=ImageFont.truetype(FONT, 40), fill=C['red'])
+    dd.text((120, 236), 'a phone in sight lowers focus, even when off', font=ImageFont.truetype(FONT, 40), fill=INK)
+    return meter(L.label(B.push(out, (t - 32) / 3.2, 0.05), 'DAY 1'), 1)
+
+
+def notebook(t, day, t0):
+    """after every answer: one line at URGES (tallies = day number; today's line drawn at TALLY[day])."""
+    out = G.scene_notebook(day=day, tallies=(day - 1) + (1 if t > TALLY[day] else 0), tick=False)
+    return meter(L.label(B.push(out, (t - t0) / 1.5, 0.04), f'DAY {day} - EVERY NO = 1 LINE'), day)
+
+
+def sh_day2(t, k):
+    """Day 2 at the desk: the Voice grows at the door gap 'Today doesn't count.' -> 'It counts.' -> it growls and shrinks."""
+    h = hurt(t, 40.1); grow = ease((t - 37.0) / 0.8)
+    out = L.room_desk(t, phone=False, timer=f'{90 - int((t - 37) * 4)}:00', door_glow=(0.25 + 0.4 * grow) * (1 - 0.75 * h),
+                      sticky=['DAY 2', '90 min.', 'phone out.'], lines=[('VIDEO 1 - EDIT', 22, C['ink'])])
+    return meter(L.label(out, 'DAY 2'), 2)
+
+
 def sh_day3(t, k):
-    if t < 46.0:
-        out = L.room_desk(t, phone=False, timer='00:00', door_glow=0.12, lines=[('UPLOADING', 22, C['ink']), ('100%', 24, GREEN)])
-        return meter(L.label(tripod(out, rec=t > 44.3), 'DAY 3'), 3)
-    return meter(counter('TODAY', GREEN, 'DAY 3', (t - 46) / 2), 3)
+    if t < 45.0:
+        out = L.room_desk(t, phone=False, timer='00:00', door_glow=0.1, lines=[('UPLOADING', 22, C['ink']), ('100%', 24, GREEN)])
+        return meter(L.label(tripod(out, rec=t > 42.8), 'DAY 3'), 3)
+    return meter(counter('TODAY', GREEN, 'DAY 3', (t - 45) / 2.5), 3)
 
 
 def sh_payoff(t, k):
     out = L.room_desk(t, phone=True, timer='00:00', lines=[('VIDEO 2', 22, C['ink']), ('script...', 22, None)])
-    gl, ga, _ = glow_char((690, 960), src=(660, 990), sc=0.42, flip=True, t=t, rot=0, grin=grin_new(t))
+    h = hurt(t, 50.1)
+    gl, ga, _ = glow_char((690, 960 + 30 * h), src=(660, 990), sc=0.42 * (1 - 0.55 * h), flip=True, t=t, rot=0, eye=1 - 0.6 * h, grin=grin_new(t))
     f = np.asarray(out, np.float32) / 255
     f = f * (1 - ga[..., None]) + np.array((6, 8, 16), np.float32) / 255 * ga[..., None]
     f = 1 - (1 - f) * (1 - np.clip(gl, 0, 1))
     out = Image.fromarray((f * 255).clip(0, 255).astype(np.uint8))
     return meter(L.label(tripod(out), 'DAY 3'), 3)
-
-
-def sh_day2v(t, k):
-    """Day 2: the Voice 'Today doesn't count.' -> Dee answers 'It counts.' -> draws his line in the notebook (user 15 Dec)."""
-    if t < 43.4: return at(L.sh_day2, -3.0)(t, k)
-    out = G.scene_notebook(day=2, tallies=1 if t > 43.6 else 0, tick=False)
-    return meter(L.label(B.push(out, (t - 43.4) / 0.6, 0.03), 'DAY 2 - URGE = 1 LINE'), 2)
 
 
 def sh_end(t, k):
@@ -178,8 +207,9 @@ def sh_end(t, k):
 
 SHOTS = [(0, 3, sh_goal), (3, 6, sh_dream), (6, 10, sh_desk19), (10, 13, at(L.sh_clock, -2.0)), (13, 18, at(L.sh_calendar, 2.0)),
          (18, 21, sh_counter), (21, 27, sh_low), (27, 29.5, sh_rewrite), (29.5, 32, at(L.sh_low, -3.8, turn=True)),
-         (32, 36, at(L.sh_day1, -1.0)), (36, 40, at(L.sh_work1, -3.0)), (40, 44, sh_day2v), (44, 48, sh_day3),
-         (48, 52, sh_payoff), (52, 55, sh_end)]
+         (32, 35.2, sh_door1), (35.2, 37, lambda t, k: notebook(t, 1, 35.2)), (37, 40.6, sh_day2),
+         (40.6, 42.5, lambda t, k: notebook(t, 2, 40.6)), (42.5, 47.5, sh_day3), (47.5, 50.8, sh_payoff),
+         (50.8, 52, lambda t, k: notebook(t, 3, 50.8)), (52, 55, sh_end)]
 
 
 def frame(i):
@@ -192,15 +222,19 @@ def frame(i):
 SFX = [('pen', 0.1, 0.9), ('pen', 2.2, 0.7), ('buzz', 6.1, 0.9), ('tick', 10.1, 0.6), ('tick', 10.5, 0.6), ('tick', 10.9, 0.6),
        ('erase', 14.2, 0.9), ('erase', 15.1, 0.9), ('erase', 15.9, 0.8), ('flip', 16.0, 0.7), ('flip', 16.4, 0.7), ('flip', 16.8, 0.7),
        ('flip', 17.2, 0.7), ('tick', 18.4, 0.5), ('tick', 18.9, 0.5), ('tick', 19.4, 0.5), ('tick', 19.9, 0.5), ('pen', 27.1, 0.8),
-       ('pen', 28.1, 0.9), ('door', 32.1, 1.0), ('tick', 39.0, 1.0), ('washer', 40.0, 1.0), ('pen', 43.6, 1.0), ('beep', 44.1, 0.9), ('tick', 46.1, 0.8)]
-VO = [(n, v, 1.0) for n, v, a, b, s in VL] + [(n, v, 1.05) for n, v, a, b, s in DEE] + [(n, a, 0.9) for n, a, ln in LAUGH] + [('sigh', 21.3, 0.9)]
+       ('pen', 28.1, 0.9), ('door', 32.1, 1.0), ('tick', 37.1, 0.6), ('beep', 42.8, 0.9), ('tick', 45.1, 0.8)] + [('pen', a, 1.0) for a in TALLY.values()]
+VO = [(n, v, 1.0) for n, v, a, b, s in VL] + [(n, v, 1.05) for n, v, a, b, s in DEE] + [(n, a, 0.9) for n, a, ln in LAUGH] + [('sigh', 21.3, 0.9)] + [(n, a, v) for n, a, v in HURT]
 
 
 def audio():
     duck = '+'.join(f'between(t,{a - 0.1:.2f},{a + 2.2:.2f})' for n, a, v in VO)
-    mus = f'{AUD}/music_c.mp3' if os.path.exists(f'{AUD}/music_c.mp3') else f'{AUD}/music_b.mp3'   # music_c = custom score for v3
+    mus = f'{AUD}/music_d.wav'          # score in 4 cues: 0 tempt / 13 sad / silence / 30.7 boom on 'No. Today.' / 47.5 resolve
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + sum([['-i', f'{AUD}/music_d{i}.mp3'] for i in range(1, 5)], []) + ['-filter_complex',
+                    '[0]afade=t=out:st=12.9:d=0.6[a];[1]afade=t=in:d=0.5,afade=t=out:st=15.6:d=0.9,adelay=13000|13000[b];'
+                    '[2]afade=t=out:st=16.8:d=1.2,adelay=30700|30700[c];[3]afade=t=in:d=0.8,adelay=47500|47500[e];'
+                    '[a][b][c][e]amix=inputs=4:normalize=0,apad,atrim=0:55[m]', '-map', '[m]', mus], check=True)
     inp = ['-i', mus, '-stream_loop', '-1', '-i', f'{AUD}/room.mp3']; fl = []
-    fl.append(f"[0:a]{'' if 'music_c' in mus else f'atempo={52.03 / 55:.4f},'}volume='if(between(t,30.6,30.9)*{0 if 'music_c' in mus else 1},0.2,if({duck},0.42,1))':eval=frame,volume=0.85[m]")
+    fl.append(f"[0:a]volume='if({duck},0.42,1)':eval=frame,volume=0.85[m]")
     fl.append("[1:a]atrim=0:55,volume='if(lt(t,32),0.5,0)':eval=frame[r]")
     mix = ['[m]', '[r]']
     for j, (n, a, v) in enumerate(SFX + [(n, a, v * 1.9) for n, a, v in VO]):
