@@ -24,7 +24,8 @@ _all formats except SILENT STORY - FIXED_
 - **CHARACTER VOICES in silent stories (user 15 Dec):** "no narrator" = no voice-over, but the Glow (the tempter) IS heard:
   each of its lines plays as voice (ElevenLabs v4, voice **Grav `6qtlupOXBYtv2nYY2VgL`**, `[whispering]` tags, all lines in ONE take,
   cut by word timings) AND shows as text in a BLACK SMOKE CLOUD with RED words, tail pointing at the Glow (5.1). Any laugh, worry,
-  sigh or growl a face shows on screen is also HEARD at that moment (sound sits on the picture). Music ducks to 50% under its voice.
+  sigh or growl a face shows on screen is also HEARD. DEE IS HEARD TOO (user 15 Dec): few lines (agree -> refuse -> flip its word),
+  voice **Lip `DGqQmo441r9TwJq0migX`** (eleven_v4), shown in a WHITE cloud with ink words. Any at that moment (sound sits on the picture). Music ducks to 50% under its voice.
 
 ## 3.2 Voice file + word timings
 - curl the `content_url` (environment allows elevenlabsusercontent.com) into `media/<kind>/<name>/`.
