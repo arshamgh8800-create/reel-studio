@@ -33,7 +33,7 @@ He HAS a second device (15 Dec): it films every shot; his main phone is only the
 |---|---|---|---|---|---|
 | 1 | D03_away | block start | side 45 deg, desk height: hand takes the phone, walks out of frame | 5 s | 15 s |
 | 2 | D03_timer | block start | top-down: timer 90:00, start pressed (physical timer or laptop) | 4 s | 15 s |
-| 3 | D03_paper | experiment | top-down: writes DAY 3 - URGES on a blank page | 4 s | 15 s |
+| 3 | D03_paper | experiment | top-down, SAME notebook as Day 1 (EP0_18 style): new page `DAY 3 / 66` / `15 DEC` / `90 MIN - CONTENT ONLY` / `URGES:` (tally lines go after URGES, tick after the block) | 4 s | 15 s |
 | 4 | D03_work | the block | behind the shoulder, no face: typing, screen glow | 8 s | 30 s |
 | 5 | D03_urge | KEY shot | hand stops, reaches to the empty phone spot, then draws one tally line | 6 s | 20 s |
 | 6 | D03_tally | result | top-down: the paper with all lines, slow move in (no zoom) | 6 s | 20 s |
@@ -43,3 +43,5 @@ He HAS a second device (15 Dec): it films every shot; his main phone is only the
 | 10 | EP1_02 | urge chapter | top-down: the empty spot on the desk, hand rests there | 4 s | 15 s |
 | 11 | EP1_03 | ending | night: feet walking to the other room to get the phone after the block | 5 s | 20 s |
 Daily clips -> Drive `66days/DAILY/`, EP1_* -> `66days/EP1/`. Takes a/b/c. Sheet D01-D03 filled tonight.
+| 12 | EP1_04 | (optional, TRUE moment) | top-down: he writes the missed Day 2 page late: `DAY 2 / 66` / `14 DEC` / `90 MIN - CONTENT ONLY` / `FORGOT TO WRITE - WASHING MACHINE DAY` | 5 s | 15 s |
+Fact (15 Dec): Day 2 (Mon 14 Dec) he went to buy a washing machine and forgot to write the notebook page. Whether the 90 min was done on Day 2 = ask / from the sheet.
