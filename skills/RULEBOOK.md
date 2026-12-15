@@ -79,6 +79,7 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 ## Change log (newest first)
 | date | rule | change |
 |---|---|---|
+| 15 Dec | 3.1 + 5.1 | Glow: no cap; its lines voiced (Grav) + black cloud red text; laughs/sighs on screen are heard |
 | 15 Dec | 5.1 + 3.5 + 3.6 | STORY LOOK engine glow.py (paper, hand lines, the Glow = smoky dark Dee), real foley SFX + ElevenLabs Music with a timed arc (EP0 synth loop rejected) |
 | 15 Dec | 3.1 | No-narrator TEST on Shorts #16, #18, #19 (cuts keep voice); longs keep narrator with ~30% fewer words + wordless stretches; verdict by data |
 | 13 Dec | series-66 | Promise = build a SYSTEM in 66 days: 90 min core + one piece per real problem; episode topic = biggest real problem; theme table = reserve; EP0 CH6 end changed |

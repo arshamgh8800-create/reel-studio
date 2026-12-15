@@ -25,6 +25,10 @@ Footage only inside UI windows (never full screen) - see `skills/rules-footage/S
   The Glow (his phone urge) = a smoky dark copy of Dee (same cap + body, one red eye), legs melt into smoke from the phone; its SIZE = the habit's state.
   Dee always IN FRONT of the Glow (`dee_mask`). Built from the 2 references in `skills/library/archive/references/`.
 
+_STORY LOOK - the Glow (user 15 Dec):_ the Glow = smoky dark copy of Dee with **NO cap** (bald round head), red eye; a red
+jagged GRIN shows while it speaks or laughs (`glow_char(grin=)`). Its lines = black smoke speech cloud + red words + puff-tail to
+it (`cloud()` in `glow16_build.py`); Dee's own lines stay plain ink text.
+
 ## 5.2 The cast = 4 fixed characters, TWO looks only
 _user 11 Dec_
 - Mo / Dee / Ob / Lu keep names, looks, roles and personalities forever (card `references/cast.md`). Dee = the viewer's avatar

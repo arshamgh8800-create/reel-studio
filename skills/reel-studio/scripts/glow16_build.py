@@ -24,15 +24,74 @@ def dee_mask(pose, x, y, sc, **kw):
     return np.asarray(m.resize((W, H), Image.LANCZOS), np.float32)[..., None][..., 0] / 255
 
 
-def fade_text(img, s, y, t, t0, t1, size=68, col=WHISPER, glow=True):
+# the Glow's lines: (voice start, bubble from, bubble to, text). Its voice is heard AND its words sit in a black smoke
+# cloud with RED text, tail pointing at the Glow (user 15 Dec). Laughs/sighs are heard when a face shows them.
+LINES = [(1.7, 1.6, 3.5, 'Just one look.'), (5.1, 5.0, 9.4, 'Monday. Properly.'), (10.1, 10.0, 17.8, 'It has to be perfect first.'),
+         (19.2, 19.0, 25.4, 'Rest. Plans can wait.'), (30.2, 30.0, 35.6, 'Just check once.'), (38.4, 38.3, 40.2, 'You earned a day off.')]
+LAUGHS = [(13.4, 0.9), (22.4, 1.0), (31.8, 0.8)]          # the Glow chuckles (start, length) - its grin shows
+TAILS = [(0, 3.5, (330, 700)), (3.5, 9.5, (210, 1250)), (9.5, 13.0, (60, 1960)), (13.0, 15.5, (330, 700)), (15.5, 18.0, (60, 1960)),
+         (18.0, 26.0, (700, 960)), (29.5, 33.0, (330, 1120)), (33.0, 36.0, (560, 1500)), (36.0, 42.0, (220, 1220))]
+RED = (232, 52, 44)
+VDUR = {'Just one look.': 1.5, 'Monday. Properly.': 1.9, 'It has to be perfect first.': 2.0, 'Rest. Plans can wait.': 2.1,
+        'Just check once.': 1.3, 'You earned a day off.': 1.3}
+# the Glow's voice (ElevenLabs v4, voice 'Grav - Deep, Dark & Sinister', whispering) cut into lines + laughs + a growl when it loses;
+# Dee's worried sigh when he curls up (his face shows it)
+VOICE = [('v1', 1.7, 1.0), ('v2', 5.1, 1.0), ('v3', 10.1, 1.0), ('laugh1', 13.4, 0.9), ('sigh', 18.3, 0.9), ('v4', 19.2, 1.0),
+         ('laugh2', 22.4, 0.9), ('v5', 30.2, 1.0), ('laugh3', 31.8, 0.9), ('v6', 38.4, 1.0), ('growl', 45.7, 0.8)]
+
+
+def grin_at(t):
+    """how open the Glow's red grin is: while it speaks and while it laughs."""
+    g = 0.0
+    for v, a, b, s in LINES:
+        dur = VDUR[s]
+        if v <= t <= v + dur: g = max(g, 0.45 + 0.35 * abs(math.sin((t - v) * 11)))
+    for a, ln in LAUGHS:
+        if a <= t <= a + ln: g = max(g, 0.7 + 0.3 * abs(math.sin((t - a) * 16)))
+    return g
+
+
+def cloud(img, s, y, t, t0, t1, size=76):
+    """black smoke speech cloud, red words, puff-tail toward the Glow."""
+    from PIL import ImageFilter
+    a = max(0, min(1, (t - t0) / 0.25, (t1 - t) / 0.3)); pop = 0.86 + 0.14 * ease((t - t0) / 0.3)
+    ft = ImageFont.truetype(FONT, size); tw = ImageDraw.Draw(img).textlength(s, font=ft)
+    cx, cy = W / 2, y + size * 0.55; rx, ry = (tw / 2 + 80) * pop, (size * 0.95 + 30) * pop
+    m = Image.new('L', (W, H), 0); md = ImageDraw.Draw(m); rng = np.random.default_rng(int(t * 8) % 3 + 5)
+    md.ellipse([cx - rx * 0.92, cy - ry * 0.8, cx + rx * 0.92, cy + ry * 0.8], fill=255)
+    n = 14
+    for i in range(n):            # puffs around the rim
+        an = 2 * math.pi * i / n; pr = ry * (0.55 + 0.12 * rng.random())
+        px, py = cx + rx * 0.86 * math.cos(an), cy + ry * 0.78 * math.sin(an)
+        md.ellipse([px - pr, py - pr, px + pr, py + pr], fill=255)
+    tgt = next((p for a_, b_, p in TAILS if a_ <= t < b_), None)
+    if tgt:                       # 3 shrinking puffs toward the Glow
+        dx, dy = tgt[0] - cx, tgt[1] - cy; L = math.hypot(dx, dy) or 1; ux, uy = dx / L, dy / L
+        ex = cx + ux * rx * 0.95 + 0; ey = cy + uy * ry * 1.05
+        for j, (f, r) in enumerate([(0.0, 30), (0.18, 20), (0.33, 12)]):
+            d0 = min(L * 0.5, 420) * f + 34 * j
+            px, py = ex + ux * d0, ey + uy * d0
+            md.ellipse([px - r * pop, py - r * pop, px + r * pop, py + r * pop], fill=255)
+    soft = m.filter(ImageFilter.GaussianBlur(22)); core = m.filter(ImageFilter.GaussianBlur(3))
+    al = np.maximum(np.asarray(core, np.float32) / 255 * 0.93, np.asarray(soft, np.float32) / 255 * 0.55) * a
+    f = np.asarray(img, np.float32)
+    f = f * (1 - al[..., None]) + np.array((10, 8, 12), np.float32) * al[..., None]
+    out = Image.fromarray(f.clip(0, 255).astype(np.uint8))
+    # red words with a red glow
+    g = Image.new('L', (W, H), 0); ImageDraw.Draw(g).text((cx - tw / 2, y), s, font=ft, fill=255)
+    gb = np.asarray(g.filter(ImageFilter.GaussianBlur(12)), np.float32) / 255 * 0.6 * a
+    gt = np.asarray(g.filter(ImageFilter.GaussianBlur(0.6)), np.float32) / 255 * a
+    f = np.asarray(out, np.float32)
+    f = 255 - (255 - f) * (1 - gb[..., None] * np.array(RED, np.float32)[None, None] / 255)
+    f = f * (1 - gt[..., None]) + np.array(RED, np.float32) * gt[..., None]
+    return Image.fromarray(f.clip(0, 255).astype(np.uint8))
+
+
+def fade_text(img, s, y, t, t0, t1, size=68, col=None, glow=True):
     if not (t0 <= t <= t1): return img
+    if col is None: return cloud(img, s, y, t, t0, t1, max(size, 76))        # the Glow speaks
     a = min(1, (t - t0) / 0.3, (t1 - t) / 0.3)
-    base = img
-    if glow:    # soft dark band behind the whisper so it reads on any background
-        from PIL import ImageFilter
-        m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).rounded_rectangle([90, y - 20, W - 90, y + size + 34], radius=40, fill=150)
-        base = Image.composite(Image.new('RGB', (W, H), (12, 14, 24)), img, m.filter(ImageFilter.GaussianBlur(26)))
-    return Image.blend(img, text(base.copy(), s, y, size, col=col, glow=glow), max(0, a))
+    return Image.blend(img, text(img.copy(), s, y, size, col=col, glow=glow), max(0, a))
 
 
 def push(img, k, z=0.035):
@@ -63,7 +122,7 @@ def write(d, lines, frac, col=C['ink']):
 # ---------------- shots ----------------
 def sh_night(t, k, rise_from=None):
     rise = 1.0 if rise_from is None else 0.05 + 0.95 * ease((t - rise_from) / 2.2)
-    return G.scene_night_bed(t=t, rise=rise, whisper=None, size=0.35 + 0.65 * rise)
+    return G.scene_night_bed(t=t, rise=rise, whisper=None, size=0.35 + 0.65 * rise, grin=grin_at(t))
 
 
 PLAN = [('5-YEAR PLAN', 200, 470, 96), ('- a house', 220, 610, 76), ('- a new city', 220, 710, 76), ('- my own thing', 220, 810, 76),
@@ -158,7 +217,7 @@ def sh_low(t, k):
     scr = np.exp(-((xx - 820) ** 2 / (2 * 260 ** 2) + (yy - 1120) ** 2 / (2 * 200 ** 2)))[..., None] * np.array([0.35, 0.45, 0.7], np.float32)
     # the Glow sits behind him and wraps its arm over him, from the phone on the floor
     wrap = ease((t - 18.4) / 2.5)
-    gl, ga, _ = glow_char((hip[0] - 90 + 50 * wrap, hip[1] - 150 - 10 * wrap), src=(140, 1296), sc=1.35, flip=False, t=t, rot=14 + 16 * wrap)
+    gl, ga, _ = glow_char((hip[0] - 90 + 50 * wrap, hip[1] - 150 - 10 * wrap), src=(140, 1296), sc=1.35, flip=False, t=t, rot=14 + 16 * wrap, grin=grin_at(t))
     dm = dee_mask('hug', hip[0], hip[1], 1.3, face='closed', seed=510); ga = ga * (1 - dm); gl = gl * (1 - dm[..., None] * 0.8)
     shape(d, rrect(*S(100, 1278), *S(190, 1300), 6 * SS), (22, 24, 32), 520, 2)
     out = finish(im, light=scr + gl, glow_alpha=ga, grade=(0.7, 0.72, 0.92), paper=0.5, vign=0.75, bloom=0.5)
@@ -199,7 +258,7 @@ def sh_walk(t, k):
     pose = 'walkA' if int(t * 4) % 2 == 0 else 'walkB'
     J = dee(d, pose, x, 1170 - 6 * abs(math.sin(t * 12.5)), 1.25, face='focus', seed=720)
     ph = J['phone']
-    gl, ga, _ = glow_char((x - 300, 1010), src=ph, sc=1.1, flip=False, t=t, rot=26, melt=1.3)
+    gl, ga, _ = glow_char((x - 300, 1010), src=ph, sc=1.1, flip=False, t=t, rot=26, melt=1.3, grin=grin_at(t))
     dm = dee_mask(pose, x, 1170 - 6 * abs(math.sin(t * 12.5)), 1.25, face='focus', seed=720); ga = ga * (1 - dm); gl = gl * (1 - dm[..., None] * 0.8)
     out = finish(im, light=gl, glow_alpha=ga, grade=(1, 0.97, 0.92), paper=1, vign=0.45, bloom=0.3)
     return meter(fade_text(out, 'Just check once.', 1520, t, 30.0, 35.6), 1)
@@ -283,7 +342,7 @@ def sh_end(t, k):
     return meter(out, 3)
 
 
-SHOTS = [(0.0, 3.5, lambda t, k: fade_text(sh_night(t, k, rise_from=0.0), 'Just one look.', 1520, t, 2.0, 3.5)),
+SHOTS = [(0.0, 3.5, lambda t, k: fade_text(sh_night(t, k, rise_from=0.0), 'Just one look.', 1520, t, 1.6, 3.5)),
          (3.5, 9.5, sh_plan), (9.5, 13.0, sh_calendar),
          (13.0, 15.5, lambda t, k: fade_text(push(sh_night(t, k), k), 'It has to be perfect first.', 1520, t, 10.0, 17.8)),
          (15.5, 18.0, sh_months), (18.0, 26.0, sh_low), (26.0, 29.5, sh_turn), (29.5, 33.0, sh_walk), (33.0, 36.0, sh_door),
@@ -304,12 +363,13 @@ SFX = [('buzz', 0.1, 0.9), ('pen', 3.7, 0.8), ('pen', 5.6, 0.6), ('tick', 7.7, 0
 
 
 def audio():
-    """music (ducked to silence at the black frame 26.0-26.4) + real SFX + night room tone in the night shots."""
+    """music (ducked under the Glow's voice, silent at the black frame 26.0-26.4) + voice + real SFX + night room tone."""
+    duck = '+'.join(f'between(t,{at - 0.1:.2f},{at + 2.3:.2f})' for n, at, v in VOICE)
     inp = ['-i', f'{AUD}/music_b.mp3', '-stream_loop', '-1', '-i', f'{AUD}/room.mp3']; fl = []
-    fl.append("[0:a]volume='if(between(t,26.0,26.45),0.15,1)':eval=frame,volume=0.9[m]")
+    fl.append(f"[0:a]volume='if(between(t,26.0,26.45),0.15,if({duck},0.5,1))':eval=frame,volume=0.9[m]")
     fl.append("[1:a]atrim=0:52,volume='if(lt(t,26),0.5,if(gt(t,50),0.5,0))':eval=frame[r]")
     mix = ['[m]', '[r]']
-    for j, (n, at, v) in enumerate(SFX):
+    for j, (n, at, v) in enumerate(SFX + [(n, at, v * 1.9) for n, at, v in VOICE]):
         inp += ['-i', f'{AUD}/{n}.mp3']; idx = j + 2
         fl.append(f'[{idx}:a]volume={v * 1.6},adelay={int(at * 1000)}|{int(at * 1000)}[s{j}]'); mix.append(f'[s{j}]')
     fl.append(''.join(mix) + f'amix=inputs={len(mix)}:normalize=0,atrim=0:{TOTAL},afade=t=out:st={TOTAL - 1.2}:d=1.2,'

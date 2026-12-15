@@ -95,7 +95,7 @@ POSES = {   # local coords, hip = (0,0), unit px at scale 1
 }
 
 
-def dee(d, pose, x, y, sc=1.0, rot=0, face='tired', seed=1, draw_legs=True, upto=None, flip=False, col=None):
+def dee(d, pose, x, y, sc=1.0, rot=0, face='tired', seed=1, draw_legs=True, upto=None, flip=False, col=None, cap=True):
     P = POSES[pose]; ca, sa = math.cos(math.radians(rot)), math.sin(math.radians(rot)); fx = -1 if flip else 1
     T = lambda p: S(x + (p[0] * fx * ca - p[1] * sa) * sc, y + (p[0] * fx * sa + p[1] * ca) * sc)
     if col:   # one-colour silhouette (used to build the Glow)
@@ -125,8 +125,9 @@ def dee(d, pose, x, y, sc=1.0, rot=0, face='tired', seed=1, draw_legs=True, upto
     # cap: dome on top + brim to the front (right before rotation)
     dome = [rr(math.cos(math.radians(a)) * 1.04, math.sin(math.radians(a)) * 1.06 - 0.08) for a in np.linspace(185, 355, 20)]
     dome += [rr(0.98, -0.18), rr(-1.0, -0.12)]
-    shape(d, dome, C['cap'], seed + 5, 3.2)
-    shape(d, [rr(0.55, -0.32), rr(1.42, -0.26), rr(1.40, -0.14), rr(0.55, -0.16)], C['cap'], seed + 6, 3.0)
+    if cap:
+        shape(d, dome, C['cap'], seed + 5, 3.2)
+        shape(d, [rr(0.55, -0.32), rr(1.42, -0.26), rr(1.40, -0.14), rr(0.55, -0.16)], C['cap'], seed + 6, 3.0)
     # face (profile): eye, lid, brow, mouth
     ex, ey = rr(0.52, 0.06); er = 0.1 * r
     if face != 'closed': d.ellipse([ex - er * 0.8, ey - er, ex + er * 0.8, ey + er], fill=C['ink'])
@@ -147,6 +148,7 @@ def dee(d, pose, x, y, sc=1.0, rot=0, face='tired', seed=1, draw_legs=True, upto
     J = {k: (T(v)[0] / SS, T(v)[1] / SS) for k, v in P.items() if v}
     ex, ey = rr(0.52, 0.06)
     J['eye'] = (ex / SS, ey / SS)
+    J['mouth'] = tuple(v / SS for v in rr(0.5, 0.5)); J['r'] = r / SS; J['fx'] = fx
     if col: C.update(C0)
     return J
 
@@ -197,11 +199,11 @@ def glow_layer(src, top, t=0.0, size=1.0, seed=7, eye=1.0, spread=1.0, bend=0.0,
     return light, soft * 0.97
 
 
-def glow_char(anchor, src=None, sc=1.0, flip=True, pose='loom', t=0.0, seed=7, eye=1.0, melt=1.0, rot=0):
-    """the Glow as a CHARACTER: a smoky dark copy of Dee (same head, cap, hunched body), legs melt into a smoke tail
+def glow_char(anchor, src=None, sc=1.0, flip=True, pose='loom', t=0.0, seed=7, eye=1.0, melt=1.0, rot=0, grin=0.0):
+    """the Glow as a CHARACTER: a smoky dark copy of Dee (same bald head - NO cap, user 15 Dec - hunched body), legs melt into a smoke tail
     that ends in the phone (src). Returns (additive light, alpha) at final res + its eye position."""
     m = Image.new('L', (W * SS, H * SS), 0); md = ImageDraw.Draw(m)
-    J = dee(md, pose, anchor[0], anchor[1], sc, rot=rot, face='none', seed=seed, draw_legs=False, flip=flip, col=255)
+    J = dee(md, pose, anchor[0], anchor[1], sc, rot=rot, face='none', seed=seed, draw_legs=False, flip=flip, col=255, cap=False)
     m = m.resize((W, H), Image.LANCZOS)
     a = np.asarray(m, np.float32) / 255
     # warp the silhouette with rising noise = smoke edges
@@ -229,6 +231,14 @@ def glow_char(anchor, src=None, sc=1.0, flip=True, pose='loom', t=0.0, seed=7, e
         core = np.exp(-dd / (2 * (4.5 * sc) ** 2)); bloom = np.exp(-dd / (2 * (20 * sc) ** 2))
         light += (core[..., None] * 1.9 + bloom[..., None] * 0.45) * eye * np.array([1.0, 0.22, 0.2], np.float32)
         a = a * (1 - np.clip(core * 1.5, 0, 1))
+    if grin > 0:     # red jagged grin (it laughs / speaks) - shown when its voice or chuckle is heard
+        g = Image.new('L', (W, H), 0); gd = ImageDraw.Draw(g); mx, my = J['mouth']; rr_ = J['r']; w_ = rr_ * 0.55
+        pts = [(mx - w_ + 2 * w_ * i / 8, my + (rr_ * 0.06 if i % 2 else -rr_ * 0.02) + rr_ * 0.22 * grin * math.sin(math.pi * i / 8)) for i in range(9)]
+        pts += [(mx + w_ - 2 * w_ * i / 8, my + rr_ * 0.08 + rr_ * 0.38 * grin * math.sin(math.pi * i / 8)) for i in range(9)]
+        gd.polygon(pts, fill=255)
+        gm = np.asarray(g.filter(ImageFilter.GaussianBlur(1.5)), np.float32) / 255; gb = np.asarray(g.filter(ImageFilter.GaussianBlur(14)), np.float32) / 255
+        light += (gm[..., None] * 1.6 + gb[..., None] * 0.5) * grin * np.array([1.0, 0.2, 0.16], np.float32)
+        a = a * (1 - gm * grin)
     return light, a * 0.97, (ex, ey)
 
 
@@ -286,7 +296,7 @@ def meter(img, n):
 
 
 # ---------------- scenes ----------------
-def scene_night_bed(t=0.0, rise=1.0, whisper='Just one look.', size=1.0):
+def scene_night_bed(t=0.0, rise=1.0, whisper='Just one look.', size=1.0, grin=0.0):
     im = Image.new('RGB', (W * SS, H * SS)); d = ImageDraw.Draw(im)
     for yy in range(0, H * SS, 8):                    # wall gradient
         k = yy / (H * SS); d.rectangle([0, yy, W * SS, yy + 8], fill=tuple(int(a + (b - a) * k) for a, b in zip((40, 42, 70), (58, 60, 94))))
@@ -322,7 +332,7 @@ def scene_night_bed(t=0.0, rise=1.0, whisper='Just one look.', size=1.0):
     cl = np.exp(-((xx - 115) ** 2 + (yy - 1090) ** 2) / (2 * 60 ** 2))[..., None] * np.array([0.5, 0.08, 0.06], np.float32)
     # the Glow stands up out of the phone, a dark smoky copy of him, hunched over his face
     anc = (ph[0] + 250, ph[1] - 60 - 200 * rise)
-    gl, ga, _ = glow_char(anc, src=(ph[0], ph[1] - 16), sc=1.45 * size, flip=True, t=t, rot=-22)
+    gl, ga, _ = glow_char(anc, src=(ph[0], ph[1] - 16), sc=1.45 * size, flip=True, t=t, rot=-22, grin=grin)
     out = finish(im, light=pl + cl + gl, glow_alpha=ga, grade=(0.66, 0.7, 0.92), paper=0.5, vign=0.7, bloom=0.6)
     return text(out, whisper, 1500, 72) if whisper else out
 

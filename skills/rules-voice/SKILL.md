@@ -21,6 +21,10 @@ _all formats except SILENT STORY - FIXED_
   (mystery style: picture + short on-screen text + music/SFX carry the story; viewer must watch closely). EPISODE CUTS keep the long's voice.
   Compare with voiced #12-14 in YT Studio: avg % viewed, stayed-to-watch %, rewatch (views/viewers). Verdict after #19 has 48 h of data ->
   he decides. Longs keep the narrator, ~30% fewer words + wordless stretches (picture + music only).
+- **CHARACTER VOICES in silent stories (user 15 Dec):** "no narrator" = no voice-over, but the Glow (the tempter) IS heard:
+  each of its lines plays as voice (ElevenLabs v4, voice **Grav `6qtlupOXBYtv2nYY2VgL`**, `[whispering]` tags, all lines in ONE take,
+  cut by word timings) AND shows as text in a BLACK SMOKE CLOUD with RED words, tail pointing at the Glow (5.1). Any laugh, worry,
+  sigh or growl a face shows on screen is also HEARD at that moment (sound sits on the picture). Music ducks to 50% under its voice.
 
 ## 3.2 Voice file + word timings
 - curl the `content_url` (environment allows elevenlabsusercontent.com) into `media/<kind>/<name>/`.
