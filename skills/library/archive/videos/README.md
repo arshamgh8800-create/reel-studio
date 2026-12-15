@@ -15,3 +15,4 @@ When a fix becomes a rule, the rule lives in `skills/rules-*` (RULEBOOK); here o
 | video | folder |
 |---|---|
 | EP0 Day 0 of 66 (posted 15 Dec) | `ep0/feedback/` |
+| references he sent (style examples) | `../references/` |
