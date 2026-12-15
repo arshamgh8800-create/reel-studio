@@ -51,4 +51,6 @@ Fact (15 Dec): Day 2 (Mon 14 Dec) he went to buy a washing machine and forgot to
   worked on improving video 1 + a few min on his trading bot (closed positive - NO numbers on screen), ⭐ washing machine broke 3-4 days ago,
   spent almost all of his pay on a new one -> solved. Sleep 02:30-10:30. Mood 7. His sentence: don't focus on the problems on the road, refocus on the goal;
   getting distracted is not the problem, how fast you come back is. (Job detail + pay = PRIVATE: ask before using; never money amounts.)
-- D03: 90 min done (he said), day off work. Drive `66days/EP1/` has only D03_work, D03_worka, D03_urgea (15 Dec 12:10) - rest missing.
+- D03: 90 min done (he said), day off work.
+- Drive `66days/EP1/` (re-check 15 Dec): IN = D03_away, D03_timer(.mp4), D03_paper, D03_work + a, D03_urge + a, D03_tally, D03_end, EP1_01 + a + b, EP1_02.
+  MISSING = D03_screen (Screen Time), EP1_03 (night, later), EP1_04 (optional). UNNAMED = IMG_9347.MOV (11:12), IMG_9355.MOV (11:46) -> ask what they are.
