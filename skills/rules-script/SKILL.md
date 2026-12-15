@@ -73,6 +73,7 @@ _never skip, 8 Dec_
 - Comment ask = ONE per video from `references/comment-playbook.md`.
 
 ## 2.6 Posting text
+- YOUTUBE DESCRIPTION HASHTAGS (user 15 Dec): ALWAYS exactly 5 at the end: 3 fixed `#shorts #selfimprovement #discipline` + 2 that fit the video.
 _format in `skills/rules-core/SKILL.md` -> Delivery package_
 - Titles / hooks / thumbnails: use one bias from `skills/marketing-psychology/SKILL.md` via `grep -A4 '### <Bias>'`.
 - Checks, in order: `python3 skills/instagram-agent/ig-human/humanize.py` -> HUMANIZER-LITE list below ->

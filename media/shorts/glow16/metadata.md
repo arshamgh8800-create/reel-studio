@@ -42,7 +42,7 @@ Science: Ward et al., 2017 - a phone in sight lowers focus, even when it is off.
 What does yours say: LATER or TOMORROW?
 Day 3 of my 66-day series - Episode 0: [link to EP0]
 
-#discipline #procrastination #shorts
+#shorts #selfimprovement #discipline #procrastination #laziness
 Tags: procrastination, discipline, phone addiction, animated short, start today, 66 days, focus, self improvement, motivation, laziness
 Settings: People & Blogs · Not made for kids · Altered or synthetic content: Yes · Related video: EP0
 Pinned comment: DAY 3/66. That voice is real. Day 3 it talked 3 times, I answered "no" 3 times. Full story: Episode 0 [link]. What does yours say?

@@ -79,6 +79,7 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 ## Change log (newest first)
 | date | rule | change |
 |---|---|---|
+| 15 Dec | 2.6 | YT description: always 5 hashtags = #shorts #selfimprovement #discipline + 2 per video |
 | 15 Dec | 2.3 | Silent story clarity checklist (9 points) from all #16 mistakes; lessons file archive/videos/short16 |
 | 15 Dec | 3.1 | Silent story: Dee heard too (voice Lip, white cloud); clarity rules from ref deep pass |
 | 15 Dec | 3.1 + 5.1 | Glow: no cap; its lines voiced (Grav) + black cloud red text; laughs/sighs on screen are heard |
