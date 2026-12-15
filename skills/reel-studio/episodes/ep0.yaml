@@ -1,4 +1,4 @@
-# EP0 (66-day series) as an EPKIT spec = the example for every next episode (ported 15 Dec from ep0_full.py).
+# EP0 (66-day series) as an EPKIT spec = the example for every next episode.
 # Guide: ../references/epkit.md. Run from scripts/:  python3 epkit.py ../episodes/ep0.yaml check | stills WORK | render WORK
 name: ep0
 day: [[0, 0], [234.4, 1]]            # DAY n / 66 meter: [[time, day], ...] or one number

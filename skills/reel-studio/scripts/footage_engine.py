@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 QA = os.path.join(ROOT, 'skills', 'library', 'qa', 'footage')
 CV = os.path.join(ROOT, 'skills', 'reel-studio', 'assets', 'cv', 'yunet.onnx')
-# rule 6.3 presets (same as scripts/ep0_full.py): night = clean noise, pull the red LED cast, lift mids, S-curve, sharpen, vignette
+# rule 6.3 presets (same grades EP0 used): night = clean noise, pull the red LED cast, lift mids, S-curve, sharpen, vignette
 NIGHT = "hqdn3d=5:4:6:6,colorbalance=rs=-0.22:gs=0.02:bs=0.15:rm=-0.15:bm=0.08:rh=0.03,eq=contrast=1.15:gamma={g}:saturation=1.0," \
         "curves=all='0/0 0.08/0.04 0.5/0.56 1/1',unsharp=7:7:1.0,vignette=PI/6"
 DAY = "hqdn3d=3:3:5:5,eq=contrast=1.08:saturation=1.08:gamma=1.02,curves=all='0/0 0.06/0.04 0.5/0.52 1/1',unsharp=5:5:0.8"

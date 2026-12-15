@@ -1,6 +1,6 @@
 """EPKIT - one YAML file per long video / 66-day episode (16:9). Same idea as reelkit for Shorts:
 a new episode = a new `episodes/<name>.yaml`, never a new Python file (token saving, user 15 Dec).
-Guide + every element: `references/epkit.md`. Full example: `episodes/ep0.yaml` (EP0 ported from ep0_full.py).
+Guide + every element: `references/epkit.md`. Full example: `episodes/ep0.yaml` (EP0).
 
 usage (from scripts/):  EP_CLIPS=/path/to/raw/clips python3 epkit.py ../episodes/<name>.yaml CMD [args]
   check            -> validate the spec (missing clips / cards / poses), print scene list + length

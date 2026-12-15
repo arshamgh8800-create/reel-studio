@@ -119,5 +119,5 @@ timer beep, phone buzz. No pop on every motion.
 - APPROVED 15 Dec: swap #16 "The Bar" (MINDSET RACE) for this? The Bar goes back to the pool.
 
 ## Style test (15 Dec) - engine `skills/reel-studio/scripts/glow.py` (new hand-drawn look, Dee v2 profile, the Glow smoke, paper + bloom)
-Files: `media/shorts/glow16/test/` A_night_0230.png, B_desk_day3.png, C_notebook_day3.png, A_motion.mp4 (3.5 s hook in motion), preview_3frames.png.
+Test stills were removed (git history); regenerate with `python3 glow.py test`.
 Fonts added: PatrickHand / GochiHand (OFL). Waiting for his verdict on the look before the full build.

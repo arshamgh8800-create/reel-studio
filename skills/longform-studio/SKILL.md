@@ -29,5 +29,5 @@ Other long ideas (old L1-L14, Monk Mode scenario ready) are in `skills/library/i
 - **Optional tools:** Remotion plugin; vidIQ `youtube_video_idea`, `keyword_research`, `score_title`, `generate_video_chapters`, `score_thumbnail`.
 
 ## Samples made
-- `media/longs/long1/` Monk Mode 16:9 sample (39.6 s; build script removed 14 Dec, in git history), full scenario `scenario_full.md` (now an idea).
-- `media/longs/ep0/ep0.mp4` EP0 final (built with `scripts/ep0_full.py`, now also `episodes/ep0.yaml`). Lessons: `skills/studio/checklist.md`.
+- Monk Mode long = idea only: `scenarios/longs/long1/scenario_full.md` (old sample video removed, git history).
+- `media/longs/ep0/ep0.mp4` EP0 final (spec `episodes/ep0.yaml`). Lessons: `skills/studio/checklist.md`.

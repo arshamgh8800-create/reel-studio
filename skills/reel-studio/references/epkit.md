@@ -1,7 +1,7 @@
 # EPKIT - long videos / 66-day episodes from ONE YAML file (user 15 Dec: token saving)
 
 A new episode = write `episodes/<name>.yaml` (+ `thumbs/<name>.yaml` for covers). Never copy a Python file.
-Full working example of every element: `episodes/ep0.yaml` (EP0, matches the old ep0_full.py frame by frame).
+Full working example of every element: `episodes/ep0.yaml` (EP0).
 Read only the part of `ep0.yaml` you need (grep a scene name / element type), never the whole file.
 
 ## Make EP n (new chat per episode)

@@ -14,10 +14,10 @@
  "video": "media/longs/ep0/ep0.mp4",
  "meta": "media/longs/ep0/metadata.md",
  "thumb_spec": "/tmp/claude-0/s/826857750193/scratchpad/thumbs2/spec.json",
- "thumb_cmd": "python3 thumb_ep0b.py {work}/thumbs \"I Quit Everything This Year. Now I Have 66 Days.\"",
- "build_cmd": "bash -c \"for i in 0 1 2 3; do python3 ep0_full.py {work} chunk $i 4 & done; wait; python3 ep0_full.py {work} final\"",
+ "thumb_cmd": "python3 thumbkit.py ../thumbs/ep0.yaml {work}/thumbs",
+ "build_cmd": "python3 epkit.py ../episodes/ep0.yaml render {work} 4",
  "clips": [],
- "no_footage_reason": "EP0 was built before the footage engine (grades inside ep0_full.py); grandfathered",
+ "no_footage_reason": "EP0 was built before the footage engine; grandfathered",
  "refs": [],
  "note": "EP0 shipped 14 Dec before the pipeline existed; script gate fails (no hook options / tool / facts sections) - grandfathered"
 }

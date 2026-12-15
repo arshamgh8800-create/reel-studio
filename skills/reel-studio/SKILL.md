@@ -31,8 +31,7 @@ Commands run from `skills/reel-studio/scripts/`.
 ## Engine map (`skills/reel-studio/`)
 - `scripts/reelkit.py` (YAML -> video), `ui.py` (look, captions, FX, `build_audio`), `cast.py` (pixel + dispatcher) + `cast5.py` (A LINE),
   `scenes.py` (places), `mix.sh` (final mix, 3 tracks), `epkit.py` (longs / episodes from `episodes/<name>.yaml`, 16:9), `thumbkit.py` (long covers from `thumbs/<name>.yaml`),
-  `thumb.py` / `thumb_wolf10.py` (Short covers), `ep0_full.py` + `thumb_ep0b.py` (EP0 legacy, frozen - don't copy),
-  `retime.py` (tighten pauses + speed, rule 2.3), `originality.py`, `footage_catalog.py`, `roadmap.py` + `roadmap_fa.py`. Old per-reel scripts were removed 14 Dec (git history).
+  `thumb.py` / `thumb_wolf10.py` (Short covers), `retime.py` (tighten pauses + speed, rule 2.3), `originality.py`, `footage_catalog.py`, `roadmap.py` + `roadmap_fa.py`. Old per-reel scripts + EP0 legacy engine removed (git history).
 - `reels/` YAML specs + timing json. `assets/` profile, fonts, cast sheets, scene catalogue, mockups.
 - `references/reelkit.md` (block table), `references/epkit.md` (episode elements), `references/external-tools.md` (tool verdicts).
 - PC-only (his PC via Remote Control + GPU, ask once): ACE-Step music, Real-ESRGAN, RIFE, DaVinci Resolve.

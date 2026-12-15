@@ -1,5 +1,5 @@
 """THUMBKIT - thumbnail / cover candidates from ONE YAML file (16:9 longs), never a new Python file per video.
-Example: `thumbs/ep0.yaml` (EP0's 7 candidates, ported 15 Dec from thumb_ep0b.py). Gate after it: thumb_gate.py (rule 5.7).
+Example: `thumbs/ep0.yaml` (EP0's 7 candidates). Gate after it: thumb_gate.py (rule 5.7).
 
 usage (from scripts/):  EP_CLIPS=/raw/clips python3 thumbkit.py ../thumbs/<name>.yaml OUT_DIR [only_name]
   -> OUT_DIR/<video>_thumb_<name>.jpg + OUT_DIR/spec.json  ->  python3 thumb_gate.py OUT_DIR/spec.json
