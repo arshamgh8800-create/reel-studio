@@ -28,6 +28,7 @@ File names in Drive `66days`: `D02_away.mp4`, `D02_tally.mp4` ...
 - Wed 16 night: ready (1 day before upload, not 2 - the 3-day window ends Tue night).
 
 ## SHOT LIST v1 (15 Dec, Day 3) - sent to him. On screen ~50 s / film ~3:00. Second device (old phone / tablet) for shots with the phone in them.
+He HAS a second device (15 Dec): it films every shot; his main phone is only the "actor" (goes to the other room).
 | # | file | where in EP1 | shot | on screen | film |
 |---|---|---|---|---|---|
 | 1 | D03_away | block start | side 45 deg, desk height: hand takes the phone, walks out of frame | 5 s | 15 s |
