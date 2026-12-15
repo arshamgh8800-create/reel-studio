@@ -1,6 +1,9 @@
 # Content library - map + current status
 
 ## STATUS (update at the end of every session) - 15 Dec 2026
+- HANDOFF 15 Dec (end of chat): #16 'LATER' APPROVED-candidate, posting pack ready (`media/shorts/glow16/metadata.md`, cover) - he schedules it Sat 19 Dec 03:00.
+  NEXT: (1) EP1 long - waits for his D01+D03 sheet rows + 'EP1 done' (upload Thu 17 Dec 22:00); (2) Short #18 BRAIN LAB = no-narrator test 2/3 -
+  read `archive/videos/short16/lessons.md` + rule 2.3 clarity checklist FIRST; engines `later16v3_build.py` (patch/remux = cheap fixes).
 - 15 DEC #16 FINAL candidate: washer removed, Voice reacts to every no, tally after each answer, 4-cue film score (music_d1-4). ElevenLabs ~23.8k left.
 - 15 DEC #16 v3 got a CUSTOM cinematic score (music_c, 412 cr) - audio swapped only (`later16v3_build.py remux`, no video render). Scribe check cost 302 cr (not free). ElevenLabs ~24.3k left.
 - 15 DEC video 16 v3 'LATER clear cut' DONE (55 s): goal sticky frame 1, dream bubble, LAST VIDEO counter x3, Dee HEARD (3 lines). Engine `scripts/later16v3_build.py`. Ref deep pass 2 in `archive/references/ill-start-tomorrow.md`. ElevenLabs ~25.1k left.
