@@ -1,3 +1,40 @@
+# glow16 v3 - "LATER" CLEAR CUT (Short #16) - scenario v3 15 Dec, WAITING FOR APPROVAL
+Why v3 (his notes on v2): Dee must be HEARD; a stranger who never saw the channel must understand in 2 s that he wants to make
+YouTube videos; no vague moment. Lessons from the deep pass of 'I'll Start Tomorrow' (`archive/references/ill-start-tomorrow.md`, DEEP PASS 2).
+Format: silent story + 2 character voices (the Voice = Grav; Dee = young male voice, 3 lines only), no narrator · 9:16 · ~56 s.
+
+## The 4 clarity tools
+1. GOAL in frame 1, big, plain words: sticky "START MY YOUTUBE CHANNEL".
+2. DREAM shown once (bubble): Dee filming, upload bar 100%, a heart pops. It comes back REAL at the end.
+3. ONE COUNTER that returns 3 times (= their scale): big screen "LAST VIDEO: __ DAYS AGO" -> 30 -> 146 -> TODAY.
+4. Dee's 3 heard lines = the whole arc: AGREES ("Okay... tomorrow.") -> REFUSES ("No. Today.") -> FLIPS its word ("Later.").
+
+## Script
+| # | time | label | picture | sound |
+|---|---|---|---|---|
+| 1 | 0:00-0:03 | - | POV hand writes a BIG sticky: `START MY YOUTUBE CHANNEL` / from tomorrow: 1 video a week · film every day · 1,000 subs. Circles START on Monday | pen scratch · VOICE: "Tomorrow. Do it properly." |
+| 2 | 0:03-0:06 | NIGHT | Dee in bed, dream bubble: him with a camera, upload bar fills 100%, a heart pops. The Voice rises out of his phone beside the bed | soft music · bubble "pop" |
+| 3 | 0:06-0:10 | 19:00 | Dee at desk, camera on a tripod, laptop. Phone buzzes, the Voice: "Just one look." He hesitates... | buzz · DEE (tired): "Okay... tomorrow." |
+| 4 | 0:10-0:13 | 19:05 -> 02:30 | big clock spins, Dee scrolling in bed, blue face, the Voice laughs (red grin) | fast ticks · laugh |
+| 5 | 0:13-0:18 | MONDAY... | calendar: START erased -> moved -> erased; months flip | VOICE: "It has to be perfect first." · eraser ×3, page flips |
+| 6 | 0:18-0:21 | - | COUNTER full screen: `LAST VIDEO: 30 DAYS AGO` -> counts up to `146 DAYS AGO` (red) | tick-tick-tick, music thins |
+| 7 | 0:21-0:26 | DECEMBER | LOW: Dee on the floor; his own words float around him: "lazy", "again?", "146 days"; the Voice hugs him | DEE sighs · VOICE (soft): "Shh... you're tired. Rest." · near silence |
+| 8 | 0:26-0:29 | - | card: "The secret of getting ahead is getting started." - attributed to Mark Twain (check source before build) | silence |
+| 9 | 0:29-0:33 | - | TURN: he crosses out the whole big list, writes `TODAY: 90 MIN. PHONE IN ANOTHER ROOM.` The Voice: "Tomorrow." He looks at it | VOICE: "Tomorrow." · DEE: "No. Today." · beat drops |
+| 10 | 0:33-0:37 | DAY 1 | carries the phone out, shuts the door on the Voice; red eye under the door. Card Ward 2017 | door click · VOICE muffled: "Just check once." |
+| 11 | 0:37-0:41 | DAY 1 | timer 90:00; hand reaches for the empty phone spot -> draws ONE tally line instead. Sticky `DAY 1 + phone out` | pen tick |
+| 12 | 0:41-0:45 | DAY 2 | washing machine BROKEN, water; the Voice grows at the door: "Today doesn't count." He sits down anyway. Sticky `DAY 2 + 90 min anyway` | clunk + drip · VOICE |
+| 13 | 0:45-0:49 | DAY 3 | the DREAM is real: Dee films (red REC dot), upload bar 100%, COUNTER: `LAST VIDEO: TODAY` (green) | beep · music lifts |
+| 14 | 0:49-0:53 | DAY 3 | PAYOFF: the Voice, tiny, on the phone: "Just check once?" Dee pats it like a pet, smiles | VOICE (tiny) · DEE (calm): "Later." |
+| 15 | 0:53-0:56 | - | cards: "Later never comes." -> "Start today." + `DAY 3 / 66` | music out |
+
+Facts check: all from his life (146-day gap, plans moved, 02:30, phone in another room, washing machine D02, urges as lines, video uploaded 15 Dec).
+The words in the low cloud are self-talk (emotion), not facts. Quote card: use only a verified quote (else drop beat 8).
+Voices: Voice = Grav (have most lines); Dee = ONE new young male voice from ElevenLabs list, 3 lines (~40 credits).
+Comment ask: "What does yours say - LATER or TOMORROW?" Cover: "IT NEVER SAYS QUIT." / red "IT SAYS LATER."
+
+---
+## v2 (built 15 Dec, too vague for new viewers)
 # glow16 v2 - "LATER" (Short #16, NO-NARRATOR test 1/3) - scenario v2 15 Dec (v1 rejected: weak story, unclear ending)
 Format: silent story + CHARACTER VOICE (the Voice = the Glow, his inner voice of "later"; NO narrator) · 9:16 · ~52 s ·
 Publish Sat 19 Dec 03:00. Facts = his real life only: channel silent 146 days · plans "start Monday" · scrolling till 02:30 ·

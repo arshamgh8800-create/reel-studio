@@ -39,3 +39,25 @@ Read ONLY when he asks or when we write a silent story. Learn TECHNIQUES, never 
 - `Day n + one new piece` = our MY SYSTEM idea (one new piece per real problem). The creature = his phone urge.
 - His real facts fit the same arc: 5-year plans that died after 2 weeks, START moved again and again, 146-day gap, then
   ONE rule (90 min), phone in another room, tally on paper, washing machine day still done.
+
+## DEEP PASS 2 (15 Dec, frame every 2 s) - WHY IT IS SO CLEAR + WHY 750k
+1. GOAL IN 2 SECONDS, IN UNIVERSAL WORDS: first frame = big sticky "Lose weight." + the list. Anyone on earth gets it.
+   (our v2 fail: "VIDEO 1 - SCRIPT" in tiny laptop text = niche + unreadable.)
+2. THE DREAM IS SHOWN (0:08 bubble: her running at sunrise) -> the viewer knows what "winning" looks like. It comes back REAL at Day 30.
+3. ONE MEASURING OBJECT THAT RETURNS: the scale (0:52 -> 2:20 68.4 setback -> 2:44 66.3). Number = proof, no words needed.
+4. RELATABLE MICRO-MOMENTS everyone has lived: snooze alarm, "one won't hurt" biscuit, phone 18:05 -> 20:40, START moved,
+   "no point starting on a Thursday". Viewer thinks "that's me" -> shares (the real reason for the views).
+5. VILLAIN = THE COMFORT: it pulls the blanket, hugs her when she cries ("Shh... it's okay. We'll start tomorrow.").
+6. EMOTIONAL LOW = MIRROR: the reflection becomes the creature + a cloud of her own hateful words. Then the hug. Then a QUOTE CARD
+   (William James) = a 2-s breath + meaning.
+7. TURN = SHRINK THE GOAL: she crosses out the whole big list, writes "Today: walk to the corner". Her ONE spoken line: "I'll start today."
+8. TINY STEPS: `Day n + one small addition` stickies; the creature SHRINKS each step; honest SETBACK (scale stuck, rain) -> it grows, she goes on.
+9. PAYOFF = CALLBACKS REVERSED: same mirror "Look at you" -> now kind words; the dream run is real; the villain is a small pet;
+   she flips ITS word back: "Same time tomorrow." -> cards "Tomorrow never comes." / "Start today."
+10. Text is tiny & rare (subtitles, 2-6 words) -> works in every language = global reach. Holds are long (2-4 s), one action per shot.
+11. Calendar = progress bar (red circles + ticks, ONE miss left empty = honesty).
+
+## Rules taken for us
+- Frame 1 = the goal in plain words (big). Show the dream once. Pick ONE counter that returns 3 times. Use only moments everyone knows.
+- The hero speaks rarely but is HEARD: agree (fail) -> refuse (turn) -> flip the villain's own word back (payoff).
+- End on 2 short cards that turn the villain's word into the lesson.
