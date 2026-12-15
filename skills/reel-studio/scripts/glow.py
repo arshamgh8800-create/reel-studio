@@ -378,7 +378,7 @@ def scene_notebook(day=3, tallies=3, tick=True):
     for i in range(9): d.line([S(150, 520 + 100 * i), S(930, 520 + 100 * i)], fill=(196, 210, 230), width=int(2 * SS))
     ft = ImageFont.truetype(FONT, 92 * SS); dd = ImageDraw.Draw(im)
     dd.text(S(190, 410), f'DAY {day} / 66', font=ft, fill=C['ink'])
-    dd.text(S(190, 610), '15 DEC', font=ImageFont.truetype(FONT, 70 * SS), fill=C['ink'])
+    dd.text(S(190, 610), {1: '13 DEC', 2: '14 DEC'}.get(day, '15 DEC'), font=ImageFont.truetype(FONT, 70 * SS), fill=C['ink'])
     dd.text(S(190, 710), '90 MIN - CONTENT ONLY', font=ImageFont.truetype(FONT, 70 * SS), fill=C['ink'])
     dd.text(S(190, 880), 'URGES:', font=ft, fill=C['ink'])
     for k in range(tallies):

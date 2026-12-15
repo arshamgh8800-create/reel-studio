@@ -11,3 +11,6 @@
 9. Time jumps unclear. Fix: time label top-left on every scene (19:00, 02:30, DECEMBER, DAY 1...).
 10. Quote card with an unverifiable quote (Twain) -> dropped. Only verified quotes.
 11. Tech: old text from a reused shot doubled the cloud (sh_door) -> disable old texts when reusing shots.
+12. Every villain line the hero beats needs an ANSWER + an action (Day 2: 'It counts.' + a tally line).
+13. Notebook date was 15 DEC on every day -> dates must match the day (13/14/15 Dec).
+14. Cheap fixes: change sound only = `remux`; change a few seconds = `patch A B` (renders only those frames).

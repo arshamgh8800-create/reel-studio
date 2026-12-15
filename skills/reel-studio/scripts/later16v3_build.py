@@ -17,8 +17,8 @@ OFF = [0.0]                                  # current shot offset (old v2 time 
 VL = [('r1', 1.9, 1.8, 4.6, 'Tomorrow. Do it properly.'), ('v1', 6.9, 6.8, 8.6, 'Just one look.'),
       ('v3', 13.7, 13.6, 17.9, 'It has to be perfect first.'), ('q4', 22.6, 22.5, 26.8, "You're tired. Rest."),
       ('q5', 29.8, 29.7, 30.7, 'Tomorrow.'), ('v5', 33.4, 33.3, 35.4, 'Just check once.'),
-      ('q6', 40.7, 40.6, 43.9, "Today doesn't count."), ('r2', 48.5, 48.4, 49.9, 'Just check once?')]
-DEE = [('d1', 8.7, 8.6, 10.0, 'Okay... tomorrow.'), ('d2', 30.8, 30.7, 32.0, 'No. Today.'), ('d3', 50.2, 50.0, 52.0, 'Later.')]
+      ('q6', 40.7, 40.6, 42.2, "Today doesn't count."), ('r2', 48.5, 48.4, 49.9, 'Just check once?')]
+DEE = [('d1', 8.7, 8.6, 10.0, 'Okay... tomorrow.'), ('d2', 30.8, 30.7, 32.0, 'No. Today.'), ('d3', 50.2, 50.0, 52.0, 'Later.'), ('d4', 42.4, 42.3, 43.4, 'It counts.')]
 LAUGH = [('laugh1', 11.7, 0.9)]
 L.TAILS = [(0, 3, (60, 1960)), (3, 6, (330, 700)), (6, 10, (300, 760)), (13, 18, (60, 1960)), (21, 27, (700, 960)),
            (29, 32, (300, 820)), (32, 36, (560, 1500)), (40, 44, (170, 1300)), (48, 50, (640, 930))]
@@ -162,6 +162,13 @@ def sh_payoff(t, k):
     return meter(L.label(tripod(out), 'DAY 3'), 3)
 
 
+def sh_day2v(t, k):
+    """Day 2: the Voice 'Today doesn't count.' -> Dee answers 'It counts.' -> draws his line in the notebook (user 15 Dec)."""
+    if t < 43.4: return at(L.sh_day2, -3.0)(t, k)
+    out = G.scene_notebook(day=2, tallies=1 if t > 43.6 else 0, tick=False)
+    return meter(L.label(B.push(out, (t - 43.4) / 0.6, 0.03), 'DAY 2 - URGE = 1 LINE'), 2)
+
+
 def sh_end(t, k):
     out = finish(Image.new('RGB', (W * SS, H * SS), (20, 20, 28)), paper=0.4, vign=0.6, bloom=0.1)
     out = text(out, 'Later never comes.', 760, 96, col=(250, 247, 240), glow=False)
@@ -171,7 +178,7 @@ def sh_end(t, k):
 
 SHOTS = [(0, 3, sh_goal), (3, 6, sh_dream), (6, 10, sh_desk19), (10, 13, at(L.sh_clock, -2.0)), (13, 18, at(L.sh_calendar, 2.0)),
          (18, 21, sh_counter), (21, 27, sh_low), (27, 29.5, sh_rewrite), (29.5, 32, at(L.sh_low, -3.8, turn=True)),
-         (32, 36, at(L.sh_day1, -1.0)), (36, 40, at(L.sh_work1, -3.0)), (40, 44, at(L.sh_day2, -3.0)), (44, 48, sh_day3),
+         (32, 36, at(L.sh_day1, -1.0)), (36, 40, at(L.sh_work1, -3.0)), (40, 44, sh_day2v), (44, 48, sh_day3),
          (48, 52, sh_payoff), (52, 55, sh_end)]
 
 
@@ -185,7 +192,7 @@ def frame(i):
 SFX = [('pen', 0.1, 0.9), ('pen', 2.2, 0.7), ('buzz', 6.1, 0.9), ('tick', 10.1, 0.6), ('tick', 10.5, 0.6), ('tick', 10.9, 0.6),
        ('erase', 14.2, 0.9), ('erase', 15.1, 0.9), ('erase', 15.9, 0.8), ('flip', 16.0, 0.7), ('flip', 16.4, 0.7), ('flip', 16.8, 0.7),
        ('flip', 17.2, 0.7), ('tick', 18.4, 0.5), ('tick', 18.9, 0.5), ('tick', 19.4, 0.5), ('tick', 19.9, 0.5), ('pen', 27.1, 0.8),
-       ('pen', 28.1, 0.9), ('door', 32.1, 1.0), ('tick', 39.0, 1.0), ('washer', 40.0, 1.0), ('beep', 44.1, 0.9), ('tick', 46.1, 0.8)]
+       ('pen', 28.1, 0.9), ('door', 32.1, 1.0), ('tick', 39.0, 1.0), ('washer', 40.0, 1.0), ('pen', 43.6, 1.0), ('beep', 44.1, 0.9), ('tick', 46.1, 0.8)]
 VO = [(n, v, 1.0) for n, v, a, b, s in VL] + [(n, v, 1.05) for n, v, a, b, s in DEE] + [(n, a, 0.9) for n, a, ln in LAUGH] + [('sigh', 21.3, 0.9)]
 
 
@@ -230,6 +237,17 @@ if __name__ == '__main__':
         src = f'{OUT}/glow16.mp4'; os.replace(src, f'{OUT}/_old.mp4')
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{OUT}/_old.mp4', '-i', f'{OUT}/v3_audio.wav', '-map', '0:v', '-map', '1:a',
                         '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', src], check=True); os.remove(f'{OUT}/_old.mp4'); print('remux ok')
+    elif cmd == 'patch':     # re-render ONLY seconds A..B and lay them over the finished mp4 + new sound
+        a0, b0 = float(sys.argv[2]), float(sys.argv[3]); seg = f'{OUT}/_seg.mp4'
+        p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
+                              '-i', '-', '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', seg], stdin=subprocess.PIPE)
+        with Pool(4) as pool:
+            for b in pool.imap(frame, range(int(a0 * FPS), int(b0 * FPS)), chunksize=4): p.stdin.write(b)
+        p.stdin.close(); p.wait(); src = f'{OUT}/glow16.mp4'; os.replace(src, f'{OUT}/_old.mp4')
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{OUT}/_old.mp4', '-i', seg, '-i', f'{OUT}/v3_audio.wav', '-filter_complex',
+                        f"[1:v]setpts=PTS+{a0}/TB[s];[0:v][s]overlay=enable='between(t,{a0},{b0 - 0.01})'[v]", '-map', '[v]', '-map', '2:a',
+                        '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', src], check=True)
+        os.remove(f'{OUT}/_old.mp4'); os.remove(seg); print('patch ok')
     elif cmd == 'final':
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{OUT}/v3_video.mp4', '-i', f'{OUT}/v3_audio.wav',
                         '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', f'{OUT}/glow16.mp4'], check=True); print('final ok')
