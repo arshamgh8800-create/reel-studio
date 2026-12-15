@@ -1,4 +1,4 @@
-# glow16 - "The Glow" (Short #16, NO-NARRATOR test 1/3) - scenario DRAFT (waiting for his OK)
+# glow16 - "The Glow" (Short #16, NO-NARRATOR test 1/3) - scenario APPROVED 15 Dec
 Format: silent story (replaces "EP3 The Bar" in the pool, if he agrees) · 9:16 · Length target: ~50 s · Publish: Sat 19 Dec 03:00 · Ready by Thu 17 Dec
 Inspiration (techniques only): `archive/references/ill-start-tomorrow.md` (story, villain that comforts, objects tell time, tiny steps)
 + `archive/references/discipline-film.md` (dark + glow + one accent, music arc with the drop on the turn). Fact source: HIS real life only.
@@ -36,4 +36,4 @@ timer beep, phone buzz. No pop on every motion.
 
 ## Critic pass
 - Every line is ours and true; no line taken from either reference. Text ~30 words total.
-- Open question for him: OK to swap #16 "The Bar" (MINDSET RACE) for this? The Bar goes back to the pool.
+- APPROVED 15 Dec: swap #16 "The Bar" (MINDSET RACE) for this? The Bar goes back to the pool.
