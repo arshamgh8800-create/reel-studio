@@ -1,4 +1,5 @@
-"""EP0 full episode (66-day series, 16:9). Built on ep0_sample.py (same look: rooms, Dee, glass windows, karaoke, calm score).
+"""LEGACY (15 Dec): frozen EP0 build. New episodes = episodes/<name>.yaml + epkit.py; do not copy this file.
+EP0 full episode (66-day series, 16:9). Built on ep0_sample.py (same look: rooms, Dee, glass windows, karaoke, calm score).
 usage (from scripts/):  EP0_CLIPS=/path/to/raw/clips python3 ep0_full.py OUT_DIR [stills|chunk I N|final]
   stills      -> OUT_DIR/s_*.png (one frame per scene, for checking)
   chunk I N   -> render part I of N (parallel), OUT_DIR/part_I.mp4

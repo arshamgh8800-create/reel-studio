@@ -1,6 +1,7 @@
 # Content library - map + current status
 
-## STATUS (update at the end of every session) - 13 Dec 2026
+## STATUS (update at the end of every session) - 15 Dec 2026
+- 15 DEC TOKEN SAVING (user approved 4 fixes): longs / episodes = ONE YAML `skills/reel-studio/episodes/<name>.yaml` -> `epkit.py` (EP0 ported, same frames), covers = `thumbs/<name>.yaml` -> `thumbkit.py` (EP0 7 covers identical); critic looks only at the ONE gate contact sheet + hook strip; per-gate yes/no lists `skills/studio/gates.md` (no RULEBOOK reading in a critic pass); NEW chat per 66-day episode (story bible = memory). ep0_full.py / thumb_ep0b.py = legacy, frozen.
 - 14 DEC PACE + CLEANUP: EP0 v6 = pauses <= 0.4 s + 1.08x (retime.py, rules 2.3/5.6). Checklist of every EP0 mistake: `skills/studio/checklist.md` (use before every video gate). Old scripts / samples / pixel engine removed.
 - 14 DEC QUALITY GATE (rule 1.10): qa_gate.py -> critic self-pass (all >= 7) -> sign; hook blocks SendUserFile without PASS. EP0 v4 = first video through it: PASS (fixed empty frame 1:25, cliche line 1:47, 2-line caption, cut timer digits, journey tag). Open: his real line for "internet hands out chances".
 - 14 DEC THUMBNAIL GATE (rule 5.7): >= 6 candidates -> thumb_gate.py -> critic (>= 8) -> sign; hook blocks non-PASS thumbs. EP0 old A/B/C all FAILED (5-7 words, melt into dark mode); new PASS finalists A monkey / B plans kept 0 / C 2 weeks again.

@@ -1,0 +1,56 @@
+# EP0 thumbnail candidates (rule 5.7: >= 6 for a long, one idea each, <= 4 words, nothing in the timestamp corner).
+# Run from scripts/:  python3 thumbkit.py ../thumbs/ep0.yaml OUT  ->  python3 thumb_gate.py OUT/spec.json
+video: ep0
+kind: long
+title: "I Quit Everything This Year. Now I Have 66 Days."
+clips_dir: /tmp/studio/ep0/raw
+candidates:
+- name: kept0
+  concept: receipt-zero
+  bg: yellow
+  items:
+  - {text: "PLANS KEPT:", x: 160, y: 330, size: 210, max_w: 1300}
+  - {text: "0", x: 150, y: 900, size: 760, bar: red, bar_pad: [-10, 30], bar_extra: 5}
+  - {dee: shrug/sad, h: 1000, x: 1950, bottom: 1150}
+- name: monkey
+  concept: question-monkey
+  bg: blue
+  items:
+  - {text: "AM I THE", x: 160, y: 400, size: 230, color: white, max_w: 1350}
+  - {text: "MONKEY?", x: 150, y: 760, size: 330, color: white, max_w: 1450, bar: yellow}
+  - {dee: sitphone/tired, h: 900, x: 2080, bottom: 1150}
+- name: torn
+  concept: pattern-two-weeks
+  bg: red
+  items:
+  - {photo: EP0_03-04.MOV, ss: 19.5, crop: "1600:900:160:180", w: 1060, h: 1180, x: 1380, y: 70}
+  - {text: "2 WEEKS.", x: 140, y: 470, size: 300, color: white, max_w: 1150}
+  - {text: "AGAIN.", x: 140, y: 860, size: 300, color: white, max_w: 1150, bar: yellow}
+- name: day0
+  concept: series-day0
+  bg: yellow
+  items:
+  - {photo: EP0_01d.MOV, ss: 14, crop: "1080:608:640:160", w: 1100, h: 1000, x: 1340, y: 120, vf: ",eq=contrast=1.1:gamma=1.25"}
+  - {text: "DAY 0", x: 140, y: 430, size: 400, max_w: 1100}
+  - {text: "OF 66", x: 150, y: 850, size: 300, max_w: 1100, bar: red}
+- name: rule
+  concept: one-rule
+  bg: darkgreen
+  items:
+  - {photo: EP0_15.MOV, ss: 4.0, crop: "1600:900:320:180", w: 1150, h: 1100, x: 1300, y: 100}
+  - {text: "ONE", x: 140, y: 450, size: 380, color: white, max_w: 1080}
+  - {text: "RULE.", x: 140, y: 860, size: 380, color: white, max_w: 1080, bar: yellow}
+- name: fiveyear
+  concept: crossed-plan
+  bg: sky
+  items:
+  - {text: "5-YEAR", x: 140, y: 420, size: 330, max_w: 1300, strike: {color: red, width: 60, rise: 40}}
+  - {text: "PLAN", x: 140, y: 800, size: 330, max_w: 1300}
+  - {dee: facepalm/tired, h: 1000, x: 1950, bottom: 1150}
+- name: tired
+  concept: lazy-vs-tired
+  bg: orange
+  items:
+  - {text: "LAZY?", x: 140, y: 420, size: 330, max_w: 1300, strike: {color: white, width: 50, rise: corner}}
+  - {text: "TIRED.", x: 140, y: 830, size: 330, max_w: 1300}
+  - {dee: sad/tired, h: 1000, x: 1950, bottom: 1150}

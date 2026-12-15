@@ -31,6 +31,7 @@ description: The project's memory and filing system (Voidmind_SRD). Use at the S
 | roadmap pages (HTML) | `media/plans/roadmap/` |
 | a hook / setup / loop / body beat / re-hook / twist / payoff / ending idea (ours or seen elsewhere) | INBOX of the matching file in `skills/rules-script/references/parts/` (index `parts/README.md`) |
 | a RULE (how to make things) | the ONE matching numbered section in `skills/rules-*` (index + change log: `skills/RULEBOOK.md`) |
+| a long / episode as a video spec (scenes, clips, cards) + its cover candidates | `skills/reel-studio/episodes/<name>.yaml`, `skills/reel-studio/thumbs/<name>.yaml` |
 | engine code, assets, fonts, cast sheets | `skills/reel-studio/scripts/`, `skills/reel-studio/assets/` |
 | old memory files (full history) | `archive/` (read only when something is missing) |
 | his raw footage | Google Drive `66days` (never in the repo) |

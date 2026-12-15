@@ -13,8 +13,9 @@ Other long ideas (old L1-L14, Monk Mode scenario ready) are in `skills/library/i
 
 ## Long-video rules (only here)
 - **Resolution:** render 2560x1440, 30 fps (YouTube gives 2K uploads the better VP9 codec); samples may be 1920x1080. Footage >= 1080p.
-- **Engine:** `skills/reel-studio/scripts/ep0_full.py` is the 16:9 template (ui.py + cast5.py, 1920x1080 frames -> 2560x1440 lanczos,
-  `chunk I 4` parallel render, `final` = score + SFX + mix). Copy it for each new episode; `retime.py` tightens the pace (rule 2.3).
+- **Engine:** `skills/reel-studio/scripts/epkit.py` + one YAML per video in `skills/reel-studio/episodes/<name>.yaml` (guide
+  `references/epkit.md`; ui.py + cast5.py, 1920x1080 frames -> 2560x1440 lanczos, 4 chunks in parallel, score + SFX + mix).
+  Never copy a Python file per video; `retime.py` tightens the pace (rule 2.3). Covers: `thumbkit.py` + `thumbs/<name>.yaml`.
 - **Structure:** hook + promise in the first 10 s, intro under 30 s, chapters of 1-3 min, each opens with a chapter change
   (background switch / chapter card); every chapter has its own loop chain inside the big loop; re-hook every 45-60 s;
   mini-recap + reason to keep watching before each new chapter; ending = strong line + question + channel card.
@@ -29,4 +30,4 @@ Other long ideas (old L1-L14, Monk Mode scenario ready) are in `skills/library/i
 
 ## Samples made
 - `media/longs/long1/` Monk Mode 16:9 sample (39.6 s; build script removed 14 Dec, in git history), full scenario `scenario_full.md` (now an idea).
-- `media/longs/ep0/ep0.mp4` EP0 final (`scripts/ep0_full.py`). Lessons: `skills/studio/checklist.md`.
+- `media/longs/ep0/ep0.mp4` EP0 final (built with `scripts/ep0_full.py`, now also `episodes/ep0.yaml`). Lessons: `skills/studio/checklist.md`.

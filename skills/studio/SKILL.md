@@ -30,8 +30,10 @@ then `--sign manual.json` on that gate. Only then the next engine starts. Never 
   the reports downstream STALE (sha mismatch) -> those gates run again.
 - Shorts: same 5 engines, Short limits (45-55 s, re-hook by 5 s, 9:16 cover in the IG 3:4 crop, 1 cover, >= 5 titles -> 1).
 - No footage in a video: set `"no_footage_reason"` in the manifest (stage = NONE), never just skip it.
-- Episode engine for a long: copy `ep0_full.py` -> `<name>_full.py`, set `"build_cmd"` (must write `{work}/<name>_hq.mp4`).
-- Cover candidates: copy `thumb_ep0b.py` (writes `spec.json` with text + boxes), set `"thumb_cmd"` + `"thumb_spec"`.
+- Episode / long: write `skills/reel-studio/episodes/<name>.yaml` (EPKIT, guide `references/epkit.md`), never a new Python file.
+  `studio.py new NAME --kind long` already sets `"build_cmd"` (epkit render -> `{work}/<name>_hq.mp4`) and `"thumb_cmd"`.
+- Cover candidates: write `skills/reel-studio/thumbs/<name>.yaml` (THUMBKIT, writes `spec.json`) -> `thumb_gate.py` on `{work}/thumbs/spec.json`.
+- Critic pass on any gate: ONLY its section in `skills/studio/gates.md` (yes/no lines) + the ONE sheet the gate made; no rules-* files.
 - BEFORE signing the video gate: go through `skills/studio/checklist.md` (every EP0 mistake as a yes/no line).
 - Pace (rule 2.3): after the build, `retime.py in.mp4 voice.mp3 out.mp4 --max-pause 0.4 --speed 1.08` (cuts long pauses + 1.08x,
   logo hold untouched), then re-run `meta_engine.py` for the new chapter times.

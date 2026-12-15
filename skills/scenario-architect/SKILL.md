@@ -70,8 +70,8 @@ Templates for every part: `skills/rules-script/references/parts/` (pick there fi
    beat is cut or replaced by a better line. Repeat until no beat scores < 9. Save as `media/<name>/scenario.md`
    with a short "critic changes" list.
 6. Build it right away (`reel-studio` / `longform-studio`), LINES = beats. Do not ask the user.
-7. **Critic pass on the VIDEO (mandatory)** - after render run `reel-critic` on the real video (contact sheet,
-   first 3 s frame by frame, sound levels); fix every scene that is slow, unreadable, static or confusing,
+7. **Critic pass on the VIDEO (mandatory)** - after render run `reel-critic` on the real video (the ONE qa_gate
+   contact sheet + hook strip, sound levels); fix every scene that is slow, unreadable, static or confusing,
    re-render only those scenes, check again. Then deliver with a 3-line note of what the critic changed.
 
 ## 4c. Silent-story Shorts (no narrator, user 10 Dec)

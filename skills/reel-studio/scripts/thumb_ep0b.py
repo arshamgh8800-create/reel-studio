@@ -1,3 +1,4 @@
+# LEGACY (15 Dec): frozen EP0 covers. New covers = thumbs/<name>.yaml + thumbkit.py; do not copy this file.
 """EP0 thumbnail CANDIDATES v2 (strict gate, rule 5.7): 7 candidates, coloured backgrounds (no melting into
 YouTube dark mode), <= 4 words, big type, nothing in the timestamp corner, every idea is shown in the video.
 usage: EP0_CLIPS=/raw/clips python3 thumb_ep0b.py OUT_DIR TITLE   -> OUT_DIR/cand_*.jpg + OUT_DIR/spec.json

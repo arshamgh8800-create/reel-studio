@@ -10,8 +10,9 @@ SELF-PASS MODE (rule 1.10): before every delivery run this skill on your own ren
 clarity, shareability, edit, script, closing; anything < 7 = fix + re-render, then `qa_gate.py VIDEO --sign manual.json`.
 
 ## 1. Watch it like a viewer
-- Frames: `ffmpeg -i reel.mp4 -vf "fps=2,scale=270:480" f_%03d.png`, tile them in contact sheets of 20 (PIL) and look at
-  every sheet. Look at the first 3 seconds frame by frame (`fps=10`).
+- Frames (token saving, user 15 Dec): look at ONLY the contact sheet + 6-frame hook strip that `qa_gate.py` made (one image each).
+  Never extract fps=2 / fps=10 frame dumps. After a fix, check only the changed scene (`epkit.py ... still WORK T` / reelkit `scene N`).
+- Scores and checks to fill: `skills/studio/gates.md` section 3 (no RULEBOOK chapters during the pass).
 - Words: use the reel's `<reel>_timing.json` (word timestamps). For an outside video, transcribe with ElevenLabs
   `creative_transcribe_audio` (scribe, free).
 - Sound: `ffmpeg -af volumedetect` overall and per 5 s; note silences, music level vs voice.

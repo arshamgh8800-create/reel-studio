@@ -72,8 +72,8 @@ _STRICT GATE (user 14 Dec: "very strict, only the best thumbnails come out"; lon
 - Shorts (same gate, `"kind": "short"`): >= 3 cover candidates -> 1 finalist, 1080x1920; every word inside the CENTRE 3:4
   crop (Instagram grid); headline >= 10 % of the width, smallest >= 6 %; feed mock = IG grid (dark + light) + Shorts tile +
   grayscale. Adapt `scripts/thumb_wolf10.py`.
-- Longs: make >= 6 candidates, 6 DIFFERENT ideas (question / receipt number / real-proof photo / pattern / series ...), template
-  `scripts/thumb_ep0b.py` (it writes `spec.json` with every word + text box + object box). 1280x720 from 2560x1440.
+- Longs: make >= 6 candidates, 6 DIFFERENT ideas (question / receipt number / real-proof photo / pattern / series ...), one YAML
+  `thumbs/<name>.yaml` for `scripts/thumbkit.py` (it writes `spec.json` with every word + text box + object box). 1280x720 from 2560x1440.
 - Design rules (the gate FAILS any break): max 4 words; headline >= 14 % of height, smallest text >= 8 %; text vs its own
   background >= 4.5:1 (also at 168 px); text never touches the edge or collides with a photo / character; coloured
   background (edges must not melt into YouTube dark #0f0f0f or light #f9f9f9 mode); one strong accent colour, max 3

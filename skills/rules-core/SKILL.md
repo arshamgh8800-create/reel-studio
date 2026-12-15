@@ -68,7 +68,9 @@ never copy a competitor's script (take only topic + format + angle, see rules-sc
 
 ## 1.8 Token saving
 _user asked_
-- ONE chat per video / task (except the 66-day series: one ongoing chat, memory = `skills/library/longs/66-days/story-bible.md`).
+- ONE chat per video / task, also ONE new chat per 66-day episode (user 15 Dec); memory = `skills/library/longs/66-days/story-bible.md`.
+- Longs / episodes = one YAML (`episodes/<name>.yaml`, `epkit.py`) + covers YAML (`thumbs/<name>.yaml`); never copy a Python file.
+- Critic passes: only `skills/studio/gates.md` (the gate's section) + the ONE sheet the gate made.
 - Read only the skill(s) the task needs + the STATUS block; use `grep` / `sed -n`, never whole big files.
 - Check stills with ONE small contact sheet; re-render only fixed scenes. Never repeat a paid generation.
 - Short answers: result + one line of what changed + the posting text.
@@ -94,9 +96,9 @@ No video (Short, long, episode, re-cut) reaches the user before this gate says P
    checks resolution, length, black first frame, dead zones (still > 2.5 s Shorts / > 4 s longs), loudness, silent gaps,
    end-screen hold (longs), caption tokens, banned topics + cliches (2.1), money (1.2), open loop in the hook,
    hookscore, posting text for all 3 platforms + chapters (1.4). Makes a timestamped contact sheet + hook frames.
-2. CRITIC: run `/reel-critic` as a cold viewer on that sheet + hook frames + sound, AND go through the RULEBOOK
-   chapters for this kind of video (script 2, voice 3, captions 4, animation 5, footage 6): hook, body, re-hooks,
-   open loops paid off, closing, edit, parts-library ids, one new technique. Every score (hook, retention,
+2. CRITIC: run `/reel-critic` as a cold viewer on that sheet + hook frames + sound, AND answer the yes/no lines in
+   `skills/studio/gates.md` section 3 (hook, body, re-hooks, open loops paid off, closing, edit, parts-library ids, one new technique);
+   open a RULEBOOK section only for a line that fails (grep its number). Every score (hook, retention,
    originality, clarity, shareability, edit, script, closing) >= 7 - else FIX and re-render, never deliver "as is".
 3. SIGN: `qa_gate.py VIDEO --sign manual.json` -> PASS report in `skills/library/qa/`. Re-encode = new sha = run again.
 `.claude/hooks/qa_guard.py` (PreToolUse on SendUserFile) refuses any video without a PASS report.

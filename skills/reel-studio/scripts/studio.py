@@ -11,7 +11,7 @@ refuses to start until the gate before it says PASS (auto checks + critic >= 8 +
   1 SCRIPT  engine: scenario + script/yaml (scenario-architect, parts library)  -> script_gate.py   (rule 2.2)
   2 FOOTAGE engine: his raw clips -> trim, crop, grade, clean, faceless          -> footage_engine.py (rule 6.3)
   3 VOICE + BUILD engine: voice (ElevenLabs, hook-guarded) -> words -> edit + captions + music + SFX + mix
-                    (reelkit.py for Shorts / the episode engine for longs)      -> qa_gate.py       (rule 1.10)
+                    (reelkit.py for Shorts / epkit.py for longs)      -> qa_gate.py       (rule 1.10)
   4 PACKAGE engine: covers (>= 6 / >= 3 candidates) + metadata skeleton (chapters, sources, credits auto)
                     + titles / description / tags / captions                    -> thumb_gate.py (5.7) + meta_gate.py (2.6)
   5 EXPORT: only when every gate is PASS -> final files in media/, delivery package (rule 1.4), checklist.
@@ -24,6 +24,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.join(ROOT, 'skills', 'library', 'projects')
 QA = os.path.join(ROOT, 'skills', 'library', 'qa')
 STAGES = ['script', 'footage', 'voice', 'build', 'package', 'export']
+EPKIT = 'EP_CLIPS={work}/raw python3 epkit.py ../episodes/{name}.yaml render {work} && cp {work}/{name}.mp4 {work}/{name}_hq.mp4'  # longs: episodes/<name>.yaml
+THUMBKIT = 'if [ -f ../thumbs/{name}.yaml ]; then EP_CLIPS={work}/raw python3 thumbkit.py ../thumbs/{name}.yaml {work}/thumbs; else echo write thumbs/{name}.yaml first; fi'  # longs: thumbs/<name>.yaml
 VOICE = dict(voice_id='kqVT88a5QfII1HNAEPTJ', voice='Declan Sage', model='eleven_v4', generations_count=1)  # rule 3.1
 
 
@@ -81,7 +83,7 @@ def cmd_new(a):
              titles=f'{sc_dir}/titles.md' if long_ else f'{sc_dir}/{n}_titles.md',
              voice=f'{media}/{n}_voice.mp3', words=f'{media}/{n}_words.json',
              video_hq=os.path.join(work, f'{n}_hq.mp4'), video=f'{media}/{n}.mp4', meta=f'{media}/metadata.md',
-             thumb_spec=os.path.join(work, 'thumbs', 'spec.json'), thumb_cmd='', build_cmd='' if long_ else 'reelkit',
+             thumb_spec=os.path.join(work, 'thumbs', 'spec.json'), thumb_cmd=THUMBKIT if long_ else '', build_cmd=EPKIT if long_ else 'reelkit',
              clips=[], no_footage_reason='', refs=[])
     pj = os.path.join(PROJ, f'{n}.json')
     if os.path.exists(pj): sys.exit(f'{pj} exists')
@@ -154,7 +156,7 @@ def run(P, stage):
             out = os.path.join(P['work'], f'{n}.mp4')
             if os.path.exists(out) and out != P['video_hq']: shutil.copy(out, P['video_hq'])
         else:
-            if not P.get('build_cmd'): sys.exit('set "build_cmd" (episode engine, e.g. "python3 ep1_full.py {work} ...") in the manifest')
+            if not P.get('build_cmd'): sys.exit('set "build_cmd" in the manifest (longs: ' + EPKIT + ')')
             subprocess.run(P['build_cmd'].format(work=P['work'], name=n), shell=True, cwd=HERE, check=True)
         if not os.path.exists(P['video_hq']): sys.exit(f'build made no {P["video_hq"]}')
         py('qa_gate.py', P['video_hq'], '--kind', P['kind'], '--words', R(P['words']), '--script', R(P['voice_script']), '--out', P['work'])
@@ -166,7 +168,7 @@ def run(P, stage):
         pj = os.path.join(P['work'], 'project.json'); json.dump({**P, **{k: R(P[k]) for k in ('voice_script', 'words', 'scenario', 'meta', 'titles')}}, open(pj, 'w'))
         py('meta_engine.py', pj)
         if os.path.exists(P['thumb_spec']): py('thumb_gate.py', P['thumb_spec'])
-        else: print(f'cover: write candidates + {P["thumb_spec"]} (template thumb_ep0b.py), then rerun package')
+        else: print(f'cover: write candidates + {P["thumb_spec"]} (write thumbs/<name>.yaml for thumbkit.py), then rerun package')
         dur = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', P['video_hq']], capture_output=True, text=True).stdout.strip()
         args = [R(P['meta']), '--kind', P['kind'], '--script', R(P['voice_script']), '--titles', R(P['titles']), '--dur', dur or '0']
         if P['kind'] == 'long': args += ['--thumbs', os.path.join(QA, 'thumbs', f'{n}_thumbs.json')]

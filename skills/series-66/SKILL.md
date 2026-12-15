@@ -9,7 +9,8 @@ PIPELINE: every long / episode runs through `/studio` (`skills/reel-studio/scrip
 
 Memory (read BEFORE writing anything): `skills/library/longs/66-days/story-bible.md` (facts, open loops, episode log) +
 `skills/library/longs/66-days/plan.md` (20-episode schedule, themes, experiments, filming system, episode look).
-Scenario talks happen in ONE ongoing chat with the user (chain); if context is lost, the story bible is the memory.
+NEW CHAT PER EPISODE (user 15 Dec, token saving; replaces the 11 Dec one-ongoing-chat rule): the chain lives in the story bible + plan,
+not in the chat. Start each episode chat by reading only the story bible's last episode row + open loops.
 Rules used: `skills/rules-core`, `rules-script`, `rules-voice`, `rules-captions`, `rules-animation`, `rules-footage`, `skills/longform-studio` (long-video engine).
 
 ## Each episode (production day = the day before upload)
@@ -21,9 +22,10 @@ RULE (user 13 Dec): topic = the BIGGEST REAL PROBLEM in his log for those days -
    Only TRUE events from his log; each lesson carries ONE study or ONE verified book line; keep the episode theme + experiment.
 3. Send him: the Persian summary + `shots.md` list (3-5 extra shots, ~10 min of filming).
 4. Voice (Declan Sage, `[calm, reflective, conversational]`, speed 1.0, parts at chapter boundaries; credit alarm first).
-5. Build 16:9 (2560x1440 final; `skills/reel-studio/scripts/ep0_full.py` is the current template: Dee animation, glass windows,
-   `DAY n / 66` meter, karaoke captions, source cards, calm score). Clips into the glass windows when they arrive.
-6. Contact sheet check -> deliver with the full posting package (`skills/rules-core`) -> 4 Short cuts plan.
+5. Build 16:9 (2560x1440 final) = write `skills/reel-studio/episodes/ep<n>.yaml` for `epkit.py` (guide `references/epkit.md`,
+   example `episodes/ep0.yaml`: Dee animation, glass windows, `DAY n / 66` meter, karaoke captions, source cards, calm score).
+   Covers = `thumbs/ep<n>.yaml` for `thumbkit.py`. Never a new Python file per episode.
+6. ONE contact sheet check (`epkit.py ... stills`) -> deliver with the full posting package (`skills/rules-core`) -> 4 Short cuts plan.
 7. Append the episode row to the story bible (days, challenges, numbers, sources, loops opened / closed); mark it DONE in
    `skills/library/scenarios/README.md`; update `skills/library/requests.md` + `skills/library/README.md`; commit + push.
 

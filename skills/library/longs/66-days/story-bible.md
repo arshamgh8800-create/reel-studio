@@ -1,5 +1,5 @@
 # 66-DAY SERIES - STORY BIBLE (the chain; read this before writing ANY episode)
-User 11 Dec: scenario writing for this series happens in ONE ongoing chat ("everything is linked like a chain").
+User 11 Dec: everything is linked like a chain. User 15 Dec: a NEW chat per episode (token saving); this file is the chain's memory.
 If the context is ever lost / summarized, this file is the memory: update it after EVERY episode.
 
 ## Facts (true, from the user)
