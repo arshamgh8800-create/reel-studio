@@ -26,3 +26,19 @@ File names in Drive `66days`: `D02_away.mp4`, `D02_tally.mp4` ...
 - Tue 15 night: he fills D03 + uploads clips -> says "EP1 done".
 - Wed 16: scenario + script (from the ⭐ column) + 3-5 extra shots -> he films ~10 min -> voice (~6k credits, ~26.5k left) -> build.
 - Wed 16 night: ready (1 day before upload, not 2 - the 3-day window ends Tue night).
+
+## SHOT LIST v1 (15 Dec, Day 3) - sent to him. On screen ~50 s / film ~3:00. Second device (old phone / tablet) for shots with the phone in them.
+| # | file | where in EP1 | shot | on screen | film |
+|---|---|---|---|---|---|
+| 1 | D03_away | block start | side 45 deg, desk height: hand takes the phone, walks out of frame | 5 s | 15 s |
+| 2 | D03_timer | block start | top-down: timer 90:00, start pressed (physical timer or laptop) | 4 s | 15 s |
+| 3 | D03_paper | experiment | top-down: writes DAY 3 - URGES on a blank page | 4 s | 15 s |
+| 4 | D03_work | the block | behind the shoulder, no face: typing, screen glow | 8 s | 30 s |
+| 5 | D03_urge | KEY shot | hand stops, reaches to the empty phone spot, then draws one tally line | 6 s | 20 s |
+| 6 | D03_tally | result | top-down: the paper with all lines, slow move in (no zoom) | 6 s | 20 s |
+| 7 | D03_end | block end | timer at 00:00, hand stops it | 3 s | 10 s |
+| 8 | D03_screen | numbers | Screen Time screenshot (whole day) | photo | - |
+| 9 | EP1_01 | urge chapter | phone alone in the other room, screen lights up (notification), nobody comes | 5 s | 20 s |
+| 10 | EP1_02 | urge chapter | top-down: the empty spot on the desk, hand rests there | 4 s | 15 s |
+| 11 | EP1_03 | ending | night: feet walking to the other room to get the phone after the block | 5 s | 20 s |
+Daily clips -> Drive `66days/DAILY/`, EP1_* -> `66days/EP1/`. Takes a/b/c. Sheet D01-D03 filled tonight.
