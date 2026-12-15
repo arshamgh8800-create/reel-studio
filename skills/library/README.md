@@ -1,6 +1,7 @@
 # Content library - map + current status
 
 ## STATUS (update at the end of every session) - 15 Dec 2026
+- 15 DEC video 16 REBUILT as v2 'LATER' (his new order: pro script, clear story, the Voice speaks, Dee lines = white cloud text). Engine `scripts/later16_build.py`, scenario `scenarios/shorts/glow16.md` v2. ~155 credits (~25.2k left). Publish Sat 19 Dec 03:00.
 - 15 DEC video 16 EDIT v2 (his notes): Glow has NO cap, its lines are VOICED (ElevenLabs Grav, whisper) + black smoke cloud with red text, red grin when it talks/laughs, laughs + Dee's sigh + growl heard on screen (~190 credits; ~25.4k left). Re-rendered `media/shorts/glow16/glow16.mp4` (52 s, -15.0 LUFS).
 - 15 DEC video 16 'The Glow' DONE `media/shorts/glow16/` (52 s silent story, NEW STORY LOOK glow.py, ElevenLabs music + 9 SFX ~880 credits; ElevenLabs ~25.6k left). Publish Sat 19 Dec 03:00 = no-narrator test 1/3. Next: EP1 (Thu 17 Dec 22:00) needs his D01 + D03 sheet rows + 'EP1 done'.
 - 15 DEC EP0 POSTED on YouTube (~18:00). His verdict: music bad, SFX repetitive, animation/motion weak -> archived in `archive/videos/ep0/feedback/` (read ONLY when he asks; solve before EP1 Thu 17 Dec 22:00). EP1 clips D03 + EP1_01/02 in Drive `66days/EP1/`, shot list `scenarios/longs/ep1/shots.md`.
