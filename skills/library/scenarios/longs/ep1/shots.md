@@ -53,4 +53,4 @@ Fact (15 Dec): Day 2 (Mon 14 Dec) he went to buy a washing machine and forgot to
   getting distracted is not the problem, how fast you come back is. (Job detail + pay = PRIVATE: ask before using; never money amounts.)
 - D03: 90 min done (he said), day off work.
 - Drive `66days/EP1/` (re-check 15 Dec): IN = D03_away, D03_timer(.mp4), D03_paper, D03_work + a, D03_urge + a, D03_tally, D03_end, EP1_01 + a + b, EP1_02.
-  MISSING = D03_screen (Screen Time), EP1_03 (night, later), EP1_04 (optional). UNNAMED = IMG_9347.MOV (11:12), IMG_9355.MOV (11:46) -> ask what they are.
+  MISSING = D03_screen (Screen Time), EP1_03 (night, later), EP1_04 (optional). EXTRAS (his spare takes, 15 Dec) = IMG_9347.MOV -> rename EP1_X1, IMG_9355.MOV -> EP1_X2 (he renames). EP1_04 explained again 15 Dec.
