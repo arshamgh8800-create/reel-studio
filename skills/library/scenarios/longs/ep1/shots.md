@@ -45,3 +45,10 @@ He HAS a second device (15 Dec): it films every shot; his main phone is only the
 Daily clips -> Drive `66days/DAILY/`, EP1_* -> `66days/EP1/`. Takes a/b/c. Sheet D01-D03 filled tonight.
 | 12 | EP1_04 | (optional, TRUE moment) | top-down: he writes the missed Day 2 page late: `DAY 2 / 66` / `14 DEC` / `90 MIN - CONTENT ONLY` / `90 MIN - CONTENT ONLY ✓` / `WRITTEN LATE - WASHING MACHINE DAY` | 5 s | 15 s |
 Fact (15 Dec): Day 2 (Mon 14 Dec) he went to buy a washing machine and forgot to write the notebook page. He DID the 90 min on Day 2 (told 15 Dec), only the page was not written -> possible EP1 problem: the block got done, the TRACKING did not (log it right after the block).
+
+## LOG READ 15 Dec (afternoon)
+- Sheet: D01 empty. D02 = 90 min done, start 12:00, focus 3, urges 3, first time installed Screen Time (calls social scrolling an addiction),
+  worked on improving video 1 + a few min on his trading bot (closed positive - NO numbers on screen), ⭐ washing machine broke 3-4 days ago,
+  spent almost all of his pay on a new one -> solved. Sleep 02:30-10:30. Mood 7. His sentence: don't focus on the problems on the road, refocus on the goal;
+  getting distracted is not the problem, how fast you come back is. (Job detail + pay = PRIVATE: ask before using; never money amounts.)
+- D03: 90 min done (he said), day off work. Drive `66days/EP1/` has only D03_work, D03_worka, D03_urgea (15 Dec 12:10) - rest missing.
