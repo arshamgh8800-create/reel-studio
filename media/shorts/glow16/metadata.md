@@ -27,17 +27,26 @@ Alt text: Hand-drawn animation. A young man in a black cap lies in bed at 2:30 A
 
 Pinned comment: DAY 7/66. That voice is real. Day 3 it talked 3 times, I answered 0. Today? Watch Episode 1 (link in bio). What does yours say?
 
-## YouTube Shorts
+## YouTube Shorts (FINAL v3, 15 Dec)
 Title: It Never Says Quit. It Says "Later." #Shorts
 Description:
-No narrator this time. Just the real first days of my 66-day test: 146 days without a video, a "start Monday" that never came, then one rule. 90 minutes a day, phone in another room, a line on paper for every urge.
-Day 3: three lines, zero looks.
+The voice in your head never tells you to quit. It just says "later."
+146 days without a single video. Then I stopped answering it.
 
-This is part of my 66-day series. Episode 0: [link to EP0]
+My rule: 90 minutes a day, phone in another room.
+Every time the voice says "just check once", I say no and draw one line on paper.
+Day 3: video uploaded.
 
-#discipline #phoneaddiction #procrastination #shorts
-Tags: phone addiction, procrastination, discipline, animated short, silent story, 66 days, focus, self improvement, start today
+Science: Ward et al., 2017 - a phone in sight lowers focus, even when it is off.
+
+What does yours say: LATER or TOMORROW?
+Day 3 of my 66-day series - Episode 0: [link to EP0]
+
+#discipline #procrastination #shorts
+Tags: procrastination, discipline, phone addiction, animated short, start today, 66 days, focus, self improvement, motivation, laziness
 Settings: People & Blogs · Not made for kids · Altered or synthetic content: Yes · Related video: EP0
+Pinned comment: DAY 3/66. That voice is real. Day 3 it talked 3 times, I answered "no" 3 times. Full story: Episode 0 [link]. What does yours say?
+Thumbnail (Shorts cover frame): `glow16_cover.jpg` - the Voice close-up + "IT NEVER SAYS QUIT." / red "IT SAYS LATER."
 
 ## TikTok caption
 It never said quit. It said "later." 146 days later I moved my phone to another room. Day 3: 3 urges, 0 looks. What does yours say? #discipline #phoneaddiction #procrastination #66days #animation
