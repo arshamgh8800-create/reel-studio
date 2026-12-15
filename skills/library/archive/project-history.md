@@ -215,3 +215,45 @@ DaVinci Resolve, Audacity installers, and many stock clips in Downloads.
   7. vidIQ credits: 4 left (analytics + Studio access work, more needs a paid top-up). ElevenLabs Starter ~29.2k left.
   8. EP0 (66-day long) planned Sun 13 Dec 18:00: check where it stands (his clips + full voice) before anything else on longs.
 
+
+## OLD RULEBOOK change log (moved 15 Dec cleanup)
+| date | rule | change |
+|---|---|---|
+| 15 Dec | 2.6 | YT description: always 5 hashtags = #shorts #selfimprovement #discipline + 2 per video |
+| 15 Dec | 2.3 | Silent story clarity checklist (9 points) from all #16 mistakes; lessons file archive/videos/short16 |
+| 15 Dec | 3.1 | Silent story: Dee heard too (voice Lip, white cloud); clarity rules from ref deep pass |
+| 15 Dec | 3.1 + 5.1 | Glow: no cap; its lines voiced (Grav) + black cloud red text; laughs/sighs on screen are heard |
+| 15 Dec | 5.1 + 3.5 + 3.6 | STORY LOOK engine glow.py (paper, hand lines, the Glow = smoky dark Dee), real foley SFX + ElevenLabs Music with a timed arc (EP0 synth loop rejected) |
+| 15 Dec | 3.1 | No-narrator TEST on Shorts #16, #18, #19 (cuts keep voice); longs keep narrator with ~30% fewer words + wordless stretches; verdict by data |
+| 13 Dec | series-66 | Promise = build a SYSTEM in 66 days: 90 min core + one piece per real problem; episode topic = biggest real problem; theme table = reserve; EP0 CH6 end changed |
+| 13 Dec | 1.4 | Posting text for IG + YouTube + TikTok written in the chat reply itself, not only in metadata.md |
+| 13 Dec | 2.3 | Shorts 45-55 s (~50 s, ~135 words) instead of >= 65 s |
+| 13 Dec | 2.1 | Own creativity + his real life for topics and scripts (Shorts + longs); trends only a demand check; cliche ban list |
+| 13 Dec | 1.5 | New weekly grid (5 Shorts + 2 longs); longs Sun 18:00 + Thu 22:00 kept, with the data why |
+| 13 Dec | 1.4 | Longs: playlist, end screen, chapters |
+| 13 Dec | 1.9 | Voice budget: Creator plan before EP1 |
+| 13 Dec | 2.2 | Grid = BRAIN LAB / VERSUS / RACE + EPISODE CUT; topics = pool by his week; cold open = strongest moment |
+| 13 Dec | 5.7 | A/B test 2-3 thumbnails / titles per long |
+| 13 Dec | 2.1 | Real week first: ideas from his real friction, then study + tool; no generic lists |
+| 13 Dec | 2.2 | Re-hook at second 5 (Shorts) |
+| 13 Dec | 2.4 | Hard days + misses are published honestly |
+| 13 Dec | 2.5 | End card max ~1 s; subscribe reason = the series (DAY n/66 + episode link in pinned comment) |
+| 13 Dec | 5.5 | Series identity on every Short: DAY n/66 meter |
+| 13 Dec | 2.2 + A1 | Video parts library (8 part files) |
+| 14 Dec | 6.3 | Clip grades NIGHT / DAY presets (strong clean + colour fix); faceless re-check after grading |
+| 14 Dec | 5.6 | Long-video critic rules: no still > 4 s, real clips in hook, big source cards, no black first frame, 15 s end-screen hold |
+| 14 Dec | 3.4 | Longs: BGVOL 1.8 + pop SFX on every pop-in |
+| 14 Dec | 1.10 | Quality gate: qa_gate.py auto checks + reel-critic self-pass (all >= 7) + sign; hook blocks sending a video without PASS |
+| 14 Dec | 5.7 | Strict thumbnail gate: >= 6 candidates, thumb_gate.py hard checks + feed mock, critic scores >= 8, sign; hook blocks non-PASS thumbnails |
+| 14 Dec | 2.6 | Strict metadata gate: meta_gate.py (titles >= 8 candidates -> 3 finals, description, tags, captions) + critic >= 8 + sign; video gate requires it |
+| 14 Dec | 2.2 | Strict script + hook gate (Shorts + longs): script_gate.py + critic >= 8 + sign; hook blocks ElevenLabs speech without PASS |
+| 14 Dec | 1.10 / 5.7 / 2.6 | All 4 gates also for Shorts (9:16 cover in IG 3:4 crop, 1 finalist; >= 5 titles -> 1); order script -> video -> cover -> metadata |
+| 14 Dec | 1.11 | Studio pipeline: studio.py + footage_engine.py + meta_engine.py; 5 engines in order, each blocked until the gate before is PASS |
+| 14 Dec | 6.3 | Footage engine + gate: footage_engine.py (face / length / blur / exposure checks, raw-vs-graded sheet, critic >= 8, sign) |
+| 14 Dec | 3.4 / 3.5 | SFX on their own un-ducked track; every edit: music + transition sound on every cut + SFX on every pop-in + impact / riser / logo chime |
+| 14 Dec | 5.6 | End screen = empty page + channel logo centred only; a video we talk about = his real footage of it, never a placeholder tile |
+| 14 Dec | 3.4 | Longs music BGVOL 1.8 -> 3.2 (+5 dB), user: "background music too quiet" |
+| 14 Dec | 2.3 / 5.6 | Pace: pauses <= 0.4 s + 1.08x via retime.py; shots 2-4 s, something new every 3-4 s; checklist of EP0 mistakes = skills/studio/checklist.md |
+| 14 Dec | - | Cleanup: old per-reel scripts, pixel engine, sample media, old skill copies removed (git history keeps them) |
+| 14 Dec | 2.6 | YouTube description: exactly 5 hashtags = core 3 (#discipline #selfimprovement #habits, every video, first) + 2 per video; meta_gate enforces |
+| 15 Dec | 1.8 / 1.10 / 5.7 / 6.3 | Token saving: longs = episodes/<name>.yaml + epkit.py, covers = thumbs/<name>.yaml + thumbkit.py (never copy a Python file); critic = ONE gate sheet + hook strip, yes/no lines in skills/studio/gates.md; new chat per 66-day episode |

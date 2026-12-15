@@ -2,7 +2,7 @@
 
 ## STATUS (keep SHORT: only what is open; old lines -> `archive/project-history.md`) - 15 Dec 2026
 - NEXT 1 = EP1 long (upload Thu 17 Dec 22:00): waits for him: D01 sheet row, `D03_screen`, `EP1_03` (+ optional `EP1_04`),
-  his choice on the D03 morning argument (A: vague "a fight the minute I woke up" / B: leave out), then "EP1 done".
+  then "EP1 done". D03 morning argument = option A (user 15 Dec): vague "a fight the minute I woke up", never who.
   Facts read: `scenarios/longs/ep1/shots.md` (LOG READ). Engine `epkit.py` + `episodes/<name>.yaml`; new chat per episode.
 - NEXT 2 = Short #18 BRAIN LAB (no-narrator test 2/3): read `archive/videos/short16/lessons.md` + rule 2.3 first; engine `later16v3_build.py`.
 - PENDING POSTS: #16 'LATER' (`media/shorts/glow16/`) he schedules Sat 19 Dec 03:00. EP0 posted 15 Dec (his feedback in `archive/videos/ep0/feedback/`, read only on request).

@@ -60,3 +60,4 @@ Fact (15 Dec): Day 2 (Mon 14 Dec) he went to buy a washing machine and forgot to
   ⭐ argument right after waking (relationship = PRIVATE: ask before using) -> threw away negative thoughts that never happened, stuck to reality.
   Sleep 7.5 h, mood 7 (except the first hour). His sentence: you are responsible for everything around you; take the responsibility and you find the way through.
 - D01 row still EMPTY. Drive `EP1/` unchanged since 15:30 (EP1_X1/X2 renamed). Still MISSING: D03_screen, EP1_03 (night walk), EP1_04 (optional).
+- DECISION (user 15 Dec): D03 morning argument -> option A, said vaguely ("a fight the minute I woke up"), never who it was with.
