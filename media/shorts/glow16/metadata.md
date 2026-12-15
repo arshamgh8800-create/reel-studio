@@ -1,7 +1,7 @@
 # Video 16 - SILENT STORY v3 "LATER" (clear cut) - publish Sat 19 Dec 03:00 Istanbul (= Fri 7 PM New York) - DAY 7/66 on publish day
 NO-NARRATOR TEST 1/3 (rule 3.1): compare in YT Studio with #12-14 after 48 h (avg % viewed, stayed-to-watch %, views/viewers).
 Files: `glow16.mp4` (55 s, 1080x1920, -13.2 LUFS), `glow16_cover.jpg`. Engine `skills/reel-studio/scripts/later16v3_build.py` (+ later16_build.py, glow.py); the Voice = ElevenLabs Grav + Dee = ElevenLabs Lip `DGqQmo441r9TwJq0migX` (3 lines; character voices, no narrator).
-Music: ElevenLabs Music v2.5 (music_b.mp3), SFX: ElevenLabs Sound Effects v3 (paid Starter plan, commercial use).
+Music: ElevenLabs Music v2.5 CUSTOM SCORE for v3 (music_c.mp3, timed to the story, no vocals), SFX: ElevenLabs Sound Effects v3 (paid Starter plan, commercial use).
 All facts true: 5-year plans, START moved again and again, 146 days without a video (Jul -> Dec), 02:30, washing machine on Day 2, 3 urges on Day 3.
 
 ## Instagram caption

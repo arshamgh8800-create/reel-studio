@@ -29,7 +29,7 @@ _all formats except SILENT STORY - FIXED_
 
 ## 3.2 Voice file + word timings
 - curl the `content_url` (environment allows elevenlabsusercontent.com) into `media/<kind>/<name>/`.
-- Timings: the speech result often carries `words` already; otherwise `creative_transcribe_audio` (scribe, free) with
+- Timings: the speech result often carries `words` already (use those); `creative_transcribe_audio` (scribe) is NOT free (~300 credits / 55 s, 15 Dec) with
   `connect_from` = the speech node on the same flow, then curl `words_download_url`.
 - Drop `[tag]` words; merge spoken numbers into one token ("a hundred forty-two" -> "142"). Scene start = first word - 0.12 s.
 

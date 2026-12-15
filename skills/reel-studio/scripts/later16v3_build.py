@@ -191,8 +191,9 @@ VO = [(n, v, 1.0) for n, v, a, b, s in VL] + [(n, v, 1.05) for n, v, a, b, s in 
 
 def audio():
     duck = '+'.join(f'between(t,{a - 0.1:.2f},{a + 2.2:.2f})' for n, a, v in VO)
-    inp = ['-i', f'{AUD}/music_b.mp3', '-stream_loop', '-1', '-i', f'{AUD}/room.mp3']; fl = []
-    fl.append(f"[0:a]atempo={52.03 / 55:.4f},volume='if(between(t,30.6,30.9),0.2,if({duck},0.42,1))':eval=frame,volume=0.85[m]")
+    mus = f'{AUD}/music_c.mp3' if os.path.exists(f'{AUD}/music_c.mp3') else f'{AUD}/music_b.mp3'   # music_c = custom score for v3
+    inp = ['-i', mus, '-stream_loop', '-1', '-i', f'{AUD}/room.mp3']; fl = []
+    fl.append(f"[0:a]{'' if 'music_c' in mus else f'atempo={52.03 / 55:.4f},'}volume='if(between(t,30.6,30.9)*{0 if 'music_c' in mus else 1},0.2,if({duck},0.42,1))':eval=frame,volume=0.85[m]")
     fl.append("[1:a]atrim=0:55,volume='if(lt(t,32),0.5,0)':eval=frame[r]")
     mix = ['[m]', '[r]']
     for j, (n, a, v) in enumerate(SFX + [(n, a, v * 1.9) for n, a, v in VO]):
@@ -225,6 +226,10 @@ if __name__ == '__main__':
         p.stdin.close(); p.wait(); print('video ok')
     elif cmd == 'audio':
         audio(); print('audio ok')
+    elif cmd == 'remux':     # swap ONLY the sound of the finished mp4 (no video render)
+        src = f'{OUT}/glow16.mp4'; os.replace(src, f'{OUT}/_old.mp4')
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{OUT}/_old.mp4', '-i', f'{OUT}/v3_audio.wav', '-map', '0:v', '-map', '1:a',
+                        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', src], check=True); os.remove(f'{OUT}/_old.mp4'); print('remux ok')
     elif cmd == 'final':
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{OUT}/v3_video.mp4', '-i', f'{OUT}/v3_audio.wav',
                         '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', f'{OUT}/glow16.mp4'], check=True); print('final ok')
