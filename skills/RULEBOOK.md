@@ -79,6 +79,7 @@ end of the matching chapter) + a line in the change log below. Never the same ru
 ## Change log (newest first)
 | date | rule | change |
 |---|---|---|
+| 15 Dec | 2.3 | Silent story clarity checklist (9 points) from all #16 mistakes; lessons file archive/videos/short16 |
 | 15 Dec | 3.1 | Silent story: Dee heard too (voice Lip, white cloud); clarity rules from ref deep pass |
 | 15 Dec | 3.1 + 5.1 | Glow: no cap; its lines voiced (Grav) + black cloud red text; laughs/sighs on screen are heard |
 | 15 Dec | 5.1 + 3.5 + 3.6 | STORY LOOK engine glow.py (paper, hand lines, the Glow = smoky dark Dee), real foley SFX + ElevenLabs Music with a timed arc (EP0 synth loop rejected) |

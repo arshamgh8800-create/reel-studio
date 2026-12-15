@@ -16,3 +16,5 @@ When a fix becomes a rule, the rule lives in `skills/rules-*` (RULEBOOK); here o
 |---|---|
 | EP0 Day 0 of 66 (posted 15 Dec) | `ep0/feedback/` |
 | references he sent (style examples) | `../references/` |
+
+- `short16/lessons.md` - all mistakes of Short #16 (v1 -> v3). READ before every new silent story.

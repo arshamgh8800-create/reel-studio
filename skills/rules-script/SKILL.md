@@ -50,6 +50,12 @@ _never skip, 8 Dec_
 - Long videos: calm, ~130-140 wpm, real pauses (`...`, short lines) before the key line; 6-8 min = ~850-1,000 words.
 - SILENT STORY Shorts: no narrator; on-screen lines 1-6 words, held 0.35 s per word + 0.6 s (min 1.2 s);
   story gate is harder: hook paradox, >= 2 twists, 1 real study as the mechanism, 1 tool. If not that strong -> narrated format.
+- SILENT STORY CLARITY CHECKLIST (user 15 Dec, lessons of #16 in `library/archive/videos/short16/lessons.md`):
+  a stranger who never saw the channel must get it with NO prior knowledge. (1) frame 1 = the goal in big plain words;
+  (2) show the dream once, make it real at the end; (3) ONE counter/number that returns 3 times; (4) time label on every scene;
+  (5) villain heard + black cloud red text, hero heard (2-3 lines) + white cloud; (6) every emotion on screen is heard;
+  (7) the ending SHOWS the result (no symbolic-only end) + 2 short end cards that flip the villain's word;
+  (8) only moments everyone has lived; (9) only verified quotes. Read the lessons file before writing the next silent story.
 
 ## 2.4 Writing the lines
 - Second-person story or his real first-person story (66-day series). Short spoken sentences.
