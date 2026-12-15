@@ -1,7 +1,7 @@
 # Content library - map + current status
 
 ## STATUS (update at the end of every session) - 15 Dec 2026
-- 15 DEC EP0 POSTED on YouTube (~18:00). His verdict: music bad, SFX repetitive, animation/motion weak -> fix list `longs/66-days/fixes-after-ep0.md` (solve before EP1 Thu 17 Dec 22:00). EP1 clips D03 + EP1_01/02 in Drive `66days/EP1/`, shot list `scenarios/longs/ep1/shots.md`.
+- 15 DEC EP0 POSTED on YouTube (~18:00). His verdict: music bad, SFX repetitive, animation/motion weak -> archived in `archive/videos/ep0/feedback/` (read ONLY when he asks; solve before EP1 Thu 17 Dec 22:00). EP1 clips D03 + EP1_01/02 in Drive `66days/EP1/`, shot list `scenarios/longs/ep1/shots.md`.
 - 14 DEC EP0 'Day 0 of 66' DONE `media/longs/ep0/ep0.mp4` (4:06, 2560x1440 upscaled from 1080p, 23 windows of his real clips, 3 A/B thumbnails, metadata.md). Publish Tue 15 Dec 18:00. Engine `scripts/ep0_full.py` (template for EP1+). ElevenLabs ~26.5k left. Drive files: remind him -> Restricted.
 - 13 DEC video 14 VERSUS 'Perfectionist me vs Action me' DONE `media/shorts/perfect14/` (~52 s, his real clips EP0_10 + EP0_13, DAY 4/66 meter, publish Wed 16 Dec 03:00; re-check the '4 views' line before posting). New rules: 2.3 Shorts 45-55 s; 2.1 own creativity + real life, no cliches. ElevenLabs ~28.7k left.
 - 13 DEC NEW PLAN (user approved): weekly grid Mon EP CUT / Tue BRAIN LAB / Wed VERSUS / Thu LONG 22:00 / Fri EP CUT / Sat RACE / Sun LONG 18:00. EP0 moved to Tue 15 Dec 18:00 (shots left: 01 02 07 08 12 + full voice). Next Short = 14 VERSUS Wed 16 Dec (ready Mon 14). ElevenLabs Creator plan needed before EP1. Rules book `skills/RULEBOOK.md`.
