@@ -43,5 +43,5 @@ He HAS a second device (15 Dec): it films every shot; his main phone is only the
 | 10 | EP1_02 | urge chapter | top-down: the empty spot on the desk, hand rests there | 4 s | 15 s |
 | 11 | EP1_03 | ending | night: feet walking to the other room to get the phone after the block | 5 s | 20 s |
 Daily clips -> Drive `66days/DAILY/`, EP1_* -> `66days/EP1/`. Takes a/b/c. Sheet D01-D03 filled tonight.
-| 12 | EP1_04 | (optional, TRUE moment) | top-down: he writes the missed Day 2 page late: `DAY 2 / 66` / `14 DEC` / `90 MIN - CONTENT ONLY` / `FORGOT TO WRITE - WASHING MACHINE DAY` | 5 s | 15 s |
-Fact (15 Dec): Day 2 (Mon 14 Dec) he went to buy a washing machine and forgot to write the notebook page. Whether the 90 min was done on Day 2 = ask / from the sheet.
+| 12 | EP1_04 | (optional, TRUE moment) | top-down: he writes the missed Day 2 page late: `DAY 2 / 66` / `14 DEC` / `90 MIN - CONTENT ONLY` / `90 MIN - CONTENT ONLY ✓` / `WRITTEN LATE - WASHING MACHINE DAY` | 5 s | 15 s |
+Fact (15 Dec): Day 2 (Mon 14 Dec) he went to buy a washing machine and forgot to write the notebook page. He DID the 90 min on Day 2 (told 15 Dec), only the page was not written -> possible EP1 problem: the block got done, the TRACKING did not (log it right after the block).
