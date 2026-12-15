@@ -46,9 +46,13 @@ _approved 8 Dec, "عالی بود"_
 - Long videos: diegetic / ambient SFX (clock, rain, steps, door, room tone), NOT a pop on every motion; silence (music drops) right before the realisation.
 - STORY LOOK / silent stories (15 Dec): real recorded-style foley only on real events (pen, eraser, page flip, paper rip, door, timer, phone buzz),
   made with ElevenLabs Sound Effects v3 (1-17 credits each), stored in `media/<kind>/<name>/audio/`; night shots get a quiet room tone.
+- STORY LOOK / silent stories (15 Dec): real recorded-style foley only on real events (pen, eraser, page flip, paper rip, door, timer, phone buzz),
+  made with ElevenLabs Sound Effects v3 (1-17 credits each), stored in `media/<kind>/<name>/audio/`; night shots get a quiet room tone.
 
 ## 3.6 Music
 - Only our own synthesized music (`ui.build_audio`, `score_acts`) or properly licensed tracks.
 - Shorts: beat-based score. SILENT STORY: 4 acts (drone stuck -> solo piano at rock bottom -> beat on the new DAY 1 -> warm swell at the payoff -> silence on the end card).
 - Long videos: slow ambient piano / pad that swells warm at the resolution.
 - PC-only options (need his PC + GPU via Remote Control): ACE-Step music.
+- EP0 synth loop was rejected (15 Dec). New default: ElevenLabs Music v2.5 instrumental, prompt written as a timed arc that matches the
+  scenario (quiet -> silence at the low point -> beat on the turn -> calm end), 2 takes (~390 credits each), pick by loudness arc; cut visuals to the music.
