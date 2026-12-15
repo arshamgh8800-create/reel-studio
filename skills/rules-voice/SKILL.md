@@ -17,6 +17,10 @@ _all formats except SILENT STORY - FIXED_
 - **Credit alarm (user, 10 Dec):** before every voice call run `account_get_usage`; if what is left will not cover the job,
   STOP and tell him in ONE line: "credits are out, refresh the ElevenLabs account" (+ left / needed). Estimate first with `estimate_only: true` for long texts.
 - Long videos: voice in parts split at chapter boundaries (never mid-chapter), same prompt start; loudness-match (ffmpeg loudnorm) and join with a 0.4 s gap.
+- **NO-NARRATOR TEST (user 15 Dec):** the next 3 non-cut Shorts = #16 RACE EP3, #18 BRAIN LAB, #19 VERSUS are made WITHOUT narrator
+  (mystery style: picture + short on-screen text + music/SFX carry the story; viewer must watch closely). EPISODE CUTS keep the long's voice.
+  Compare with voiced #12-14 in YT Studio: avg % viewed, stayed-to-watch %, rewatch (views/viewers). Verdict after #19 has 48 h of data ->
+  he decides. Longs keep the narrator, ~30% fewer words + wordless stretches (picture + music only).
 
 ## 3.2 Voice file + word timings
 - curl the `content_url` (environment allows elevenlabsusercontent.com) into `media/<kind>/<name>/`.
