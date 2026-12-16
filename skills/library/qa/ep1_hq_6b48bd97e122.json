@@ -1,0 +1,65 @@
+{
+ "video": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/ep1_hq.mp4",
+ "kind": "long",
+ "sha256": "6b48bd97e1229df12f75081e9e36e8e0d3f4a264e67581dc869f2dc63ed80c46",
+ "checked": "2026-12-16T18:40:11",
+ "auto": {
+  "fails": [],
+  "warns": [
+   "no open-loop marker in the first 15% of the script"
+  ],
+  "info": {
+   "width": 2560,
+   "height": 1440,
+   "duration": 268.0,
+   "first_frame_luma": 27.7,
+   "still_runs": [],
+   "lufs": -14.33,
+   "silences": [],
+   "last_word_t": 244.3,
+   "script": {
+    "banned_found": [],
+    "cliches_found": [],
+    "money_mentions": [],
+    "hook_first_sentence": "Format (user 16 Dec, v2 refused \"they talk too much\"): NO narrator, NO captions.",
+    "hook_words": 14,
+    "open_loop_in_first_15pct": [],
+    "questions": 7,
+    "word_count": 304
+   },
+   "hookscore": {
+    "hook": "Format (user 16 Dec, v2 refused \"they talk too much\"): NO narrator, NO captions.",
+    "checks": {
+     "LENGTH": {
+      "score": 66,
+      "detail": "14 words, 80 chars, ~5.1s spoken (want 5-12 words)"
+     },
+     "SPECIFICITY": {
+      "score": 100.0,
+      "detail": "2 concrete marker(s): 16, Dec"
+     },
+     "STAKES": {
+      "score": 70.0,
+      "detail": "1 tension marker(s): no"
+     },
+     "FRONTLOAD": {
+      "score": 100.0,
+      "detail": "payload at word 3"
+     },
+     "ADDRESS": {
+      "score": 35.0,
+      "detail": "third person, nobody in the room"
+     }
+    },
+    "weakest": "ADDRESS",
+    "flags": [],
+    "score": 58.5,
+    "verdict": "OK"
+   }
+  }
+ },
+ "contact_sheet": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/ep1_hq_qa_sheet.jpg",
+ "hook_frames": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/ep1_hq_qa_hook.jpg",
+ "manual": null,
+ "status": "NEEDS_CRITIC"
+}
