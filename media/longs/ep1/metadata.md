@@ -1,5 +1,5 @@
 # EP1 - "Days 2-3" (66-day series, long 16:9, STYLE E)
-File: ep1.mp4 (4:28 incl. 15 s end-screen hold, 2560x1440, 24 fps; drawn at 1920x1080 and upscaled). Publish: **Thu 17 Dec 22:00 Istanbul**.
+File: ep1.mp4 (4:28 incl. 15 s end-screen hold, 2560x1440, 24 fps; drawn at 1920x1080 and upscaled). Publish: **Wed 16 Dec ~22:00 Istanbul (moved up by him, was Thu 17)**.
 Voices: Dee = "John - Brooklyn native", the shadow = "Obsidian", eleven_v4, 1 take each (~750 credits). Script v3: `skills/library/scenarios/longs/ep1/script.md`.
 Real footage: 11 windows from his own clips (D03_away, EP1_X2 timer, D03_paper, EP1_01b, D03_work, EP1_02, D03_urgea, D03_tally, D03_end, EP1_03a, EP1_03b) + Screen Time screenshot.
 Engine: `skills/reel-studio/scripts/style_e.py` + `skills/reel-studio/episodes/ep1_e.py`, covers `skills/reel-studio/thumbs/ep1.yaml`.
