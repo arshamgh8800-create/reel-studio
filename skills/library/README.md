@@ -4,7 +4,7 @@
 - NEXT 1 = EP1 long: LOOK = STYLE E ONLY (16 Dec: old looks deleted; cap Dee, pink phone in one hand, dark code rooms, red shadow; `scripts/style_e_test.py`). EP1 script v3 = FEW WORDS + real clips (v2 refused: too much talk) gate PASS, sent line by line - WAITING HIS OK; then Dee voice pick -> scenes -> build.
   then "EP1 done". D03 morning argument = option A (user 15 Dec): vague "a fight the minute I woke up", never who.
   Facts read: `scenarios/longs/ep1/shots.md` (LOG READ). Engine `epkit.py` + `episodes/<name>.yaml`; new chat per episode.
-- NEXT 2 = Short #18 BRAIN LAB (no-narrator test 2/3): read `archive/videos/short16/lessons.md` + rule 2.3 first; engine `later16v3_build.py`.
+- NEXT 2 = Short #17 (numbers = publish order, user 16 Dec) BRAIN LAB cheap vs earned dopamine, proposed Sat 19 Dec (no-narrator test 2/3): read `archive/videos/short16/lessons.md` + rule 2.3 first; engine `later16v3_build.py`.
 - PENDING POSTS: #16 'LATER' (`media/shorts/glow16/`) SCHEDULED by him: Thu 17 Dec 03:00 (= DAY 5/66; pinned comments must say DAY 5, not 3/7). EP0 posted 15 Dec (his feedback in `archive/videos/ep0/feedback/`, read only on request).
 - CREDITS: ElevenLabs ~23.8k (Starter). vidIQ 4 left.
 - CHANNEL MAKEOVER (req 41+52): cap Dee approved = channel character. Made `media/channel/` (logo A/B/C, banner, watermark; `scripts/channel_brand.py`) - WAITING HIS PICK of logo, then he uploads.
