@@ -66,7 +66,7 @@ DEE: Then I ask you the question again.
 DEE: If your head is loud today, write the question. Then start a timer.
 
 ## END
-[The timer rings. REAL EP1_03 if filmed: feet walk to the other room in daylight. Dee picks up the pink phone.]
+[The timer rings. REAL EP1_03a + EP1_03b (daytime, right after the 90 min): feet walk to the other room. Dee picks up the pink phone.]
 SHADOW: A fight on day three, and you still came back.
 SHADOW: Sixty-three days left. I'll be here.
 DEE: So will I.
@@ -86,6 +86,6 @@ DEE: So will I.
 | D03_tally | DAY THREE | 6 s |
 | D03_end | DAY THREE | 3 s |
 | D03_screen | THE NUMBERS | 10 s |
-| EP1_03 (if filmed) | END | 5 s |
+| EP1_03a + EP1_03b | END | 8 s |
 | EP1_X1, EP1_X2 (spare takes) | where they fit | ~15 s |
-- Total ~89 s of ~4:20 = ~34 %.
+- Total ~92 s of ~4:20 = ~35 % (EP1_04 not filmed -> its 5 s go to the spare takes). Drive check 16 Dec: EP1_03a, EP1_03b, D03_screen IN.

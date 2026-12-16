@@ -3,10 +3,10 @@
  "kind": "silent_long",
  "voice": "/home/user/reel-studio/skills/library/scenarios/longs/ep1/script.md",
  "scenario": "/home/user/reel-studio/skills/library/scenarios/longs/ep1/scenario.md",
- "voice_sha256": "ba0ed5408263e9a05d24e43665f39cb9791eae37a24ce7412785214ee9ad86db",
+ "voice_sha256": "1f49998c0566bc7c12ae4bc3b529c8a01062a1190b82d3ff19ef5f79ce193193",
  "scenario_sha256": "1f2f4889865fb7b54b436496915275488bd22266b60ea07c4b8b89829c767d8b",
  "voice_text": "Day three. A fight the minute you woke up, and you already lost. Why even try today? Rest. Start again tomorrow. Every time my hand goes for the phone, one line on paper. Half the morning is gone. Leave it for tomorrow. You forgot to write it down. Why not quit now? Missing once doesn't break a habit. So I won't miss twice. Play the fight again. Just once more. Your phone is in the other room. I'm not. So what do I do when the distraction is in my head? Did it happen? Or is it only in my head? It could happen... Could. Not did. Two hours, and your focus is still a three. Why bother? Forty-two minutes. Those were mine. On day one I couldn't even see that number. Now I can. Tomorrow I'll be louder. Then what? Then I ask you the question again. If your head is loud today, write the question. Then start a timer. A fight on day three, and you still came back. Sixty-three days left. I'll be here. So will I.",
- "checked": "2026-12-16T14:45:29",
+ "checked": "2026-12-16T15:28:26",
  "fails": [],
  "warns": [
   "chapter \"THE RULE\" opens without a loop / question (R8)",
@@ -68,5 +68,5 @@
   }
  },
  "sign_errors": [],
- "signed": "2026-12-16T14:45:40"
+ "signed": "2026-12-16T15:28:26"
 }
