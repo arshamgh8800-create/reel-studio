@@ -33,7 +33,9 @@ Every edit has all four (checked in the video gate): (1) music for the whole vid
 - Longs: add ambient (clock, rain, steps, door, room tone).
 - STYLE E: real foley only on real events (pen, page, door, timer, phone buzz), not a pop on every motion; night = quiet room tone.
 - SOUND LIBRARY (user 16 Dec): `skills/reel-studio/assets/sound/` (`sfx/`, `music/`, catalogue `index.md`). Search it FIRST; make a sound only when nothing fits
-  (ElevenLabs SFX ~25 cr each, music ~12.5 cr/s), then save it there + one row in `index.md` so every later video reuses it. Never in a video folder.
+  (ElevenLabs SFX 8 cr each, music 225 cr per 30 s cue), then save it there + one row in `index.md` so every later video reuses it. Never in a video folder.
+  SFX files: peak -1 dB + trailing silence cut; level per video in the episode's `SFX_GAIN` (SFX under the voice, a boom max ~3 dB over).
+  DRIVE COPY (user 16 Dec): every new sound also goes to Google Drive `66days/Voidmind sound library/` (sfx/, music/, index.md) - same name.
 
 ## 3.6 Music
 - Only our own / licensed music. Default: ElevenLabs Music `instrumental: true` (~7.5 cr / s).
