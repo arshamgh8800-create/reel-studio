@@ -1,12 +1,12 @@
-# Reference 2 - "I'll Start Tomorrow" (sent by him 15 Dec, ~750k views in 1 month). Focus he asked: story, directing, writing, acting, animation.
+# Reference 2 - "I'll Start Tomorrow" (formula of BOTH E&S Archives films + measured numbers: `esarchives-formula.md`) (sent by him 15 Dec, ~750k views in 1 month). Focus he asked: story, directing, writing, acting, animation.
 Read ONLY when he asks or when we write a silent story. Learn TECHNIQUES, never copy its lines, character or story.
 
 ## Facts
-- 3:20, 1280x720 24 fps, NO narrator. Text = small white subtitle at the bottom = what the shadow WHISPERS (+ 2 quote cards).
+- 3:20, 1920x1080 24 fps (16 Dec re-check), NO narrator. Text = small white subtitle at the bottom = what the shadow WHISPERS (+ 2 quote cards).
 - Look: warm paper texture over everything, hand-drawn wobbly lines, soft pastel palette that CHANGES WITH MOOD
   (purple-blue night / grey-blue despair / beige day / peach sunrise). Simple girl in a hoodie; the villain = a fuzzy black
   scribble creature with 2 glowing eyes (procrastination).
-- Sound: quiet soft music (~-20 dB), FOLEY carries it (pen scratch, alarm buzz, phone), near-SILENCE at the low point
+- Sound (16 Dec MEASURED, see `esarchives-formula.md`): music NEVER stops, voice only ~+5 dB over it, -16.6 LUFS. Older note: quiet soft music, FOLEY carries it (pen scratch, alarm buzz, phone), near-SILENCE at the low point
   (mirror + collapse, ~-28 dB), small accents only on events.
 - Cuts: 2-4 s normally; time-skip montages at 4-8 cuts/s (calendar ticks 2:27-2:32, end 3:06).
 

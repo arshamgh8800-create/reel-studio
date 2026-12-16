@@ -1,7 +1,7 @@
 # Content library - map + current status
 
 ## STATUS (keep SHORT: only what is open; old lines -> `archive/project-history.md`) - 15 Dec 2026
-- NEXT 1 = EP1 long (publish Thu 17 Dec 22:00 Istanbul): BUILT + SENT 16 Dec, all 5 gates PASS (`media/longs/ep1/`, engine `scripts/style_e.py` + `episodes/ep1_e.py`). v3 = 3 library music cues + 10 library SFX, QA PASS, HQ v3 320 MB SENT = the file to upload. Sound library also in Drive `66days/Voidmind sound library`. Then Drive EP1 folder back to Restricted.
+- NEXT 1 = EP1 long: HE FOUND MANY PROBLEMS (16 Dec) -> rework to the E&S Archives formula (`archive/references/esarchives-formula.md`, gap list sec. 8) WAITING his OK on the plan; publish date may move. Old: BUILT + SENT 16 Dec, all 5 gates PASS (`media/longs/ep1/`, engine `scripts/style_e.py` + `episodes/ep1_e.py`). v3 = 3 library music cues + 10 library SFX, QA PASS, HQ v3 320 MB SENT = the file to upload. Sound library also in Drive `66days/Voidmind sound library`. Then Drive EP1 folder back to Restricted.
   then "EP1 done". D03 morning argument = option A (user 15 Dec): vague "a fight the minute I woke up", never who.
   Facts read: `scenarios/longs/ep1/shots.md` (LOG READ). Engine `epkit.py` + `episodes/<name>.yaml`; new chat per episode.
 - NEXT 2 = Short #17 = CUT FROM EP1, Fri 18 Dec 03:00: WAIT until he approves EP1 and comes back to say go (EP1 publishes Thu 17 Dec 00:00). Then #18 BRAIN LAB cheap vs earned dopamine, proposed Sat 19 Dec (no-narrator test 2/3): read `archive/videos/short16/lessons.md` + rule 2.3 first; engine `later16v3_build.py`.
