@@ -6,6 +6,7 @@
 project.json "clips": [{"key": "bed", "file": "EP1_01.MOV", "start": 11, "dur": 8, "crop": "1080:608:640:160",
                         "grade": "night|day|none", "gamma": 1.4, "speed": 1.0, "stab": false}]
 Raw clips are read from project "clips_dir" (scratch, from Drive) and NEVER copied into the repo.
+"blur": ["w:h:x:y", ...] = privacy boxes in raw pixels.
 Hard checks per graded clip: no face (YuNet every 0.5 s; our cast is not in raw clips), 3-12 s, sharp enough,
 exposure in range, no blown highlights / crushed shadows, >= 600 px on the short side after crop.
 """
@@ -50,6 +51,8 @@ def grade_chain(c):
 def process(c, src_dir, out_dir):
     src = os.path.join(src_dir, c['file']); dst = os.path.join(out_dir, f"{c['key']}.mp4")
     vf = []
+    for i, bx in enumerate(c.get('blur', [])):     # privacy: blur boxes "w:h:x:y" in RAW pixels (names, numbers, chats)
+        w, h, x, y = bx.split(':'); vf.append(f"split[a{i}][b{i}];[b{i}]crop={w}:{h}:{x}:{y},boxblur=40:6[c{i}];[a{i}][c{i}]overlay={x}:{y}")
     if c.get('crop'): vf.append(f"crop={c['crop']}")
     if c.get('stab'): vf.append('deshake')
     vf.append(grade_chain(c))

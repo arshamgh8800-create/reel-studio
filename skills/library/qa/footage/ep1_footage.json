@@ -1,0 +1,235 @@
+{
+ "name": "ep1",
+ "checked": "2026-12-16T17:04:11",
+ "clips": [
+  {
+   "key": "away",
+   "file": "D03_away.MOV",
+   "out": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/clips/away.mp4",
+   "fails": [],
+   "info": {
+    "size": [
+     3840,
+     2160
+    ],
+    "dur": 5.0,
+    "face_at_s": [],
+    "sharpness": 157.8,
+    "mean_luma": 150.2,
+    "blown": 0.0,
+    "crushed": 0.017
+   },
+   "sha256": "64aa1d0a7d4bbbad5f528f6d54263b7a7c71c99c2721ae5aad7848b60dc2d6ef"
+  },
+  {
+   "key": "timer",
+   "file": "EP1_X2.MOV",
+   "out": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/clips/timer.mp4",
+   "fails": [],
+   "info": {
+    "size": [
+     2560,
+     1440
+    ],
+    "dur": 5.0,
+    "face_at_s": [],
+    "sharpness": 3806.0,
+    "mean_luma": 130.4,
+    "blown": 0.008,
+    "crushed": 0.108
+   },
+   "sha256": "cc13b769cfcb4d4f6316ca483c7fa8e8ad93f4a9bf745e79aead89e686ac50f0"
+  },
+  {
+   "key": "paper",
+   "file": "D03_paper.MOV",
+   "out": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/clips/paper.mp4",
+   "fails": [],
+   "info": {
+    "size": [
+     1920,
+     1080
+    ],
+    "dur": 5.0,
+    "face_at_s": [],
+    "sharpness": 661.3,
+    "mean_luma": 113.9,
+    "blown": 0.0,
+    "crushed": 0.05
+   },
+   "sha256": "eeb5300c31c429a3674efa66929670f13c9c6771a88a75e82a73499d17c96000"
+  },
+  {
+   "key": "phone_alone",
+   "file": "EP1_01b.MOV",
+   "out": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/clips/phone_alone.mp4",
+   "fails": [],
+   "info": {
+    "size": [
+     3840,
+     2160
+    ],
+    "dur": 7.97,
+    "face_at_s": [],
+    "sharpness": 295.0,
+    "mean_luma": 128.4,
+    "blown": 0.0,
+    "crushed": 0.037
+   },
+   "sha256": "4e7fc30cb9ababde3e8748904f87a5cc0c0d254eac234e214164c5cd0710fa1f"
+  },
+  {
+   "key": "work",
+   "file": "D03_work.MOV",
+   "out": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/clips/work.mp4",
+   "fails": [],
+   "info": {
+    "size": [
+     1780,
+     1000
+    ],
+    "dur": 8.0,
+    "face_at_s": [],
+    "sharpness": 1945.5,
+    "mean_luma": 111.0,
+    "blown": 0.0,
+    "crushed": 0.121
+   },
+   "sha256": "7c8440c522388d4e8d3ce18bd1bed3de9fefdd9d214cc26f3c4297d82057e61d"
+  },
+  {
+   "key": "spot",
+   "file": "EP1_02.MOV",
+   "out": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/clips/spot.mp4",
+   "fails": [],
+   "info": {
+    "size": [
+     3840,
+     2160
+    ],
+    "dur": 5.0,
+    "face_at_s": [],
+    "sharpness": 562.5,
+    "mean_luma": 105.5,
+    "blown": 0.0,
+    "crushed": 0.227
+   },
+   "sha256": "354928c08d6685f22a962e50f2e251a2034c436094a3cd7971ea1842de96e80f"
+  },
+  {
+   "key": "urge",
+   "file": "D03_urgea.MOV",
+   "out": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/clips/urge.mp4",
+   "fails": [],
+   "info": {
+    "size": [
+     3840,
+     2160
+    ],
+    "dur": 8.0,
+    "face_at_s": [],
+    "sharpness": 883.3,
+    "mean_luma": 105.2,
+    "blown": 0.0,
+    "crushed": 0.14
+   },
+   "sha256": "9072f77e50e00e9c2729171e7626ee6f1f1d0faa14c31599bb9759a91e08c450"
+  },
+  {
+   "key": "tally",
+   "file": "D03_tally.MOV",
+   "out": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/clips/tally.mp4",
+   "fails": [],
+   "info": {
+    "size": [
+     3840,
+     2160
+    ],
+    "dur": 6.0,
+    "face_at_s": [],
+    "sharpness": 610.3,
+    "mean_luma": 125.9,
+    "blown": 0.0,
+    "crushed": 0.072
+   },
+   "sha256": "cdbfa33eb012198e611a9c652a27ae44326360d5b1e7643342c600b54162d5c2"
+  },
+  {
+   "key": "end",
+   "file": "D03_end.MOV",
+   "out": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/clips/end.mp4",
+   "fails": [],
+   "info": {
+    "size": [
+     3840,
+     2160
+    ],
+    "dur": 7.0,
+    "face_at_s": [],
+    "sharpness": 1866.8,
+    "mean_luma": 96.5,
+    "blown": 0.0,
+    "crushed": 0.11
+   },
+   "sha256": "8164ec15e075b18cd0aa92106242f831c3f50b615496a88eaedc9f9db3bbb284"
+  },
+  {
+   "key": "get1",
+   "file": "EP1_03a.MOV",
+   "out": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/clips/get1.mp4",
+   "fails": [],
+   "info": {
+    "size": [
+     3840,
+     2160
+    ],
+    "dur": 6.0,
+    "face_at_s": [],
+    "sharpness": 824.6,
+    "mean_luma": 134.2,
+    "blown": 0.0,
+    "crushed": 0.109
+   },
+   "sha256": "9d82fcac9e6d77b155dd2273971d5d7d77407ecda2a0cec2f8fa9baaf0bc279f"
+  },
+  {
+   "key": "get2",
+   "file": "EP1_03b.MOV",
+   "out": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/clips/get2.mp4",
+   "fails": [],
+   "info": {
+    "size": [
+     3840,
+     2160
+    ],
+    "dur": 5.0,
+    "face_at_s": [],
+    "sharpness": 752.6,
+    "mean_luma": 142.8,
+    "blown": 0.0,
+    "crushed": 0.078
+   },
+   "sha256": "e8e4bd356494bc826fb8ee4093e8b962f7dabeffe8af8a63e22d3707d0c7777b"
+  }
+ ],
+ "sheet": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/ep1_footage_sheet.jpg",
+ "status": "PASS",
+ "manual": {
+  "critic_notes": "11 clips checked by eye on the raw-vs-graded sheet + extra frames. timer: EP1_X2 cropped right of x=760 so his beard/profile is out (YuNet hit at 3 s fixed); D03_timer dropped (black screen recording fails exposure). work: cropped to hands + keyboard + notebook; his head and the second phone on the desk are out. phone_alone: WhatsApp names, phone numbers and a 500TL SMS blurred (box over the notification cards). Tattoos visible on hands (allowed). end: YouTube timer page, no private data. get1/get2: feet + drawer, no face. Day grade light, colours natural; trims keep the action (phone leaves, timer starts, line drawn, 00:00, phone taken out of the drawer).",
+  "scores": {
+   "colour_and_mood": 8,
+   "clarity_quality": 8,
+   "story_value_of_each_clip": 9,
+   "trim_best_seconds": 8
+  },
+  "checks": {
+   "faceless_profile_ear_neck_tattoo_checked_by_eye": true,
+   "no_other_people_faces": true,
+   "no_private_info_on_screens": true,
+   "no_prices_balances_money": true,
+   "raw_not_in_repo": true
+  }
+ },
+ "sign_errors": [],
+ "signed": "2026-12-16T17:04:18"
+}

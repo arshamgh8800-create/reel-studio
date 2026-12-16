@@ -13,6 +13,8 @@ import io, json, os, subprocess, sys
 import yaml
 from PIL import Image, ImageDraw
 import ui, cast5
+cast5.LEG_FILL = 'skin'                                  # STYLE E = the only look (user 16 Dec)
+cast5.POSES.setdefault('bedphone', dict(cast5.POSES['sitphone'], chair=False))
 from ui import font
 W, H = 2560, 1440
 ui.W, ui.H = W, H

@@ -1,0 +1,166 @@
+{
+ "video": "ep1",
+ "kind": "long",
+ "meta": "/home/user/reel-studio/media/longs/ep1/metadata.md",
+ "sha256": "170ab501130c80ccf0f50c0611963afbe980419859ea2ee9262b608904b99ce5",
+ "checked": "2026-12-16T17:15:00",
+ "fails": {},
+ "warns": [],
+ "info": {
+  "titles": [
+   [
+    "A",
+    "Day 3 of 66: I Lost Before I Even Started"
+   ],
+   [
+    "B",
+    "My Phone Was In Another Room. My Head Wasn't."
+   ],
+   [
+    "C",
+    "Two Hours of Focus on a Day I Wanted to Quit"
+   ]
+  ],
+  "title_candidates": 9,
+  "candidates": [
+   {
+    "title": "My Phone Was In Another Room. My Head Wasn't.",
+    "fails": []
+   },
+   {
+    "title": "Day 3 of 66: I Lost Before I Even Started",
+    "fails": []
+   },
+   {
+    "title": "The Voice That Says \"Start Tomorrow\"",
+    "fails": [
+     "promise not in the video (misleading-metadata risk): ['say', 'voice'] not said in the script"
+    ]
+   },
+   {
+    "title": "I Hid My Phone. The Distraction Was in My Head.",
+    "fails": []
+   },
+   {
+    "title": "Day 2 and 3 of 66: A Broken Machine and a Bad Morning",
+    "fails": [
+     "13 words > 12"
+    ]
+   },
+   {
+    "title": "One Question That Got Me Back to My Desk",
+    "fails": []
+   },
+   {
+    "title": "9 Out of 10 Worries Never Happen. Mine Didn't Either.",
+    "fails": [
+     "promise not in the video (misleading-metadata risk): ['9', \"didn't\", 'either'] not said in the script"
+    ]
+   },
+   {
+    "title": "I Missed One Day of Tracking. Here's Why It Didn't Matter.",
+    "fails": [
+     "promise not in the video (misleading-metadata risk): [\"didn't\", \"here'\", 'matter', 'track'] not said in the script"
+    ]
+   },
+   {
+    "title": "Two Hours of Focus on a Day I Wanted to Quit",
+    "fails": []
+   }
+  ],
+  "desc_words": 244,
+  "hashtags": [
+   "discipline",
+   "selfimprovement",
+   "habits",
+   "66days",
+   "overthinking"
+  ],
+  "chapters": [
+   [
+    "0:00",
+    "Day three"
+   ],
+   [
+    "0:16",
+    "The rule"
+   ],
+   [
+    "0:40",
+    "Monday"
+   ],
+   [
+    "1:26",
+    "Tuesday"
+   ],
+   [
+    "3:01",
+    "The numbers"
+   ],
+   [
+    "3:21",
+    "My system"
+   ],
+   [
+    "3:41",
+    "Back to the phone"
+   ]
+  ],
+  "tags": [
+   "66 days challenge",
+   "day 3 of 66",
+   "discipline",
+   "habits",
+   "overthinking",
+   "phone addiction",
+   "screen time",
+   "focus",
+   "90 minutes focus",
+   "habit tracking"
+  ],
+  "tag_chars": 138,
+  "ig_caption": "READY"
+ },
+ "status": "PASS",
+ "manual": {
+  "critic_notes": "Cold read as viewer + misleading-metadata reviewer. A 'Day 3 of 66: I Lost Before I Even Started' = the cold open (shadow: you already lost) and the episode shows he came back; pairs with cover A (DAY 3. ALREADY LOST?) without repeating it. B 'My Phone Was In Another Room. My Head Wasn't.' = the DAY THREE chapter exactly; cover B adds the 91% study. C 'Two Hours of Focus on a Day I Wanted to Quit' = 120 min block on Day 3, true; cover C adds the shadow's 'start tomorrow'. Description: first 2 lines = the fight + phone/head contrast; honest numbers (focus 3/10, two lines); both sources named with journals; chapters match the shots (0:16, 0:40, 1:26, 3:01, 3:21, 3:41). Tags only about this video. IG first line = title B, one ask + save line; TikTok hook = the contrast. Bias used: curiosity gap / Zeigarnik (one question promised in the description). No money, no workplace, no partner named (fight stays vague).",
+  "scores": {
+   "title": {
+    "curiosity_gap": 9,
+    "clarity_in_1s": 9,
+    "truthful_video_delivers_it": 9,
+    "search_or_browse_fit": 8,
+    "adds_to_thumbnail": 9
+   },
+   "description": {
+    "first_2_lines_hook": 9,
+    "value_and_honesty": 9,
+    "reads_human": 8
+   },
+   "tags": {
+    "relevance": 9
+   },
+   "captions": {
+    "ig_hook_first_line": 9,
+    "tiktok_hook": 8
+   }
+  },
+  "checks": {
+   "every_title_promise_is_in_the_video": true,
+   "no_misleading_metadata": true,
+   "sources_named": true,
+   "creator_credited_if_used": true,
+   "altered_content_yes_if_ai": true,
+   "one_bias_from_marketing_psychology_used": true,
+   "humanizer_pass_done": true,
+   "titles_are_big_swings_not_word_swaps": true
+  },
+  "vidiq_title_scores": {
+   "A": null,
+   "B": null,
+   "C": null
+  }
+ },
+ "sign_errors": [],
+ "signed": "2026-12-16T17:15:10"
+}

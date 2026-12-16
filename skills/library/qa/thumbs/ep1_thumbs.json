@@ -1,0 +1,307 @@
+{
+ "video": "ep1",
+ "kind": "long",
+ "title": "My Phone Was In Another Room. My Head Wasn't.",
+ "checked": "2026-12-16T17:13:38",
+ "candidates": [
+  {
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_lost.jpg",
+   "concept": "lost-before-start",
+   "text": [
+    "DAY 3.",
+    "ALREADY LOST?"
+   ],
+   "fails": [],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 44.1,
+    "contrast_168": 39.9,
+    "text_contrast": [
+     4.79,
+     5.24
+    ],
+    "edge_ring_luma": 96.0,
+    "accent_share": 0.861,
+    "main_hues": 1,
+    "edge_density": 0.05,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 4,
+    "text_ratio": [
+     0.157,
+     0.081
+    ],
+    "title_overlap": 0.0
+   },
+   "score": 66.9,
+   "sha256": "7b62dda4810fb9137681c9278894792a72877525f565e2c8c5320354917cc8d2",
+   "waived": []
+  },
+  {
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_head.jpg",
+   "concept": "distraction-inside",
+   "text": [
+    "PHONE GONE.",
+    "HEAD LOUD."
+   ],
+   "fails": [
+    "text \"HEAD LOUD.\" contrast 1.6:1 < 4.5:1 against its background",
+    "headline too small (13%, need >= 14%)"
+   ],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 50.5,
+    "contrast_168": 45.6,
+    "text_contrast": [
+     12.57,
+     1.59
+    ],
+    "edge_ring_luma": 198.0,
+    "accent_share": 0.848,
+    "main_hues": 1,
+    "edge_density": 0.066,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 4,
+    "text_ratio": [
+     0.116,
+     0.131
+    ],
+    "title_overlap": 0.5
+   },
+   "score": 64.3,
+   "sha256": "8f3d49fc166f9ba163117786adb8260939008f01a1614ce12f368bec9349079a",
+   "waived": []
+  },
+  {
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_min42.jpg",
+   "concept": "real-number",
+   "text": [
+    "42 MIN",
+    "SCROLLING"
+   ],
+   "fails": [
+    "text \"SCROLLING\" contrast 3.0:1 < 4.5:1 against its background"
+   ],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 44.6,
+    "contrast_168": 40.9,
+    "text_contrast": [
+     6.81,
+     2.95
+    ],
+    "edge_ring_luma": 147.0,
+    "accent_share": 0.847,
+    "main_hues": 1,
+    "edge_density": 0.056,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 3,
+    "text_ratio": [
+     0.185,
+     0.117
+    ],
+    "title_overlap": 0.0
+   },
+   "score": 70.9,
+   "sha256": "179bd7e405a413276bd4321f5733226ef28436a43e28d872b0742478abb947b9",
+   "waived": []
+  },
+  {
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_lines.jpg",
+   "concept": "tally-proof",
+   "text": [
+    "2 LINES.",
+    "2 HOURS."
+   ],
+   "fails": [
+    "text \"2 HOURS.\" contrast 1.6:1 < 4.5:1 against its background"
+   ],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 43.9,
+    "contrast_168": 41.6,
+    "text_contrast": [
+     12.41,
+     1.59
+    ],
+    "edge_ring_luma": 198.0,
+    "accent_share": 0.687,
+    "main_hues": 1,
+    "edge_density": 0.059,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 4,
+    "text_ratio": [
+     0.15,
+     0.128
+    ],
+    "title_overlap": 0.0
+   },
+   "score": 66.6,
+   "sha256": "4f771be4d9b36d26444d295c63a5699eae71696167a5ebafdc1860ceb1fc4bbb",
+   "waived": []
+  },
+  {
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_never.jpg",
+   "concept": "worry-study",
+   "text": [
+    "91%",
+    "DIDN'T HAPPEN"
+   ],
+   "fails": [],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 40.2,
+    "contrast_168": 36.3,
+    "text_contrast": [
+     8.95,
+     9.02
+    ],
+    "edge_ring_luma": 151.0,
+    "accent_share": 0.887,
+    "main_hues": 1,
+    "edge_density": 0.053,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 3,
+    "text_ratio": [
+     0.219,
+     0.098
+    ],
+    "title_overlap": 0.0
+   },
+   "score": 68.5,
+   "sha256": "b0a8c47157d53c1bbc892fe9178cb4e825f278354ecd60c7a27a535897fe732a",
+   "waived": []
+  },
+  {
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_tomorrow.jpg",
+   "concept": "the-voice-says-tomorrow",
+   "text": [
+    "\"START",
+    "TOMORROW\""
+   ],
+   "fails": [],
+   "info": {
+    "size": [
+     1280,
+     720
+    ],
+    "contrast": 53.3,
+    "contrast_168": 49.4,
+    "text_contrast": [
+     9.65,
+     15.25
+    ],
+    "edge_ring_luma": 41.0,
+    "accent_share": 0.065,
+    "main_hues": 2,
+    "edge_density": 0.046,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 2,
+    "text_ratio": [
+     0.157,
+     0.106
+    ],
+    "title_overlap": 0.0
+   },
+   "score": 59.8,
+   "sha256": "f9572b58998d120ac5c214d7fc8351bc400e9ef78ebd285a59c735b0aee3c9f3",
+   "waived": []
+  }
+ ],
+ "finalists": [
+  {
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_never.jpg",
+   "sha256": "b0a8c47157d53c1bbc892fe9178cb4e825f278354ecd60c7a27a535897fe732a",
+   "concept": "worry-study",
+   "score": 68.5
+  },
+  {
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_lost.jpg",
+   "sha256": "7b62dda4810fb9137681c9278894792a72877525f565e2c8c5320354917cc8d2",
+   "concept": "lost-before-start",
+   "score": 66.9
+  },
+  {
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_tomorrow.jpg",
+   "sha256": "f9572b58998d120ac5c214d7fc8351bc400e9ef78ebd285a59c735b0aee3c9f3",
+   "concept": "the-voice-says-tomorrow",
+   "score": 59.8
+  }
+ ],
+ "errors": [],
+ "feed_mock": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_feedmock.jpg",
+ "status": "PASS",
+ "manual": {
+  "ep1_thumb_lost.jpg": {
+   "critic_notes": "A. Red + 'DAY 3. ALREADY LOST?' + scared Dee with the pink phone on the bed: the cold open exactly. Question the video answers (he came back). Pops in dark and light; reads at 168 px.",
+   "scores": {
+    "clarity_in_1s_at_mobile_size": 9,
+    "curiosity_gap": 9,
+    "emotion": 9,
+    "feed_pop_dark_and_light": 9,
+    "title_synergy_not_repeat": 8,
+    "truthful_shown_in_video": 10,
+    "series_brand": 9,
+    "different_from_niche": 8
+   }
+  },
+  "ep1_thumb_never.jpg": {
+   "critic_notes": "B. Sky blue '91% DIDN'T HAPPEN' + thinking Dee: the LaFreniere card (about 91% of worries did not come true). Curiosity: 91% of what? Title says head/phone, cover adds the number.",
+   "scores": {
+    "clarity_in_1s_at_mobile_size": 8,
+    "curiosity_gap": 9,
+    "emotion": 8,
+    "feed_pop_dark_and_light": 9,
+    "title_synergy_not_repeat": 9,
+    "truthful_shown_in_video": 9,
+    "series_brand": 8,
+    "different_from_niche": 9
+   }
+  },
+  "ep1_thumb_tomorrow.jpg": {
+   "critic_notes": "C. Dark slate, yellow '\"START' + 'TOMORROW\"' red bar, tired Dee: the shadow's lines (leave it for tomorrow). Feeling = temptation everyone knows. Dark bg still pops via yellow/red in light mode.",
+   "scores": {
+    "clarity_in_1s_at_mobile_size": 9,
+    "curiosity_gap": 8,
+    "emotion": 8,
+    "feed_pop_dark_and_light": 8,
+    "title_synergy_not_repeat": 9,
+    "truthful_shown_in_video": 10,
+    "series_brand": 8,
+    "different_from_niche": 9
+   }
+  },
+  "checks": {
+   "faceless_no_face_ear_neck_tattoo": true,
+   "payoff_not_revealed": true,
+   "no_money": true,
+   "readable_at_168px": true,
+   "timestamp_corner_clear": true,
+   "finalists_test_different_ideas": true,
+   "looked_at_feed_mock": true
+  },
+  "vidiq_after_upload": {}
+ },
+ "sign_errors": [],
+ "signed": "2026-12-16T17:13:48"
+}

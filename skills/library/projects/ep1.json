@@ -1,0 +1,105 @@
+{
+ "name": "ep1",
+ "kind": "long",
+ "day": 3,
+ "publish": "Thu 17 Dec 22:00 Istanbul",
+ "work": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1",
+ "clips_dir": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/raw",
+ "scenario": "skills/library/scenarios/longs/ep1/scenario.md",
+ "voice_script": "skills/library/scenarios/longs/ep1/script.md",
+ "titles": "skills/library/scenarios/longs/ep1/titles.md",
+ "voice": "media/longs/ep1/ep1_voice.mp3",
+ "words": "media/longs/ep1/ep1_words.json",
+ "video_hq": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/ep1_hq.mp4",
+ "video": "media/longs/ep1/ep1.mp4",
+ "meta": "media/longs/ep1/metadata.md",
+ "thumb_spec": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/spec.json",
+ "thumb_cmd": "if [ -f ../thumbs/{name}.yaml ]; then EP_CLIPS={work}/raw python3 thumbkit.py ../thumbs/{name}.yaml {work}/thumbs; else echo write thumbs/{name}.yaml first; fi",
+ "build_cmd": "EP_CLIPS={work}/raw python3 epkit.py ../episodes/{name}.yaml render {work} && cp {work}/{name}.mp4 {work}/{name}_hq.mp4",
+ "clips": [
+  {
+   "key": "away",
+   "file": "D03_away.MOV",
+   "start": 1.0,
+   "dur": 5,
+   "grade": "day"
+  },
+  {
+   "key": "timer",
+   "file": "EP1_X2.MOV",
+   "start": 6.0,
+   "dur": 5,
+   "grade": "day",
+   "crop": "2560:1440:760:300"
+  },
+  {
+   "key": "paper",
+   "file": "D03_paper.MOV",
+   "start": 0.5,
+   "dur": 5,
+   "grade": "day"
+  },
+  {
+   "key": "phone_alone",
+   "file": "EP1_01b.MOV",
+   "start": 2.5,
+   "dur": 8,
+   "grade": "day",
+   "blur": [
+    "940:740:1020:780"
+   ]
+  },
+  {
+   "key": "work",
+   "file": "D03_work.MOV",
+   "start": 6.0,
+   "dur": 8,
+   "grade": "day",
+   "crop": "1780:1001:1100:1080"
+  },
+  {
+   "key": "spot",
+   "file": "EP1_02.MOV",
+   "start": 1.5,
+   "dur": 5,
+   "grade": "day"
+  },
+  {
+   "key": "urge",
+   "file": "D03_urgea.MOV",
+   "start": 8.0,
+   "dur": 8,
+   "grade": "day"
+  },
+  {
+   "key": "tally",
+   "file": "D03_tally.MOV",
+   "start": 12.0,
+   "dur": 6,
+   "grade": "day"
+  },
+  {
+   "key": "end",
+   "file": "D03_end.MOV",
+   "start": 15.0,
+   "dur": 7,
+   "grade": "day"
+  },
+  {
+   "key": "get1",
+   "file": "EP1_03a.MOV",
+   "start": 11.0,
+   "dur": 6,
+   "grade": "day"
+  },
+  {
+   "key": "get2",
+   "file": "EP1_03b.MOV",
+   "start": 3.5,
+   "dur": 5,
+   "grade": "day"
+  }
+ ],
+ "no_footage_reason": "",
+ "refs": []
+}
