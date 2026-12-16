@@ -89,17 +89,47 @@ def _hair_front(p, c, hx, hy, r):
     elif st == 'long':
         p.chord((hx - r * 1.02, hy - r * 1.04, hx + r * 1.02, hy + r * 0.5), 180, 360, h); p.arc((hx - r, hy - r * 1.04, hx + r, hy + r * 0.5), 180, 360, INK, OW)
         p.poly([(hx - r * 0.2, hy - r * 0.8), (hx + r * 0.95, hy - r * 0.3), (hx + r * 1.0, hy + r * 0.1), (hx + r * 0.3, hy - r * 0.45)], h, OW * 0.8)
+    elif st == 'quiff':  # Dee = the user (16 Dec): short faded sides, dark top pushed up and back, high forehead
+        side_c = lt(h, 0.22)
+        for sx in (-1, 1):
+            p.poly([(hx + sx * r * 0.99, hy - r * 0.2), (hx + sx * r * 0.8, hy - r * 0.55), (hx + sx * r * 0.86, hy - r * 0.05), (hx + sx * r * 0.99, hy - r * 0.05)], side_c)
+        p.chord((hx - r * 1.0, hy - r * 1.0, hx + r * 1.0, hy + r * 0.0), 180, 360, h); p.arc((hx - r, hy - r * 1.0, hx + r, hy + r * 0.0), 190, 350, INK, OW)
+        top = [(hx - r * 0.84, hy - r * 0.5), (hx - r * 0.66, hy - r * 1.02), (hx - r * 0.2, hy - r * 1.26), (hx + r * 0.32, hy - r * 1.34),
+               (hx + r * 0.8, hy - r * 1.14), (hx + r * 0.96, hy - r * 0.72), (hx + r * 0.88, hy - r * 0.5), (hx + r * 0.2, hy - r * 0.62), (hx - r * 0.4, hy - r * 0.58)]
+        p.poly(top, h, OW)
+        for i in range(4):
+            x0 = hx - r * 0.5 + i * r * 0.32
+            p.ln([(x0, hy - r * 0.68), (x0 + r * 0.12, hy - r * 0.98), (x0 + r * 0.05, hy - r * 1.18)], lt(h, 0.3), 4 * k)
     elif st in ('short', 'spiky', 'swept'):
         p.chord((hx - r * 1.0, hy - r * 1.02, hx + r * 1.0, hy + r * 0.45), 180, 360, h); p.arc((hx - r, hy - r * 1.02, hx + r, hy + r * 0.45), 180, 360, INK, OW)
+
+def _beard(p, c, hx, hy, r, k):
+    b = c['hc']; bl = lt(b, 0.16)
+    box = (hx - r, hy - r, hx + r, hy + r)
+    rim = [(hx + r * math.cos(math.radians(a)), hy + r * math.sin(math.radians(a))) for a in range(-8, 189, 4)]
+    top = [(hx - r * 0.86, hy - r * 0.1), (hx - r * 0.74, hy + r * 0.34), (hx - r * 0.42, hy + r * 0.46), (hx + 6 * k, hy + r * 0.4),
+           (hx + r * 0.46, hy + r * 0.46), (hx + r * 0.76, hy + r * 0.34), (hx + r * 0.88, hy - r * 0.1)]
+    p.poly(rim[::-1] + top[::-1], bl)                                                  # jaw + chin + lower cheeks; upper cheeks stay skin
+    p.arc(box, -8, 188, INK, OW)
+    p.el((hx - r * 0.44 + 6 * k, hy + r * 0.38, hx + r * 0.44 + 6 * k, hy + r * 0.54), b)   # moustache
+    p.el((hx - r * 0.34 + 6 * k, hy + r * 0.72, hx + r * 0.36 + 6 * k, hy + r * 1.0), b)    # goatee / chin
+    p.el((hx - r * 0.08 + 6 * k, hy + r * 0.64, hx + r * 0.08 + 6 * k, hy + r * 0.76), b)   # soul patch
+
+def _neck_tattoo(p, cx, y, w, k=1.0):
+    pts = []                                     # one line of cursive script across the throat
+    for i in range(46):
+        t = i / 45; pts.append((cx - w / 2 + t * w, y + math.sin(t * 38) * 3.2 * k + (2 * k if i % 7 == 0 else 0)))
+    p.ln(pts, (52, 56, 66), 2.2 * k)
 
 def draw_head(p, key, mood, hx, hy, r=110):
     c = cast.CAST[key]; mood, _, g = mood.partition(':')
     E, B, M = FACE.get(mood, FACE['idle']); gx, gy = GAZES.get(g, (0, 0))
     if E == 'up': gy = -6
-    k = r / 120
+    k = r / 120; sk = c.get('skin', SKIN); skd = dk(sk, 0.88)
     _hair_back(p, c, hx, hy, r)
-    p.el((hx - r * 1.09, hy - 4 * k, hx - r * 0.86, hy + 34 * k), SKIN, OW); p.el((hx + r * 0.86, hy - 4 * k, hx + r * 1.09, hy + 34 * k), SKIN, OW)  # ears
-    p.el((hx - r, hy - r, hx + r, hy + r), SKIN, OW)
+    p.el((hx - r * 1.09, hy - 4 * k, hx - r * 0.86, hy + 34 * k), sk, OW); p.el((hx + r * 0.86, hy - 4 * k, hx + r * 1.09, hy + 34 * k), sk, OW)  # ears
+    p.el((hx - r, hy - r, hx + r, hy + r), sk, OW)
+    if c.get('beard'): _beard(p, c, hx, hy, r, k)
     eye = c.get('eye', INK); ey, gap, er = hy + 6 * k, 36 * k, 19 * k
     for ex in (hx - gap + 4 * k, hx + gap + 4 * k):
         if c.get('shades'):
@@ -107,20 +137,22 @@ def draw_head(p, key, mood, hx, hy, r=110):
         if E in ('open', 'up'):
             p.el((ex - er, ey - er * 1.1, ex + er, ey + er * 1.1), WHITE, OW * 0.6)
             px, py = ex + gx * k, ey + 3 * k + gy * k
-            p.el((px - er * 0.55, py - er * 0.62, px + er * 0.55, py + er * 0.62), eye); p.el((px - er * 0.05, py - er * 0.5, px + er * 0.3, py - er * 0.15), WHITE)
+            p.el((px - er * 0.55, py - er * 0.62, px + er * 0.55, py + er * 0.62), eye)
+            if c.get('iris'): p.el((px - er * 0.24, py - er * 0.27, px + er * 0.24, py + er * 0.27), INK)   # real eye colour = iris + pupil
+            p.el((px - er * 0.05, py - er * 0.5, px + er * 0.3, py - er * 0.15), WHITE)
         elif E == 'wide':
             R = er * 1.3; p.el((ex - R, ey - R, ex + R, ey + R), WHITE, OW * 0.6)
             p.el((ex - er * 0.32 + gx * k, ey - er * 0.32, ex + er * 0.32 + gx * k, ey + er * 0.32), eye)
         elif E == 'half':
             p.el((ex - er, ey - er * 1.1, ex + er, ey + er * 1.1), WHITE, OW * 0.6)
             px = ex + gx * k; p.el((px - er * 0.55, ey - er * 0.2, px + er * 0.55, ey + er * 0.95), eye)
-            p.chord((ex - er * 1.05, ey - er * 1.2, ex + er * 1.05, ey + er * 0.7), 180, 360, SKIN_D)
+            p.chord((ex - er * 1.05, ey - er * 1.2, ex + er * 1.05, ey + er * 0.7), 180, 360, skd)
             p.ln([(ex - er * 1.05, ey - er * 0.25), (ex + er * 1.05, ey - er * 0.25)], INK, 4 * k)
         elif E == 'closed':
             p.arc((ex - er, ey - er * 0.6, ex + er, ey + er * 0.9), 20, 160, INK, 5 * k)
         elif E == 'happy':
             p.arc((ex - er, ey - er * 0.4, ex + er, ey + er * 1.4), 200, 340, INK, 6 * k)
-    by = ey - 36 * k; bc = dk(c['hc'], 0.55) if c['hair'] not in ('band', 'cap') else INK
+    by = ey - 36 * k; bc = dk(c['hc'], 0.55) if c['hair'] not in ('band', 'cap') else INK; bw = 12 if c.get('thick_brows') else 7
     for side in (-1, 1):
         cx = hx + side * gap + 4 * k; a, b2 = (cx - 18 * k, cx + 18 * k)
         inner, outer = (b2, a) if side < 0 else (a, b2)
@@ -130,8 +162,10 @@ def draw_head(p, key, mood, hx, hy, r=110):
         elif B == 'down': pts = [(outer, by - 8 * k), (inner, by + 8 * k)]
         elif B == 'worry': pts = [(outer, by + 6 * k), (inner, by - 8 * k)]
         else: pts = [(a, by), (b2, by)] if side < 0 else [(a, by - 6 * k), ((a + b2) / 2, by - 12 * k), (b2, by - 6 * k)]
-        p.ln(pts, bc, 7 * k)
+        p.ln(pts, bc if not c.get('thick_brows') else (28, 22, 20), bw * k)
     mx, my, s = hx + 6 * k, hy + 62 * k, 22 * k; lip = (150, 40, 50)
+    if c.get('beard'):   # lips show through the beard
+        p.el((mx - s * 0.85, my - s * 0.42, mx + s * 0.85, my + s * 0.5), c.get('lips', (196, 120, 112)))
     if M == 'smile': p.arc((mx - s * 0.7, my - s * 0.6, mx + s * 0.7, my + s * 0.4), 20, 160, INK, 5 * k)
     elif M == 'small': p.arc((mx - s * 0.4, my - s * 0.4, mx + s * 0.4, my + s * 0.2), 20, 160, INK, 4 * k)
     elif M == 'grin':
@@ -151,7 +185,7 @@ def draw_head(p, key, mood, hx, hy, r=110):
         col = (250, 160, 150) if mood != 'angry' else (240, 110, 100)
         for side in (-1, 1): p.el((hx + side * 66 * k - 14 * k, hy + 34 * k, hx + side * 66 * k + 14 * k, hy + 46 * k), col)
     if mood in ('zombie', 'tired') or c.get('bags'):
-        for side in (-1, 1): p.arc((hx + side * gap - 14 * k, ey + 14 * k, hx + side * gap + 18 * k, ey + 32 * k), 20, 160, SKIN_D, 4 * k)
+        for side in (-1, 1): p.arc((hx + side * gap - 14 * k, ey + 14 * k, hx + side * gap + 18 * k, ey + 32 * k), 20, 160, skd, 4 * k)
     if mood in ('scared', 'tired'):
         dx, dy = hx + r * 0.82, hy - r * 0.45
         p.poly([(dx, dy - 18 * k), (dx - 9 * k, dy), (dx + 9 * k, dy)], (140, 205, 255)); p.el((dx - 9 * k, dy - 8 * k, dx + 9 * k, dy + 10 * k), (140, 205, 255))
@@ -263,7 +297,7 @@ def torso(p, c, shY, hipY):
         p.ln([(CX - 22, shY - 24), (CX - 16, hipY + 10)], INK, 4); p.ln([(CX + 22, shY - 24), (CX + 16, hipY + 10)], INK, 4)
         p.el((box[0], box[1], box[2], box[3]), None, OW) if False else p.arc(box, 0, 360, INK, OW)
     elif kind == 'tank':
-        p.chord((CX - 40, shY - 50, CX + 40, shY + 14), 0, 180, SKIN); p.arc((CX - 40, shY - 50, CX + 40, shY + 14), 0, 180, INK, 4)
+        p.chord((CX - 40, shY - 50, CX + 40, shY + 14), 0, 180, c.get('skin', SKIN)); p.arc((CX - 40, shY - 50, CX + 40, shY + 14), 0, 180, INK, 4)
     elif kind == 'shirt':
         p.poly([(CX - 26, shY - 24), (CX, shY + 8), (CX + 26, shY - 24)], WHITE, 4)
         for y in (shY + 30, shY + 70, shY + 110): p.el((CX - 5, y - 5, CX + 5, y + 5), dk(top, 0.6))
@@ -298,13 +332,24 @@ def figure(key='mo', pose='idle', mood='idle', prop=True):
         e, h = fk(sh, a1, UA, a2, FA); arms.append((sh, e, h, a2 if abs(a2) > 0 else a1, sgn, hk))
     def draw_arm(a, front=False):
         sh, e, h, ang, sgn, hk = a
+        globals()['GLOVE'], globals()['GLOVE_D'] = (c.get('skin', SKIN), dk(c.get('skin', SKIN), 0.88)) if c.get('skin') else (SKIN, SKIN_D)
         cx_, cy_ = 2 * e[0] - (sh[0] + h[0]) / 2, 2 * e[1] - (sh[1] + h[1]) / 2       # rubber-hose: smooth curve through the elbow
         pts = [((1 - t) ** 2 * sh[0] + 2 * (1 - t) * t * cx_ + t * t * h[0], (1 - t) ** 2 * sh[1] + 2 * (1 - t) * t * cy_ + t * t * h[1]) for t in [i / 24 for i in range(25)]]
-        p.ln(pts, INK, LW + 2); hand(p, h, math.degrees(math.atan2(h[0] - cx_, h[1] - cy_)), hk, flip=-sgn)
+        if c.get('skin_arms'):   # real skin arms (Dee = the user): outline + skin + forearm tattoos
+            sk = c.get('skin', SKIN); p.ln(pts, INK, LW + 16); p.ln(pts, sk, LW + 6)
+            if c.get('arm_tat'):
+                for j in (15, 17, 19, 21): p.ln([pts[j - 1], pts[j]], (52, 56, 66), 3)
+                mid = pts[18]; p.el((mid[0] - 5, mid[1] - 9, mid[0] + 5, mid[1] + 9), None, 2.5, (52, 56, 66))
+        else:
+            p.ln(pts, INK, LW + 2)
+        hand(p, h, math.degrees(math.atan2(h[0] - cx_, h[1] - cy_)), hk, flip=-sgn)
     if not P.get('front'):
         draw_arm(arms[0]); draw_arm(arms[1])
     p.poly([(CX - 62, hipY - 30), (CX + 62, hipY - 30), (CX + 56, hipY + 18), (CX - 56, hipY + 18)], pc, OW)   # pants waist
     torso(p, c, shY, hipY - 18)
+    if c.get('neck_tat'):
+        sk = c.get('skin', SKIN); p.poly([(CX - 26, shY - 40), (CX + 30, shY - 40), (CX + 28, shY + 22), (CX - 24, shY + 22)], sk)
+        _neck_tattoo(p, CX + 2, shY + 10, 52)
     if P.get('front'):
         draw_arm(arms[0]); draw_arm(arms[1])
     ph = P.get('phone') if prop else None
