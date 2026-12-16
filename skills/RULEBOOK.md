@@ -35,3 +35,4 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 | 16 Dec | 5.2 + 2.2 + 4.1 | Look B + cut-out code animation; 66-day = no narrator, dialogue only (Dee/shadow), facts read by Dee from a book/laptop; captions only on dialogue |
 | 16 Dec | 5.2 | Style D (2nd ref film) test: cutout.py now rig-driven (rig.json per scene), iris eyes, rain, letterbox counters |
 | 16 Dec | 2.2 + 4.1 + 5.2 | Style D final; only the shadow speaks, Dee silent (face acting); no captions at all; gate kind `dialogue` |
+| 16 Dec | 2.2 | Dee speaks too: only Dee + the shadow talk (no narrator, still no captions); gate kind `dialogue_long` for full episodes; EP1 script v2 = dialogue |

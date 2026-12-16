@@ -23,6 +23,8 @@ SPEC = {
     'long':  dict(wps=2.25, words=(500, 1100), hook_words=12, rehook_by_s=15.0, rehook_gap_s=45.0, sent_max=20, hook_min=60),
     # no-narrator format (66-day series, user 16 Dec): only the shadow speaks, Dee acts in silence -> few words, long silent beats
     'dialogue': dict(wps=1.5, words=(40, 200), hook_words=10, rehook_by_s=8.0, rehook_gap_s=15.0, sent_max=14, hook_min=70),
+    # full 66-day episode in that format (user 16 Dec: Dee AND the shadow speak, no narrator): dialogue + silent acting beats
+    'dialogue_long': dict(wps=1.6, words=(300, 750), hook_words=12, rehook_by_s=12.0, rehook_gap_s=40.0, sent_max=14, hook_min=60),
 }
 GREETING = re.compile(r"^(hi|hey|hello|welcome|what's up|so,? today|today i|in this video|in today's|let me|before we start)", re.I)
 BANNED = ["10 habits", "wake up at 5", "weak men", "strong men", "dopamine detox", "1% better", "nobody is coming to save you"]
@@ -84,7 +86,7 @@ def hookscore(h):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--kind', choices=['short', 'long', 'dialogue'], required=True); ap.add_argument('--voice', required=True)
+    ap.add_argument('--kind', choices=['short', 'long', 'dialogue', 'dialogue_long'], required=True); ap.add_argument('--voice', required=True)
     ap.add_argument('--scenario', required=True); ap.add_argument('--refs', nargs='*', default=[]); ap.add_argument('--sign')
     ap.add_argument('--approve', help='rule 2.2: the USER\'s own final OK, his words quoted; only after he said it')
     a = ap.parse_args(); sp = SPEC[a.kind]
@@ -121,7 +123,7 @@ def main():
 
     # ---------- HOOK ----------
     hook = sentences(lines[0])[0] if lines[0] else ''
-    if a.kind == 'long': hook = ' '.join(sentences(' '.join(lines[:2]))[:2])
+    if a.kind in ('long', 'dialogue_long'): hook = ' '.join(sentences(' '.join(lines[:2]))[:2])
     info['hook'] = hook
     hw = len(wl(sentences(hook)[0] if hook else ''))
     if hw > sp['hook_words']: fails.append(f'hook first sentence {hw} words > {sp["hook_words"]} (must land in < 3 s)')
@@ -159,7 +161,7 @@ def main():
     gaps = [(round(x, 1), round(y - x, 1)) for x, y in zip(marks, marks[1:] + [t_words / sp['wps']]) if y - x > sp['rehook_gap_s']]
     info['rehook_gaps'] = gaps
     if gaps: fails.append(f'stretches without a re-hook / loop > {sp["rehook_gap_s"]:.0f} s: {gaps[:5]}')
-    if a.kind == 'long' and chapters:
+    if a.kind in ('long', 'dialogue_long') and chapters:
         for ch, i in chapters.items():
             if i < len(lines) and not any(m in ' '.join(lines[i:i + 2]).lower() for m in LOOP):
                 warns.append(f'chapter "{ch}" opens without a loop / question (R8)')
@@ -195,7 +197,7 @@ def main():
     pool = nums((facts.group(1) if facts else '') + ' '.join(cards) + ' ' + sc)
     unbacked = sorted(n for n in nums(text) - pool if n not in ('0', '1', '2', '3'))
     if unbacked: fails.append(f'numbers in the voice not backed in "## Real facts" or a card: {unbacked}')
-    if not facts: (fails if 'his' in sc.lower() or a.kind == 'long' else warns).append('no "## Real facts" section')
+    if not facts: (fails if 'his' in sc.lower() or a.kind in ('long', 'dialogue_long') else warns).append('no "## Real facts" section')
     if not re.search(r'(?im)^\s*parts?:.*\bT\d+', sc): fails.append('no "parts:" line with template ids (rule 2.2)')
     if a.refs:
         r = subprocess.run([sys.executable, ORIG, a.voice] + a.refs, capture_output=True, text=True)

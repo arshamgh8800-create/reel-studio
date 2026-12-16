@@ -1,76 +1,92 @@
-# EP1 - "Days 2-3" - SCRIPT v1 (16 Dec 2026) - WAITING FOR HIS APPROVAL (rule 2.2)
-Voice: Declan Sage, eleven_v4, `[calm, reflective, conversational]`, speed 1.0, then retime.py. `...` = a real pause.
-[CARD] = on-screen source card, never read aloud. Persian under each block = for him to check the truth.
+# EP1 - "Days 2-3" - SCRIPT v2 DIALOGUE (16 Dec 2026) - WAITING FOR HIS APPROVAL (rule 2.2)
+Format (user 16 Dec): NO narrator, NO captions. Only DEE and the SHADOW speak (the fight with the monster inside).
+Facts reach the viewer as things in the scene: counters, the book page, the notebook, the timer, the phone's Screen Time screen.
+Look: STYLE D cut-out (`ep1d_sample.py`). v1 (narrator) kept as `script_v1_narrator.md`.
 
 ## COLD OPEN
-Day three, a fight the minute I woke up. But I still showed up.
-Day two, a dead washing machine, and a morning spent buying a new one.
-Two perfect reasons to skip. I didn't skip either day.
-But sitting down wasn't the hard part. Coming back was.
-By the end, I'll show you the one question that got me back to my desk.
-> روز سوم، به محض بیدار شدن بحث. روز دوم ماشین لباسشویی خراب شد و صبح رفتم یکی نو خریدم. دو دلیل عالی برای ول کردن؛ هیچ‌کدوم از دو روز رو ول نکردم. سخت‌ترین بخش نشستن نبود؛ برگشتن بود. آخر ویدیو اون یه سؤالی رو نشونت می‌دم که منو برگردوند پشت میز.
+[Grey morning, bedroom. Dee on the bed edge, the phone just went dark. Black smoke leaves his shoulders and becomes the shadow.]
+SHADOW: Day three. A fight the minute you woke up, and you already lost.
+SHADOW: Yesterday a dead washing machine. Today this. Two perfect reasons to quit.
+DEE: I didn't quit yesterday. I'm not quitting today.
+SHADOW: Sitting down is easy. Coming back is where I win.
+DEE: Then I've got one question for you. Later.
+[The shadow's eyes narrow. Title: DAY 3 / 66.]
 
 ## THE RULE
-New here? Here's the deal. Sixty-six days. One rule.
-Ninety minutes a day, full focus on this channel. My phone goes to another room.
-And every time my hand reaches for it anyway, I draw one line on paper.
-No app. Just a pen. So the numbers you see are the real ones, not the ones I wish I had.
-> اگه تازه اومدی: ۶۶ روز، یه قانون. روزی ۹۰ دقیقه تمرکز کامل روی کانال، گوشی توی یه اتاق دیگه. هر بار دستم بی‌اختیار رفت سمتش، یه خط روی کاغذ می‌کشم. اپ نه، فقط خودکار؛ پس عددها واقعی‌ان.
+[Desk. Dee carries his phone to another room, sets a timer to 90:00, puts a blank sheet and a pen on the desk.]
+SHADOW: Sixty-six days? Ninety minutes a day, phone in another room? Cute.
+DEE: And every time my hand goes for it, I draw one line on paper.
+SHADOW: No app? Just a pen?
+DEE: Just a pen. So the numbers are real.
+SHADOW: Real numbers. My favourite kind.
 
 ## DAY TWO
-Monday. Day two. And the problem started before noon.
-My washing machine had been broken for days. That morning, I went out and bought a new one.
-I came back home, and at noon I sat down anyway. Ninety minutes.
-Focus? Three out of ten. My hand went for the phone three times.
-That day I also installed a screen time app for the first time. I wanted to see how much of my day the phone was really eating.
-But I forgot one thing. I did the work... and never wrote it down.
-The notebook page for day two stayed empty. I wrote it a day late.
-Does one missed page break the whole thing?
-[CARD STUDY: Lally et al., 2009 - 96 people building a habit for 12 weeks: missing one day did not really change how the habit formed.]
-The same study that gave me sixty-six days says no. Missing once didn't undo the habit.
-So I didn't make it twice. The next day, the page got written.
-That night, I wrote one line in my log. Getting distracted isn't the problem. How fast you come back is.
-> دوشنبه، روز دوم. ماشین لباسشویی چند روز بود خراب بود؛ صبح رفتم یکی نو خریدم. برگشتم و ساعت ۱۲ نشستم، ۹۰ دقیقه. تمرکز ۳ از ۱۰، سه بار دستم رفت سمت گوشی. همون روز برای اولین بار Screen Time نصب کردم. ولی یادم رفت صفحه‌ی دفترو بنویسم؛ روز بعد نوشتمش. همون مطالعه‌ی ۶۶ روز می‌گه یه روز جا انداختن عادت رو خراب نمی‌کنه. جمله‌ی خودت: حواس‌پرتی مشکل نیست، مهم اینه چقدر سریع برمی‌گردی.
+[Counter: MONDAY - DAY 2 / 66. Dee drags in a big box: a new washing machine. The clock jumps to 12:00.]
+SHADOW: Half the morning gone on a washing machine. Start tomorrow, right?
+DEE: Noon. Ninety minutes. Now.
+[Timer runs. His hand drifts to the empty spot where the phone used to be, three times. Three lines. FOCUS 3 / 10.]
+SHADOW: Three lines. And your focus is a three. Impressive.
+[After the block he installs a screen time app; a chart starts filling on the phone.]
+DEE: Fine. Let's see how much of my day you really eat.
+[Night. The notebook page DAY 2 is empty. Dee is asleep.]
+SHADOW: You did the work and never wrote it down. Page two is empty.
+SHADOW: One missed page. That's how it always ends, doesn't it?
+[Morning. Dee opens a book. The page shows the study (the same one behind 66 days):]
+[CARD BOOK: Lally et al., 2009 - 96 people built a habit for 12 weeks. Missing one day did not really change how the habit formed.]
+DEE: Not according to this. Missing once didn't undo the habit.
+DEE: So I won't miss twice.
+[He fills in page two, a day late, and writes under it: GETTING DISTRACTED IS NOT THE PROBLEM. HOW FAST YOU COME BACK IS.]
+DEE: Getting distracted isn't the problem. How fast you come back is.
 
 ## DAY THREE
-Tuesday. Day three. Then the morning went wrong.
-I woke up, and within minutes I was in an argument.
-I won't go into who or what. That part stays mine.
-But my head was gone. For the next hour, I was living through things that hadn't happened.
-And this is where my rule has a hole. I can put my phone in another room.
-I can't put my own head in another room.
-So what do you do when the distraction is inside you?
-Here's what I did. I asked one question.
-Did this actually happen... or is it only in my head?
-Most of it hadn't happened. It was a story I kept telling myself.
-[CARD STUDY: LaFreniere & Newman, 2020 - 29 people with anxiety logged their worries for 10 days, then checked them: about 91% never came true.]
-In twenty twenty, researchers had people write down their worries, then check which ones came true. About nine in ten never did.
-So I dropped what hadn't happened... and kept what had. A desk. A timer. Noon.
-That day I did two full hours. Two lines on the paper.
-And my focus? Still three out of ten. I'm not going to pretend it isn't.
-> سه‌شنبه، روز سوم. بیدار شدم و چند دقیقه بعد بحثم شد. نمی‌گم با کی و سر چی؛ اون مال خودمه. ولی ذهنم رفت؛ تا یه ساعت داشتم چیزایی رو زندگی می‌کردم که اتفاق نیفتاده بودن. گوشی رو می‌شه گذاشت یه اتاق دیگه، ذهن رو نه. یه سؤال پرسیدم: این واقعاً اتفاق افتاده یا فقط توی سرمه؟ بیشترش اتفاق نیفتاده بود. تحقیق ۲۰۲۰: حدود ۹ از ۱۰ نگرانی هیچ‌وقت اتفاق نیفتاد. ولشون کردم و چسبیدم به واقعیت. اون روز ۱۲۰ دقیقه، دو خط روی کاغذ، تمرکز هنوز ۳.
+[Counter: TUESDAY - DAY 3 / 66. Back to the bedroom. Dee frozen, phone in hand. Faceless ghost bubbles float round his head.]
+SHADOW: Wait. Play it again. Every word.
+SHADOW: What if it gets worse? What if it never ends?
+[The clock races. An hour is gone.]
+SHADOW: See? A whole hour. Gone.
+DEE: My phone is in the other room.
+SHADOW: Your phone, yes. But you can't put me there. I live right here, inside your head.
+DEE: So what do I do when the distraction is inside me?
+[He pulls a book from the shelf and opens it.]
+SHADOW: A book? Now? Don't read that.
+[CARD BOOK: LaFreniere & Newman, 2020 - 29 people with anxiety logged their worries for 10 days, then checked them. About 91% never came true.]
+DEE: Nine in ten never happened.
+[He writes on a sheet: DID THIS ACTUALLY HAPPEN... OR IS IT ONLY IN MY HEAD?]
+DEE: Here's my question. Did this actually happen, or is it only in my head?
+SHADOW: It could happen...
+DEE: Could. Not did.
+[The bubbles pop one by one. The shadow shrinks to the edge of the desk.]
+DEE: A desk. A timer. Noon. That's what's real.
+[Warm noon light. Timer: 2:00:00. FOCUS 120 MIN. Two lines on the paper. FOCUS 3 / 10.]
+SHADOW: Two hours? You? Two lines. And your focus is still a three.
+DEE: Still a three. I'm not going to pretend it isn't.
 
 ## THE NUMBERS
-So what did my phone actually take that day? I promised real numbers. Here's Tuesday.
-Screen time for the whole day: two hours.
-The top app was Claude, thirty-four minutes. That's me working on this channel.
-Then TikTok, twenty-two minutes. Instagram, twenty.
-That's forty-two minutes of scrolling, on a day I call good.
-Not zero. But on day one, I couldn't even see this number. Now I can.
-> قول دادم عددهای واقعی. سه‌شنبه: کل روز ۲ ساعت. اول Claude با ۳۴ دقیقه (کار روی کانال)، بعد تیک‌تاک ۲۲، اینستاگرام ۲۰. یعنی ۴۲ دقیقه اسکرول توی یه روز خوب. صفر نیست، ولی حالا می‌بینمش.
+[Evening. Dee picks up his phone. Screen Time: TOTAL 2 H - Claude 34 min, TikTok 22 min, Instagram 20 min.]
+SHADOW: You promised real numbers. Want to read them out loud?
+DEE: Two hours on the phone. Thirty-four minutes was Claude, that's work on this channel.
+SHADOW: And the rest?
+DEE: TikTok twenty-two. Instagram twenty. Forty-two minutes of scrolling, on a good day.
+SHADOW: Forty-two minutes. All mine.
+DEE: Not zero. But on day one I couldn't even see this number. Now I can.
 
 ## MY SYSTEM
-So what changes now? The system grows. One piece for every real problem.
-Piece one, from day zero: ninety minutes, phone in another room.
-Piece two, from this week: before the block, one question on paper. Did this actually happen, or is it only in my head?
-And the page gets written right after the block. Not later.
-If your head is loud before work today, try it. Write the question. Answer it honestly. Then start a timer.
-> سیستم یه تیکه بزرگ‌تر شد. تیکه‌ی اول: ۹۰ دقیقه، گوشی اتاق دیگه. تیکه‌ی دوم: قبل از شروع، یه سؤال روی کاغذ: واقعاً اتفاق افتاده یا فقط توی سرمه؟ و صفحه‌ی دفتر بلافاصله بعد از بلاک نوشته می‌شه. اگه امروز ذهنت شلوغه: سؤال رو بنویس، صادقانه جواب بده، تایمر رو بزن.
+[A sheet titled MY SYSTEM. Line 1 is there. Dee writes line 2.]
+SHADOW: So what changes now? Nothing, right?
+DEE: The system grows. One piece for every real problem.
+DEE: Piece one: ninety minutes, phone in another room.
+DEE: Piece two: before the block, one question on paper. Then the page gets written right after. Not later.
+SHADOW: And when I'm loud tomorrow?
+DEE: Then I ask you again.
+[Dee turns to the camera.]
+DEE: If your head is loud today, write the question. Answer it honestly. Then start a timer.
 
 ## END
-The block is over... but my phone is still in the other room. Now I go get it.
-Day two, a broken machine. Day three, a fight. Two lines on the paper.
-Getting distracted isn't the problem. How fast you come back is.
-What pulled you away today, your phone or your own head? One word.
-Watch me finish sixty-six days.
-> بلاک تموم شد؛ حالا می‌رم گوشیمو بیارم. روز دوم ماشین خراب، روز سوم یه دعوا، دو خط روی کاغذ. حواس‌پرتی مشکل نیست؛ مهم اینه چقدر سریع برمی‌گردی. امروز چی حواستو پرت کرد: گوشی یا ذهن خودت؟ یه کلمه. ببین ۶۶ روز رو تموم می‌کنم.
+[The timer rings. The block is over. A door opens to the other room; his hand picks up the phone.]
+SHADOW: Block's over. Running back to your phone?
+DEE: Yes. The block is over. Now I go get it.
+SHADOW: Day two, a broken machine. Day three, a fight. And you still came back.
+DEE: What pulled you away today, your phone or your own head? One word.
+SHADOW: Sixty-three days left. I'll be here.
+DEE: So will I.
+[The shadow dissolves into smoke. DAY 3 / 66 stays. End screen.]

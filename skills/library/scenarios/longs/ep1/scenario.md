@@ -1,13 +1,13 @@
 # EP1 - "Days 2-3" (66-day episode 1) - scenario v1 (16 Dec 2026)
-Format: 66-day episode · Length target: ~4:30 after retime · Publish: Thu 17 Dec 22:00 Istanbul · Status: WAITING FOR HIS APPROVAL
+Format: 66-day episode, DIALOGUE v2 (user 16 Dec: no narrator, no captions, only Dee and the shadow speak) · Length target: ~4:30 after retime · Publish: Thu 17 Dec 22:00 Istanbul · Status: WAITING FOR HIS APPROVAL
 Topic rule (series-66): biggest real problem of the days = mood / life hits BEFORE the block (D02 broken washing machine, D03 morning argument)
 -> new system piece #2 = the one question before the block + log right after it.
 Fact source: his sheet D02 + D03, Screen Time screenshot D03 (Drive `EP1/D03_screen.jpeg`), facts told 15 Dec. D01 row is EMPTY -> Day 1 is not in the script.
 Privacy: workplace + pay never said; the argument stays vague (option A, user 15 Dec), never who.
 
 ## Hooks
-- T18 (story): "Day three, a fight the minute I woke up. But I still showed up." hookscore 78.7 <- PICKED (as the first 2 lines of the cold open)
-- T23 (curiosity): "Getting distracted isn't the problem. How fast you come back is." hookscore 76.4 -> used as the closing callback line
+- T18 (story): "Day three. A fight the minute you woke up, and you already lost." hookscore 84.2 <- PICKED (the shadow says it; keeps the real fact "the minute I woke up")
+- T21 (stakes): "Day three, and one fight already stole your whole morning." hookscore 87.0 (best score, but "whole morning" is less exact than the real first hour)
 - T33 (relatable): "If you've ever lost a whole day to one bad morning, this is for you." hookscore 43.2
 
 ## Loops
@@ -27,7 +27,8 @@ tool: before the block, write one question on paper - "Did this actually happen,
   block 120 minutes (= two full hours), start 12:00, focus 3/10, 2 urges (2 lines). Screen Time whole day 2 h: Claude 34 min, TikTok 22 min, Instagram 20 min (42 min TikTok + Instagram).
 - Lally et al., 2009 (European Journal of Social Psychology): 96 people, 12 weeks; median 66 days; missing one opportunity did not materially affect habit formation.
 - LaFreniere & Newman, 2020 (Behavior Therapy): 29 people with generalized anxiety logged worries for 10 days; 91.4% of the predictions did not come true (said "about nine in ten", card "about 91%").
-- Numbers said: 2, 3, 10, 12 (noon), 20, 22, 34, 42, 66, 90, 120, 2009, 2020, nine in ten, 96.
+- 66 - 3 = 63 days left after day 3 (the shadow's closing line).
+- Numbers said: 2, 3, 10, 12 (noon), 20, 22, 34, 42, 66, 90, 120, 2009, 2020, nine in ten, 96, 63.
 
 ## Beats (picture plan; footage from Drive `66days/EP1/`)
 | # | chapter | voice (first words) | visual | edit + SFX |
