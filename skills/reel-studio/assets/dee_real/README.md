@@ -5,3 +5,5 @@ Made with ElevenLabs image (gemini-nano-banana-3) from his photo; flow `BsyCiyP8
 Look: light green eyes, thick dark brows, dark hair up + back, short full beard + goatee, neck script tattoo, forearm + hand tattoos, white tank top, dark knee-length shorts, dark shoes.
 Credits spent on the character: ~1,730 (612 + 408 + 408 + 306).
 The old procedural Dee (`cast5.py` cap) stays for older videos; cast5 `quiff/beard` keys = rejected attempt (kept opt-in, unused).
+- `villain_ref.jpg` = his reference for the villain (pixel shadow monster); in our videos: no arms/legs, black smoke from Dee's body.
+- `ep1_scenes/s1..s5.jpg` = EP1 DAY THREE sample scenes (bed / villain emerges / huge villain / villain shrinks / noon focus).

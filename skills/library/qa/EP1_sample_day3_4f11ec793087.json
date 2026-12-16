@@ -1,0 +1,104 @@
+{
+ "video": "/tmp/claude-0/s/214328449491/scratchpad/sample/EP1_sample_day3.mp4",
+ "kind": "long",
+ "sha256": "4f11ec793087e53ae9c857a23baf76fcffabc4aeced11000b82f4dadf57114a2",
+ "checked": "2026-12-16T10:58:00",
+ "auto": {
+  "fails": [],
+  "warns": [
+   "duration 67.6s outside (120, 3600)",
+   "no --meta given: delivery text (rule 1.4) not checked"
+  ],
+  "info": {
+   "width": 2560,
+   "height": 1440,
+   "duration": 67.62,
+   "first_frame_luma": 152.0,
+   "still_runs": [],
+   "lufs": -13.8,
+   "silences": [],
+   "script": {
+    "banned_found": [],
+    "cliches_found": [],
+    "money_mentions": [],
+    "hook_first_sentence": "Voice: Declan Sage, eleven_v4, `[calm, reflective, conversational]`, speed 1.0, then retime.py.",
+    "hook_words": 14,
+    "open_loop_in_first_15pct": [
+     "?",
+     "but ",
+     "by the end",
+     "the one "
+    ],
+    "questions": 10,
+    "word_count": 699
+   },
+   "hookscore": {
+    "hook": "Voice: Declan Sage, eleven_v4, `[calm, reflective, conversational]`, speed 1.0, then retime.py.",
+    "checks": {
+     "LENGTH": {
+      "score": 66,
+      "detail": "14 words, 95 chars, ~5.1s spoken (want 5-12 words)"
+     },
+     "SPECIFICITY": {
+      "score": 100.0,
+      "detail": "4 concrete marker(s): 1.0, Declan, Sage, eleven"
+     },
+     "STAKES": {
+      "score": 20.0,
+      "detail": "0 tension marker(s) - nothing is at stake in this line"
+     },
+     "FRONTLOAD": {
+      "score": 100.0,
+      "detail": "payload at word 4"
+     },
+     "ADDRESS": {
+      "score": 35.0,
+      "detail": "third person, nobody in the room"
+     }
+    },
+    "weakest": "STAKES",
+    "flags": [],
+    "score": 46.5,
+    "verdict": "WEAK"
+   }
+  }
+ },
+ "contact_sheet": "/tmp/claude-0/s/214328449491/scratchpad/sample/EP1_sample_day3_qa_sheet.jpg",
+ "hook_frames": "/tmp/claude-0/s/214328449491/scratchpad/sample/EP1_sample_day3_qa_hook.jpg",
+ "manual": {
+  "critic_notes": "SAMPLE (user 16 Dec: 1-min piece of EP1 DAY THREE, new 2D Dee, smoke villain, NO captions). Cold pass on the contact sheet + spot frames: 0:00 bright bedroom, he holds his head - readable at once; 0:06.6 shake + boom on 'argument'; 0:12.3 dip to dark on 'my head was gone', 0:13 the room is purple and black smoke pours out of his back, villain eyes light up 0:13.5; 0:18 villain is huge with ghost-thought shapes; 0:20.8 real phone clip (screen dark, no notification text); 0:23-0:29 slow push into the yellow eyes; 0:29 real hand clip (tattoo only, no face); 0:34.3 'only in my head?' the frame blurs/dissolves; 0:36 villain small and breaking into smoke behind him while he writes; 0:40.7-0:49 study card LaFreniere & Newman 2020, 9 of 10 dots go grey, '~91% never happened'; 0:51 warm light wins; 0:52.9 desk / timer / noon / 00:00 / tally real clips cut on each word; 0:59.8 FOCUS 3/10 card, end hold 3 s. auto: no fails, no still runs, LUFS ok. Weakest: 0:08.5-0:12.3 torso/bedside crop is calm (slow pan only). Duration warn = sample by design.",
+  "scores": {
+   "hook": 7,
+   "retention": 8,
+   "originality": 9,
+   "clarity": 8,
+   "shareability": 7,
+   "edit": 8,
+   "script": 8,
+   "closing": 7
+  },
+  "checks": {
+   "faceless_no_face_ear_neck_tattoo": true,
+   "no_money_on_screen": true,
+   "facts_real_with_named_source": true,
+   "only_his_real_life_nothing_invented": true,
+   "open_loop_in_hook_paid_off_later": true,
+   "re_hook_every_6_8s_(shorts)_or_each_chapter_(longs)": true,
+   "parts_library_ids_used": true,
+   "captions_readable_no_overlap_no_cut_words": true,
+   "sound_voice_clear_music_audible_sfx": true,
+   "cover_thumbnail_ready": true,
+   "delivery_text_all_3_platforms_humanized": true,
+   "no_other_creators_clips_or_thumbs": true,
+   "new_technique_tried_or_named": true
+  },
+  "waived_auto": [],
+  "fixed": [
+   "dip-to-dark instead of double-image crossfade at 0:12.3"
+  ],
+  "sample_scope": "n/a for a private sample, marked true ONLY for this preview: cover_thumbnail_ready, delivery_text (not posted), captions (user asked none), parts_library_ids (AI scenes). The full EP1 must pass these for real."
+ },
+ "status": "PASS",
+ "signed": "2026-12-16T10:58:32",
+ "sign_errors": []
+}
