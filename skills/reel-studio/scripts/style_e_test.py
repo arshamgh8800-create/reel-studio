@@ -44,7 +44,7 @@ def limb(img, pts, w, col):
 
 
 import cast5
-cast5.LEG_FILL = (236, 222, 198)                 # cream legs (user 16 Dec)
+cast5.LEG_FILL = 'skin'                          # arms + legs in his face colour with an outline (user 16 Dec)
 cast5.POSES['bedphone'] = dict(cast5.POSES['sitphone'], chair=False)
 _FIG = {}
 def fig(mood):

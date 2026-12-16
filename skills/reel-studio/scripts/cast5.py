@@ -20,7 +20,7 @@ SKIN, SKIN_D = (255, 222, 190), (230, 186, 150)
 WHITE = (255, 255, 255)
 LW = 11            # limb line width
 OW = 6             # outline width
-LEG_FILL = None    # user 16 Dec (style E): legs as thick cream limbs with an ink outline, not thin black lines; RGB or None
+LEG_FILL = None    # user 16 Dec (style E): arms + legs as thick limbs with an ink outline in his FACE colour; 'skin' or RGB or None
 
 def dk(c, k=0.78): return tuple(int(v * k) for v in c[:3])
 def lt(c, k=0.25): return tuple(int(v + (255 - v) * k) for v in c[:3])
@@ -323,7 +323,7 @@ def figure(key='mo', pose='idle', mood='idle', prop=True):
     shoe = c.get('sc', (240, 240, 240))
     for (a1, a2), hip, side in ((P['ll'], (CX - 30, hipY - 6), -1), (P['rl'], (CX + 30, hipY - 6), 1)):
         k, f = fk(hip, a1, TH, a2, SH)
-        if LEG_FILL: p.ln([hip, k, f], INK, LW + 22); p.ln([hip, k, f], LEG_FILL, LW + 12)
+        if LEG_FILL: p.ln([hip, k, f], INK, LW + 22); p.ln([hip, k, f], c.get('skin', SKIN) if LEG_FILL == 'skin' else LEG_FILL, LW + 12)
         else: p.ln([hip, k, f], INK, LW)
         toe = 1 if P.get('chair') else side; sx = f[0] + toe * 18
         p.el((sx - 30, f[1] - 14, sx + 30, f[1] + 16), shoe, OW)
@@ -344,7 +344,7 @@ def figure(key='mo', pose='idle', mood='idle', prop=True):
                 for j in (15, 17, 19, 21): p.ln([pts[j - 1], pts[j]], (52, 56, 66), 3)
                 mid = pts[18]; p.el((mid[0] - 5, mid[1] - 9, mid[0] + 5, mid[1] + 9), None, 2.5, (52, 56, 66))
         elif LEG_FILL:            # style E: cream limbs with an ink outline (read on dark rooms)
-            p.ln(pts, INK, LW + 18); p.ln(pts, LEG_FILL, LW + 8)
+            p.ln(pts, INK, LW + 18); p.ln(pts, c.get('skin', SKIN) if LEG_FILL == 'skin' else LEG_FILL, LW + 8)
         else:
             p.ln(pts, INK, LW + 2)
         hand(p, h, math.degrees(math.atan2(h[0] - cx_, h[1] - cy_)), hk, flip=-sgn)
