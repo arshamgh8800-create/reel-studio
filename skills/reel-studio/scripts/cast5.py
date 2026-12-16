@@ -343,6 +343,8 @@ def figure(key='mo', pose='idle', mood='idle', prop=True):
             if c.get('arm_tat'):
                 for j in (15, 17, 19, 21): p.ln([pts[j - 1], pts[j]], (52, 56, 66), 3)
                 mid = pts[18]; p.el((mid[0] - 5, mid[1] - 9, mid[0] + 5, mid[1] + 9), None, 2.5, (52, 56, 66))
+        elif LEG_FILL:            # style E: cream limbs with an ink outline (read on dark rooms)
+            p.ln(pts, INK, LW + 18); p.ln(pts, LEG_FILL, LW + 8)
         else:
             p.ln(pts, INK, LW + 2)
         hand(p, h, math.degrees(math.atan2(h[0] - cx_, h[1] - cy_)), hk, flip=-sgn)
