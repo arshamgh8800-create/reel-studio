@@ -94,9 +94,14 @@ def banner():
 
 
 def watermark():
-    lg = Image.open(f'{OUT}/logo_a.png').resize((300, 300), Image.LANCZOS)
-    m = Image.new('L', (300, 300), 0); ImageDraw.Draw(m).ellipse([0, 0, 300, 300], fill=255)
-    out = Image.new('RGBA', (300, 300), (0, 0, 0, 0)); out.paste(lg, (0, 0), m); out.save(f'{OUT}/watermark.png')
+    """user 16 Dec: NO background - just Dee's head, transparent PNG, thin white halo so it reads on dark footage"""
+    h = crop_alpha(cast5.head('dee', 'determined', r=300)); S = 600
+    k = 540 / max(h.size); h = h.resize((int(h.width * k), int(h.height * k)), Image.LANCZOS)
+    im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); pos = ((S - h.width) // 2, (S - h.height) // 2)
+    a = Image.new('L', (S, S), 0); a.paste(h.split()[3], pos)
+    halo = a.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(1.5))
+    im.paste((255, 255, 255, 255), (0, 0), halo); im.alpha_composite(h, pos)
+    im.resize((300, 300), Image.LANCZOS).save(f'{OUT}/watermark.png')
 
 
 if __name__ == '__main__':
