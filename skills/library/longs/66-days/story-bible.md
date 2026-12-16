@@ -12,6 +12,7 @@ If the context is ever lost / summarized, this file is the memory: update it aft
   moving > standing still; drop negative perfectionism + old-generation beliefs, use online chances.
 - Decision: revived his old YouTube channel (discipline animations from last year); AI makes editing easy; test the goal
   in a SHORT window (he is impatient): 2 months, one rule = 90 min/day full focus on content.
+  Daily rhythm (user 16 Dec): 90-min block ~12:00 -> ends in daylight; he works 16:00-00:30 (workplace PRIVATE). Block scenes = DAY look, not night.
 - Day 1 = Sun 13 Dec 2026 (EP0 upload day). Day 66 = Tue 16 Feb 2027.
 
 ## Open loops (close them in order, never drop one)

@@ -41,7 +41,7 @@ He HAS a second device (15 Dec): it films every shot; his main phone is only the
 | 8 | D03_screen | numbers | Screen Time screenshot (whole day) | photo | - |
 | 9 | EP1_01 | urge chapter | phone alone in the other room, screen lights up (notification), nobody comes | 5 s | 20 s |
 | 10 | EP1_02 | urge chapter | top-down: the empty spot on the desk, hand rests there | 4 s | 15 s |
-| 11 | EP1_03 | ending | night: feet walking to the other room to get the phone after the block | 5 s | 20 s |
+| 11 | EP1_03 | ending | DAYTIME (block ends ~13:30-14:00): feet walking to the other room to get the phone after the block, low camera, landscape | 5 s | 20 s |
 Daily clips -> Drive `66days/DAILY/`, EP1_* -> `66days/EP1/`. Takes a/b/c. Sheet D01-D03 filled tonight.
 | 12 | EP1_04 | (optional, TRUE moment) | top-down: he writes the missed Day 2 page late: `DAY 2 / 66` / `14 DEC` / `90 MIN - CONTENT ONLY` / `90 MIN - CONTENT ONLY ✓` / `WRITTEN LATE - WASHING MACHINE DAY` | 5 s | 15 s |
 Fact (15 Dec): Day 2 (Mon 14 Dec) he went to buy a washing machine and forgot to write the notebook page. He DID the 90 min on Day 2 (told 15 Dec), only the page was not written -> possible EP1 problem: the block got done, the TRACKING did not (log it right after the block).
@@ -53,11 +53,12 @@ Fact (15 Dec): Day 2 (Mon 14 Dec) he went to buy a washing machine and forgot to
   getting distracted is not the problem, how fast you come back is. (Job detail + pay = PRIVATE: ask before using; never money amounts.)
 - D03: 90 min done (he said), day off work.
 - Drive `66days/EP1/` (re-check 15 Dec): IN = D03_away, D03_timer(.mp4), D03_paper, D03_work + a, D03_urge + a, D03_tally, D03_end, EP1_01 + a + b, EP1_02.
-  MISSING = D03_screen (Screen Time), EP1_03 (night, later), EP1_04 (optional). EXTRAS (his spare takes, 15 Dec) = IMG_9347.MOV -> rename EP1_X1, IMG_9355.MOV -> EP1_X2 (he renames). EP1_04 explained again 15 Dec.
+  MISSING = D03_screen (Screen Time), EP1_03 (daytime, later), EP1_04 (optional). EXTRAS (his spare takes, 15 Dec) = IMG_9347.MOV -> rename EP1_X1, IMG_9355.MOV -> EP1_X2 (he renames). EP1_04 explained again 15 Dec.
 
 ## LOG READ 15 Dec (night, 21:40 sheet edit)
 - D03 sheet FILLED: yes, 120 min, start 12:00, focus 3, urges 2, Screen Time 2 h, worked on EP1 shots + Shorts style/scripts + made a Short,
   ⭐ argument right after waking (relationship = PRIVATE: ask before using) -> threw away negative thoughts that never happened, stuck to reality.
   Sleep 7.5 h, mood 7 (except the first hour). His sentence: you are responsible for everything around you; take the responsibility and you find the way through.
-- D01 row still EMPTY. Drive `EP1/` unchanged since 15:30 (EP1_X1/X2 renamed). Still MISSING: D03_screen, EP1_03 (night walk), EP1_04 (optional).
+- D01 row still EMPTY. Drive `EP1/` unchanged since 15:30 (EP1_X1/X2 renamed). Still MISSING: D03_screen, EP1_03 (daytime walk), EP1_04 (optional).
 - DECISION (user 15 Dec): D03 morning argument -> option A, said vaguely ("a fight the minute I woke up"), never who it was with.
+- FACT (user 16 Dec): his 90-min block usually starts ~12:00 and ends in daylight; he works 16:00-00:30 (workplace = PRIVATE). EP1_03 = DAYTIME shot; never write the block as a night scene.
