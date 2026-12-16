@@ -263,9 +263,18 @@ def hud(fr, day, extra=None):
     paste(fr, text_img(f'{day} / 66', 40, 'Bold', (245, 245, 245)), 70, LB + 86, anchor='l')
     if extra: paste(fr, text_img(extra, 22, 'SemiBold', (150, 150, 160)), 72, LB + 124, anchor='l')
 
-def finish(fr, t, zoom=1.0, day=None, extra=None, grain=True):
-    if zoom != 1.0:
-        M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, zoom); fr[:] = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+BEAT = 3.5                                   # rule 5.6: a new framing every ~3.5 s (slow push / re-frame, never a still > 4 s)
+FRAMES = [(1.0, 0, 0), (1.09, 60, 30), (1.03, -40, -10), (1.12, -70, 40)]
+def reframe(t):
+    i = int(t // BEAT); k = ease((t - i * BEAT) / 0.7)
+    a, b = FRAMES[(i - 1) % 4], FRAMES[i % 4]
+    return tuple(a[j] + (b[j] - a[j]) * k for j in range(3))
+
+def finish(fr, t, zoom=1.0, day=None, extra=None, grain=True, beat=True):
+    z, dx, dy = reframe(t) if beat else (1.0, 0, 0)
+    zoom *= z
+    if zoom != 1.0 or dx or dy:
+        M = cv2.getRotationMatrix2D((W / 2 + dx, H / 2 + dy), 0, zoom); fr[:] = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     fr *= VIG
     if grain: fr += GRAIN[int(t * 12) % 6] * 5
     fr[:LB] = 0; fr[H - LB:] = 0
@@ -351,8 +360,17 @@ def audio(EP, work, name):
     mix /= max(1e-6, np.abs(mix).max()) / 0.95
     with wave.open(os.path.join(work, f'{name}_mix_raw.wav'), 'wb') as w_: w_.setnchannels(1); w_.setsampwidth(2); w_.setframerate(SR); w_.writeframes((mix * 32767).astype(np.int16).tobytes())
     json.dump(words, open(os.path.join(work, f'{name}_words.json'), 'w'))
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', os.path.join(work, f'{name}_mix_raw.wav'), '-af', 'loudnorm=I=-13.8:TP=-1.5:LRA=11', '-ar', '44100', '-ac', '2',
-                    os.path.join(work, f'{name}_mix.wav')], check=True)
+    raw = os.path.join(work, f'{name}_mix_raw.wav')       # measured gain + limiter (single-pass loudnorm undershoots sparse dialogue)
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', raw, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    li = float(json.loads(r[r.rindex('{'):r.rindex('}') + 1])['input_i'])
+    for _ in range(3):
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-af', f'volume={-13.4 - li:.2f}dB,alimiter=limit=0.89:level=false', '-ar', '44100', '-ac', '2',
+                        os.path.join(work, f'{name}_mix.wav')], check=True)
+        r = subprocess.run(['ffmpeg', '-hide_banner', '-i', os.path.join(work, f'{name}_mix.wav'), '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        lo = float(json.loads(r[r.rindex('{'):r.rindex('}') + 1])['input_i'])
+        if abs(lo + 13.6) < 0.4: break
+        li -= (-13.6 - lo)
+    print('mix LUFS', lo)
 
 
 if __name__ == '__main__':

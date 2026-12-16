@@ -226,7 +226,7 @@ def s_hold(t, u, d, c):                        # end screen: empty page + channe
         a = np.asarray(im).astype(np.float32); LOGO = np.dstack([a[..., 2::-1], a[..., 3:4] / 255])
     fr = bg_of('dark').copy() * 0.8
     paste(fr, LOGO, W / 2, H / 2, seg(u, 0, 0.6))
-    return finish(fr, t, 1.0 + 0.02 * u / d, None)
+    return finish(fr, t, 1.0 + 0.02 * u / d, None, beat=False)
 
 SHOTS = [
     (0.0, 12.0, s_open), (12.0, 16.0, s_title),

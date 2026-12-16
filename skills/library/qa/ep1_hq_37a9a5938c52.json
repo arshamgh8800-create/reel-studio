@@ -1,0 +1,101 @@
+{
+ "video": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/ep1_hq.mp4",
+ "kind": "long",
+ "sha256": "37a9a5938c526f73eba2d34f5ab1668fe0993202b251d4d57875d38bb6c21fc9",
+ "checked": "2026-12-16T17:56:16",
+ "auto": {
+  "fails": [
+   "8 static stretch(es) > 4.0s (dead zones): [[2.5, 12.0], [47.0, 51.5], [62.0, 67.0], [68.0, 77.5], [115.0, 123.5], [169.5, 181.0]]",
+   "loudness -18.07 LUFS outside (-15.0, -13.0)"
+  ],
+  "warns": [
+   "no open-loop marker in the first 15% of the script"
+  ],
+  "info": {
+   "width": 2560,
+   "height": 1440,
+   "duration": 268.0,
+   "first_frame_luma": 25.4,
+   "still_runs": [
+    [
+     2.5,
+     12.0
+    ],
+    [
+     47.0,
+     51.5
+    ],
+    [
+     62.0,
+     67.0
+    ],
+    [
+     68.0,
+     77.5
+    ],
+    [
+     115.0,
+     123.5
+    ],
+    [
+     169.5,
+     181.0
+    ],
+    [
+     187.0,
+     201.0
+    ],
+    [
+     208.5,
+     215.0
+    ]
+   ],
+   "lufs": -18.07,
+   "silences": [],
+   "last_word_t": 244.3,
+   "script": {
+    "banned_found": [],
+    "cliches_found": [],
+    "money_mentions": [],
+    "hook_first_sentence": "Format (user 16 Dec, v2 refused \"they talk too much\"): NO narrator, NO captions.",
+    "hook_words": 14,
+    "open_loop_in_first_15pct": [],
+    "questions": 7,
+    "word_count": 304
+   },
+   "hookscore": {
+    "hook": "Format (user 16 Dec, v2 refused \"they talk too much\"): NO narrator, NO captions.",
+    "checks": {
+     "LENGTH": {
+      "score": 66,
+      "detail": "14 words, 80 chars, ~5.1s spoken (want 5-12 words)"
+     },
+     "SPECIFICITY": {
+      "score": 100.0,
+      "detail": "2 concrete marker(s): 16, Dec"
+     },
+     "STAKES": {
+      "score": 70.0,
+      "detail": "1 tension marker(s): no"
+     },
+     "FRONTLOAD": {
+      "score": 100.0,
+      "detail": "payload at word 3"
+     },
+     "ADDRESS": {
+      "score": 35.0,
+      "detail": "third person, nobody in the room"
+     }
+    },
+    "weakest": "ADDRESS",
+    "flags": [],
+    "score": 58.5,
+    "verdict": "OK"
+   }
+  }
+ },
+ "contact_sheet": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/ep1_hq_qa_sheet.jpg",
+ "hook_frames": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/ep1_hq_qa_hook.jpg",
+ "manual": null,
+ "status": "FAIL"
+}
