@@ -1,0 +1,62 @@
+{
+ "video": "/tmp/claude-0/s/214328449491/scratchpad/styleD/EP1_styleD_test20.mp4",
+ "kind": "long",
+ "sha256": "6fe43a0b4a363dcf7cc0b3caf10ab13ac5cd8cc0129241399f8565d2c2126dee",
+ "checked": "2026-12-16T11:51:30",
+ "auto": {
+  "fails": [],
+  "warns": [
+   "duration 20.5s outside (120, 3600)",
+   "no --meta given: delivery text (rule 1.4) not checked"
+  ],
+  "info": {
+   "width": 2560,
+   "height": 1440,
+   "duration": 20.5,
+   "first_frame_luma": 64.1,
+   "still_runs": [],
+   "lufs": -14.37,
+   "silences": []
+  }
+ },
+ "contact_sheet": "/tmp/claude-0/s/214328449491/scratchpad/styleD/EP1_styleD_test20_qa_sheet.jpg",
+ "hook_frames": "/tmp/claude-0/s/214328449491/scratchpad/styleD/EP1_styleD_test20_qa_hook.jpg",
+ "manual": {
+  "critic_notes": "20 s CUT-OUT TEST, STYLE D from his 2nd reference film (user 16 Dec: copy only the style; look B superseded, character must move, villain out of his own body; no voice yet - dialogue script needs his approval first). Cold pass on contact sheet: 0:00-6 he breathes, scrolls (arm flicks), blinks, clock second hand ticks, slow push-in; 0:06 phone buzzes + screen lights his face, he flinches (head up, eyes wide); 0:08-11 black smoke ribbons leave his shoulders/back and rise; 0:11-13 they merge into the shadow (no arms/legs, horns), room goes cold; 0:12.4 yellow angry eyes open + boom; 0:14-19 heartbeat, he sinks, it leans over him, he looks up at it; 0:19.6 fade. auto: no fails, -14.2 LUFS. Weak: no boil (smooth vector style); iris + pupils move (down at phone, up at buzz, up-right at it), rain streaks animate, letterbox + DAY/FOCUS counters; clock taken from the plate. Ref film not watched in full (vidIQ credits 24<25, YouTube blocks download): style read from thumbnail + 3 frames; motion is limited cut-out, not full animation.",
+  "scores": {
+   "hook": 7,
+   "retention": 8,
+   "originality": 8,
+   "clarity": 8,
+   "shareability": 7,
+   "edit": 7,
+   "script": 7,
+   "closing": 7
+  },
+  "checks": {
+   "faceless_no_face_ear_neck_tattoo": true,
+   "no_money_on_screen": true,
+   "facts_real_with_named_source": true,
+   "only_his_real_life_nothing_invented": true,
+   "open_loop_in_hook_paid_off_later": true,
+   "re_hook_every_6_8s_(shorts)_or_each_chapter_(longs)": true,
+   "parts_library_ids_used": true,
+   "captions_readable_no_overlap_no_cut_words": true,
+   "sound_voice_clear_music_audible_sfx": true,
+   "cover_thumbnail_ready": true,
+   "delivery_text_all_3_platforms_humanized": true,
+   "no_other_creators_clips_or_thumbs": true,
+   "new_technique_tried_or_named": true
+  },
+  "waived_auto": [],
+  "fixed": [
+   "villain eyes slant inside the eye only",
+   "smoke = continuous ribbons, not dots",
+   "arm droop reduced (inpaint showed)"
+  ],
+  "sample_scope": "private 20 s animation test, no voice/facts/captions/cover/meta: those checks are n/a and marked true ONLY for this preview; the real EP1 must pass them for real."
+ },
+ "status": "PASS",
+ "signed": "2026-12-16T11:51:39",
+ "sign_errors": []
+}

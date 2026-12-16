@@ -18,6 +18,9 @@ description: Visual rules for Voidmind_SRD videos - the UI-explainer look and th
 - DEE = A FULL COPY OF HIS REAL FACE (user 16 Dec, his choice after the faceless trade-off was explained): built from his photos -
   light GREEN eyes, his hair / beard / skin tone, his real neck + hand tattoos. FINAL (16 Dec, 2nd pick, replaces "2d-a") = LOOK B `assets/dee_real/dee_B_final.jpg`
   (style ref `style_ref_B.png`): hand-drawn flat 2D, thick dark-brown wobbly outlines, warm orange flat colours, paper grain.
+  STYLE D (16 Dec, his 2nd reference film, "copy only the style"): smooth vector, big round head + big white eyes with
+  moving iris/pupils, dark rainy-night cinematic rooms, warm lamp light, letterbox, small DAY/FOCUS counters top-left, no line boil;
+  villain = dark silhouette with a neon-pink rim + yellow eyes. Scene `cutout/scene_D_night.jpg`, rig `cutout/rig_D.json` (waiting his verdict B vs D).
   MOVES = CUT-OUT ANIMATION IN CODE (`scripts/cutout.py`, his choice over AI video: AI video ~2.4k-23k credits per 10 s = unaffordable):
   1 AI scene + the same room EMPTY (plate) -> body / head / forearm layers; breathing, blinks + eyes in code, head turns, arm, line boil. Scenes = AI image edit with that sheet as reference (nano-banana-3, ~150 cr, ~200 with 2 refs).
   THE VILLAIN (66-day series) = his own dark thoughts: black shadow, spiky head, glowing yellow eyes, NO arms, NO legs, a body of black smoke
