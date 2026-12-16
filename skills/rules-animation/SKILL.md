@@ -14,7 +14,9 @@ description: Visual rules for Voidmind_SRD videos - the UI-explainer look and th
   Its lines = black smoke cloud + red words (`cloud()`), Dee's = white cloud. Dee always in front (`dee_mask`). References in `library/archive/references/`.
 
 ## 5.2 The cast (4 fixed characters, 2 looks)
-- Mo / Dee / Ob / Lu: names, looks, roles fixed forever (`references/cast.md`). Dee = the viewer / the user in the 66-day series. Others = `cast.EXTRAS`, never new leads.
+- Mo / Dee / Ob / Lu: names, looks, roles fixed (`references/cast.md`). Dee = the viewer / the user in the 66-day series.
+- DEE = A FULL COPY OF HIS REAL FACE (user 16 Dec, his choice after the faceless trade-off was explained): built from his photos -
+  light GREEN eyes, his hair / beard / skin tone, his real neck + hand tattoos. Redesign pending his photos; then this look is fixed. Others = `cast.EXTRAS`, never new leads.
 - Cast in >= half the scenes of a Short and on the cover.
 - `cast.STYLE = 'line'` (default, `cast5.py`) or `'pixel'` (`cast.py`). Reference `assets/cast_all_states.png`.
 - A LINE: round head, thick ink outline; Mo soft blond fringe (never spikes), Dee black cap brim right, Ob dark hair + white headband, Lu slick purple; oval torso in its colour;

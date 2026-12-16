@@ -6,7 +6,7 @@ description: Rules for the user's REAL footage in Voidmind_SRD videos - how he f
 # Chapter 6 - Real footage   · index: `skills/RULEBOOK.md`
 
 ## 6.1 How he films
-- Faceless (hands, desk, screens, room, feet); no private data on screen. LANDSCAPE 16:9, action in the centre third (crops to 9:16), max resolution, 30 fps.
+- Faceless real footage (hands, desk, screens, room, feet); no private data on screen. His tattoos may show (Dee carries them too, user 16 Dec); his real face never. LANDSCAPE 16:9, action in the centre third (crops to 9:16), max resolution, 30 fps.
 - Weak camera -> fix with light: clean lens, lamp ~50 cm away, "dark" shots still lit low (darkness is made in the edit), lock focus / exposure, no zoom, phone on books / tripod, same spot daily.
 - Screen content = screen recording, never filmed off a screen. Film each shot ~3x longer than used, 2-3 takes.
 - Shot list format: number, where in the video, what to film, seconds on screen, seconds to film, totals; grouped by location.
