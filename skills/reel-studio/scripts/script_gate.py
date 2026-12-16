@@ -21,6 +21,8 @@ ORIG = os.path.join(ROOT, 'skills', 'reel-studio', 'scripts', 'originality.py')
 SPEC = {
     'short': dict(wps=2.7, words=(120, 150), hook_words=10, rehook_by_s=5.0, rehook_gap_s=8.0, sent_max=16, hook_min=70),
     'long':  dict(wps=2.25, words=(500, 1100), hook_words=12, rehook_by_s=15.0, rehook_gap_s=45.0, sent_max=20, hook_min=60),
+    # no-narrator format (66-day series, user 16 Dec): only the shadow speaks, Dee acts in silence -> few words, long silent beats
+    'dialogue': dict(wps=1.5, words=(40, 200), hook_words=10, rehook_by_s=8.0, rehook_gap_s=15.0, sent_max=14, hook_min=70),
 }
 GREETING = re.compile(r"^(hi|hey|hello|welcome|what's up|so,? today|today i|in this video|in today's|let me|before we start)", re.I)
 BANNED = ["10 habits", "wake up at 5", "weak men", "strong men", "dopamine detox", "1% better", "nobody is coming to save you"]
@@ -53,7 +55,8 @@ def voice_lines(path):
         if not s or s.startswith(('#', '>', '|', '[', '-', '*', '`')) or re.search(r'[؀-ۿ]', s): continue
         if re.match(r'^(True story|calm\.|Each line|Format:|Origin:)', s): continue
         if cur is None: continue
-        lines.append(s)
+        s = re.sub(r'^[A-Z][A-Z ]{1,14}:\s*', '', s)      # dialogue scripts: drop the speaker tag (SHADOW: ...)
+        if s: lines.append(s)
     return lines, chapters
 
 
@@ -81,7 +84,7 @@ def hookscore(h):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--kind', choices=['short', 'long'], required=True); ap.add_argument('--voice', required=True)
+    ap.add_argument('--kind', choices=['short', 'long', 'dialogue'], required=True); ap.add_argument('--voice', required=True)
     ap.add_argument('--scenario', required=True); ap.add_argument('--refs', nargs='*', default=[]); ap.add_argument('--sign')
     ap.add_argument('--approve', help='rule 2.2: the USER\'s own final OK, his words quoted; only after he said it')
     a = ap.parse_args(); sp = SPEC[a.kind]
@@ -151,7 +154,7 @@ def main():
             if any(m in s.lower() for m in LOOP) or s.endswith('?'): marks.append(t_words / sp['wps'])
     first_re = next((m for m in marks[1:] if m > len(wl(hook)) / sp['wps']), None)
     info['first_rehook_s'] = round(first_re, 1) if first_re else None
-    if a.kind == 'short' and (first_re is None or first_re > sp['rehook_by_s'] + 2.0):
+    if a.kind in ('short', 'dialogue') and (first_re is None or first_re > sp['rehook_by_s'] + 2.0):
         fails.append(f'no re-hook / new question by second {sp["rehook_by_s"]:.0f} (found at {first_re and round(first_re, 1)} s, rule 2.2)')
     gaps = [(round(x, 1), round(y - x, 1)) for x, y in zip(marks, marks[1:] + [t_words / sp['wps']]) if y - x > sp['rehook_gap_s']]
     info['rehook_gaps'] = gaps

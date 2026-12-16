@@ -1,0 +1,68 @@
+{
+ "name": "ep1_sample_d",
+ "kind": "dialogue",
+ "voice": "/home/user/reel-studio/skills/library/scenarios/longs/ep1_sample_d/script.md",
+ "scenario": "/home/user/reel-studio/skills/library/scenarios/longs/ep1_sample_d/scenario.md",
+ "voice_sha256": "6bfbb86bec9c1a325a3da8e4e39c52ae2ee6561554e105edc98ec9f1444ae8cb",
+ "scenario_sha256": "ceef216d39a6c847ace3e9ecb5151e83852ca922967c7d812c07c56b186ef5d0",
+ "voice_text": "Day three, and you already lost. Wait. Play it again. Every word. What if it gets worse? What if it never ends? See? A whole hour. Gone. You put your phone in another room? Cute. But you can't put me there, because I live right here, inside your head. A book? Now? Don't read that. It could happen... Two hours? You? Two lines. And your focus is still a three. Day three. Fine. You didn't lose.",
+ "checked": "2026-12-16T12:36:51",
+ "fails": [],
+ "warns": [
+  "no --refs: originality not checked (fine only when nothing was used as inspiration)"
+ ],
+ "info": {
+  "words": 76,
+  "est_seconds": 50.7,
+  "lines": 12,
+  "hook": "Day three, and you already lost.",
+  "hookscore": 87.0,
+  "hook_weakest": "SPECIFICITY",
+  "hook_options": 3,
+  "hook_option_scores": [
+   [
+    87.0,
+    "Day three, and you already lost.",
+    true
+   ],
+   [
+    52.4,
+    "What if it gets worse? What if it never ends?",
+    false
+   ],
+   [
+    35.4,
+    "You put your phone in another room. Cute.",
+    false
+   ]
+  ],
+  "first_rehook_s": 4.7,
+  "rehook_gaps": []
+ },
+ "status": "PASS",
+ "manual": {
+  "critic_notes": "Cold read, beat by beat (dialogue format, only the shadow speaks, ~76 words over ~60 s with silent acting beats). 0:00 hook 'Day three, and you already lost.' (87) over the face falling + smoke leaving him: the villain's first words ARE the conflict. 0:04 'Wait. Play it again.' = the replaying mind, opens the loop (will it win?). 0:10 'What if...' x2 = anxiety in his own words, no who/what (privacy option A). 0:16 hour gone + 'phone in another room? Cute.' + 'I live inside your head' = the rule's hole, the EP1 insight, said by the villain (stronger than a narrator). 0:28 book: the study arrives as a page card, the shadow's 'Don't read that' makes the fact feel dangerous to it. 0:36 the question on paper + Dee's silent head shake = payoff, the shadow shrinks. 0:45 noon, 2 hours, 2 lines, focus 3 shown honestly by the shadow's sneer. 0:55 'Day three. Fine. You didn't lose.' closes the hook loop. Risk: no captions (his call) -> sound-off viewers miss the lines; the picture still tells the story (face, smoke, book card, written question, counters).",
+  "scores": {
+   "hook_stops_the_thumb": 9,
+   "open_loop_strength": 8,
+   "retention_every_beat": 8,
+   "clarity_one_idea": 9,
+   "originality_our_angle": 9,
+   "value_mechanism_plus_tool": 8,
+   "ending": 8,
+   "honesty_only_real": 8
+  },
+  "checks": {
+   "sound_off_works_hook_on_screen": true,
+   "payoff_closes_the_hook_loop": true,
+   "every_fact_checked_with_source": true,
+   "only_his_real_life_nothing_dramatised": true,
+   "no_filler_beat_left": true,
+   "new_technique_tried_or_named": true,
+   "one_comment_ask_only": true,
+   "parts_library_used": true
+  }
+ },
+ "sign_errors": [],
+ "signed": "2026-12-16T12:37:02"
+}

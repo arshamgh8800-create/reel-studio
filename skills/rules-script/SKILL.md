@@ -27,8 +27,9 @@ description: Rules for every TEXT of a Voidmind_SRD video - topic source, scenar
   IN THE CHAT: the WHOLE script, every line, each English line followed by its Persian translation (meaning-based where no exact
   equivalent); source cards too; NO summary instead of the script. Also saved as `script_review.md` next to `script.md`. Then WAIT. Only his explicit OK -> `script_gate.py ... --approve "his words"`.
   Voice, build and every later stage stay blocked until then (hook + qa_gate check `user_approved`); any script change = gate + his OK again.
-- 66-DAY SERIES FORMAT (user 16 Dec): NO NARRATOR. Only Dee and the shadow talk. Facts / numbers / studies: Dee meets them in a
-  book or on his laptop, the page/screen shows the card, and HE reads it aloud in his own voice. Script lines = `DEE:` / `SHADOW:`.
+- 66-DAY SERIES FORMAT (user 16 Dec, final): NO NARRATOR. Only the SHADOW speaks; DEE NEVER speaks - he thinks and shows it with his face.
+  Facts / numbers / studies are things in the scene (a book page card, his notebook, the timer, the DAY/FOCUS counters).
+  Script lines = `SHADOW:` + [stage directions]; gate `script_gate.py --kind dialogue`.
 
 ## 2.3 Length & pace
 - Shorts: 45-55 s final (~130-145 words, `beats.py --target 50 --wpm 162`). Cut beats, never pad. Episode cut 60-70 s.

@@ -34,3 +34,4 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 | 16 Dec | 5.2 | Dee final = dee_2d_A (AI 2D from his photo) + smoke villain from his body (no arms/legs) |
 | 16 Dec | 5.2 + 2.2 + 4.1 | Look B + cut-out code animation; 66-day = no narrator, dialogue only (Dee/shadow), facts read by Dee from a book/laptop; captions only on dialogue |
 | 16 Dec | 5.2 | Style D (2nd ref film) test: cutout.py now rig-driven (rig.json per scene), iris eyes, rain, letterbox counters |
+| 16 Dec | 2.2 + 4.1 + 5.2 | Style D final; only the shadow speaks, Dee silent (face acting); no captions at all; gate kind `dialogue` |
