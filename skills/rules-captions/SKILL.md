@@ -10,6 +10,7 @@ description: On-screen caption / subtitle rules for Voidmind_SRD videos (karaoke
   Words at ~40 % opacity; the spoken word snaps to 100 % white + bold. Text never moves. No full stops. Numbers as digits.
 - Position: Shorts top (~y 300 of 1920), clear of the right buttons and the bottom 300 px. Longs: 44-58 px at 1080p (x1.33 at 1440p), one band per video, never over the footage window or the meter.
 - Other modes for special cases: `sentence`, `grow`.
+- 66-day series (user 16 Dec): captions ONLY on dialogue (Dee + shadow); nothing else on screen as subtitles.
 
 ## 4.2 SILENT STORY text
 `ui.lit_words`: still line near the subject, words light up at 0.18-0.3 s/word; hold 0.35 s/word + 0.6 s (min 1.2 s). Enemy lines = glowing red (`plain: true` = old style).

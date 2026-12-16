@@ -16,11 +16,13 @@ description: Visual rules for Voidmind_SRD videos - the UI-explainer look and th
 ## 5.2 The cast (4 fixed characters, 2 looks)
 - Mo / Dee / Ob / Lu: names, looks, roles fixed (`references/cast.md`). Dee = the viewer / the user in the 66-day series.
 - DEE = A FULL COPY OF HIS REAL FACE (user 16 Dec, his choice after the faceless trade-off was explained): built from his photos -
-  light GREEN eyes, his hair / beard / skin tone, his real neck + hand tattoos. FINAL (16 Dec, his pick "2d-a") = `assets/dee_real/dee_2d_A.jpg`:
-  flat 2D cartoon, small head, long legs, white tank top + dark shorts. Scenes = AI image edit with that sheet as reference (nano-banana-3, ~150 cr, ~200 with 2 refs).
+  light GREEN eyes, his hair / beard / skin tone, his real neck + hand tattoos. FINAL (16 Dec, 2nd pick, replaces "2d-a") = LOOK B `assets/dee_real/dee_B_final.jpg`
+  (style ref `style_ref_B.png`): hand-drawn flat 2D, thick dark-brown wobbly outlines, warm orange flat colours, paper grain.
+  MOVES = CUT-OUT ANIMATION IN CODE (`scripts/cutout.py`, his choice over AI video: AI video ~2.4k-23k credits per 10 s = unaffordable):
+  1 AI scene + the same room EMPTY (plate) -> body / head / forearm layers; breathing, blinks + eyes in code, head turns, arm, line boil. Scenes = AI image edit with that sheet as reference (nano-banana-3, ~150 cr, ~200 with 2 refs).
   THE VILLAIN (66-day series) = his own dark thoughts: black shadow, spiky head, glowing yellow eyes, NO arms, NO legs, a body of black smoke
   that pours OUT OF HIS OWN BODY (ref `assets/dee_real/villain_ref.jpg`); grows when he spirals, shrinks / breaks into wisps when he acts.
-  Living smoke + eye glow + camera = `scripts/ep1_sample.py` (first sample 16 Dec). Others = `cast.EXTRAS`, never new leads.
+  Smoke ribbons out of his shoulders/back merge into it (metaballs, `cutout.py`); angry yellow eyes. Others = `cast.EXTRAS`, never new leads.
 - Cast in >= half the scenes of a Short and on the cover.
 - `cast.STYLE = 'line'` (default, `cast5.py`) or `'pixel'` (`cast.py`). Reference `assets/cast_all_states.png`.
 - A LINE: round head, thick ink outline; Mo soft blond fringe (never spikes), Dee black cap brim right, Ob dark hair + white headband, Lu slick purple; oval torso in its colour;
