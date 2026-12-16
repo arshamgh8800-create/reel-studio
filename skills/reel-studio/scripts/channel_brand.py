@@ -60,10 +60,10 @@ def logo_duo():
     S = 800; im = Image.new('RGBA', (S, S), (22, 22, 28, 255))
     g = np.zeros((S, S), np.float32); cv2.circle(g, (S // 2, S // 2), 330, 1, -1); g = cv2.GaussianBlur(g, (0, 0), 90)
     im.alpha_composite(Image.fromarray((np.dstack([np.full((S, S), 120), np.full((S, S), 14), np.full((S, S), 20), g * 160])).astype(np.uint8), 'RGBA'))
-    sf = shadow_fig(440, 560); im.alpha_composite(sf, (S // 2 - 220 + 130, 90))
-    h = crop_alpha(cast5.head('dee', 'determined', r=150)); im.alpha_composite(h, (S // 2 - h.width // 2 - 70, S - h.height - 140))
+    sf = shadow_fig(480, 620); im.alpha_composite(sf, (S // 2 - 240 + 120, 60))      # FINAL logo (user 16 Dec picked C): Dee bigger so he reads at 40 px
+    h = crop_alpha(cast5.head('dee', 'determined', r=185)); im.alpha_composite(h, (S // 2 - h.width // 2 - 60, S - h.height - 105))
     d = ImageDraw.Draw(im); d.ellipse([20, 20, S - 20, S - 20], outline=RED, width=16)
-    im.convert('RGB').save(f'{OUT}/logo_c.png')
+    im.convert('RGB').save(f'{OUT}/logo_c.png'); im.convert('RGB').save(f'{OUT}/logo.png')
 
 
 def banner():
