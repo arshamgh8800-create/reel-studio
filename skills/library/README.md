@@ -7,6 +7,7 @@
 - NEXT 2 = Short #18 BRAIN LAB (no-narrator test 2/3): read `archive/videos/short16/lessons.md` + rule 2.3 first; engine `later16v3_build.py`.
 - PENDING POSTS: #16 'LATER' (`media/shorts/glow16/`) he schedules Sat 19 Dec 03:00. EP0 posted 15 Dec (his feedback in `archive/videos/ep0/feedback/`, read only on request).
 - CREDITS: ElevenLabs ~23.8k (Starter). vidIQ 4 left.
+- CHANNEL MAKEOVER (req 41): logo + banner + watermark with the NEW character, only after he approves it in a sample video.
 - OPEN: Drive `EP0_11.mp4`, `EP0_16b.MOV` -> remind him to set back to Restricted. Cast A/B test blocked until 200 IG followers.
 - Video list (the only one): `video-list.md`. Shorts posted log: `shorts/made.md`.
 
