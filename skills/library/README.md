@@ -1,7 +1,7 @@
 # Content library - map + current status
 
 ## STATUS (keep SHORT: only what is open; old lines -> `archive/project-history.md`) - 15 Dec 2026
-- NEXT 1 = EP1 long: LOOK = STYLE E ONLY (16 Dec: old looks deleted; cap Dee, pink phone in one hand, dark code rooms, red shadow; `scripts/style_e_test.py`). EP1 script v2 = DIALOGUE (Dee + shadow only) gate PASS, sent line by line - WAITING HIS OK; then Dee voice pick -> scenes -> build.
+- NEXT 1 = EP1 long: LOOK = STYLE E ONLY (16 Dec: old looks deleted; cap Dee, pink phone in one hand, dark code rooms, red shadow; `scripts/style_e_test.py`). EP1 script v3 = FEW WORDS + real clips (v2 refused: too much talk) gate PASS, sent line by line - WAITING HIS OK; then Dee voice pick -> scenes -> build.
   then "EP1 done". D03 morning argument = option A (user 15 Dec): vague "a fight the minute I woke up", never who.
   Facts read: `scenarios/longs/ep1/shots.md` (LOG READ). Engine `epkit.py` + `episodes/<name>.yaml`; new chat per episode.
 - NEXT 2 = Short #18 BRAIN LAB (no-narrator test 2/3): read `archive/videos/short16/lessons.md` + rule 2.3 first; engine `later16v3_build.py`.

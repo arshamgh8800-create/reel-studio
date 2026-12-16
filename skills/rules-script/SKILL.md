@@ -29,7 +29,9 @@ description: Rules for every TEXT of a Voidmind_SRD video - topic source, scenar
   Voice, build and every later stage stay blocked until then (hook + qa_gate check `user_approved`); any script change = gate + his OK again.
 - 66-DAY SERIES FORMAT (user 16 Dec, final): NO NARRATOR. Only DEE and the SHADOW speak (user 16 Dec, later: the series = his fight with the monster inside); Dee also acts with his face in silent beats.
   Facts / numbers / studies are things in the scene (a book page card, his notebook, the timer, the DAY/FOCUS counters).
-  Script lines = `DEE:` / `SHADOW:` + [stage directions]; gate `script_gate.py --kind dialogue` (1-min) / `--kind dialogue_long` (full episode).
+  FEW WORDS (user 16 Dec, EP1 v2 refused "they talk too much"): they speak ONLY where the viewer needs it to understand; pictures + his REAL clips (~35 %) tell the rest.
+  The SHADOW tempts / stops him in 1-2 short sentences max ("Leave it for tomorrow. Rest today."). His own log sentence is WRITTEN on screen, not said.
+  Script lines = `DEE:` / `SHADOW:` + [stage directions] + `[REAL clip]`; gate `script_gate.py --kind dialogue` (1-min) / `--kind silent_long` (full episode, 120-400 spoken words).
 
 ## 2.3 Length & pace
 - Shorts: 45-55 s final (~130-145 words, `beats.py --target 50 --wpm 162`). Cut beats, never pad. Episode cut 60-70 s.

@@ -1,21 +1,24 @@
 {
  "name": "ep1",
- "kind": "dialogue_long",
+ "kind": "silent_long",
  "voice": "/home/user/reel-studio/skills/library/scenarios/longs/ep1/script.md",
  "scenario": "/home/user/reel-studio/skills/library/scenarios/longs/ep1/scenario.md",
- "voice_sha256": "b658c719be4dd73ff3116d3d39e92ad060218b0d30c32ca6224623fa5e5d6566",
- "scenario_sha256": "e5fba48eaa3ce46101ab8e3361ae418d06b466b0e56b49822cb107a76b892cb1",
- "voice_text": "Day three. A fight the minute you woke up, and you already lost. Yesterday a dead washing machine. Today this. Two perfect reasons to quit. I didn't quit yesterday. I'm not quitting today. Sitting down is easy. Coming back is where I win. Then I've got one question for you. Later. Sixty-six days? Ninety minutes a day, phone in another room? Cute. And every time my hand goes for it, I draw one line on paper. No app? Just a pen? Just a pen. So the numbers are real. Real numbers. My favourite kind. Half the morning gone on a washing machine. Start tomorrow, right? Noon. Ninety minutes. Now. Three lines. And your focus is a three. Impressive. Fine. Let's see how much of my day you really eat. You did the work and never wrote it down. Page two is empty. One missed page. That's how it always ends, doesn't it? Not according to this. Missing once didn't undo the habit. So I won't miss twice. Getting distracted isn't the problem. How fast you come back is. Wait. Play it again. Every word. What if it gets worse? What if it never ends? See? A whole hour. Gone. My phone is in the other room. Your phone, yes. But you can't put me there. I live right here, inside your head. So what do I do when the distraction is inside me? A book? Now? Don't read that. Nine in ten never happened. Here's my question. Did this actually happen, or is it only in my head? It could happen... Could. Not did. A desk. A timer. Noon. That's what's real. Two hours? You? Two lines. And your focus is still a three. Still a three. I'm not going to pretend it isn't. You promised real numbers. Want to read them out loud? Two hours on the phone. Thirty-four minutes was Claude, that's work on this channel. And the rest? TikTok twenty-two. Instagram twenty. Forty-two minutes of scrolling, on a good day. Forty-two minutes. All mine. Not zero. But on day one I couldn't even see this number. Now I can. So what changes now? Nothing, right? The system grows. One piece for every real problem. Piece one: ninety minutes, phone in another room. Piece two: before the block, one question on paper. Then the page gets written right after. Not later. And when I'm loud tomorrow? Then I ask you again. If your head is loud today, write the question. Answer it honestly. Then start a timer. Block's over. Running back to your phone? Yes. The block is over. Now I go get it. Day two, a broken machine. Day three, a fight. And you still came back. What pulled you away today, your phone or your own head? One word. Sixty-three days left. I'll be here. So will I.",
- "checked": "2026-12-16T13:44:07",
+ "voice_sha256": "ba0ed5408263e9a05d24e43665f39cb9791eae37a24ce7412785214ee9ad86db",
+ "scenario_sha256": "1f2f4889865fb7b54b436496915275488bd22266b60ea07c4b8b89829c767d8b",
+ "voice_text": "Day three. A fight the minute you woke up, and you already lost. Why even try today? Rest. Start again tomorrow. Every time my hand goes for the phone, one line on paper. Half the morning is gone. Leave it for tomorrow. You forgot to write it down. Why not quit now? Missing once doesn't break a habit. So I won't miss twice. Play the fight again. Just once more. Your phone is in the other room. I'm not. So what do I do when the distraction is in my head? Did it happen? Or is it only in my head? It could happen... Could. Not did. Two hours, and your focus is still a three. Why bother? Forty-two minutes. Those were mine. On day one I couldn't even see that number. Now I can. Tomorrow I'll be louder. Then what? Then I ask you the question again. If your head is loud today, write the question. Then start a timer. A fight on day three, and you still came back. Sixty-three days left. I'll be here. So will I.",
+ "checked": "2026-12-16T14:45:29",
  "fails": [],
  "warns": [
-  "chapter \"COLD OPEN\" opens without a loop / question (R8)",
+  "chapter \"THE RULE\" opens without a loop / question (R8)",
+  "chapter \"DAY THREE\" opens without a loop / question (R8)",
+  "chapter \"THE NUMBERS\" opens without a loop / question (R8)",
+  "chapter \"END\" opens without a loop / question (R8)",
   "no --refs: originality not checked (fine only when nothing was used as inspiration)"
  ],
  "info": {
-  "words": 472,
-  "est_seconds": 295.0,
-  "lines": 52,
+  "words": 180,
+  "est_seconds": 200.0,
+  "lines": 21,
   "hook": "Day three. A fight the minute you woke up, and you already lost.",
   "hookscore": 84.2,
   "hook_weakest": "SPECIFICITY",
@@ -37,21 +40,21 @@
     false
    ]
   ],
-  "first_rehook_s": 31.2,
+  "first_rehook_s": 18.9,
   "rehook_gaps": []
  },
  "status": "PASS",
  "manual": {
-  "critic_notes": "v2 DIALOGUE (user 16 Dec: only Dee + the shadow speak, no narrator, no captions). Cold read: 0:00 the shadow opens with the real fact (fight the minute he woke up) + the stakes 'you already lost'; Dee answers back and plants the loop 'one question for you, later' (paid off in DAY THREE: 'Did this actually happen, or is it only in my head?' and again as system piece 2). Every chapter opens on a jab or a question from the shadow. Facts arrive as objects: two book pages (Lally 2009, LaFreniere & Newman 2020), counters, timer, Screen Time screen. Numbers all from his sheet/screenshot. Argument stays vague (never who); no workplace/pay; no money. Risk: ~4:55 of dialogue needs silent acting beats so it does not feel talky; muted viewers lose the lines (his rule: no captions) - the objects carry the facts. Hook 84.2 picked over 87.0 to keep his exact fact.",
+  "critic_notes": "Cold read v3 (180 spoken words, ~4:20 with pictures). COLD OPEN: shadow hook 84.2 + one temptation (rest, tomorrow) - Dee answers by standing up, no words; DAY 3/66 title. THE RULE: 3 real clips + rule card, Dee says only the tally line (the paper needs it to be understood). DAY TWO: washing machine box + clock 12:00, one temptation, three lines on paper, empty page + 'why not quit' -> Lally card -> Dee's one line explains why the late page matters; his own sentence is WRITTEN not said. DAY THREE: 'play the fight again' (vague, no person), clock races, real EP1_01, 'I'm not' -> Dee's question opens the chapter loop, LaFreniere card, the question on paper, 'could / not did' closes it, bubbles pop, 5 real clips as proof, shadow taunts the focus 3 and gets no answer (honest). NUMBERS: real Screen Time, one gloat, Dee one line. SYSTEM: piece 2 written on screen, tool said once to camera. END: hook callback (fight, day three), 63 left, comment ask on screen only. Chapter loops R8 are carried by pictures (counters, bubbles, empty page) instead of speech - accepted, warns noted. Every number in Real facts or a card; no money, no workplace, no partner.",
   "scores": {
-   "hook_stops_the_thumb": 8,
+   "hook_stops_the_thumb": 9,
    "open_loop_strength": 8,
    "retention_every_beat": 8,
    "clarity_one_idea": 9,
    "originality_our_angle": 9,
    "value_mechanism_plus_tool": 8,
    "ending": 8,
-   "honesty_only_real": 9
+   "honesty_only_real": 10
   },
   "checks": {
    "sound_off_works_hook_on_screen": true,
@@ -65,5 +68,5 @@
   }
  },
  "sign_errors": [],
- "signed": "2026-12-16T13:44:20"
+ "signed": "2026-12-16T14:45:40"
 }

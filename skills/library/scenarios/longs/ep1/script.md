@@ -1,92 +1,91 @@
-# EP1 - "Days 2-3" - SCRIPT v2 DIALOGUE (16 Dec 2026) - WAITING FOR HIS APPROVAL (rule 2.2)
-Format (user 16 Dec): NO narrator, NO captions. Only DEE and the SHADOW speak (the fight with the monster inside).
-Facts reach the viewer as things in the scene: counters, the book page, the notebook, the timer, the phone's Screen Time screen.
-Look: STYLE E (cap Dee, dark code rooms, red shadow; `scripts/style_e_test.py`). v1 (narrator) kept as `script_v1_narrator.md`.
+# EP1 - "Days 2-3" - SCRIPT v3 FEW WORDS + REAL CLIPS (16 Dec 2026) - WAITING FOR HIS APPROVAL (rule 2.2)
+Format (user 16 Dec, v2 refused "they talk too much"): NO narrator, NO captions. The story is told by PICTURES + his REAL clips.
+They talk ONLY where the viewer needs it to understand. The SHADOW tempts in 1-2 short sentences max ("leave it for tomorrow, rest today").
+Facts reach the viewer as things in the scene: counters, the book page, the notebook, the timer, Screen Time.
+Real clips = glass window + pill "REAL · DAY n" (rule 6.3), from Drive `66days/EP1/`. v2 kept as `script_v2_dialogue.md`.
+Look: STYLE E (cap Dee, pink phone, dark code rooms, red shadow).
 
 ## COLD OPEN
-[Grey morning, bedroom. Dee on the bed edge, the phone just went dark. Black smoke leaves his shoulders and becomes the shadow.]
+[Grey morning, bedroom. Dee on the bed edge, phone just went dark. A red scribble cloud over his head = the fight (no words, no person). Black smoke leaves his shoulders and becomes the shadow.]
 SHADOW: Day three. A fight the minute you woke up, and you already lost.
-SHADOW: Yesterday a dead washing machine. Today this. Two perfect reasons to quit.
-DEE: I didn't quit yesterday. I'm not quitting today.
-SHADOW: Sitting down is easy. Coming back is where I win.
-DEE: Then I've got one question for you. Later.
-[The shadow's eyes narrow. Title: DAY 3 / 66.]
+SHADOW: Why even try today? Rest. Start again tomorrow.
+[Dee looks at the clock. He stands up. The shadow's eyes narrow. Title: DAY 3 / 66.]
 
 ## THE RULE
-[Desk. Dee carries his phone to another room, sets a timer to 90:00, puts a blank sheet and a pen on the desk.]
-SHADOW: Sixty-six days? Ninety minutes a day, phone in another room? Cute.
-DEE: And every time my hand goes for it, I draw one line on paper.
-SHADOW: No app? Just a pen?
-DEE: Just a pen. So the numbers are real.
-SHADOW: Real numbers. My favourite kind.
+[REAL D03_away: his hand takes the phone out of the room.]
+[REAL D03_timer: 90:00, start pressed.]
+[REAL D03_paper: new page DAY 3 / 66 - URGES:]
+[Card: THE RULE - 66 DAYS · 90 MIN A DAY · PHONE IN ANOTHER ROOM]
+DEE: Every time my hand goes for the phone, one line on paper.
 
 ## DAY TWO
 [Counter: MONDAY - DAY 2 / 66. Dee drags in a big box: a new washing machine. The clock jumps to 12:00.]
-SHADOW: Half the morning gone on a washing machine. Start tomorrow, right?
-DEE: Noon. Ninety minutes. Now.
-[Timer runs. His hand drifts to the empty spot where the phone used to be, three times. Three lines. FOCUS 3 / 10.]
-SHADOW: Three lines. And your focus is a three. Impressive.
-[After the block he installs a screen time app; a chart starts filling on the phone.]
-DEE: Fine. Let's see how much of my day you really eat.
+SHADOW: Half the morning is gone. Leave it for tomorrow.
+[Dee sits, starts the timer anyway. His hand drifts to the empty spot three times. Three lines. FOCUS 3 / 10.]
 [Night. The notebook page DAY 2 is empty. Dee is asleep.]
-SHADOW: You did the work and never wrote it down. Page two is empty.
-SHADOW: One missed page. That's how it always ends, doesn't it?
-[Morning. Dee opens a book. The page shows the study (the same one behind 66 days):]
+SHADOW: You forgot to write it down. Why not quit now?
+[Morning. Dee opens a book. The page:]
 [CARD BOOK: Lally et al., 2009 - 96 people built a habit for 12 weeks. Missing one day did not really change how the habit formed.]
-DEE: Not according to this. Missing once didn't undo the habit.
-DEE: So I won't miss twice.
+DEE: Missing once doesn't break a habit. So I won't miss twice.
 [He fills in page two, a day late, and writes under it: GETTING DISTRACTED IS NOT THE PROBLEM. HOW FAST YOU COME BACK IS.]
-DEE: Getting distracted isn't the problem. How fast you come back is.
+[REAL EP1_04 if filmed: the real page written late.]
 
 ## DAY THREE
-[Counter: TUESDAY - DAY 3 / 66. Back to the bedroom. Dee frozen, phone in hand. Faceless ghost bubbles float round his head.]
-SHADOW: Wait. Play it again. Every word.
-SHADOW: What if it gets worse? What if it never ends?
+[Counter: TUESDAY - DAY 3 / 66. Bedroom. Dee frozen, phone in hand. Red bubbles "WHAT IF...?" float round his head.]
+SHADOW: Play the fight again. Just once more.
 [The clock races. An hour is gone.]
-SHADOW: See? A whole hour. Gone.
-DEE: My phone is in the other room.
-SHADOW: Your phone, yes. But you can't put me there. I live right here, inside your head.
-DEE: So what do I do when the distraction is inside me?
-[He pulls a book from the shelf and opens it.]
-SHADOW: A book? Now? Don't read that.
+[Dee carries the phone out. REAL EP1_01: the phone alone in the other room lights up. Nobody comes.]
+[At the desk the bubbles are still there. The shadow leans in.]
+SHADOW: Your phone is in the other room. I'm not.
+DEE: So what do I do when the distraction is in my head?
+[He pulls a book from the shelf.]
 [CARD BOOK: LaFreniere & Newman, 2020 - 29 people with anxiety logged their worries for 10 days, then checked them. About 91% never came true.]
-DEE: Nine in ten never happened.
 [He writes on a sheet: DID THIS ACTUALLY HAPPEN... OR IS IT ONLY IN MY HEAD?]
-DEE: Here's my question. Did this actually happen, or is it only in my head?
+DEE: Did it happen? Or is it only in my head?
 SHADOW: It could happen...
 DEE: Could. Not did.
 [The bubbles pop one by one. The shadow shrinks to the edge of the desk.]
-DEE: A desk. A timer. Noon. That's what's real.
-[Warm noon light. Timer: 2:00:00. FOCUS 120 MIN. Two lines on the paper. FOCUS 3 / 10.]
-SHADOW: Two hours? You? Two lines. And your focus is still a three.
-DEE: Still a three. I'm not going to pretend it isn't.
+[REAL D03_work: hands typing, screen glow.]
+[REAL EP1_02: his hand rests on the empty phone spot.]
+[REAL D03_urge: the hand stops, reaches to the empty spot, draws one line.]
+[REAL D03_tally: the paper with two lines.]
+[REAL D03_end: timer at 00:00. Counters: 120 MIN · URGES 2 · FOCUS 3 / 10.]
+SHADOW: Two hours, and your focus is still a three. Why bother?
+[Dee circles 120 on the paper. No answer.]
 
 ## THE NUMBERS
-[Evening. Dee picks up his phone. Screen Time: TOTAL 2 H - Claude 34 min, TikTok 22 min, Instagram 20 min.]
-SHADOW: You promised real numbers. Want to read them out loud?
-DEE: Two hours on the phone. Thirty-four minutes was Claude, that's work on this channel.
-SHADOW: And the rest?
-DEE: TikTok twenty-two. Instagram twenty. Forty-two minutes of scrolling, on a good day.
-SHADOW: Forty-two minutes. All mine.
-DEE: Not zero. But on day one I couldn't even see this number. Now I can.
+[Evening. REAL D03_screen in the glass window: TOTAL 2 H · CLAUDE 34 MIN = WORK ON THIS CHANNEL · TIKTOK 22 MIN · INSTAGRAM 20 MIN. Bars count up; TikTok + Instagram join: 42 MIN SCROLLING.]
+SHADOW: Forty-two minutes. Those were mine.
+DEE: On day one I couldn't even see that number. Now I can.
 
 ## MY SYSTEM
-[A sheet titled MY SYSTEM. Line 1 is there. Dee writes line 2.]
-SHADOW: So what changes now? Nothing, right?
-DEE: The system grows. One piece for every real problem.
-DEE: Piece one: ninety minutes, phone in another room.
-DEE: Piece two: before the block, one question on paper. Then the page gets written right after. Not later.
-SHADOW: And when I'm loud tomorrow?
-DEE: Then I ask you again.
+[A sheet titled MY SYSTEM. Line 1 is there: 90 MIN, PHONE IN ANOTHER ROOM. Dee writes line 2: BEFORE THE BLOCK, ONE QUESTION ON PAPER. LOG RIGHT AFTER.]
+SHADOW: Tomorrow I'll be louder. Then what?
+DEE: Then I ask you the question again.
 [Dee turns to the camera.]
-DEE: If your head is loud today, write the question. Answer it honestly. Then start a timer.
+DEE: If your head is loud today, write the question. Then start a timer.
 
 ## END
-[The timer rings. The block is over. A door opens to the other room; his hand picks up the phone.]
-SHADOW: Block's over. Running back to your phone?
-DEE: Yes. The block is over. Now I go get it.
-SHADOW: Day two, a broken machine. Day three, a fight. And you still came back.
-DEE: What pulled you away today, your phone or your own head? One word.
+[The timer rings. REAL EP1_03 if filmed: feet walk to the other room in daylight. Dee picks up the pink phone.]
+SHADOW: A fight on day three, and you still came back.
 SHADOW: Sixty-three days left. I'll be here.
 DEE: So will I.
-[The shadow dissolves into smoke. DAY 3 / 66 stays. End screen.]
+[The shadow dissolves into smoke. On screen: WHAT PULLED YOU AWAY TODAY - YOUR PHONE OR YOUR HEAD? ONE WORD BELOW. DAY 3 / 66 stays. End screen.]
+
+## REAL CLIPS (rule 6.1: longs ~35-40 % real)
+| clip | chapter | on screen |
+|---|---|---|
+| D03_away | THE RULE | 5 s |
+| D03_timer | THE RULE | 4 s |
+| D03_paper | THE RULE | 4 s |
+| EP1_04 (if filmed) | DAY TWO | 5 s |
+| EP1_01 (+a/b) | DAY THREE | 8 s |
+| D03_work (+a) | DAY THREE | 12 s |
+| EP1_02 | DAY THREE | 4 s |
+| D03_urge (+a) | DAY THREE | 8 s |
+| D03_tally | DAY THREE | 6 s |
+| D03_end | DAY THREE | 3 s |
+| D03_screen | THE NUMBERS | 10 s |
+| EP1_03 (if filmed) | END | 5 s |
+| EP1_X1, EP1_X2 (spare takes) | where they fit | ~15 s |
+- Total ~89 s of ~4:20 = ~34 %.

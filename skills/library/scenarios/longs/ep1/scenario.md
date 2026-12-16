@@ -1,5 +1,5 @@
 # EP1 - "Days 2-3" (66-day episode 1) - scenario v1 (16 Dec 2026)
-Format: 66-day episode, DIALOGUE v2 (user 16 Dec: no narrator, no captions, only Dee and the shadow speak) · Length target: ~4:30 after retime · Publish: Thu 17 Dec 22:00 Istanbul · Status: WAITING FOR HIS APPROVAL
+Format: 66-day episode, FEW WORDS v3 (user 16 Dec: no narrator, no captions; Dee + shadow speak only where needed, shadow tempts in 1-2 sentences; his REAL clips ~35 %) · Length target: ~4:20 · Publish: Thu 17 Dec 22:00 Istanbul · Status: WAITING FOR HIS APPROVAL
 Topic rule (series-66): biggest real problem of the days = mood / life hits BEFORE the block (D02 broken washing machine, D03 morning argument)
 -> new system piece #2 = the one question before the block + log right after it.
 Fact source: his sheet D02 + D03, Screen Time screenshot D03 (Drive `EP1/D03_screen.jpeg`), facts told 15 Dec. D01 row is EMPTY -> Day 1 is not in the script.
