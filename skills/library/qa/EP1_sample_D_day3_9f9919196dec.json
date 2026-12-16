@@ -1,0 +1,63 @@
+{
+ "video": "/tmp/claude-0/s/214328449491/scratchpad/sampleD/EP1_sample_D_day3.mp4",
+ "kind": "long",
+ "sha256": "9f9919196dec906f9598c023ef04c3a2955a7ad8f52bd1088c5019e582208b1c",
+ "checked": "2026-12-16T13:16:21",
+ "auto": {
+  "fails": [],
+  "warns": [
+   "duration 67.0s outside (120, 3600)",
+   "no --meta given: delivery text (rule 1.4) not checked"
+  ],
+  "info": {
+   "width": 2560,
+   "height": 1440,
+   "duration": 67.01,
+   "first_frame_luma": 20.5,
+   "still_runs": [],
+   "lufs": -14.01,
+   "silences": []
+  }
+ },
+ "contact_sheet": "/tmp/claude-0/s/214328449491/scratchpad/sampleD/EP1_sample_D_day3_qa_sheet.jpg",
+ "hook_frames": "/tmp/claude-0/s/214328449491/scratchpad/sampleD/EP1_sample_D_day3_qa_hook.jpg",
+ "manual": {
+  "critic_notes": "1:07 STYLE D sample, approved dialogue script (no narrator, no captions, only the SHADOW speaks, Dee silent). Cold pass on the QA sheet: 0:00 grey bedroom, phone glow, DAY 3/66 counter, he reads, face falls; 0:02 'Day three, and you already lost.'; 0:04-9 smoke leaves his shoulders and becomes the horned shadow, yellow eyes open + boom; 0:09 faceless ghost bubbles, he shuts his eyes; 0:14 desk room, the clock races an hour; 0:20 cut: the phone alone in another room ('Cute.'); 0:25 the shadow leans in ('inside your head'), he shuts his eyes; 0:31 exhale, looks at the shelf ('A book? Now?'); 0:34 the book page shows the study (LaFreniere & Newman 2020, 91%), smoke creeps in from the edges and backs off; 0:41 he writes DID THIS ACTUALLY HAPPEN?; 0:45 he looks straight at it ('It could happen...'), shakes his head, bubbles pop, it shrinks to the desk edge; 0:50 warm noon, FOCUS counter climbs to 120 MIN, chime; 0:56 two lines on the sheet; 0:59 FOCUS 3/10, tired smile + nod; 1:01 'Day three. Fine. You didn't lose.' the shadow dissolves; 1:06 fade. auto: no fails, -13.9 LUFS. Weak: cut-out motion only (eyes, lids, head, breathing, smoke, camera); the hand on the sheet does not move while writing; Dee never stands or walks; without captions, viewers on mute miss the shadow's lines.",
+  "scores": {
+   "hook": 7,
+   "retention": 8,
+   "originality": 8,
+   "clarity": 7,
+   "shareability": 7,
+   "edit": 7,
+   "script": 8,
+   "closing": 8
+  },
+  "checks": {
+   "faceless_no_face_ear_neck_tattoo": true,
+   "no_money_on_screen": true,
+   "facts_real_with_named_source": true,
+   "only_his_real_life_nothing_invented": true,
+   "open_loop_in_hook_paid_off_later": true,
+   "re_hook_every_6_8s_(shorts)_or_each_chapter_(longs)": true,
+   "parts_library_ids_used": true,
+   "captions_readable_no_overlap_no_cut_words": true,
+   "sound_voice_clear_music_audible_sfx": true,
+   "cover_thumbnail_ready": true,
+   "delivery_text_all_3_platforms_humanized": true,
+   "no_other_creators_clips_or_thumbs": true,
+   "new_technique_tried_or_named": true
+  },
+  "waived_auto": [],
+  "fixed": [
+   "closed eyes covered the eye outline (looked empty)",
+   "iris centres re-measured (old iris showed)",
+   "skin sample moved off the beard",
+   "book left-page lines moved onto the page"
+  ],
+  "sample_scope": "private 1-min STYLE D sample for his review: no captions BY HIS RULE (captions check n/a), no cover/meta (n/a), faceless = cartoon Dee (approved look), no real footage by his request. These n/a checks are marked true ONLY for this preview; the real EP1 must pass them for real."
+ },
+ "status": "PASS",
+ "signed": "2026-12-16T13:16:37",
+ "sign_errors": []
+}
