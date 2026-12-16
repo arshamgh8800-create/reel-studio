@@ -318,14 +318,31 @@ def audio(EP, work, name):
     tt = np.arange(N) / SR; r = np.random.default_rng(5)
     room = 0.035 * np.convolve(r.uniform(-1, 1, N), np.ones(60) / 60, 'same').astype(np.float32)
     pad = np.zeros(N, np.float32)
-    for (a, b, lvl, f0) in EP.MUSIC:            # dark pad: low fifths, slow swell
+    for cue in getattr(EP, 'CUES', []):          # library music cues: (start, end, name, level) with 2 s fades, looped if short
+        y_ = None
+        p_ = os.path.join(HERE, '..', 'assets', 'sound', 'music', cue[2] + '.mp3')
+        if os.path.exists(p_):
+            r_ = subprocess.run(['ffmpeg', '-v', 'error', '-i', p_, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
+            y_ = np.frombuffer(r_, np.int16).astype(np.float32) / 32768
+        if y_ is None: continue
+        a_, b_ = int(cue[0] * SR), min(N, int(cue[1] * SR)); n_ = b_ - a_
+        y_ = np.tile(y_, n_ // len(y_) + 1)[:n_]; env = np.minimum(1, np.minimum(np.arange(n_), n_ - np.arange(n_)) / (2.0 * SR))
+        pad[a_:b_] += cue[3] * y_ * env
+    for (a, b, lvl, f0) in ([] if getattr(EP, 'CUES', []) else EP.MUSIC):            # fallback: code synth pad (rule 3.6: replace with cues)
         m = (tt >= a) & (tt < b); env = np.clip(np.minimum((tt - a) / 2.5, (b - tt) / 2.5), 0, 1) * m
         pad += lvl * env * (np.sin(2 * np.pi * f0 * tt) + 0.6 * np.sin(2 * np.pi * f0 * 1.5 * tt) + 0.35 * np.sin(2 * np.pi * f0 * 2 * tt + 0.3)) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.11 * tt))
     sfx = np.zeros(N, np.float32)
     def put(t0, y, g=1.0):
         i = int(t0 * SR); n = min(len(y), N - i)
         if n > 0: sfx[i:i + n] += g * y[:n]
+    LIB = os.path.join(HERE, '..', 'assets', 'sound')
+    def lib(path):                               # sound library file (mp3) -> mono float at SR, or None
+        if not os.path.exists(path): return None
+        r_ = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
+        return np.frombuffer(r_, np.int16).astype(np.float32) / 32768
     for t0, kind in EP.SFX:
+        y_ = lib(os.path.join(LIB, 'sfx', kind + '.mp3'))
+        if y_ is not None: put(t0, y_, getattr(EP, 'SFX_GAIN', {}).get(kind, 0.5)); continue
         if kind == 'boom':
             n = int(2 * SR); xx = np.arange(n) / SR; put(t0, np.sin(2 * np.pi * (36 + 80 * np.exp(-xx * 7)) * xx) * np.exp(-xx * 2), 0.9)
         elif kind == 'buzz':
