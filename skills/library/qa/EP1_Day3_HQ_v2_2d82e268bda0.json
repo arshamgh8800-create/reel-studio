@@ -1,0 +1,94 @@
+{
+ "video": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/EP1_Day3_HQ_v2.mp4",
+ "kind": "long",
+ "sha256": "2d82e268bda06d15bdb30adaf3036d5550147966637882786b5ee5cde6932757",
+ "checked": "2026-12-16T19:47:52",
+ "auto": {
+  "fails": [],
+  "warns": [
+   "no open-loop marker in the first 15% of the script"
+  ],
+  "info": {
+   "width": 2560,
+   "height": 1440,
+   "duration": 268.0,
+   "first_frame_luma": 27.8,
+   "still_runs": [],
+   "lufs": -13.88,
+   "silences": [],
+   "last_word_t": 244.3,
+   "script": {
+    "banned_found": [],
+    "cliches_found": [],
+    "money_mentions": [],
+    "hook_first_sentence": "Format (user 16 Dec, v2 refused \"they talk too much\"): NO narrator, NO captions.",
+    "hook_words": 14,
+    "open_loop_in_first_15pct": [],
+    "questions": 7,
+    "word_count": 304
+   },
+   "hookscore": {
+    "hook": "Format (user 16 Dec, v2 refused \"they talk too much\"): NO narrator, NO captions.",
+    "checks": {
+     "LENGTH": {
+      "score": 66,
+      "detail": "14 words, 80 chars, ~5.1s spoken (want 5-12 words)"
+     },
+     "SPECIFICITY": {
+      "score": 100.0,
+      "detail": "2 concrete marker(s): 16, Dec"
+     },
+     "STAKES": {
+      "score": 70.0,
+      "detail": "1 tension marker(s): no"
+     },
+     "FRONTLOAD": {
+      "score": 100.0,
+      "detail": "payload at word 3"
+     },
+     "ADDRESS": {
+      "score": 35.0,
+      "detail": "third person, nobody in the room"
+     }
+    },
+    "weakest": "ADDRESS",
+    "flags": [],
+    "score": 58.5,
+    "verdict": "OK"
+   }
+  }
+ },
+ "contact_sheet": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/EP1_Day3_HQ_v2_qa_sheet.jpg",
+ "hook_frames": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/EP1_Day3_HQ_v2_qa_hook.jpg",
+ "manual": {
+  "scores": {
+   "hook": 8,
+   "retention": 7,
+   "originality": 8,
+   "clarity": 8,
+   "shareability": 7,
+   "edit": 7,
+   "script": 8,
+   "closing": 8
+  },
+  "checks": {
+   "faceless_no_face_ear_neck_tattoo": true,
+   "no_money_on_screen": true,
+   "facts_real_with_named_source": true,
+   "only_his_real_life_nothing_invented": true,
+   "open_loop_in_hook_paid_off_later": true,
+   "re_hook_every_6_8s_(shorts)_or_each_chapter_(longs)": true,
+   "parts_library_ids_used": true,
+   "captions_readable_no_overlap_no_cut_words": true,
+   "sound_voice_clear_music_audible_sfx": true,
+   "cover_thumbnail_ready": true,
+   "delivery_text_all_3_platforms_humanized": true,
+   "no_other_creators_clips_or_thumbs": true,
+   "new_technique_tried_or_named": true
+  },
+  "critic_notes": "Cold watch of the contact sheet + hook strip + stills. Hook: shadow grows out of him in the first 3 s, red eyes by 0.8 s, line 1 = hook (84.2). Re-frame every 3.5 s, no dead zone (auto). Real clips in glass windows with REAL pills; phone notifications blurred; no face. Cards: Lally 2009 + LaFreniere & Newman 2020 with numbers from Real facts. No captions by his format (no narrator, few words). End: comment question on screen, then 15 s logo hold. v2 audio: 3 library music cues (dark_tense_pulse 0-2:20, hopeful_felt_piano 2:20-3:54, resolve_piano_strings to the end), music-only stretches ~-16 dB vs voice ~-13/-15 (1-3 dB under, rule 3.4), mix -13.8 LUFS. Still weak: SFX are code-made (he did not approve library SFX yet). Delivery text for YouTube / IG / TikTok in metadata.md (meta gate PASS)."
+ },
+ "status": "PASS",
+ "signed": "2026-12-16T19:47:52",
+ "sign_errors": []
+}

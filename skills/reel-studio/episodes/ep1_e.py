@@ -283,3 +283,5 @@ SFX = [(0.3, 'buzz'), (1.0, 'boom'), (13.6, 'boom'), (16.0, 'whoosh'), (17.8, 'w
        (201.0, 'whoosh'), (203.4, 'scratch'), (205.2, 'scratch'), (221.2, 'beep'), (223.2, 'whoosh'), (244.0, 'boom'), (246.6, 'chime'), (253.2, 'chime')]
 MUSIC = [(0, 40.4, 0.05, 46.0), (40.4, 86.0, 0.045, 49.0), (86.0, 140.0, 0.055, 41.2), (140.0, 181.0, 0.05, 55.0), (181.0, 234.2, 0.045, 49.0), (234.2, 268.0, 0.05, 55.0)]
 QUIET = [(253.0, 268.0)]
+# library music cues (rule 3.6, sound library): (start, end, name, level) - levels put music ~2-3 dB under the voice
+CUES = [(0.0, 140.0, 'dark_tense_pulse', 0.35), (140.0, 234.2, 'hopeful_felt_piano', 0.62), (234.2, 268.0, 'resolve_piano_strings', 1.6)]
