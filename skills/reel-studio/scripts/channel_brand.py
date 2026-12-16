@@ -94,13 +94,13 @@ def banner():
 
 
 def watermark():
-    """user 16 Dec: NO background - just Dee's head, transparent PNG, thin white halo so it reads on dark footage"""
+    """user 16 Dec: NO background - just Dee's head, transparent PNG, nothing else"""
     h = crop_alpha(cast5.head('dee', 'determined', r=300)); S = 600
     k = 540 / max(h.size); h = h.resize((int(h.width * k), int(h.height * k)), Image.LANCZOS)
     im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); pos = ((S - h.width) // 2, (S - h.height) // 2)
     a = Image.new('L', (S, S), 0); a.paste(h.split()[3], pos)
     halo = a.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(1.5))
-    im.paste((255, 255, 255, 255), (0, 0), halo); im.alpha_composite(h, pos)
+    im.alpha_composite(h, pos)                                                  # user 16 Dec: ONLY the character, no halo
     im.resize((300, 300), Image.LANCZOS).save(f'{OUT}/watermark.png')
 
 
