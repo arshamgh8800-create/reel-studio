@@ -38,3 +38,4 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 | 16 Dec | 2.2 | Dee speaks too: only Dee + the shadow talk (no narrator, still no captions); gate kind `dialogue_long` for full episodes; EP1 script v2 = dialogue |
 | 16 Dec | 5.2 | Dee = puppet from rig sheets (parts, pivots, mouths), not cut from a scene image; `puppet.py` |
 | 16 Dec | 5.2 | STYLE E: cap Dee (cream legs) in dark code-drawn rooms + red-glow shadow; puppet/AI looks rejected |
+| 16 Dec | 5.1 + 5.2 | STYLE E = the ONLY look (pink phone in one hand); STORY LOOK, look B, style D, puppet rig + their files deleted |

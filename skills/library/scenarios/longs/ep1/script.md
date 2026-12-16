@@ -1,7 +1,7 @@
 # EP1 - "Days 2-3" - SCRIPT v2 DIALOGUE (16 Dec 2026) - WAITING FOR HIS APPROVAL (rule 2.2)
 Format (user 16 Dec): NO narrator, NO captions. Only DEE and the SHADOW speak (the fight with the monster inside).
 Facts reach the viewer as things in the scene: counters, the book page, the notebook, the timer, the phone's Screen Time screen.
-Look: STYLE D cut-out (`ep1d_sample.py`). v1 (narrator) kept as `script_v1_narrator.md`.
+Look: STYLE E (cap Dee, dark code rooms, red shadow; `scripts/style_e_test.py`). v1 (narrator) kept as `script_v1_narrator.md`.
 
 ## COLD OPEN
 [Grey morning, bedroom. Dee on the bed edge, the phone just went dark. Black smoke leaves his shoulders and becomes the shadow.]

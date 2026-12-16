@@ -31,7 +31,7 @@ Every edit has all four (checked in the video gate): (1) music for the whole vid
 (2) a transition sound on EVERY cut; (3) short SFX on every pop-in / text / card and real actions; (4) impact on each chapter's key moment + riser ~1 s before reveals + soft chime on the logo.
 - Shorts: `ui.build_audio` kinds pop click ding thud tick whoosh whip snap impact riser glitch swipe type cash heartbeat; glitch on temptation, ding / cash on a win.
 - Longs: add ambient (clock, rain, steps, door, room tone).
-- STORY LOOK: real foley only on real events (pen, page, door, timer, phone buzz), not a pop on every motion; ElevenLabs Sound Effects (1-17 cr), stored in `media/<kind>/<name>/audio/`; night = quiet room tone.
+- STYLE E: real foley only on real events (pen, page, door, timer, phone buzz), not a pop on every motion; ElevenLabs Sound Effects (1-17 cr), stored in `media/<kind>/<name>/audio/`; night = quiet room tone.
 
 ## 3.6 Music
 - Only our own / licensed music. Default: ElevenLabs Music `instrumental: true` (~7.5 cr / s).

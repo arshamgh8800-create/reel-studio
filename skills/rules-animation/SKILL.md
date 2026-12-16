@@ -1,6 +1,6 @@
 ---
 name: rules-animation
-description: Visual rules for Voidmind_SRD videos - the UI-explainer look and the STORY LOOK (glow.py), the 4 fixed characters, places, problem-object clarity, editing for Shorts and longs, covers / thumbnails with their strict gate. Use when designing, animating, editing or checking any visual.
+description: Visual rules for Voidmind_SRD videos - the UI-explainer look (cards / charts) and STYLE E (the ONLY character look), the 4 fixed characters, places, problem-object clarity, editing for Shorts and longs, covers / thumbnails with their strict gate. Use when designing, animating, editing or checking any visual.
 ---
 
 # Chapter 5 - Animation, look & editing   · index: `skills/RULEBOOK.md`
@@ -8,32 +8,22 @@ description: Visual rules for Voidmind_SRD videos - the UI-explainer look and th
 ## 5.1 Look
 - UI-EXPLAINER (default, `scripts/ui.py`): dark / cream grid backgrounds per section, rounded cards with soft shadow, Inter, key word in italic serif in a blue box, counters / bars / pills, cursor clicks.
   Palette = `ui.py` constants only. Style card `references/style-ui-explainer.md`; 7 brand signatures (>= 5 per video) + banned look in `references/brand-style.md`. Footage only inside UI windows (Ch 6).
-- STORY LOOK (silent stories, next the longs' animation; `scripts/glow.py`): warm paper texture, wobbly hand lines that boil every 3 frames, night dark blue / day warm beige, bloom, vignette, PatrickHand;
-  accents only phone-blue / notification-red / lamp-amber. Dee v2 = profile, filled body, acting face.
-  The Glow (his phone urge) = smoky dark copy of Dee, NO cap, one red eye, legs melt into smoke from the phone, SIZE = the habit's state; red jagged grin while it talks / laughs (`glow_char(grin=)`).
-  Its lines = black smoke cloud + red words (`cloud()`), Dee's = white cloud. Dee always in front (`dee_mask`). References in `library/archive/references/`.
+- STYLE E = THE ONLY CHARACTER LOOK (user 16 Dec: "save this style, delete the old ones, keep only this"). All code, 0 credits per video except voices.
+  Character = the CAP Dee (`cast5.py`, key 'dee', `cast5.LEG_FILL = "skin"`): arms + legs in his FACE colour with an ink outline; PINK phone held in ONE hand (`phone='hand'`; blue melted into his blue top).
+  Sheet `assets/dee_real/style_e/dee_cap_sheet.jpg`. Engine / test `scripts/style_e_test.py`.
+  Rooms = DARK minimal rooms drawn in code so he reads (cold window light, pink phone light on his face, vignette, grain, letterbox 96 px, small HUD `DAY n / 66` top-left).
+  THE SHADOW (his inner monster) = tall black figure drawn in code, red glow, red slit eyes; grows out of him when he spirals, shrinks when he acts.
+  Only DEE and the SHADOW speak (no narrator). Ref film 3 (Day One Films) = inspiration only.
+  Old looks (STORY LOOK / glow.py, real-face Dee look B, STYLE D cut-out, puppet rig) = DELETED 16 Dec (git history only); never use them again.
 
-## 5.2 The cast (4 fixed characters, 2 looks)
+## 5.2 The cast (4 fixed characters, ONE look: the line cast of `cast5.py`)
 - Mo / Dee / Ob / Lu: names, looks, roles fixed (`references/cast.md`). Dee = the viewer / the user in the 66-day series.
-- DEE = A FULL COPY OF HIS REAL FACE (user 16 Dec, his choice after the faceless trade-off was explained): built from his photos -
-  light GREEN eyes, his hair / beard / skin tone, his real neck + hand tattoos. FINAL (16 Dec, 2nd pick, replaces "2d-a") = LOOK B `assets/dee_real/dee_B_final.jpg`
-  (style ref `style_ref_B.png`): hand-drawn flat 2D, thick dark-brown wobbly outlines, warm orange flat colours, paper grain.
-  STYLE D (16 Dec, his 2nd reference film, "copy only the style"): smooth vector, big round head + big white eyes with
-  PUPPET RIG (user 16 Dec): Dee is built from PARTS, never cut from one scene image (the head split at the shoulders looked ugly). Sheets `assets/dee_real/rig/head_sheet.png` + `body_sheet.png` (transparent): blank-face heads, eye whites, irises, lids, brows, 10 mouths (lip-sync), torso WITH long neck under the head, upper arms behind the torso, forearms + hands in front. Engine `scripts/puppet.py`; rooms = empty plates.
-  STYLE E (user 16 Dec, latest): puppet + AI-image looks REJECTED. Character = the CAP Dee (`cast5.py`, key 'dee') with arms + legs in his FACE colour + ink outline (`cast5.LEG_FILL = "skin"`, sheet `assets/dee_real/style_e/dee_cap_sheet.jpg`); DARK minimal rooms drawn in code so he reads; the shadow = tall black figure, red glow, red slit eyes, grows out of him. Ref film 3 (Day One Films) = inspiration only. 0 credits per video except voices. Test: `scripts/style_e_test.py`.
-  moving iris/pupils, dark rainy-night cinematic rooms, warm lamp light, letterbox, small DAY/FOCUS counters top-left, no line boil;
-  villain = dark silhouette with a neon-pink rim + yellow eyes. Scene `cutout/scene_D_night.jpg`, rig `cutout/rig_D.json` = FINAL LOOK (his pick 16 Dec). No real footage in the sample.
-  MOVES = CUT-OUT ANIMATION IN CODE (`scripts/cutout.py`, his choice over AI video: AI video ~2.4k-23k credits per 10 s = unaffordable):
-  1 AI scene + the same room EMPTY (plate) -> body / head / forearm layers; breathing, blinks + eyes in code, head turns, arm, line boil. Scenes = AI image edit with that sheet as reference (nano-banana-3, ~150 cr, ~200 with 2 refs).
-  THE VILLAIN (66-day series) = his own dark thoughts: black shadow, spiky head, glowing yellow eyes, NO arms, NO legs, a body of black smoke
-  that pours OUT OF HIS OWN BODY (ref `assets/dee_real/villain_ref.jpg`); grows when he spirals, shrinks / breaks into wisps when he acts.
-  Smoke ribbons out of his shoulders/back merge into it (metaballs, `cutout.py`); angry yellow eyes. Others = `cast.EXTRAS`, never new leads.
+- DEE = the user in the 66-day series = the CAP Dee in STYLE E (5.1). Others = `cast.EXTRAS`, never new leads.
 - Cast in >= half the scenes of a Short and on the cover.
-- `cast.STYLE = 'line'` (default, `cast5.py`) or `'pixel'` (`cast.py`). Reference `assets/cast_all_states.png`.
+- `cast.STYLE = 'line'` only (`cast5.py`; the pixel look is retired). Reference `assets/cast_all_states.png`.
 - A LINE: round head, thick ink outline; Mo soft blond fringe (never spikes), Dee black cap brim right, Ob dark hair + white headband, Lu slick purple; oval torso in its colour;
   rubber-hose arms + stick legs with FIXED bone lengths (bend, never stretch); skin-colour hands, 4 fingers + thumb, no gloves; outlined shoes.
 - API: pose `'body/mood'` (`wave/happy`) + gaze `:r :l :u :d :dr :dl`; bed scenes `cast5.head`.
-- A/B line vs pixel: `reelkit.py SPEC render --cast pixel`; IG Trial Reels (locked until 200 followers), decide after 3 reels.
 - TODO: rebuild `reels/onemore.yaml` bed arms with fixed lengths.
 
 ## 5.3 Places

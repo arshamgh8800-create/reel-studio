@@ -61,7 +61,7 @@ def dee(fr, t, s):
     o = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_LINEAR)
     fr[:] = fr * (1 - o[..., 3:4]) + o[..., :3]
     g = np.zeros((H, W), np.float32); cv2.circle(g, (845, 520), 150, 1, -1); g = cv2.GaussianBlur(g, (0, 0), 60)[..., None]
-    fr[:] = np.minimum(255, fr + g * (0.3 + 0.08 * np.sin(t * 7)) * np.array([255, 190, 120]) * (o[..., 3:4] * 0.7 + 0.3))
+    fr[:] = np.minimum(255, fr + g * (0.3 + 0.08 * np.sin(t * 7)) * np.array([180, 105, 255])   # pink phone light (BGR) * (o[..., 3:4] * 0.7 + 0.3))
 
 
 def shadow(fr, t):

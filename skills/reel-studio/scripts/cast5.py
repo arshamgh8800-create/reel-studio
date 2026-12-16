@@ -361,7 +361,7 @@ def figure(key='mo', pose='idle', mood='idle', prop=True):
     if ph == 'chest':                   # user 16 Dec: hands hold the phone from below, the phone stays visible on top
         mx = (arms[0][2][0] + arms[1][2][0]) / 2; my = (arms[0][2][1] + arms[1][2][1]) / 2 - 30
         p.poly([(mx - 26, my - 60), (mx + 26, my - 60), (mx + 26, my + 26), (mx - 26, my + 26)], (40, 40, 48), OW * 0.7)
-        p.poly([(mx - 19, my - 53), (mx + 19, my - 53), (mx + 19, my + 18), (mx - 19, my + 18)], (110, 185, 255))
+        p.poly([(mx - 19, my - 53), (mx + 19, my - 53), (mx + 19, my + 18), (mx - 19, my + 18)], (255, 105, 180))   # PINK phone (user 16 Dec: blue melted into his blue top)
     # head
     hp = Pen(); draw_head(hp, key, mood, CX + 4, shY - 116, 112)
     hd = hp.out(); t = P.get('tilt', 0)
@@ -370,13 +370,13 @@ def figure(key='mo', pose='idle', mood='idle', prop=True):
     if ph == 'hand':                    # user 16 Dec: ONE hand; the phone stands on the fist, a thumb holds its side
         h = arms[1][2]; sk = c.get('skin', SKIN); bx, by = h[0] - 6, h[1] - 14
         p.poly([(bx - 24, by - 86), (bx + 24, by - 86), (bx + 24, by), (bx - 24, by)], (40, 40, 48), OW * 0.7)
-        p.poly([(bx - 17, by - 79), (bx + 17, by - 79), (bx + 17, by - 8), (bx - 17, by - 8)], (110, 185, 255))
+        p.poly([(bx - 17, by - 79), (bx + 17, by - 79), (bx + 17, by - 8), (bx - 17, by - 8)], (255, 105, 180))   # PINK phone (user 16 Dec: blue melted into his blue top)
         p.el((bx - 34, by - 40, bx - 14, by - 14), sk, OW * 0.6)          # thumb
         p.el((bx + 14, by - 30, bx + 32, by - 10), sk, OW * 0.6)          # finger tip on the other side
     if ph == 'up':
         h = arms[1][2]
         p.poly([(h[0] - 26, h[1] - 74), (h[0] + 22, h[1] - 74), (h[0] + 22, h[1] + 4), (h[0] - 26, h[1] + 4)], (40, 40, 48), OW * 0.7)
-        p.poly([(h[0] - 19, h[1] - 67), (h[0] + 15, h[1] - 67), (h[0] + 15, h[1] - 4), (h[0] - 19, h[1] - 4)], (110, 185, 255))
+        p.poly([(h[0] - 19, h[1] - 67), (h[0] + 15, h[1] - 67), (h[0] + 15, h[1] - 4), (h[0] - 19, h[1] - 4)], (255, 105, 180))   # PINK phone (user 16 Dec: blue melted into his blue top)
         hand(p, h, 180, 'relax', flip=-1)
     return p.out()
 

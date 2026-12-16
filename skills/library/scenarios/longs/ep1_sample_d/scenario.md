@@ -1,6 +1,6 @@
 # EP1 sample (style D) - DAY THREE, ~60 s - scenario v1 (16 Dec 2026)
 Format: 66-day series, no-narrator look (user 16 Dec): only the shadow speaks, Dee silent; no captions; no real footage in this sample.
-Look: style D (`assets/dee_real/cutout/rig_D.json`), cut-out code animation (`cutout.py`). Facts from his sheet D03 + 15 Dec chat.
+Look: style D (`assets/dee_real/cutout/rig_D.json`), cut-out code animation (`cutout.py`). Facts from his sheet D03 + 15 Dec chat. (style D was deleted 16 Dec; STYLE E is the only look)
 Privacy: the argument stays vague (option A, never who); the morning message is never shown; workplace + pay never said.
 Honest staging note: the book is a device HE asked for (16 Dec) to show the study; the question on paper + the timer + the two lines are real.
 
