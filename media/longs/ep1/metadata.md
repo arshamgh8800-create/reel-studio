@@ -46,7 +46,7 @@ End screen (last 15 s, logo only): video element on the left (EP0) + subscribe o
 ### Thumbnails (strict gate PASS 16 Dec, 6 candidates -> 3 finalists; Test & compare, winner = watch time)
 - A `ep1_thumb_A.jpg` - "DAY 3. ALREADY LOST?" + scared Dee with the pink phone on the bed (red)
 - B `ep1_thumb_B.jpg` - "91% DIDN'T HAPPEN" + thinking Dee (sky blue) - the worry study
-- C `ep1_thumb_C.jpg` - "START TOMORROW" in quotes + tired Dee (dark) - the shadow's line
+- C `ep1_thumb_C.jpg` - the red-eyed shadow looms over stunned Dee, its yellow speech bubble says "START TOMORROW" (dark) - the shadow's line
 - Feed mock: `ep1_feedmock.jpg`. Winner: _(fill in after ~2 weeks)_
 
 ### Pinned comment

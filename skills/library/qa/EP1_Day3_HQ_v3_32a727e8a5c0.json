@@ -2,7 +2,7 @@
  "video": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/EP1_Day3_HQ_v3.mp4",
  "kind": "long",
  "sha256": "32a727e8a5c03eb7f4ba753fc4187ffbcc17b6836473c0c7b2a81a45549cd86d",
- "checked": "2026-12-16T19:59:12",
+ "checked": "2026-12-16T20:38:19",
  "auto": {
   "fails": [],
   "warns": [
@@ -89,6 +89,6 @@
   "critic_notes": "Cold watch of the contact sheet + hook strip + stills. Hook: shadow grows out of him in the first 3 s, red eyes by 0.8 s, line 1 = hook (84.2). Re-frame every 3.5 s, no dead zone (auto). Real clips in glass windows with REAL pills; phone notifications blurred; no face. Cards: Lally 2009 + LaFreniere & Newman 2020 with numbers from Real facts. No captions by his format (no narrator, few words). End: comment question on screen, then 15 s logo hold. v2 audio: 3 library music cues (dark_tense_pulse 0-2:20, hopeful_felt_piano 2:20-3:54, resolve_piano_strings to the end), music-only stretches ~-16 dB vs voice ~-13/-15 (1-3 dB under, rule 3.4), mix -13.8 LUFS. v3 audio: 10 library SFX (ElevenLabs, peak -1 dB, levels set per kind in SFX_GAIN): booms ~3 dB over the voice as short accents, all other SFX under the voice; mix -13.8 LUFS. Video frames unchanged from v2 (audio-only remux). Delivery text for YouTube / IG / TikTok in metadata.md (meta gate PASS)."
  },
  "status": "PASS",
- "signed": "2026-12-16T19:59:28",
+ "signed": "2026-12-16T20:38:20",
  "sign_errors": []
 }

@@ -1,49 +1,167 @@
-# EP1 cover candidates (rule 5.7: >= 6 for a long, one idea each, <= 4 words, nothing in the timestamp corner). STYLE E Dee.
-# Run from scripts/:  python3 thumbkit.py ../thumbs/ep1.yaml OUT  ->  python3 thumb_gate.py OUT/spec.json
 video: ep1
 kind: long
-title: "My Phone Was In Another Room. My Head Wasn't."
+title: My Phone Was In Another Room. My Head Wasn't.
 clips_dir: /tmp/claude-0/s/214328449491/scratchpad/studio/ep1/raw
 candidates:
 - name: lost
   concept: lost-before-start
   bg: red
   items:
-  - {text: "DAY 3.", x: 150, y: 420, size: 300, color: white, max_w: 1250}
-  - {text: "ALREADY LOST?", x: 150, y: 820, size: 210, color: white, max_w: 1300, bar: ink}
-  - {dee: bedphone/scared:d, h: 1000, x: 2000, bottom: 1180}
+  - text: DAY 3.
+    x: 150
+    y: 420
+    size: 300
+    color: white
+    max_w: 1250
+  - text: ALREADY LOST?
+    x: 150
+    y: 820
+    size: 210
+    color: white
+    max_w: 1300
+    bar: ink
+  - dee: bedphone/scared:d
+    h: 1000
+    x: 2000
+    bottom: 1180
 - name: head
   concept: distraction-inside
   bg: yellow
   items:
-  - {text: "PHONE GONE.", x: 150, y: 420, size: 300, max_w: 1500}
-  - {text: "HEAD LOUD.", x: 150, y: 820, size: 300, color: white, max_w: 1500, bar: red}
-  - {dee: sitthink/think, h: 1000, x: 2000, bottom: 1180}
+  - text: PHONE GONE.
+    x: 150
+    y: 420
+    size: 300
+    max_w: 1500
+  - text: HEAD LOUD.
+    x: 150
+    y: 820
+    size: 300
+    color: white
+    max_w: 1500
+    bar: red
+  - dee: sitthink/think
+    h: 1000
+    x: 2000
+    bottom: 1180
 - name: min42
   concept: real-number
   bg: orange
   items:
-  - {text: "42 MIN", x: 150, y: 430, size: 360, max_w: 1300}
-  - {text: "SCROLLING", x: 150, y: 830, size: 230, color: white, max_w: 1300, bar: ink}
-  - {dee: phone/sad:d, h: 1000, x: 2000, bottom: 1180}
+  - text: 42 MIN
+    x: 150
+    y: 430
+    size: 360
+    max_w: 1300
+  - text: SCROLLING
+    x: 150
+    y: 830
+    size: 230
+    color: white
+    max_w: 1300
+    bar: ink
+  - dee: phone/sad:d
+    h: 1000
+    x: 2000
+    bottom: 1180
 - name: lines
   concept: tally-proof
   bg: yellow
   items:
-  - {photo: D03_tally.MOV, ss: 20.0, crop: "2160:2160:840:0", w: 1000, h: 1000, x: 1380, y: 110}
-  - {text: "2 LINES.", x: 140, y: 460, size: 300, max_w: 1150}
-  - {text: "2 HOURS.", x: 140, y: 860, size: 300, color: white, max_w: 1150, bar: red}
+  - photo: D03_tally.MOV
+    ss: 20.0
+    crop: 2160:2160:840:0
+    w: 1000
+    h: 1000
+    x: 1380
+    y: 110
+  - text: 2 LINES.
+    x: 140
+    y: 460
+    size: 300
+    max_w: 1150
+  - text: 2 HOURS.
+    x: 140
+    y: 860
+    size: 300
+    color: white
+    max_w: 1150
+    bar: red
 - name: never
   concept: worry-study
   bg: sky
   items:
-  - {text: "91%", x: 150, y: 430, size: 420, max_w: 1300}
-  - {text: "DIDN'T HAPPEN", x: 150, y: 830, size: 230, max_w: 1500, bar: yellow}
-  - {dee: think/think, h: 1000, x: 2050, bottom: 1180}
+  - text: 91%
+    x: 150
+    y: 430
+    size: 420
+    max_w: 1300
+  - text: DIDN'T HAPPEN
+    x: 150
+    y: 830
+    size: 230
+    max_w: 1500
+    bar: yellow
+  - dee: think/think
+    h: 1000
+    x: 2050
+    bottom: 1180
 - name: tomorrow
-  concept: the-voice-says-tomorrow
-  bg: [40, 40, 52]
+  concept: the-shadow-says-tomorrow
+  bg:
+  - 52
+  - 52
+  - 66
   items:
-  - {text: "\"START", x: 150, y: 430, size: 300, color: yellow, max_w: 1300}
-  - {text: "TOMORROW\"", x: 150, y: 830, size: 300, color: white, max_w: 1350, bar: red}
-  - {dee: sad/tired, h: 1000, x: 2050, bottom: 1180}
+  - shadow:
+      cx: 470
+      base: 1500
+      size: 2.2
+      lean: 300
+      arm:
+      - - 860
+        - 800
+        - 105
+      - - 1280
+        - 640
+        - 80
+      - - 1700
+        - 580
+        - 58
+      - - 2000
+        - 580
+        - 44
+      - - 2100
+        - 610
+        - 38
+      claws:
+      - - 2050
+        - 675
+        - 58
+      - - 2110
+        - 690
+        - 54
+      - - 2170
+        - 672
+        - 48
+      claw_ang: 8
+  - bubble:
+    - - START
+      - 290
+      - ink
+    - - TOMORROW
+      - 290
+      - ink
+    box:
+    - 960
+    - 30
+    - 2260
+    - 500
+    tail:
+    - 880
+    - 420
+    fill: yellow
+  - dee: idle/shock
+    h: 720
+    x: 2060
+    bottom: 1290

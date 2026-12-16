@@ -2,8 +2,8 @@
  "video": "ep1",
  "kind": "long",
  "meta": "/home/user/reel-studio/media/longs/ep1/metadata.md",
- "sha256": "170ab501130c80ccf0f50c0611963afbe980419859ea2ee9262b608904b99ce5",
- "checked": "2026-12-16T17:15:00",
+ "sha256": "a45873ae1ee4a129e5e271c74efdaf4b9a0930a1d9fa8c3cfb22ab5dee7c8465",
+ "checked": "2026-12-16T20:36:07",
  "fails": {},
  "warns": [],
  "info": {
@@ -162,5 +162,5 @@
   }
  },
  "sign_errors": [],
- "signed": "2026-12-16T17:15:10"
+ "signed": "2026-12-16T20:36:11"
 }

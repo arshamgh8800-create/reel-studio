@@ -48,6 +48,8 @@ First 3 s: the viewer SEES the distraction act (phone buzz: shake, light, sound)
 - Longs: >= 6 candidates with 6 different ideas in `thumbs/<name>.yaml` -> `scripts/thumbkit.py` (1280x720 from 2560x1440) -> 3 finalists.
 - Design: max 4 words; headline >= 14 % height, smallest >= 8 %; contrast >= 4.5:1 (also at 168 px); nothing touches the edge / collides; coloured background that doesn't melt into YouTube dark or light mode;
   1 accent, max 3 colours; nothing in the bottom-right timestamp corner; no real face (cartoon cast ok); no money / clickbait; adds to the title (<= 50 % shared words); never reveals the payoff; true to the video.
+- STORY COVER (user 16 Dec, EP1 C): show the villain SAYING the temptation - the red-eyed shadow looms over Dee from one side (arm over him),
+  the words in its speech bubble (thumbkit items `shadow:` + `bubble:`, yellow bubble = the accent), Dee stunned. Words inside a bubble = allowed by the gate.
 - `python3 skills/reel-studio/scripts/thumb_gate.py spec.json` -> critic on the feed mock (every score >= 8) -> `--sign manual.json` -> PASS in `qa/thumbs/`.
 - After upload: `vidiq_score_thumbnail` each finalist (< 60 -> replace); YouTube Test & compare (winner = watch time), log it in `metadata.md`.
 

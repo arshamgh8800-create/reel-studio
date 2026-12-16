@@ -2,10 +2,10 @@
  "video": "ep1",
  "kind": "long",
  "title": "My Phone Was In Another Room. My Head Wasn't.",
- "checked": "2026-12-16T17:13:38",
+ "checked": "2026-12-16T20:35:48",
  "candidates": [
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_lost.jpg",
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_lost.jpg",
    "concept": "lost-before-start",
    "text": [
     "DAY 3.",
@@ -41,7 +41,7 @@
    "waived": []
   },
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_head.jpg",
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_head.jpg",
    "concept": "distraction-inside",
    "text": [
     "PHONE GONE.",
@@ -80,7 +80,7 @@
    "waived": []
   },
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_min42.jpg",
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_min42.jpg",
    "concept": "real-number",
    "text": [
     "42 MIN",
@@ -118,7 +118,7 @@
    "waived": []
   },
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_lines.jpg",
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_lines.jpg",
    "concept": "tally-proof",
    "text": [
     "2 LINES.",
@@ -156,7 +156,7 @@
    "waived": []
   },
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_never.jpg",
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_never.jpg",
    "concept": "worry-study",
    "text": [
     "91%",
@@ -192,11 +192,11 @@
    "waived": []
   },
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_tomorrow.jpg",
-   "concept": "the-voice-says-tomorrow",
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_tomorrow.jpg",
+   "concept": "the-shadow-says-tomorrow",
    "text": [
-    "\"START",
-    "TOMORROW\""
+    "START",
+    "TOMORROW"
    ],
    "fails": [],
    "info": {
@@ -204,52 +204,52 @@
      1280,
      720
     ],
-    "contrast": 53.3,
-    "contrast_168": 49.4,
+    "contrast": 57.5,
+    "contrast_168": 54.1,
     "text_contrast": [
-     9.65,
-     15.25
+     12.44,
+     12.66
     ],
-    "edge_ring_luma": 41.0,
-    "accent_share": 0.065,
-    "main_hues": 2,
-    "edge_density": 0.046,
-    "corner_edges": 0.0,
+    "edge_ring_luma": 60.8,
+    "accent_share": 0.119,
+    "main_hues": 1,
+    "edge_density": 0.054,
+    "corner_edges": 0.008,
     "faces": [],
     "words": 2,
     "text_ratio": [
-     0.157,
-     0.106
+     0.151,
+     0.101
     ],
     "title_overlap": 0.0
    },
-   "score": 59.8,
-   "sha256": "f9572b58998d120ac5c214d7fc8351bc400e9ef78ebd285a59c735b0aee3c9f3",
+   "score": 68.3,
+   "sha256": "f00cc1a550581375536b8d296d3b732812a77ac88a54b0317d97c581da80c184",
    "waived": []
   }
  ],
  "finalists": [
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_never.jpg",
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_never.jpg",
    "sha256": "b0a8c47157d53c1bbc892fe9178cb4e825f278354ecd60c7a27a535897fe732a",
    "concept": "worry-study",
    "score": 68.5
   },
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_lost.jpg",
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_tomorrow.jpg",
+   "sha256": "f00cc1a550581375536b8d296d3b732812a77ac88a54b0317d97c581da80c184",
+   "concept": "the-shadow-says-tomorrow",
+   "score": 68.3
+  },
+  {
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_lost.jpg",
    "sha256": "7b62dda4810fb9137681c9278894792a72877525f565e2c8c5320354917cc8d2",
    "concept": "lost-before-start",
    "score": 66.9
-  },
-  {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_thumb_tomorrow.jpg",
-   "sha256": "f9572b58998d120ac5c214d7fc8351bc400e9ef78ebd285a59c735b0aee3c9f3",
-   "concept": "the-voice-says-tomorrow",
-   "score": 59.8
   }
  ],
  "errors": [],
- "feed_mock": "/tmp/claude-0/s/214328449491/scratchpad/studio/ep1/thumbs/ep1_feedmock.jpg",
+ "feed_mock": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_feedmock.jpg",
  "status": "PASS",
  "manual": {
   "ep1_thumb_lost.jpg": {
@@ -279,15 +279,15 @@
    }
   },
   "ep1_thumb_tomorrow.jpg": {
-   "critic_notes": "C. Dark slate, yellow '\"START' + 'TOMORROW\"' red bar, tired Dee: the shadow's lines (leave it for tomorrow). Feeling = temptation everyone knows. Dark bg still pops via yellow/red in light mode.",
+   "critic_notes": "C v2 (user 16 Dec): the red-eyed shadow looms in from the left, its arm hangs over Dee, a yellow speech bubble from its head says START TOMORROW, Dee stands stunned (shock face). The villain SAYS the line = the exact story beat; the biggest, most dramatic of the 3; yellow bubble pops in dark and light, reads at 168 px.",
    "scores": {
     "clarity_in_1s_at_mobile_size": 9,
-    "curiosity_gap": 8,
-    "emotion": 8,
-    "feed_pop_dark_and_light": 8,
+    "curiosity_gap": 9,
+    "emotion": 9,
+    "feed_pop_dark_and_light": 9,
     "title_synergy_not_repeat": 9,
     "truthful_shown_in_video": 10,
-    "series_brand": 8,
+    "series_brand": 10,
     "different_from_niche": 9
    }
   },
@@ -303,5 +303,5 @@
   "vidiq_after_upload": {}
  },
  "sign_errors": [],
- "signed": "2026-12-16T17:13:48"
+ "signed": "2026-12-16T20:35:58"
 }

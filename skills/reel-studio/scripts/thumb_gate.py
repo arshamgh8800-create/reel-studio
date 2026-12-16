@@ -93,6 +93,8 @@ def check(c, title, kind='long'):
     for (x0, y0, x1, y1), line in zip(tb, c.get('text', [])):
         if x0 < m or y0 < m or x1 > OW - m or y1 > OH - m: fails.append(f'text "{line}" touches / leaves the frame edge')
         for o in ob:
+            b = o['box']
+            if o['kind'] == 'bubble' and b[0] <= x0 and b[1] <= y0 and x1 <= b[2] and y1 <= b[3]: continue   # words INSIDE a speech bubble = fine
             if inter([x0, y0, x1, y1], o['box']) > 0.01 * (x1 - x0) * (y1 - y0): fails.append(f'text "{line}" collides with a {o["kind"]}')
     for i in range(len(tb)):
         for j in range(i + 1, len(tb)):
