@@ -21,6 +21,7 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 ## Change log (newest first; older rows in `library/archive/project-history.md`)
 | date | rule | change |
 |---|---|---|
+| 16 Dec | 2.2 + 1.1 | Final script approval = the user, after the gates; `--approve` flag, hook + video gate enforce it |
 | 15 Dec | all | Rules condensed (same numbers, duplicates + history notes removed); 3.1 renamed "Voices" |
 | 15 Dec | 2.6 | Shorts hashtags = #shorts #selfimprovement #discipline + 2 |
 | 15 Dec | 2.3 | Silent story clarity checklist (9 points, lessons of #16) |

@@ -83,12 +83,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--kind', choices=['short', 'long'], required=True); ap.add_argument('--voice', required=True)
     ap.add_argument('--scenario', required=True); ap.add_argument('--refs', nargs='*', default=[]); ap.add_argument('--sign')
+    ap.add_argument('--approve', help='rule 2.2: the USER\'s own final OK, his words quoted; only after he said it')
     a = ap.parse_args(); sp = SPEC[a.kind]
     name = os.path.splitext(os.path.basename(a.voice))[0]
     if name == 'script': name = os.path.basename(os.path.dirname(os.path.abspath(a.voice)))
     os.makedirs(QA, exist_ok=True); rp = os.path.join(QA, f'{name}_script.json')
     vsha = hashlib.sha256(open(a.voice, 'rb').read()).hexdigest(); ssha = hashlib.sha256(open(a.scenario, 'rb').read()).hexdigest()
 
+    if a.approve:
+        rep = json.load(open(rp))
+        if rep.get('status') != 'PASS' or (rep['voice_sha256'], rep['scenario_sha256']) != (vsha, ssha):
+            sys.exit('approve refused: needs a signed PASS for this exact script + scenario first')
+        rep['user_approved'] = {'quote': a.approve, 'at': datetime.datetime.now().isoformat(timespec='seconds')}
+        json.dump(rep, open(rp, 'w'), indent=1); print('APPROVED by user', rp); sys.exit(0)
     if a.sign:
         rep = json.load(open(rp)); man = json.load(open(a.sign)); errs = []
         if (rep['voice_sha256'], rep['scenario_sha256']) != (vsha, ssha): errs.append('script / scenario changed after the auto check - run again')

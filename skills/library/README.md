@@ -1,7 +1,7 @@
 # Content library - map + current status
 
 ## STATUS (keep SHORT: only what is open; old lines -> `archive/project-history.md`) - 15 Dec 2026
-- NEXT 1 = EP1 long (upload Thu 17 Dec 22:00): waits for him: D01 sheet row, `D03_screen`, `EP1_03` (+ optional `EP1_04`),
+- NEXT 1 = EP1 long (upload Thu 17 Dec 22:00): script v1 gate PASS -> WAITING FOR HIS FINAL OK (rule 2.2: `script_gate.py ... --approve "his words"`). Shots all in.
   then "EP1 done". D03 morning argument = option A (user 15 Dec): vague "a fight the minute I woke up", never who.
   Facts read: `scenarios/longs/ep1/shots.md` (LOG READ). Engine `epkit.py` + `episodes/<name>.yaml`; new chat per episode.
 - NEXT 2 = Short #18 BRAIN LAB (no-narrator test 2/3): read `archive/videos/short16/lessons.md` + rule 2.3 first; engine `later16v3_build.py`.

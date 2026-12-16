@@ -175,11 +175,11 @@ def run_auto(a):
         sp_ok = False
         for pth in glob.glob(os.path.join(QA_DIR, 'script', '*.json')):
             try:
-                j = json.load(open(pth)); sp_ok |= (j.get('status') == 'PASS' and j.get('voice_sha256') == ssha)
+                j = json.load(open(pth)); sp_ok |= (j.get('status') == 'PASS' and j.get('voice_sha256') == ssha and bool(j.get('user_approved')))
             except Exception:
                 pass
         if not sp_ok:
-            fails.append('script gate (rule 2.2) has no PASS for this exact script - run script_gate.py + critic + sign')
+            fails.append('script gate (rule 2.2) has no PASS + user approval for this exact script - script_gate.py, critic, --sign, his OK, --approve')
         raw = open(a.script, encoding='utf-8').read().splitlines()
         if a.script.endswith(('.yaml', '.yml')):   # Shorts: the voice = the "say:" lines
             raw = [m.group(1) for m in re.finditer(r'^\s*-?\s*say:\s*"(.*)"\s*$', '\n'.join(raw), re.M)]

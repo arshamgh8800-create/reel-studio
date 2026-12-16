@@ -23,6 +23,9 @@ description: Rules for every TEXT of a Voidmind_SRD video - topic source, scenar
   open loop in first 15 %; Shorts never > 8 s without a re-hook, longs never > 45 s without a loop; ending calls back the hook;
   Shorts 120-150 words, longs 500-1,100; sentences <= 16 / 20 words; >= 1 named study with year; a "tool:" line; every number backed in "## Real facts";
   no "follow for part / like and subscribe", max 1 comment ask. Then critic (every score >= 8) -> `--sign manual.json` -> PASS in `qa/script/`.
+- FINAL APPROVAL = THE USER (user 16 Dec): nothing happens before the script is ready. After the gate PASS, send him the full script
+  (voice lines + what is on screen per beat, short Persian summary on top) and WAIT. Only his explicit OK -> `script_gate.py ... --approve "his words"`.
+  Voice, build and every later stage stay blocked until then (hook + qa_gate check `user_approved`); any script change = gate + his OK again.
 
 ## 2.3 Length & pace
 - Shorts: 45-55 s final (~130-145 words, `beats.py --target 50 --wpm 162`). Cut beats, never pad. Episode cut 60-70 s.

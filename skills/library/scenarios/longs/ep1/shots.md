@@ -62,3 +62,8 @@ Fact (15 Dec): Day 2 (Mon 14 Dec) he went to buy a washing machine and forgot to
 - D01 row still EMPTY. Drive `EP1/` unchanged since 15:30 (EP1_X1/X2 renamed). Still MISSING: D03_screen, EP1_03 (daytime walk), EP1_04 (optional).
 - DECISION (user 15 Dec): D03 morning argument -> option A, said vaguely ("a fight the minute I woke up"), never who it was with.
 - FACT (user 16 Dec): his 90-min block usually starts ~12:00 and ends in daylight; he works 16:00-00:30 (workplace = PRIVATE). EP1_03 = DAYTIME shot; never write the block as a night scene.
+
+## LOG READ 16 Dec (morning)
+- Drive `EP1/` NEW: `D03_screen.jpeg` (Tue Screen Time: total 2 h; Claude 34 m, TikTok 22 m, Instagram 20 m, YouTube 9 m, WhatsApp 7 m),
+  `screen time Tuesday.jpg` (same screenshot, duplicate), `EP1_03b.MOV` (daytime walk). D01 row still EMPTY -> Day 1 left out of the script.
+- Script v1 written (`script.md`, `scenario.md`), script gate PASS (critic signed) -> WAITING FOR HIS APPROVAL (new rule 2.2, 16 Dec).

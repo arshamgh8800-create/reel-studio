@@ -19,12 +19,12 @@ if 'generate_speech' in str(data.get('tool_name', '')) and not ti.get('estimate_
             r = json.load(open(p))
         except Exception:
             continue
-        if r.get('status') != 'PASS': continue
+        if r.get('status') != 'PASS' or not r.get('user_approved'): continue
         vw = set(re.findall(r"[a-z0-9']+", r.get('voice_text', '').lower()))
         if said and sum(w in vw for w in said) / len(said) >= 0.95: ok = True; break
     if not ok:
-        sys.stderr.write('SCRIPT GATE (rule 2.2): blocked - this voice text is not in a PASS script. Run '
-                         'skills/reel-studio/scripts/script_gate.py --kind .. --voice .. --scenario .., critic pass (>= 8), --sign.\n')
+        sys.stderr.write('SCRIPT GATE (rule 2.2): blocked - this voice text is not in a PASS script that HE approved. Run '
+                         'script_gate.py .. -> critic (>= 8) -> --sign -> show him the script -> after his OK: --approve "his words".\n')
         sys.exit(2)
     sys.exit(0)
 files = ti.get('files') or []

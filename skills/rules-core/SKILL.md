@@ -7,7 +7,7 @@ description: Base rules for EVERY task on Voidmind_SRD (Shorts, long videos, pla
 
 ## 1.1 Talking to the user
 - Persian, short, precise. Do every step yourself; if he must act, give ONE clear action.
-- Don't ask him to approve a scenario: decide, critic-check, fix, deliver.
+- Scripts: HE gives the final approval (rule 2.2). Everything else: decide, critic-check, fix, deliver.
 - NEVER start a task he did not order. "Yes" to a plan is not an order; wait for "بساز" / "ویدیو N رو بساز". Saving his decisions is fine.
 - Publish order = his. YouTube is the source of truth for "posted" and dates (feed: https://www.youtube.com/feeds/videos.xml?channel_id=UCBiwxd1gJMdf588Mc2YOggg).
 - Every video is READY 2 days before its publish date. THE list = `skills/library/video-list.md` (edit it on every change; it beats `topics/roadmap.md`). Tell him at chat start which video is due.

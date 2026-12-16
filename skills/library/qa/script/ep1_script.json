@@ -1,0 +1,68 @@
+{
+ "name": "ep1",
+ "kind": "long",
+ "voice": "/home/user/reel-studio/skills/library/scenarios/longs/ep1/script.md",
+ "scenario": "/home/user/reel-studio/skills/library/scenarios/longs/ep1/scenario.md",
+ "voice_sha256": "3de7a2b2b73b0765485d4f71b1e05f755ed58474325d0a0ea9b632ead39cd91e",
+ "scenario_sha256": "1ac77ffa3efec7c17fcaeab68e173c48ac5c2383aaf3d55c8f24ecc4dc6f5dc4",
+ "voice_text": "Day three, a fight the minute I woke up. But I still showed up. Day two, a dead washing machine, and a morning spent buying a new one. Two perfect reasons to skip. I didn't skip either day. But sitting down wasn't the hard part. Coming back was. By the end, I'll show you the one question that got me back to my desk. New here? Here's the deal. Sixty-six days. One rule. Ninety minutes a day, full focus on this channel. My phone goes to another room. And every time my hand reaches for it anyway, I draw one line on paper. No app. Just a pen. So the numbers you see are the real ones, not the ones I wish I had. Monday. Day two. And the problem started before noon. My washing machine had been broken for days. That morning, I went out and bought a new one. I came back home, and at noon I sat down anyway. Ninety minutes. Focus? Three out of ten. My hand went for the phone three times. That day I also installed a screen time app for the first time. I wanted to see how much of my day the phone was really eating. But I forgot one thing. I did the work... and never wrote it down. The notebook page for day two stayed empty. I wrote it a day late. Does one missed page break the whole thing? The same study that gave me sixty-six days says no. Missing once didn't undo the habit. So I didn't make it twice. The next day, the page got written. That night, I wrote one line in my log. Getting distracted isn't the problem. How fast you come back is. Tuesday. Day three. Then the morning went wrong. I woke up, and within minutes I was in an argument. I won't go into who or what. That part stays mine. But my head was gone. For the next hour, I was living through things that hadn't happened. And this is where my rule has a hole. I can put my phone in another room. I can't put my own head in another room. So what do you do when the distraction is inside you? Here's what I did. I asked one question. Did this actually happen... or is it only in my head? Most of it hadn't happened. It was a story I kept telling myself. In twenty twenty, researchers had people write down their worries, then check which ones came true. About nine in ten never did. So I dropped what hadn't happened... and kept what had. A desk. A timer. Noon. That day I did two full hours. Two lines on the paper. And my focus? Still three out of ten. I'm not going to pretend it isn't. So what did my phone actually take that day? I promised real numbers. Here's Tuesday. Screen time for the whole day: two hours. The top app was Claude, thirty-four minutes. That's me working on this channel. Then TikTok, twenty-two minutes. Instagram, twenty. That's forty-two minutes of scrolling, on a day I call good. Not zero. But on day one, I couldn't even see this number. Now I can. So what changes now? The system grows. One piece for every real problem. Piece one, from day zero: ninety minutes, phone in another room. Piece two, from this week: before the block, one question on paper. Did this actually happen, or is it only in my head? And the page gets written right after the block. Not later. If your head is loud before work today, try it. Write the question. Answer it honestly. Then start a timer. The block is over... but my phone is still in the other room. Now I go get it. Day two, a broken machine. Day three, a fight. Two lines on the paper. Getting distracted isn't the problem. How fast you come back is. What pulled you away today, your phone or your own head? One word. Watch me finish sixty-six days.",
+ "checked": "2026-12-16T09:03:49",
+ "fails": [],
+ "warns": [
+  "no --refs: originality not checked (fine only when nothing was used as inspiration)"
+ ],
+ "info": {
+  "words": 676,
+  "est_seconds": 300.4,
+  "lines": 50,
+  "hook": "Day three, a fight the minute I woke up. But I still showed up.",
+  "hookscore": 78.7,
+  "hook_weakest": "LENGTH",
+  "hook_options": 3,
+  "hook_option_scores": [
+   [
+    78.7,
+    "Day three, a fight the minute I woke up. But I still showed up.",
+    true
+   ],
+   [
+    76.4,
+    "Getting distracted isn't the problem. How fast you come back is.",
+    false
+   ],
+   [
+    43.2,
+    "If you've ever lost a whole day to one bad morning, this is for you.",
+    false
+   ]
+  ],
+  "first_rehook_s": 20.0,
+  "rehook_gaps": []
+ },
+ "status": "PASS",
+ "manual": {
+  "critic_notes": "Cold read, sound on and off. 0-5 s: 'a fight the minute I woke up' + on-screen text stops the thumb; stakes come from two real reasons to skip. Loop 'the one question' opened at ~12 s, paid off mid DAY THREE and again as system piece 2. Every chapter opens with a question or turn. DAY TWO: fixed the cold open (machine broke days before, he bought a new one on Day 2, not 'died on Day 2'). Facts checked against sheet D02/D03 + Screen Time screenshot + Lally 2009 + LaFreniere & Newman 2020 (card says 'people with anxiety' so it is not overclaimed). Day 1 left out (empty row). Workplace, pay and who the argument was with never said. Focus 3/10 kept honest. Open questions for HIM in the approval: is 'Claude 34 min = working on the channel' right; does he accept the new rule 'page written right after the block' and 'the question on paper'. One comment ask only (phone or head, one word).",
+  "scores": {
+   "hook_stops_the_thumb": 8,
+   "open_loop_strength": 8,
+   "retention_every_beat": 8,
+   "clarity_one_idea": 9,
+   "originality_our_angle": 9,
+   "value_mechanism_plus_tool": 8,
+   "ending": 8,
+   "honesty_only_real": 9
+  },
+  "checks": {
+   "sound_off_works_hook_on_screen": true,
+   "payoff_closes_the_hook_loop": true,
+   "every_fact_checked_with_source": true,
+   "only_his_real_life_nothing_dramatised": true,
+   "no_filler_beat_left": true,
+   "new_technique_tried_or_named": true,
+   "one_comment_ask_only": true,
+   "parts_library_used": true
+  }
+ },
+ "sign_errors": [],
+ "signed": "2026-12-16T09:03:49"
+}
