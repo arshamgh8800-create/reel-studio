@@ -19,6 +19,7 @@ description: Visual rules for Voidmind_SRD videos - the UI-explainer look and th
   light GREEN eyes, his hair / beard / skin tone, his real neck + hand tattoos. FINAL (16 Dec, 2nd pick, replaces "2d-a") = LOOK B `assets/dee_real/dee_B_final.jpg`
   (style ref `style_ref_B.png`): hand-drawn flat 2D, thick dark-brown wobbly outlines, warm orange flat colours, paper grain.
   STYLE D (16 Dec, his 2nd reference film, "copy only the style"): smooth vector, big round head + big white eyes with
+  PUPPET RIG (user 16 Dec): Dee is built from PARTS, never cut from one scene image (the head split at the shoulders looked ugly). Sheets `assets/dee_real/rig/head_sheet.png` + `body_sheet.png` (transparent): blank-face heads, eye whites, irises, lids, brows, 10 mouths (lip-sync), torso WITH long neck under the head, upper arms behind the torso, forearms + hands in front. Engine `scripts/puppet.py`; rooms = empty plates.
   moving iris/pupils, dark rainy-night cinematic rooms, warm lamp light, letterbox, small DAY/FOCUS counters top-left, no line boil;
   villain = dark silhouette with a neon-pink rim + yellow eyes. Scene `cutout/scene_D_night.jpg`, rig `cutout/rig_D.json` = FINAL LOOK (his pick 16 Dec). No real footage in the sample.
   MOVES = CUT-OUT ANIMATION IN CODE (`scripts/cutout.py`, his choice over AI video: AI video ~2.4k-23k credits per 10 s = unaffordable):
