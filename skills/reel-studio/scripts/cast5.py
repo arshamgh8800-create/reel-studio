@@ -210,7 +210,7 @@ POSES = {   # la/ra = screen-left / right arm (upper, fore); ll/rl = legs (thigh
     'hip':      dict(la=(-12, -4), ra=(40, -40), ll=(-4, 0), rl=(9, 3), tilt=-5),
     'hips':     dict(la=(-40, 40), ra=(40, -40), ll=(-7, 0), rl=(7, 0)),
     'wave':     dict(la=(-12, -4), ra=(140, 178), ll=(-4, 0), rl=(4, 0), tilt=-6, hand_r='open'),
-    'phone':    dict(la=(-10, 118), ra=(10, -118), ll=(-4, 0), rl=(4, 0), tilt=8, phone='chest'),
+    'phone':    dict(la=(-12, -4), ra=(24, -100), ll=(-4, 0), rl=(4, 0), tilt=8, phone='hand', front=True),   # user 16 Dec: ONE hand holds the phone
     'phoneup':  dict(la=(-12, -4), ra=(18, 168), ll=(-4, 0), rl=(6, 2), tilt=-4, phone='up'),
     'think':    dict(la=(24, 82), ra=(-26, 170), ll=(-4, 0), rl=(4, 0), tilt=-8, front=True),
     'cross':    dict(la=(26, 86), ra=(-26, -86), ll=(-7, 0), rl=(7, 0), front=True),
@@ -220,11 +220,11 @@ POSES = {   # la/ra = screen-left / right arm (upper, fore); ll/rl = legs (thigh
     'shrug':    dict(la=(-22, -100), ra=(22, 100), ll=(-4, 0), rl=(4, 0), tilt=-8, hand_l='open', hand_r='open'),
     'facepalm': dict(la=(-12, -4), ra=(165, -104), ll=(-4, 0), rl=(4, 0), tilt=10, front=True, hand_r='open'),
     'sad':      dict(la=(-4, -1), ra=(4, 1), ll=(-3, 0), rl=(3, 0), tilt=14, dy=10),
-    'walk':     dict(la=(20, 40), ra=(-18, -6), ll=(-20, -4), rl=(24, 38)),
-    'walk2':    dict(la=(-18, -6), ra=(20, 40), ll=(-24, -38), rl=(20, 4)),
+    'walk':     dict(la=(-24, -34), ra=(10, 4), ll=(-20, -4), rl=(24, 38)),        # arms swing OUTSIDE the body (user 16 Dec: they were hidden behind it)
+    'walk2':    dict(la=(-10, -4), ra=(24, 34), ll=(-24, -38), rl=(20, 4)),
     'run':      dict(la=(40, 120), ra=(-46, -10), ll=(-62, 8), rl=(30, 72), dy=-20, tilt=-6, hand_l='fist', hand_r='fist'),
     'sit':      dict(la=(16, 70), ra=(12, 60), ll=(82, 0), rl=(86, -3), dy=150, chair=True),
-    'sitphone': dict(la=(8, 120), ra=(-6, -126), ll=(82, 0), rl=(86, -3), dy=150, chair=True, tilt=10, phone='chest'),
+    'sitphone': dict(la=(16, 70), ra=(24, -100), ll=(82, 0), rl=(86, -3), dy=150, chair=True, tilt=10, phone='hand', front=True),
     'sitreach': dict(la=(16, 70), ra=(62, 72), ll=(82, 0), rl=(86, -3), dy=150, chair=True, tilt=7, hand_r='open'),
     'sitthink': dict(la=(24, 82), ra=(-26, 170), ll=(82, 0), rl=(86, -3), dy=150, chair=True, tilt=-8, front=True),
     'reach':    dict(la=(-12, -4), ra=(70, 80), ll=(-4, 0), rl=(4, 0), tilt=6, hand_r='open'),
@@ -358,16 +358,21 @@ def figure(key='mo', pose='idle', mood='idle', prop=True):
     if P.get('front'):
         draw_arm(arms[0]); draw_arm(arms[1])
     ph = P.get('phone') if prop else None
-    if ph == 'chest':
-        mx = (arms[0][2][0] + arms[1][2][0]) / 2; my = (arms[0][2][1] + arms[1][2][1]) / 2
-        p.poly([(mx - 24, my - 56), (mx + 24, my - 56), (mx + 24, my + 22), (mx - 24, my + 22)], (40, 40, 48), OW * 0.7)
-        p.poly([(mx - 17, my - 49), (mx + 17, my - 49), (mx + 17, my + 14), (mx - 17, my + 14)], (110, 185, 255))
-        for a in arms: hand(p, a[2], 180 if a[4] < 0 else 180, 'relax', flip=-a[4])
+    if ph == 'chest':                   # user 16 Dec: hands hold the phone from below, the phone stays visible on top
+        mx = (arms[0][2][0] + arms[1][2][0]) / 2; my = (arms[0][2][1] + arms[1][2][1]) / 2 - 30
+        p.poly([(mx - 26, my - 60), (mx + 26, my - 60), (mx + 26, my + 26), (mx - 26, my + 26)], (40, 40, 48), OW * 0.7)
+        p.poly([(mx - 19, my - 53), (mx + 19, my - 53), (mx + 19, my + 18), (mx - 19, my + 18)], (110, 185, 255))
     # head
     hp = Pen(); draw_head(hp, key, mood, CX + 4, shY - 116, 112)
     hd = hp.out(); t = P.get('tilt', 0)
     if t: hd = hd.rotate(-t, resample=Image.BICUBIC, center=(CX, shY - 20))
     p.im.alpha_composite(hd.resize((CW * SS, CH * SS), Image.LANCZOS))
+    if ph == 'hand':                    # user 16 Dec: ONE hand; the phone stands on the fist, a thumb holds its side
+        h = arms[1][2]; sk = c.get('skin', SKIN); bx, by = h[0] - 6, h[1] - 14
+        p.poly([(bx - 24, by - 86), (bx + 24, by - 86), (bx + 24, by), (bx - 24, by)], (40, 40, 48), OW * 0.7)
+        p.poly([(bx - 17, by - 79), (bx + 17, by - 79), (bx + 17, by - 8), (bx - 17, by - 8)], (110, 185, 255))
+        p.el((bx - 34, by - 40, bx - 14, by - 14), sk, OW * 0.6)          # thumb
+        p.el((bx + 14, by - 30, bx + 32, by - 10), sk, OW * 0.6)          # finger tip on the other side
     if ph == 'up':
         h = arms[1][2]
         p.poly([(h[0] - 26, h[1] - 74), (h[0] + 22, h[1] - 74), (h[0] + 22, h[1] + 4), (h[0] - 26, h[1] + 4)], (40, 40, 48), OW * 0.7)
