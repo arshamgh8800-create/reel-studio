@@ -64,5 +64,9 @@
   }
  },
  "sign_errors": [],
- "signed": "2026-12-16T09:03:49"
+ "signed": "2026-12-16T09:03:49",
+ "user_approved": {
+  "quote": "\u0627\u0633\u06a9\u0631\u06cc\u067e\u062a \u062a\u0627\u06cc\u06cc\u062f \u0634\u062f (8/10 as a viewer), 16 Dec",
+  "at": "2026-12-16T10:10:49"
+ }
 }
