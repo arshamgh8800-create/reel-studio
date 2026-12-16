@@ -31,3 +31,4 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 | 15 Dec | 5.1 + 3.5 + 3.6 | STORY LOOK (glow.py), real foley, ElevenLabs music in cues |
 | 15 Dec | 3.1 | No-narrator test on Shorts #16 / #18 / #19 |
 | 15 Dec | 1.8 | Token saving: epkit / thumbkit YAML, critic = one gate sheet, new chat per episode |
+| 16 Dec | 5.2 | Dee final = dee_2d_A (AI 2D from his photo) + smoke villain from his body (no arms/legs) |
