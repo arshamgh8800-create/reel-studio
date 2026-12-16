@@ -50,7 +50,7 @@ never the same format twice in a row, no reused clips of others, only own / lice
 
 ## 1.9 The user
 - Persian speaker in Eskisehir, Turkey; faceless creator; forex trader. Wants the fastest route; hates manual steps.
-- Channels: IG / TikTok @voidmind_srd, YouTube Voidmind_SRD; profile pic `skills/reel-studio/assets/profile.png`.
+- Channels: IG / TikTok @voidmind_srd, YouTube Voidmind_SRD; profile pic `skills/reel-studio/assets/profile.png` = round copy of his logo `media/channel/logo.png` (new logo 16 Dec; old logos deleted, never use them).
 - Edits a little himself (CapCut, DaVinci Resolve Studio, Windows PC "arsham"). On his PC use the OTHER browser for YouTube (main one has a bad Google account cookie). Never create new accounts / channels.
 - Tools: ElevenLabs (Starter 30,290 cr / month; the grid needs ~60k -> Creator plan), vidIQ, Google Drive `66days`, Figma, HyperFrames, PostFast (paid).
   Tool verdicts already checked: `skills/reel-studio/references/external-tools.md`.
@@ -65,3 +65,5 @@ Gate order for Shorts AND longs: SCRIPT 2.2 (before voice) -> VIDEO (this) -> CO
 ## 1.11 Studio pipeline (`/studio`, `scripts/studio.py`)
 1 SCRIPT (2.2) -> 2 FOOTAGE (6.3) -> 3 VOICE + BUILD (1.10) -> 4 PACKAGE: cover (5.7) + metadata (2.6) -> 5 EXPORT (1.4).
 Each stage waits for PASS before it; an upstream change makes later reports STALE. Manifest `skills/library/projects/<name>.json`.
+STORYBOARD (user 16 Dec): for a long, after the script and BEFORE any voice credit, send him one still per beat with its line
+(boards of 4, line + Persian note; `episodes/ep1_v4_board.py` + parts `scripts/kit_v4.py`). His notes go in, then --approve.

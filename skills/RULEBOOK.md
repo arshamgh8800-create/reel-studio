@@ -43,3 +43,6 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 | 16 Dec | 3.5 | SOUND LIBRARY `assets/sound/` (sfx + music + index.md): search first, every new sound saved once and reused |
 | 16 Dec | 3.5 | sound library: 10 SFX made (8 cr each), files peak -1 dB + SFX_GAIN per episode; DRIVE COPY of the library in `66days/Voidmind sound library/` |
 | 16 Dec | 5.7 | STORY COVER: shadow says the temptation in a speech bubble, looms over stunned Dee (thumbkit `shadow:` + `bubble:`) |
+| 16 Dec | 2.2 | script gate kind `story_long` (E&S story film: few words, 0.3 wps, hook by voice or picture) |
+| 16 Dec | 1.3 | channel logo = HIS NEW LOGO (Dee + humanoid shadow); old logos deleted, never used again |
+| 16 Dec | 1.11 | STORYBOARD before any voice credit for a long: one still per beat + its line (`episodes/ep1_v4_board.py`, parts `kit_v4.py`) |

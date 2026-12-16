@@ -1,6 +1,7 @@
 """Channel branding (req 41, user 16 Dec): logo / banner / watermark with the approved CAP Dee (STYLE E).
     python3 channel_brand.py OUT_DIR
-Writes logo_a/b/c.png (800x800), banner.png (2560x1440), banner_preview.jpg (safe areas), watermark.png (300x300).
+LOGO = his own file `media/channel/logo.png` (user 16 Dec, final; also round in `assets/profile.png`) - this script never writes it.
+Writes logo drafts (800x800), banner.png (2560x1440), banner_preview.jpg (safe areas), watermark.png (300x300).
 All code, 0 credits."""
 import os, sys
 import numpy as np, cv2
@@ -63,7 +64,7 @@ def logo_duo():
     sf = shadow_fig(480, 620); im.alpha_composite(sf, (S // 2 - 240 + 120, 60))      # FINAL logo (user 16 Dec picked C): Dee bigger so he reads at 40 px
     h = crop_alpha(cast5.head('dee', 'determined', r=185)); im.alpha_composite(h, (S // 2 - h.width // 2 - 60, S - h.height - 105))
     d = ImageDraw.Draw(im); d.ellipse([20, 20, S - 20, S - 20], outline=RED, width=16)
-    im.convert('RGB').save(f'{OUT}/logo_c.png'); im.convert('RGB').save(f'{OUT}/logo.png')
+    im.convert('RGB').save(f'{OUT}/logo_c_draft.png')   # 16 Dec: the REAL logo is HIS file media/channel/logo.png - never overwrite it
 
 
 def banner():

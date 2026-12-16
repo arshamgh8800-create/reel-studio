@@ -1,60 +1,58 @@
 {
  "name": "ep1",
- "kind": "silent_long",
+ "kind": "story_long",
  "voice": "/home/user/reel-studio/skills/library/scenarios/longs/ep1/script.md",
  "scenario": "/home/user/reel-studio/skills/library/scenarios/longs/ep1/scenario.md",
- "voice_sha256": "1f49998c0566bc7c12ae4bc3b529c8a01062a1190b82d3ff19ef5f79ce193193",
- "scenario_sha256": "1f2f4889865fb7b54b436496915275488bd22266b60ea07c4b8b89829c767d8b",
- "voice_text": "Day three. A fight the minute you woke up, and you already lost. Why even try today? Rest. Start again tomorrow. Every time my hand goes for the phone, one line on paper. Half the morning is gone. Leave it for tomorrow. You forgot to write it down. Why not quit now? Missing once doesn't break a habit. So I won't miss twice. Play the fight again. Just once more. Your phone is in the other room. I'm not. So what do I do when the distraction is in my head? Did it happen? Or is it only in my head? It could happen... Could. Not did. Two hours, and your focus is still a three. Why bother? Forty-two minutes. Those were mine. On day one I couldn't even see that number. Now I can. Tomorrow I'll be louder. Then what? Then I ask you the question again. If your head is loud today, write the question. Then start a timer. A fight on day three, and you still came back. Sixty-three days left. I'll be here. So will I.",
- "checked": "2026-12-16T15:28:26",
+ "voice_sha256": "c2f505607d63340899db92aa9da7f12808a421103dc4b6e0b485e47a068f6ebf",
+ "scenario_sha256": "9990e61555a642a566611424a5e143df0f4c8388b22ae3b01e6a282d31bad6f7",
+ "voice_text": "We can't work like this. Not today. Skip the page. Nobody's counting. Play it again. Just once. Wait until your head is quiet. Shh. We can't work like this. Rest today. Did this happen? No. Just one look. Then we work. Three out of ten. Was it worth it? Tomorrow... we can't work like this. We just did. its numbers go to the description + pinned comment.",
+ "checked": "2026-12-16T22:51:38",
  "fails": [],
  "warns": [
-  "chapter \"THE RULE\" opens without a loop / question (R8)",
-  "chapter \"DAY THREE\" opens without a loop / question (R8)",
-  "chapter \"THE NUMBERS\" opens without a loop / question (R8)",
-  "chapter \"END\" opens without a loop / question (R8)",
-  "no --refs: originality not checked (fine only when nothing was used as inspiration)"
+  "chapter \"We just did\" opens without a loop / question (R8)",
+  "chapter \"Real clips (POV inserts, full frame, small REAL mark)\" opens without a loop / question (R8)"
  ],
  "info": {
-  "words": 180,
-  "est_seconds": 200.0,
-  "lines": 21,
-  "hook": "Day three. A fight the minute you woke up, and you already lost.",
-  "hookscore": 84.2,
-  "hook_weakest": "SPECIFICITY",
+  "words": 66,
+  "est_seconds": 220.0,
+  "lines": 12,
+  "hook": "We can't work like this. Not today.",
+  "hookscore": 81.4,
+  "hook_weakest": "ADDRESS",
   "hook_options": 3,
   "hook_option_scores": [
    [
-    84.2,
-    "Day three. A fight the minute you woke up, and you already lost.",
+    81.4,
+    "We can't work like this. Not today.",
     true
    ],
    [
-    87.0,
-    "Day three, and one fight already stole your whole morning.",
+    59.6,
+    "Day two, and the excuse already sounds reasonable.",
     false
    ],
    [
-    43.2,
-    "If you've ever lost a whole day to one bad morning, this is for you.",
+    44.5,
+    "If one bad morning ever cost you a whole day, this is that day.",
     false
    ]
   ],
-  "first_rehook_s": 18.9,
-  "rehook_gaps": []
+  "first_rehook_s": 40.0,
+  "rehook_gaps": [],
+  "originality": "CRIPT: 1009 words\n\nPASS     0.0% shared 5-word chunks  longest shared run  0 words   <- /tmp/claude-0/s/214328449491/scratchpad/ref/ref_H1pd5DV_cv4.txt\nPASS     0.0% shared 5-word chunks  longest shared run  0 words   <- /tmp/claude-0/s/214328449491/scratchpad/ref/ref_uHRSBmStC5g.txt\n\nOVERALL: PASS\n"
  },
  "status": "PASS",
  "manual": {
-  "critic_notes": "Cold read v3 (180 spoken words, ~4:20 with pictures). COLD OPEN: shadow hook 84.2 + one temptation (rest, tomorrow) - Dee answers by standing up, no words; DAY 3/66 title. THE RULE: 3 real clips + rule card, Dee says only the tally line (the paper needs it to be understood). DAY TWO: washing machine box + clock 12:00, one temptation, three lines on paper, empty page + 'why not quit' -> Lally card -> Dee's one line explains why the late page matters; his own sentence is WRITTEN not said. DAY THREE: 'play the fight again' (vague, no person), clock races, real EP1_01, 'I'm not' -> Dee's question opens the chapter loop, LaFreniere card, the question on paper, 'could / not did' closes it, bubbles pop, 5 real clips as proof, shadow taunts the focus 3 and gets no answer (honest). NUMBERS: real Screen Time, one gloat, Dee one line. SYSTEM: piece 2 written on screen, tool said once to camera. END: hook callback (fight, day three), 63 left, comment ask on screen only. Chapter loops R8 are carried by pictures (counters, bubbles, empty page) instead of speech - accepted, warns noted. Every number in Real facts or a card; no money, no workplace, no partner.",
+  "critic_notes": "v4 = E&S story formula on his real Day 2-3. Hook = the shadow's title line at 0:07 over a picture that works muted (dead machine, hand on his shoulder). Loops: title line (0:07 -> low 1:05 -> flipped 3:02), dream desk (0:03 -> real 1:58/2:50), empty page (0:18 -> 0:55 -> filled 2:40), shadow size. 11 lines / 66 words, none explains a lesson; the lesson is an action (pull a thread, ask, it snaps) + the end card. Honest setbacks kept (focus 3/10 both days, phone lights up). Originality vs both reference films: 0 % shared 5-word chunks. Weak spot to watch in the build: P8 loop montage must be fast (0.5 s cuts) or the act drags.",
   "scores": {
-   "hook_stops_the_thumb": 9,
-   "open_loop_strength": 8,
+   "hook_stops_the_thumb": 8,
+   "open_loop_strength": 9,
    "retention_every_beat": 8,
    "clarity_one_idea": 9,
-   "originality_our_angle": 9,
+   "originality_our_angle": 8,
    "value_mechanism_plus_tool": 8,
-   "ending": 8,
-   "honesty_only_real": 10
+   "ending": 9,
+   "honesty_only_real": 9
   },
   "checks": {
    "sound_off_works_hook_on_screen": true,
@@ -68,9 +66,5 @@
   }
  },
  "sign_errors": [],
- "signed": "2026-12-16T15:28:26",
- "user_approved": {
-  "quote": "\u062a\u0627\u06cc\u06cc\u062f \u0645\u06cc\u06a9\u0646\u0645\u060c \u0634\u0631\u0648\u0639 \u06a9\u0646",
-  "at": "2026-12-16T16:05:04"
- }
+ "signed": "2026-12-16T22:51:50"
 }

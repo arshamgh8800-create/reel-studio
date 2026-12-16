@@ -1,12 +1,12 @@
 # Content library - map + current status
 
 ## STATUS (keep SHORT: only what is open; old lines -> `archive/project-history.md`) - 16 Dec 2026
-- NEXT 1 = Short #17 = CUT FROM EP1 (Fri 18 Dec 03:00): EP1 APPROVED by him 16 Dec ("done"), he uploads EP1 tonight 16 Dec (~22:00 Istanbul, moved up from Thu 17). Source `media/longs/ep1/` (v3 HQ), facts `scenarios/longs/ep1/shots.md`. Then Drive EP1 folder back to Restricted.
+- NEXT 1 = EP1 v4 REBUILD (16 Dec late: he did NOT upload v3; "rebuild EP1 with this formula"). Script v4 `scenarios/longs/ep1/script.md` (66 words, gate signed, HIS --approve missing). STORYBOARD sent: `media/longs/ep1/storyboard/` (6 boards, P1-P24, drawn by `episodes/ep1_v4_board.py` + parts `scripts/kit_v4.py`). WAITING his notes on the boards, then: approve -> voices (quote first) -> build -> gates. Short #17 (cut from EP1) waits for v4. Drive EP1 folder back to Restricted.
 - NEXT 2 = #18 BRAIN LAB cheap vs earned dopamine, proposed Sat 19 Dec (no-narrator test 2/3): read `archive/videos/short16/lessons.md` + rule 2.3 first; engine `later16v3_build.py`.
-- NEW 16 Dec (later chat): he WATCHED EP1 and found MANY problems -> wants the E&S Archives formula (`archive/references/esarchives-formula.md`, gap list sec. 8) for EP1 rework and every next episode. Asked him: EP1 already uploaded? (yes -> formula from EP2; no -> rework EP1). WAITING his OK.
+- NEW 16 Dec (later chat): he WATCHED EP1 and found MANY problems -> wants the E&S Archives formula (`archive/references/esarchives-formula.md`, gap list sec. 8) for EP1 rework and every next episode. Answer: NOT uploaded -> EP1 rebuilt as v4 (see NEXT 1).
 - PENDING POSTS: #16 'LATER' (`media/shorts/glow16/`) SCHEDULED by him: Thu 17 Dec 03:00 (= DAY 5/66; pinned comments must say DAY 5, not 3/7). EP0 posted 15 Dec (his feedback in `archive/videos/ep0/feedback/`, read only on request).
 - CREDITS: ElevenLabs ~23.8k (Starter). vidIQ 4 left.
-- CHANNEL MAKEOVER: DONE 16 Dec. Final files `media/channel/`: logo.png (= C, Dee + shadow, red ring), banner.png, watermark.png (character only, transparent), about.md. He uploads them; YT handle should = @voidmind_srd.
+- CHANNEL MAKEOVER: DONE 16 Dec. Final files `media/channel/`: logo.png = HIS NEW LOGO (16 Dec late: Dee head + humanoid shadow, red ring; old logos deleted, never use them; round copy `assets/profile.png`), banner.png, watermark.png (character only, transparent), about.md. He uploads them; YT handle should = @voidmind_srd.
 - OPEN: Drive `EP0_11.mp4`, `EP0_16b.MOV` -> remind him to set back to Restricted. Cast A/B test blocked until 200 IG followers.
 - Video list (the only one): `video-list.md`. Shorts posted log: `shorts/made.md`.
 
