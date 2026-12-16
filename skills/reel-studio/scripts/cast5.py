@@ -20,6 +20,7 @@ SKIN, SKIN_D = (255, 222, 190), (230, 186, 150)
 WHITE = (255, 255, 255)
 LW = 11            # limb line width
 OW = 6             # outline width
+LEG_FILL = None    # user 16 Dec (style E): legs as thick cream limbs with an ink outline, not thin black lines; RGB or None
 
 def dk(c, k=0.78): return tuple(int(v * k) for v in c[:3])
 def lt(c, k=0.25): return tuple(int(v + (255 - v) * k) for v in c[:3])
@@ -321,7 +322,9 @@ def figure(key='mo', pose='idle', mood='idle', prop=True):
     # legs + shoes
     shoe = c.get('sc', (240, 240, 240))
     for (a1, a2), hip, side in ((P['ll'], (CX - 30, hipY - 6), -1), (P['rl'], (CX + 30, hipY - 6), 1)):
-        k, f = fk(hip, a1, TH, a2, SH); p.ln([hip, k, f], INK, LW)
+        k, f = fk(hip, a1, TH, a2, SH)
+        if LEG_FILL: p.ln([hip, k, f], INK, LW + 22); p.ln([hip, k, f], LEG_FILL, LW + 12)
+        else: p.ln([hip, k, f], INK, LW)
         toe = 1 if P.get('chair') else side; sx = f[0] + toe * 18
         p.el((sx - 30, f[1] - 14, sx + 30, f[1] + 16), shoe, OW)
         p.ln([(sx - 26, f[1] + 9), (sx + 26, f[1] + 9)], dk(shoe, 0.7) if sum(shoe) > 300 else lt(shoe, 0.5), 3)

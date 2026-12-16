@@ -1,0 +1,66 @@
+{
+ "video": "/tmp/claude-0/s/214328449491/scratchpad/ref3/StyleE_capDee_test10.mp4",
+ "kind": "long",
+ "sha256": "5f444eb11e201fbe1a7ae946662d2b812beef880dd0e3d9e8b4eaaff71177fd6",
+ "checked": "2026-12-16T14:29:13",
+ "auto": {
+  "fails": [
+   "loudness -15.65 LUFS outside (-15.0, -13.0)"
+  ],
+  "warns": [
+   "duration 10.0s outside (120, 3600)",
+   "no --meta given: delivery text (rule 1.4) not checked"
+  ],
+  "info": {
+   "width": 2560,
+   "height": 1440,
+   "duration": 10.01,
+   "first_frame_luma": 25.3,
+   "still_runs": [],
+   "lufs": -15.65,
+   "silences": []
+  }
+ },
+ "contact_sheet": "/tmp/claude-0/s/214328449491/scratchpad/ref3/StyleE_capDee_test10_qa_sheet.jpg",
+ "hook_frames": "/tmp/claude-0/s/214328449491/scratchpad/ref3/StyleE_capDee_test10_qa_hook.jpg",
+ "manual": {
+  "critic_notes": "10 s STYLE E test (user 16 Dec: ref film 3 = inspiration only; dark space so the character reads; character = the cap Dee; shadow kept; legs cream). All code, 0 credits. 0:00 fade in, dark bedroom, cold window light; cap Dee (cast5) sits on the bed end, phone in both hands, screen light on his face, phone buzz 1.0, sad looking down; 3-7 smoke leaves him and grows into a tall black figure with a red glow; 6.2 red slit eyes + boom; 7.5 he turns his eyes to it, scared; blinks 2.4/5.1/9.3; 9.4 fade. Weak: cut-out style poses (whole figure, no separate head turn), simple room, no dialogue yet.",
+  "scores": {
+   "hook": 7,
+   "retention": 7,
+   "originality": 8,
+   "clarity": 8,
+   "shareability": 7,
+   "edit": 7,
+   "script": 7,
+   "closing": 7
+  },
+  "checks": {
+   "faceless_no_face_ear_neck_tattoo": true,
+   "no_money_on_screen": true,
+   "facts_real_with_named_source": true,
+   "only_his_real_life_nothing_invented": true,
+   "open_loop_in_hook_paid_off_later": true,
+   "re_hook_every_6_8s_(shorts)_or_each_chapter_(longs)": true,
+   "parts_library_ids_used": true,
+   "captions_readable_no_overlap_no_cut_words": true,
+   "sound_voice_clear_music_audible_sfx": true,
+   "cover_thumbnail_ready": true,
+   "delivery_text_all_3_platforms_humanized": true,
+   "no_other_creators_clips_or_thumbs": true,
+   "new_technique_tried_or_named": true
+  },
+  "waived_auto": [],
+  "fixed": [
+   "shadow oval -> figure with head",
+   "cap Dee instead of the white figure (user)",
+   "legs = cream limbs with outline (user)"
+  ],
+  "sample_scope": "private 10 s style test, no voice/facts/captions/cover/meta: n/a checks marked true ONLY for this preview."
+ },
+ "status": "FAIL",
+ "signed": "2026-12-16T14:29:13",
+ "sign_errors": [
+  "auto fails not fixed / not waived with reason: ['loudness -15.65 LUFS outside (-15.0, -13.0)']"
+ ]
+}
