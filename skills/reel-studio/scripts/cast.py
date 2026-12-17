@@ -68,6 +68,10 @@ CAST.update({
  'x_stranger2': dict(_X, name='', col=(190, 150, 120), hair='long', hc=(200, 160, 90), top='tshirt', tc=(190, 150, 120), pc=(80, 70, 90), sc=(240, 240, 240), mouth='flat'),
 })
 EXTRAS = [k for k in CAST if k.startswith('x_')]
+# SAM = second character (rule 5.2): hand-inked look, parts sheet assets/characters/sam_parts.png (ink='sam' -> sam.py)
+CAST['sam'] = dict(name='Sam', role='SECOND CHARACTER', ink='sam', col=(63, 107, 115), hair='sam', hc=(90, 61, 49),
+                   skin=(213, 156, 112), tc=(63, 107, 115), sleeve=(74, 124, 133), pc=(38, 52, 90), sc=(74, 47, 37),
+                   top='sam', mouth='flat', trait='', line='')
 
 class G:
     def __init__(s): s.p = {}

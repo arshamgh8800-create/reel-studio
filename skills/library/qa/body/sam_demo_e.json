@@ -1,0 +1,24 @@
+{
+ "episode": "episodes/sam_demo_e.py",
+ "status": "PASS",
+ "sha256": "e6b59d9f071cc7576f79f18df34a859cf53123c465d12284438d592064a1a72e",
+ "fps": 4.0,
+ "issues": [
+  {
+   "level": "WARN",
+   "t0": 0.75,
+   "t1": 0.75,
+   "who": "sam",
+   "code": "head_edge",
+   "msg": "head touching the frame edge"
+  },
+  {
+   "level": "WARN",
+   "t0": 8.5,
+   "t1": 8.5,
+   "who": "sam",
+   "code": "prop_belly",
+   "msg": "phone (r hand) sits on his belly - raise the hand (reach) or hold it outside the body"
+  }
+ ]
+}

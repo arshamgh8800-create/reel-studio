@@ -28,6 +28,7 @@ PROFILES = {
     'mo':  dict(dur=0.30, antic=0.14, over=1.5, sway=1.4, sway_hz=0.42, breath=2.9, blink=(2.4, 4.2), lean=-1.0, fidget=0.0, cadence=2.2, bob=1.4, lag=0.008),
     'ob':  dict(dur=0.22, antic=0.04, over=0.3, sway=0.5, sway_hz=0.85, breath=2.4, blink=(1.8, 3.4), lean=2.5, fidget=2.5, cadence=2.0, bob=0.8, lag=0.003),
     'lu':  dict(dur=0.70, antic=0.02, over=0.2, sway=2.0, sway_hz=0.16, breath=4.2, blink=(4.0, 6.5), lean=-2.0, fidget=0.0, cadence=1.5, bob=0.9, lag=0.006),
+    'sam': dict(dur=0.45, antic=0.12, over=0.9, sway=1.0, sway_hz=0.24, breath=3.3, blink=(2.8, 5.0), lean=0.0, fidget=0.0, cadence=1.8, bob=1.1, lag=0.006),
     'x_':  dict(dur=0.45, antic=0.05, over=0.5, sway=0.7, sway_hz=0.25, breath=3.4, blink=(3.0, 5.0), lean=0.0, fidget=0.0, cadence=1.8, bob=1.0, lag=0.004),
 }
 def profile(key): return PROFILES.get(key) or PROFILES['x_']
@@ -464,6 +465,7 @@ class Actor:
         st = s.state(t)
         mood = s.mood.at(t); bl = _blink(t, s.pf['blink'], s.seed)
         vis = next((v for v in (L.viseme(t) for L in s.says) if v), None)
+        if st['walking'] and cast.CAST[s.key_].get('ink') == 'sam': mood = mood.split('@')[0].partition(':')[0] + ':R'   # side head
         if vis and vis != 'x': mood = mood.split('@')[0] + '@' + vis
         if bl and not mood.startswith('~') and not mood.startswith('sleep'): mood = '~' + mood
         props = []

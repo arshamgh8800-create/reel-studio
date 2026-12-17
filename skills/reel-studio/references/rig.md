@@ -26,6 +26,9 @@ def shot(t, u, d, c):
     for a in (mo, lu, ob, dee): a.draw(fr, t)    # 2. actors, back row first
     return finish(fr, t)
 ```
+**Sam** = `rig.Actor('sam', ...)`, drawn by `scripts/sam.py` (hand-inked, from the parts sheet). Head views by gaze:
+`idle` front, `idle:r` / `idle:l` 3/4, `idle:R` / `idle:L` side (walking turns it on by itself). Example: `episodes/sam_demo_e.py`.
+
 All times are GLOBAL episode seconds. Sides `l` / `r` = the character's own hands as drawn unflipped.
 
 ## Moves (Actor)
@@ -86,6 +89,7 @@ Example motion: `motions/test_tpose.json` (from a test photo, arms out).
 | Ob (obsession) | tense, snappy, leans in, fidgety hands | 0.22 s, almost no overshoot, hand jitter, blinks fast |
 | Lu (lust) | slow, smooth, leans back, lazy sway | 0.70 s, big slow sway, 1.5 steps/s |
 | extras | neutral | 0.45 s |
+| Sam (second character) | clear wind-up before a move, soft overshoot | 0.45 s, antic 0.12, 1.8 steps/s |
 | the shadow | floats, sways, blinks; leans beside his ear (never over his face); whisper = narrow eyes + small nods; laugh = shoulders shake | `rig.Shadow` |
 
 ## Props (`rig.PROPS`, size in HAND LENGTHS; hand = 59.5 px at sc 1)

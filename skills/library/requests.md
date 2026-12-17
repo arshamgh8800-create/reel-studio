@@ -54,3 +54,4 @@ Posted so far (user, 10 Dec): videos 1-8 ALL POSTED. When the user says one was 
 | 78 | 17 Dec | the smoking Short does not tell the story well: same look, storyboard it, fix, animate, then save the method | 12-panel storyboard, 2 fix rounds, v4 animated with the same audio; rule 5.10 (he approved) | DONE | `media/shorts/startone/startone_v4.mp4` |
 | 79 | 17 Dec | smoking part 2 (his real story), board approved, "build" | `smoke2_e.py`, 58 s | DELIVERED | `media/shorts/smoke2/` |
 | 80 | 17 Dec | Sam = second character; parts sheet of Dee and of Sam, save both on GitHub | `assets/characters/` (dee_parts, sam_parts, sam_walk.jsx); rule 5.2 | DONE | `skills/reel-studio/assets/characters/` |
+| 81 | 17 Dec | Add Sam to the rig engine | `scripts/sam.py`, `rig.PROFILES`, `cast.CAST`; demo gate PASS | DONE | `skills/reel-studio/scripts/` |

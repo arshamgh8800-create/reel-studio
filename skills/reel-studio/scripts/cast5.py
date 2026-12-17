@@ -10,7 +10,7 @@ Poses: see POSES. Moods: idle happy calm smirk think determined shock scared sad
 """
 import math, sys, functools
 from PIL import Image, ImageDraw
-import cast
+import cast, sam
 
 SS = 3
 CW, CH = 680, 860
@@ -122,6 +122,34 @@ def _neck_tattoo(p, cx, y, w, k=1.0):
         t = i / 45; pts.append((cx - w / 2 + t * w, y + math.sin(t * 38) * 3.2 * k + (2 * k if i % 7 == 0 else 0)))
     p.ln(pts, (52, 56, 66), 2.2 * k)
 
+def draw_mouth(p, c, M, mx, my, k):
+    s, lip = 22 * k, (150, 40, 50)
+    if c.get('beard'):   # lips show through the beard
+        p.el((mx - s * 0.85, my - s * 0.42, mx + s * 0.85, my + s * 0.5), c.get('lips', (196, 120, 112)))
+    if M == 'smile': p.arc((mx - s * 0.7, my - s * 0.6, mx + s * 0.7, my + s * 0.4), 20, 160, INK, 5 * k)
+    elif M == 'small': p.arc((mx - s * 0.4, my - s * 0.4, mx + s * 0.4, my + s * 0.2), 20, 160, INK, 4 * k)
+    elif M == 'grin':
+        p.chord((mx - s, my - s * 0.6, mx + s, my + s), 0, 180, lip); p.chord((mx - s * 0.75, my - s * 0.5, mx + s * 0.75, my + s * 0.2), 0, 180, WHITE)
+        p.arc((mx - s, my - s * 0.6, mx + s, my + s), 0, 180, INK, 4 * k); p.ln([(mx - s, my + s * 0.2), (mx + s, my + s * 0.2)], INK, 4 * k)
+        p.el((mx - s * 0.4, my + s * 0.45, mx + s * 0.4, my + s * 0.75), (235, 120, 120))
+    elif M == 'o': p.el((mx - s * 0.45, my - s * 0.5, mx + s * 0.45, my + s * 0.8), lip, OW * 0.7)
+    elif M == 'open':                   # lip sync A: wide open, tongue
+        p.el((mx - s * 0.62, my - s * 0.45, mx + s * 0.62, my + s * 0.95), (90, 22, 32), OW * 0.7)
+        p.chord((mx - s * 0.42, my + s * 0.35, mx + s * 0.42, my + s * 0.9), 180, 360, (230, 110, 120))
+    elif M == 'wide':                   # lip sync E: wide, teeth showing
+        p.poly([(mx - s * 0.8, my - s * 0.25), (mx + s * 0.8, my - s * 0.25), (mx + s * 0.6, my + s * 0.45), (mx - s * 0.6, my + s * 0.45)], (90, 22, 32), OW * 0.7)
+        p.poly([(mx - s * 0.66, my - s * 0.16), (mx + s * 0.66, my - s * 0.16), (mx + s * 0.6, my + s * 0.06), (mx - s * 0.6, my + s * 0.06)], WHITE)
+    elif M == 'talk':                   # lip sync S / small open
+        p.el((mx - s * 0.4, my - s * 0.2, mx + s * 0.4, my + s * 0.4), (90, 22, 32), OW * 0.6)
+    elif M == 'frown': p.arc((mx - s * 0.7, my - s * 0.1, mx + s * 0.7, my + s * 0.9), 200, 340, INK, 5 * k)
+    elif M == 'flat': p.ln([(mx - s * 0.5, my), (mx + s * 0.5, my)], INK, 5 * k)
+    elif M == 'smirk': p.ln([(mx - s * 0.6, my + 2 * k), (mx + s * 0.3, my + 2 * k), (mx + s * 0.7, my - 8 * k)], INK, 5 * k)
+    elif M == 'wobble':
+        pts = [(mx - s * 0.7 + i * s * 0.28, my + (4 * k if i % 2 else -2 * k)) for i in range(6)]; p.ln(pts, INK, 4 * k)
+    elif M == 'teeth':
+        p.poly([(mx - s, my - s * 0.4), (mx + s, my - s * 0.4), (mx + s * 0.9, my + s * 0.5), (mx - s * 0.9, my + s * 0.5)], WHITE, OW * 0.7)
+        p.ln([(mx - s * 0.9, my + 1), (mx + s * 0.9, my + 1)], (190, 190, 190), 3 * k)
+
 def draw_head(p, key, mood, hx, hy, r=110):
     c = cast.CAST[key]; blink = mood.startswith('~'); mood, _, vis = mood.lstrip('~').partition('@'); mood, _, g = mood.partition(':')
     if '@' in g: g, _, vis = g.partition('@')
@@ -129,6 +157,7 @@ def draw_head(p, key, mood, hx, hy, r=110):
     M = {'m': 'flat', 'a': 'open', 'e': 'wide', 'o': 'o', 's': 'talk'}.get(vis, M)      # rig.py lip sync: '@a' etc.
     if blink: E = 'closed'                                          # rig.py blink: eyes only
     if E == 'up': gy = -6
+    if c.get('ink') == 'sam': return sam.head(p, c, E, B, M, g, hx, hy, r, draw_mouth)
     k = r / 120; sk = c.get('skin', SKIN); skd = dk(sk, 0.88)
     _hair_back(p, c, hx, hy, r)
     p.el((hx - r * 1.09, hy - 4 * k, hx - r * 0.86, hy + 34 * k), sk, OW); p.el((hx + r * 0.86, hy - 4 * k, hx + r * 1.09, hy + 34 * k), sk, OW)  # ears
@@ -167,32 +196,7 @@ def draw_head(p, key, mood, hx, hy, r=110):
         elif B == 'worry': pts = [(outer, by + 6 * k), (inner, by - 8 * k)]
         else: pts = [(a, by), (b2, by)] if side < 0 else [(a, by - 6 * k), ((a + b2) / 2, by - 12 * k), (b2, by - 6 * k)]
         p.ln(pts, bc if not c.get('thick_brows') else (28, 22, 20), bw * k)
-    mx, my, s = hx + 6 * k, hy + 62 * k, 22 * k; lip = (150, 40, 50)
-    if c.get('beard'):   # lips show through the beard
-        p.el((mx - s * 0.85, my - s * 0.42, mx + s * 0.85, my + s * 0.5), c.get('lips', (196, 120, 112)))
-    if M == 'smile': p.arc((mx - s * 0.7, my - s * 0.6, mx + s * 0.7, my + s * 0.4), 20, 160, INK, 5 * k)
-    elif M == 'small': p.arc((mx - s * 0.4, my - s * 0.4, mx + s * 0.4, my + s * 0.2), 20, 160, INK, 4 * k)
-    elif M == 'grin':
-        p.chord((mx - s, my - s * 0.6, mx + s, my + s), 0, 180, lip); p.chord((mx - s * 0.75, my - s * 0.5, mx + s * 0.75, my + s * 0.2), 0, 180, WHITE)
-        p.arc((mx - s, my - s * 0.6, mx + s, my + s), 0, 180, INK, 4 * k); p.ln([(mx - s, my + s * 0.2), (mx + s, my + s * 0.2)], INK, 4 * k)
-        p.el((mx - s * 0.4, my + s * 0.45, mx + s * 0.4, my + s * 0.75), (235, 120, 120))
-    elif M == 'o': p.el((mx - s * 0.45, my - s * 0.5, mx + s * 0.45, my + s * 0.8), lip, OW * 0.7)
-    elif M == 'open':                   # lip sync A: wide open, tongue
-        p.el((mx - s * 0.62, my - s * 0.45, mx + s * 0.62, my + s * 0.95), (90, 22, 32), OW * 0.7)
-        p.chord((mx - s * 0.42, my + s * 0.35, mx + s * 0.42, my + s * 0.9), 180, 360, (230, 110, 120))
-    elif M == 'wide':                   # lip sync E: wide, teeth showing
-        p.poly([(mx - s * 0.8, my - s * 0.25), (mx + s * 0.8, my - s * 0.25), (mx + s * 0.6, my + s * 0.45), (mx - s * 0.6, my + s * 0.45)], (90, 22, 32), OW * 0.7)
-        p.poly([(mx - s * 0.66, my - s * 0.16), (mx + s * 0.66, my - s * 0.16), (mx + s * 0.6, my + s * 0.06), (mx - s * 0.6, my + s * 0.06)], WHITE)
-    elif M == 'talk':                   # lip sync S / small open
-        p.el((mx - s * 0.4, my - s * 0.2, mx + s * 0.4, my + s * 0.4), (90, 22, 32), OW * 0.6)
-    elif M == 'frown': p.arc((mx - s * 0.7, my - s * 0.1, mx + s * 0.7, my + s * 0.9), 200, 340, INK, 5 * k)
-    elif M == 'flat': p.ln([(mx - s * 0.5, my), (mx + s * 0.5, my)], INK, 5 * k)
-    elif M == 'smirk': p.ln([(mx - s * 0.6, my + 2 * k), (mx + s * 0.3, my + 2 * k), (mx + s * 0.7, my - 8 * k)], INK, 5 * k)
-    elif M == 'wobble':
-        pts = [(mx - s * 0.7 + i * s * 0.28, my + (4 * k if i % 2 else -2 * k)) for i in range(6)]; p.ln(pts, INK, 4 * k)
-    elif M == 'teeth':
-        p.poly([(mx - s, my - s * 0.4), (mx + s, my - s * 0.4), (mx + s * 0.9, my + s * 0.5), (mx - s * 0.9, my + s * 0.5)], WHITE, OW * 0.7)
-        p.ln([(mx - s * 0.9, my + 1), (mx + s * 0.9, my + 1)], (190, 190, 190), 3 * k)
+    draw_mouth(p, c, M, hx + 6 * k, hy + 62 * k, k)
     if mood in ('happy', 'angry', 'calm'):
         col = (250, 160, 150) if mood != 'angry' else (240, 110, 100)
         for side in (-1, 1): p.el((hx + side * 66 * k - 14 * k, hy + 34 * k, hx + side * 66 * k + 14 * k, hy + 46 * k), col)
@@ -210,7 +214,8 @@ def draw_head(p, key, mood, hx, hy, r=110):
 
 @functools.lru_cache(256)
 def head(key, mood='idle', r=120):
-    p = Pen(int(r * 3), int(r * 2.6)); draw_head(p, key, mood, r * 1.5, r * 1.3, r); return p.out()
+    top = 1.6 if cast.CAST[key].get('ink') == 'sam' else 1.3          # Sam's spiky hair is taller
+    p = Pen(int(r * 3), int(r * (top + 1.3))); draw_head(p, key, mood, r * 1.5, r * top, r); return p.out()
 
 # ---------------- body ----------------
 UA, FA, TH, SH = 92, 86, 150, 142
@@ -340,11 +345,13 @@ def figure(key='mo', pose='idle', mood='idle', prop=True, joints=False):
     c = cast.CAST[key]; P = POSES[pose] if isinstance(pose, str) else pose; p = Pen(); dy = P.get('dy', 0) - P.get('jump', 0)
     J = {}
     shY, hipY = SHY + dy, HIPY + dy
+    ink = c.get('ink') == 'sam'; side_view = mood.partition(':')[2][:1] in ('R', 'L')
     if P.get('chair'): _chair(p, hipY)
     # legs + shoes
     shoe = c.get('sc', (240, 240, 240))
     for (a1, a2), hip, side in ((P['ll'], (CX - 30, hipY - 6), -1), (P['rl'], (CX + 30, hipY - 6), 1)):
         k, f = fk(hip, a1, TH, a2, SH); J['hip_' + 'lr'[side > 0]], J['knee_' + 'lr'[side > 0]], J['foot_' + 'lr'[side > 0]] = hip, k, (f[0], f[1] + 14)
+        if ink: sam.leg(p, c, hip, k, f, 1 if (P.get('chair') or side_view) else side); continue
         if LEG_FILL: p.ln([hip, k, f], INK, LW + 22); p.ln([hip, k, f], c.get('skin', SKIN) if LEG_FILL == 'skin' else LEG_FILL, LW + 12)
         else: p.ln([hip, k, f], INK, LW)
         toe = 1 if P.get('chair') else side; sx = f[0] + toe * 18
@@ -360,7 +367,8 @@ def figure(key='mo', pose='idle', mood='idle', prop=True, joints=False):
         globals()['GLOVE'], globals()['GLOVE_D'] = (c.get('skin', SKIN), dk(c.get('skin', SKIN), 0.88)) if c.get('skin') else (SKIN, SKIN_D)
         cx_, cy_ = 2 * e[0] - (sh[0] + h[0]) / 2, 2 * e[1] - (sh[1] + h[1]) / 2       # rubber-hose: smooth curve through the elbow
         pts = [((1 - t) ** 2 * sh[0] + 2 * (1 - t) * t * cx_ + t * t * h[0], (1 - t) ** 2 * sh[1] + 2 * (1 - t) * t * cy_ + t * t * h[1]) for t in [i / 24 for i in range(25)]]
-        if c.get('skin_arms'):   # real skin arms (Dee = the user): outline + skin + forearm tattoos
+        if ink: sam.arm(p, c, pts)
+        elif c.get('skin_arms'):   # real skin arms (Dee = the user): outline + skin + forearm tattoos
             sk = c.get('skin', SKIN); p.ln(pts, INK, LW + 16); p.ln(pts, sk, LW + 6)
             if c.get('arm_tat'):
                 for j in (15, 17, 19, 21): p.ln([pts[j - 1], pts[j]], (52, 56, 66), 3)
@@ -377,7 +385,8 @@ def figure(key='mo', pose='idle', mood='idle', prop=True, joints=False):
     if not P.get('front'):
         draw_arm(arms[0]); draw_arm(arms[1])
     p.poly([(CX - 62, hipY - 30), (CX + 62, hipY - 30), (CX + 56, hipY + 18), (CX - 56, hipY + 18)], pc, OW)   # pants waist
-    torso(p, c, shY, hipY - 18)
+    if ink: sam.torso(p, c, CX, shY, hipY - 18)
+    else: torso(p, c, shY, hipY - 18)
     if c.get('neck_tat'):
         sk = c.get('skin', SKIN); p.poly([(CX - 26, shY - 40), (CX + 30, shY - 40), (CX + 28, shY + 22), (CX - 24, shY + 22)], sk)
         _neck_tattoo(p, CX + 2, shY + 10, 52)
