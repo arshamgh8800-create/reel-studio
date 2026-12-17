@@ -1,0 +1,108 @@
+{
+ "video": "smoke2",
+ "kind": "short",
+ "meta": "/home/claude/reel-studio/media/shorts/smoke2/metadata.md",
+ "sha256": "e6dade4cdbd3589347ba263cda7add94889e4c5019d36fac53c679f1402978b2",
+ "checked": "2026-12-17T20:31:04",
+ "fails": {},
+ "warns": [],
+ "info": {
+  "titles": [
+   [
+    "A",
+    "Seven Days Without One. Then \"Just One.\" #Shorts"
+   ]
+  ],
+  "title_candidates": 6,
+  "candidates": [
+   {
+    "title": "Seven Days Without One. Then \"Just One.\" #Shorts",
+    "fails": []
+   },
+   {
+    "title": "Why Can't You Quit? #Shorts",
+    "fails": []
+   },
+   {
+    "title": "I Did 7 Days Without One #Shorts",
+    "fails": [
+     "promise not in the video (misleading-metadata risk): ['7'] not said in the script"
+    ]
+   },
+   {
+    "title": "Why You Can't Quit After 7 Days #Shorts",
+    "fails": [
+     "promise not in the video (misleading-metadata risk): ['7', 'after'] not said in the script"
+    ]
+   },
+   {
+    "title": "Just One. 7 Days Gone. #Shorts",
+    "fails": [
+     "promise not in the video (misleading-metadata risk): ['7', 'gone'] not said in the script"
+    ]
+   },
+   {
+    "title": "So Maybe I Can Quit #Shorts",
+    "fails": []
+   }
+  ],
+  "desc_words": 100,
+  "hashtags": [
+   "Shorts",
+   "selfimprovement",
+   "discipline",
+   "quitsmoking",
+   "habits"
+  ],
+  "tags": [
+   "7 days without one",
+   "quit smoking",
+   "why can't you quit",
+   "just one cigarette",
+   "seven days",
+   "smoking story",
+   "habits",
+   "cartoon story",
+   "Settings: Category Howto & Style \u00b7 Not made for kids \u00b7 Altered or synthetic content: Yes"
+  ],
+  "tag_chars": 220,
+  "ig_caption": "READY"
+ },
+ "status": "PASS",
+ "manual": {
+  "critic_notes": "Cold read: title says a seven-day streak ended with 'just one', the video shows exactly that (wall count, shadow line). Description states the story, one sourced study with careful wording (estimate, some smokers), one question. No promise of a cure.",
+  "scores": {
+   "title": {
+    "curiosity_gap": 8,
+    "clarity_in_1s": 9,
+    "truthful_video_delivers_it": 9,
+    "search_or_browse_fit": 8,
+    "adds_to_thumbnail": 8
+   },
+   "description": {
+    "first_2_lines_hook": 8,
+    "value_and_honesty": 9,
+    "reads_human": 8
+   },
+   "tags": {
+    "relevance": 9
+   },
+   "captions": {
+    "ig_hook_first_line": 8,
+    "tiktok_hook": 8
+   }
+  },
+  "checks": {
+   "every_title_promise_is_in_the_video": true,
+   "no_misleading_metadata": true,
+   "sources_named": true,
+   "creator_credited_if_used": true,
+   "altered_content_yes_if_ai": true,
+   "one_bias_from_marketing_psychology_used": true,
+   "humanizer_pass_done": true,
+   "titles_are_big_swings_not_word_swaps": true
+  }
+ },
+ "sign_errors": [],
+ "signed": "2026-12-17T20:31:04"
+}

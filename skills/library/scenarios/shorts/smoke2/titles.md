@@ -1,0 +1,6 @@
+- Seven Days Without One. Then "Just One." #Shorts
+- Why Can't You Quit? #Shorts
+- I Did 7 Days Without One #Shorts
+- Why You Can't Quit After 7 Days #Shorts
+- Just One. 7 Days Gone. #Shorts
+- So Maybe I Can Quit #Shorts

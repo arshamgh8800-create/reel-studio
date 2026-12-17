@@ -21,8 +21,9 @@ Short topics = a POOL: swap any not-made topic for one closer to his real week (
 | 14 | Perfectionist me vs Action me (his real 146-day gap + clips) | VERSUS | Wed 16 Dec 03:00 | Mon 14 Dec | ⏰ Scheduled by him 13 Dec `media/shorts/perfect14/` |
 | 16 | The Glow (silent story, his real phone urge, NO NARRATOR test 1/3) `scenarios/shorts/glow16.md` | SILENT STORY | Thu 17 Dec 03:00 (moved by him) | – | ⏰ Scheduled by him 16 Dec `media/shorts/glow16/` |
 | 17 | Smoking part 1 "It starts with one" | STORY | Fri 18 Dec 04:00 | – | ⏰ Scheduled by him 17 Dec (startone) |
+| 18 | Smoking part 2 "Seven days" | STORY | Sat 19 Dec 04:00 | – | ✅ Made 17 Dec, schedule it `media/shorts/smoke2/` |
 | – | Cut from EP1 (strongest moment, 60-70 s) | EPISODE CUT | not scheduled | – | ○ Not made |
-| 18 | Cheap dopamine vs earned dopamine (NO NARRATOR test) | BRAIN LAB | Sat 19 Dec 03:00 (proposed, his OK pending) | Thu 17 Dec | ○ Not made |
+| – | Cheap dopamine vs earned dopamine (NO NARRATOR test) | BRAIN LAB | not scheduled | Thu 17 Dec | ○ Not made |
 | 19 | Cut from EP2 (strongest moment, 60-70 s) | EPISODE CUT | Mon 21 Dec 03:00 | Sat 19 Dec | ○ Not made |
 | 20 | "I have to win" vs "I need to win" (NO NARRATOR test) | VERSUS | Wed 23 Dec 03:00 | Mon 21 Dec | ○ Not made |
 | 21 | Cut from EP3 (strongest moment, 60-70 s) | EPISODE CUT | Fri 25 Dec 03:00 | Wed 23 Dec | ○ Not made |

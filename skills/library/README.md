@@ -3,7 +3,7 @@
 ## STATUS (keep SHORT: only what is open) - 17 Dec 2026
 - HANDOFF (17 Dec 19:50): smoking part 1 (startone v4) scheduled by him Fri 18 Dec 04:00. Best video so far for him: keep that method (same look, storyboard first 5.10).
 - PLAN to Fri 25 Dec: Shorts every other day 04:00 = Sat 19 SMOKING PART 2, Mon 21 ?, Wed 23 ?, Fri 25 ?. HE picks the topics. No long video in this plan (my suggestion).
-- NOW: smoking part 2 RENDERED 17 Dec, 58 s (`episodes/smoke2_e.py`: part / audio). Voice NOT in yet: ElevenLabs hosts are blocked from the session; waiting for him to attach the 2 mp3 (dee, shadow). Then `smoke2_e.py audio out.wav shadow.mp3 dee.mp3` + mux, QA gate, send. Publish Sat 19 Dec 04:00.
+- NOW: smoking part 2 `media/shorts/smoke2/smoke2.mp4` DELIVERED 17 Dec (QA + text gates PASS), waiting for his seconds-notes; publish Sat 19 Dec 04:00. Then topics for Mon 21 / Wed 23 / Fri 25 (his). Voice links are blocked from the session: he downloads + attaches them.
 - Long videos from HIS story: skill `story-to-long`.
 - EP1 v6 `media/longs/ep1/ep1.mp4` SENT 17 Dec: waiting for his notes + upload. Context line (4.1) starts EP2.
 - #16 `media/shorts/glow16/` was scheduled Thu 17 Dec 03:00 (DAY 5/66): check it went out.
