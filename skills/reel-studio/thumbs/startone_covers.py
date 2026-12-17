@@ -57,9 +57,24 @@ def cand_C():       # IT STARTS WITH ONE. - the cost: old Dee
     t1, h1 = put_text(fr, 'IT STARTS', W / 2, 300, 170, stroke=5); t2, h2 = put_text(fr, 'WITH ONE.', W / 2, 300 + h1 + 50, 170, col=(255, 215, 60), stroke=5)
     return frame(fr), ['IT STARTS', 'WITH ONE.'], [h1, h2], [t1, t2], [dict(kind='cartoon', box=[220, 960, 860, 1760])]
 
+def cand_D():       # JUST ONE? - the tired middle Dee (his reference 17 Dec): cap, half-closed red eyes, bags, cigarette in the mouth, red shadow behind
+    fr = base(0.5)
+    S.smoke(fr, 5.0, 0.35, (150, 120, 170), 0.35)
+    K.shadow_man(fr, 1.0, 560, 1560, 1000, lean=-40, eyes=1.0, glow=1.5)
+    cx, cy, r = 540, 1420, 320
+    S.bust(fr, cx, cy, r, aged=True); S.head(fr, 'zombie', cx, cy, r, aged=True)
+    for sx in (-1, 1):                                                                    # heavy lids: half-closed, tired
+        ex, ey = cx + sx * 0.30 * r, cy + 0.03 * r
+        cv2.ellipse(fr, P(ex, ey - 0.07 * r), P(0.2 * r, 0.14 * r), 0, 180, 360, (150, 192, 216), -1, cv2.LINE_AA)
+        cv2.line(fr, P(ex - 0.2 * r, ey - 0.0 * r), P(ex + 0.2 * r, ey - 0.0 * r), (30, 26, 34), 7, cv2.LINE_AA)
+    mx, my = S.mouth_xy(cx, cy, r); S.cig(fr, 1.0, mx - 30, my + 4, 12, 230, 1.8, 20)
+    S.wisp(fr, 1.0, mx + 200, my, 8, 900, 0.7, 1.3, 1.5)
+    t1, h1 = put_text(fr, 'JUST', W / 2, 90, 190, stroke=6); t2, h2 = put_text(fr, 'ONE?', W / 2, 90 + h1 + 20, 250, col=(255, 215, 60), stroke=7)
+    return frame(fr), ['JUST', 'ONE?'], [h1, h2], [t1, t2], [dict(kind='cartoon', box=[170, 1050, 920, 1900])]
+
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True); spec = dict(video='startone', kind='short', title='Take It. Only Kids Say No.', candidates=[])
-    for name, concept, fn in (('A', 'one-cigarette', cand_A), ('B', 'peer-voice', cand_B), ('C', 'cost-years-later', cand_C)):
+    for name, concept, fn in (('D', 'just-one-tired-face', cand_D), ('A', 'one-cigarette', cand_A), ('B', 'peer-voice', cand_B), ('C', 'cost-years-later', cand_C)):
         fr, text, px, tbs, obj = fn(); p = os.path.join(out, f'startone_cover_{name}.jpg')
         cv2.imwrite(p, np.clip(fr, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 90])
         spec['candidates'].append(dict(file=p, concept=concept, text=text, text_px=px, src_h=H, src_w=W, text_boxes=tbs, objects=obj))
