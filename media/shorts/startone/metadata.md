@@ -30,7 +30,7 @@ Who offered you the first one? A friend, a cousin, a stranger? 👇
 
 #discipline #selfimprovement #habits #quitsmoking #peerpressure
 
-Alt text: Flat 2D cartoon, vertical. Dee, a boy in a backwards cap, is offered a cigarette at a party while a huge black shadow with red eyes whispers "Take it. Only kids say no." Days later the shadow stands behind him in the street as his friends smoke. Years later an older, grey-faced Dee with red eyes sits in a smoke-filled room full of cigarette butts while the giant shadow laughs. Black end card: IT STARTS WITH ONE.
+Alt text: Flat 2D cartoon, vertical. Dee, a boy in a backwards cap, is offered a cigarette at a party while a huge black shadow with red eyes whispers "Take it. Only kids say no." Days later the shadow stands behind him in the street as his friends hold lit cigarettes. Years later, at night, an older grey-faced Dee with red eyes sits on a sofa facing a glowing TV, a cigarette in his hand and a bowl of butts on the table, while the giant shadow behind him laughs without a sound. Black end card: IT STARTS WITH ONE.
 
 Pinned comment: Who offered you the first one? One word is enough.
 

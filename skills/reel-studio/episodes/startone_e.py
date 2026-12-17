@@ -16,6 +16,8 @@ TOT = 41.5
 INK = (40, 34, 38)
 
 # ---------------- parts ----------------
+cast5.POSES['smokeR'] = dict(cast5.POSES['idle'], ra=(40, -130), hand_r='fist')
+cast5.POSES['sofa'] = dict(cast5.POSES['sit'], chair=False, tilt=6)
 _F = {}
 def fg(key, pose, mood, sc, flip=False):
     k = (key, pose, mood, round(sc, 3), flip)
@@ -272,9 +274,11 @@ def sE(t, u, d, c):                 # 12.5-14.5 card
 def sF(t, u, d, c):                 # 14.5-19.8 street, everyone smokes, the shadow behind Dee
     fr = bg_street(t); k = seg(u, 0.0, 1.0)
     K.shadow_man(fr, t, 735, 1600, 1150 + 40 * k, lean=-190, eyes=seg(u, 0.1, 0.5), glow=0.95, alpha=min(1, u / 0.5 + 0.0))
-    for key, x, flipp, sc in (('ob', 175, False, 1.05), ('mo', 930, True, 1.05)):
-        mp = actor(fr, t, key, 'idle', 'smirk', x, 1590, sc, flipp)
-        hx, hy = mp(222, 600); ex, ey = cig(fr, t, hx, hy + 6, 95 if not flipp else 85, 150 * sc, 1.3, 15); wisp(fr, t, ex, ey, 7, 520, 0.8, 1.2, 1.3)
+    for key, x, flipp, sc in (('ob', 175, False, 1.1), ('mo', 930, True, 1.1)):
+        mp = actor(fr, t, key, 'smokeR', 'smirk', x, 1590, sc, flipp)
+        hx, hy = mp(403, 415)                                               # the raised hand, chest height
+        ex, ey = cig(fr, t, hx, hy + 10, -80 - (10 if flipp else -10), 170 * sc, 1.4, 18)
+        wisp(fr, t, ex, ey, 8, 620, 0.85, 1.3, 1.5)
     actor(fr, t, 'dee', 'idle', 'idle:l', 545, 1600, 1.3)
     smoke(fr, t, 0.28, (110, 100, 100), 0.28)
     return finish(fr, t, 1.0 + 0.05 * u / d, beat=False)
@@ -295,19 +299,88 @@ def sH(t, u, d, c):                 # 25-27 card
 def old(fr, t, cx, cy, r, mood='zombie'):
     bust(fr, cx, cy, r, aged=True); head(fr, mood, cx, cy, r, aged=True)
 
-def sI(t, u, d, c):                 # 27-32 years later: old Dee, TV light, ashtray, flash-back to the party
-    fr = bg_living(t); shy = 4 * math.sin(t * 2.0)
-    K.shadow_man(fr, t, 700, 1700, 1500 * (0.35 + 0.65 * seg(u, 3.2, 5.0)), lean=-120, eyes=0.7, glow=0.8, alpha=seg(u, 3.0, 3.8))
-    cx, cy, r = 470, 960 + shy, 290
-    old(fr, t, cx, cy, r, 'zombie:l' if u < 2.2 else 'sad')
-    mx, my = mouth_xy(cx, cy, r)
-    hk = 0.5 + 0.5 * math.sin(u * 0.9)
-    fist_cig(fr, t, 860 - 220 * hk, 1380 - 330 * hk, 190, s=0.9, lit=0.8)
-    wisp(fr, t, 650 - 80 * hk, 1010, 7, 620, 0.55, 1.4, 1.3)
-    ashtray(fr, t, 1.0)
-    smoke(fr, t, 0.55 + 0.1 * math.sin(t), (120, 118, 126), 0.62)
-    tv_light(fr, t)
-    if 0.0 <= u - 0.0 < 0.0: pass
+# ---- night living room: sofa + TV in front of him + table with a bowl of butts (user 17 Dec) ----
+SOFA_X, SOFA_FEET, SOFA_SC = 690, 1640, 1.7
+def bg_sofa(t):
+    fr = np.zeros((H, W, 3), np.float32); yy = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+    fr[:] = (np.array([30, 20, 16], np.float32) * (1 - yy) + np.array([20, 16, 16], np.float32) * yy)          # deep night wall (BGR)
+    cv2.rectangle(fr, (620, 160), (1000, 640), (70, 44, 30), -1); cv2.rectangle(fr, (632, 172), (988, 628), (52, 34, 22), -1)   # night window
+    cv2.line(fr, (810, 172), (810, 628), (70, 44, 30), 8); cv2.line(fr, (632, 400), (988, 400), (70, 44, 30), 8)
+    cv2.circle(fr, (900, 270), 34, (190, 215, 225), -1, cv2.LINE_AA)
+    fr[1480:] = (26, 24, 30); cv2.line(fr, (0, 1480), (W, 1480), (44, 40, 52), 4)                                 # floor
+    # TV on a stand, seen at an angle, screen on the left side facing him
+    cv2.rectangle(fr, (30, 1250), (330, 1480), (36, 40, 52), -1)
+    scr = np.array([[40, 700], [330, 780], [330, 1230], [40, 1250]], np.int32)
+    cv2.fillPoly(fr, [scr + np.array([[-14, -14], [8, -14], [8, 14], [-14, 14]])], (22, 22, 26), cv2.LINE_AA)
+    fl = 0.8 + 0.2 * math.sin(t * 11) * math.sin(t * 2.3) + 0.1 * (math.sin(t * 29) > 0.7)
+    cv2.fillPoly(fr, [scr], (np.array([255, 190, 90]) * fl).tolist(), cv2.LINE_AA)
+    for y in range(760, 1200, 14): cv2.line(fr, (46, y + int((330 - 46) * 0.0)), (326, y + 36 * (1 if y > 700 else 0) - 20), (225 * fl, 160 * fl, 70 * fl), 1)
+    cv2.circle(fr, (150, 980), 70, (255, 225, 160), -1, cv2.LINE_AA)                                              # a blank figure on screen
+    return fr
+
+def sofa_back(fr):
+    x = SOFA_X
+    for (x0, y0, x1, y1, c) in ((x - 330, 1010, x + 360, 1560, (52, 44, 78)), (x - 340, 960, x + 370, 1020, (66, 58, 96))):
+        cv2.rectangle(fr, (x0, y0), (x1, y1), c, -1)
+    cv2.rectangle(fr, (x - 340, 960), (x + 370, 1560), (26, 20, 34), 6)
+
+def sofa_front(fr):
+    x = SOFA_X
+    cv2.rectangle(fr, (x - 360, 1420), (x + 400, 1640), (62, 52, 92), -1); cv2.rectangle(fr, (x - 360, 1420), (x + 400, 1640), (26, 20, 34), 6)   # seat
+    cv2.rectangle(fr, (x + 300, 1180), (x + 420, 1640), (74, 62, 108), -1); cv2.rectangle(fr, (x + 300, 1180), (x + 420, 1640), (26, 20, 34), 6)   # arm rest
+
+def coffee_table(fr, t, fill=1.0):
+    cv2.rectangle(fr, (60, 1640), (520, 1676), (40, 62, 96), -1); cv2.rectangle(fr, (60, 1640), (520, 1676), (22, 24, 34), 5)   # table top
+    for lx in (84, 480): cv2.rectangle(fr, (lx, 1676), (lx + 22, 1790), (30, 46, 72), -1)
+    cx, y = 290, 1640                                                                                           # the bowl, heaped with butts
+    rng = np.random.default_rng(21)
+    cv2.ellipse(fr, (cx, y - 30), (150, 52), 0, 0, 180, (70, 70, 84), -1, cv2.LINE_AA)
+    cv2.ellipse(fr, (cx, y - 30), (150, 52), 0, 0, 180, (24, 22, 30), 5, cv2.LINE_AA)
+    for i in range(int(95 * fill)):
+        px = cx + rng.uniform(-125, 125); py = y - 32 - rng.uniform(0, 1) ** 1.5 * 58 * (1 - abs(px - cx) / 190)
+        an = rng.uniform(-70, 70); ln = rng.uniform(26, 44)
+        dx, dy = math.cos(math.radians(an)) * ln / 2, math.sin(math.radians(an)) * ln / 2
+        col = (110, 160, 205) if i % 3 == 0 else (190, 205, 215)
+        cv2.line(fr, P(px - dx, py - dy), P(px + dx, py + dy), (24, 22, 30), 11, cv2.LINE_AA); cv2.line(fr, P(px - dx, py - dy), P(px + dx, py + dy), col, 7, cv2.LINE_AA)
+    cv2.ellipse(fr, (cx, y - 30), (150, 14), 0, 0, 180, (90, 90, 104), 6, cv2.LINE_AA)
+
+def tv_glow(fr, t, k=1.0):
+    fl = 0.7 + 0.3 * math.sin(t * 11) * math.sin(t * 2.3) + 0.12 * (math.sin(t * 29) > 0.7)
+    g = np.zeros((H, W), np.float32); cv2.circle(g, (40, 1000), 760, 1, -1); g = cv2.GaussianBlur(g, (0, 0), 140)[..., None]
+    fr[:] = np.minimum(255, fr + g * np.array([255, 190, 90], np.float32) * 0.36 * fl * k)         # cool blue-white TV light
+    fr[:] = fr * np.array([1.0, 0.96, 0.92], np.float32)
+
+def sofa_scene(fr, t, u, laugh=0.0, shadow_a=1.0, shadow_h=1500, mood='zombie', smoke_lv=0.3):
+    """Dee (old) on the sofa, facing the TV on the left, cigarette in his hand; nobody else; the shadow laughs behind the sofa"""
+    lau = 16 * math.sin(t * 15) * laugh + 7 * math.sin(t * 9.3) * laugh                                       # silent laugh: shoulders shake
+    sofa_back(fr)
+    K.shadow_man(fr, t, SOFA_X + 40 + lau * 0.5, 1560, shadow_h, lean=-150 + lau, eyes=0.5 + 0.4 * laugh, glow=1.0, alpha=shadow_a)
+    if laugh > 0.05 and shadow_a > 0.3:                                                                          # silent evil grin, jaw opening and closing
+        gx, gy = K.head_xy(SOFA_X + 40 + lau * 0.5, 1560, shadow_h, -150 + lau); op = (0.5 + 0.5 * math.sin(t * 15)) * laugh
+        gy += 0.052 * shadow_h; gw = 0.075 * shadow_h
+        g = np.zeros((H, W), np.float32)
+        cv2.ellipse(g, P(gx, gy), P(gw, 10 + 30 * op), 0, 0, 180, 1, -1, cv2.LINE_AA)
+        cv2.ellipse(g, P(gx, gy), P(gw, 10 + 30 * op), 0, 0, 180, 1, 5, cv2.LINE_AA)
+        for k_ in range(-3, 4): cv2.line(g, P(gx + k_ * gw / 3.6, gy), P(gx + k_ * gw / 3.6 + 4, gy + 14 + 6 * op), 0, 3, cv2.LINE_AA)
+        a_ = (g * shadow_a * min(1, laugh * 2))[..., None]; fr[:] = fr * (1 - a_) + np.array([70, 70, 235], np.float32) * a_
+    mp = actor(fr, t, 'dee', 'sofa', 'sad', SOFA_X - 20, SOFA_FEET - 110, SOFA_SC, flip=True)
+    sofa_front(fr)
+    # aged head over the young one (figure head centre at image (CX+4, SHY-116+dy), r = 112)
+    hx, hy = mp(344, 382 + 150 - 116); r = int(112 * SOFA_SC)
+    hh = head_img(mood if mood else 'sad', r, True)
+    # the figure is flipped: draw the aged head mirrored
+    hh = np.ascontiguousarray(hh[:, ::-1]); paste(fr, hh, hx - 0.0, hy)
+    ex, ey = mp(504, 683)                                                                                   # hand on the knee holds the cigarette
+    cx_, cy_ = cig(fr, t, ex, ey - 6, -78, 150, 1.2, 15)
+    wisp(fr, t, cx_, cy_, 8, 700, 0.7, 1.3, 1.4)
+    coffee_table(fr, t)
+    smoke(fr, t, smoke_lv + 0.08 * math.sin(t), (120, 118, 126), 0.6)
+    tv_glow(fr, t)
+    return mp
+
+def sI(t, u, d, c):                 # 27-32 years later: night, sofa, TV in front, butts bowl, flash-back to the party
+    fr = bg_sofa(t); sofa_scene(fr, t, u, laugh=seg(u, 3.4, 4.2) * 0.8, shadow_a=seg(u, 3.0, 3.8), shadow_h=800 + 330 * seg(u, 3.2, 5.0),
+                                mood='zombie:l' if u < 2.2 else 'sad')
     cough = 0.6 * max(0, math.sin((u - 0.55) * 30)) * (1 if 0.55 < u < 0.95 else 0)
     if cough: fr[:] = np.roll(fr, int(7 * math.sin(u * 60)), axis=0)
     fl = u - 1.6                                                           # 1 s flash-back: the party, warm + faded
@@ -316,24 +389,16 @@ def sI(t, u, d, c):                 # 27-32 years later: old Dee, TV light, asht
         mp = actor(a, t, 'ob', 'reach', 'smirk', 770, 1590, 1.3, flip=True); hx, hy = mp(640, 440); cig(a, t, hx, hy, 180, 156)
         g = a.mean(axis=2, keepdims=True); a = (a * 0.4 + g * 0.6) * 1.35 + np.array([14, 30, 44], np.float32)
         kk = min(1, fl / 0.12) * (1 - seg(fl, 0.8, 1.0)); fr[:] = fr * (1 - kk) + a * kk
-        fr[:] = fr + 70 * max(0, 1 - fl / 0.1) * max(0, 1 - 0) * (fl < 0.1)
-    return finish(fr, t, 1.0 + 0.05 * u / d, beat=False)
+        fr[:] = fr + 70 * max(0, 1 - fl / 0.1) * (fl < 0.1)
+    return finish(fr, t, 1.0 + 0.04 * u / d, beat=False)
 
-def sJ(t, u, d, c):                 # 32-35.5 the shadow is huge and laughs
-    fr = bg_living(t); lau = 14 * math.sin(u * 17) * (1 if u > 0.4 else 0.3)
-    K.shadow_man(fr, t, 640 + lau * 0.4, 1760, 1900, lean=-60 + lau, eyes=0.5, glow=1.1)
-    cx, cy, r = 360, 1130, 240
-    old(fr, t, cx, cy, r, 'sad')
-    fist_cig(fr, t, 640, 1480, 190, s=0.7, lit=0.8, ln=150); wisp(fr, t, 520, 1240, 6, 500, 0.5)
-    ashtray(fr, t, 1.0); smoke(fr, t, 0.7 + 0.2 * seg(u, 1.5, 3.5), (118, 116, 124), 0.7); tv_light(fr, t)
+def sJ(t, u, d, c):                 # 32-35.5 the shadow laughs at him, no sound
+    fr = bg_sofa(t); sofa_scene(fr, t, u, laugh=1.0, shadow_h=1130, mood='sad', smoke_lv=0.3 + 0.2 * seg(u, 1.5, 3.5))
     return finish(fr, t, 1.0 + 0.04 * u / d, beat=False)
 
 def sK(t, u, d, c):                 # 35.5-38 smoke fills everything, black
-    fr = bg_living(t)
-    K.shadow_man(fr, t, 640, 1760, 1900, lean=-60, eyes=0.4, glow=1.1, alpha=1 - seg(u, 0.3, 1.4))
-    old(fr, t, 360, 1130, 240, 'sad'); ashtray(fr, t, 1.0)
-    smoke(fr, t, 0.8 + 0.7 * seg(u, 0.0, 1.6), (130, 128, 136), 0.95); dark(fr, seg(u, 1.4, 2.5))
-    return finish(fr, t, 1.0, beat=False)
+    fr = bg_sofa(t); sofa_scene(fr, t, u, laugh=1.0 - seg(u, 0.3, 1.4), shadow_a=1 - seg(u, 0.3, 1.4), shadow_h=1130, mood='sad', smoke_lv=0.8 + 0.7 * seg(u, 0.0, 1.6))
+    dark(fr, seg(u, 1.4, 2.5)); return finish(fr, t, 1.0, beat=False)
 
 def sL(t, u, d, c):                 # 38-41.5 end card
     fr = np.zeros((H, W, 3), np.float32)
