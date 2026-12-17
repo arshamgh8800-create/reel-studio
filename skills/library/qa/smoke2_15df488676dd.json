@@ -1,0 +1,100 @@
+{
+ "video": "/home/claude/reel-studio/media/shorts/smoke2/smoke2.mp4",
+ "kind": "story_short",
+ "sha256": "15df488676ddb10a25ad84cd3bc49cf581a833ea33bc0858aed4c982fd73b5e9",
+ "checked": "2026-12-17T20:31:45",
+ "auto": {
+  "fails": [],
+  "warns": [],
+  "info": {
+   "width": 1080,
+   "height": 1920,
+   "duration": 58.0,
+   "first_frame_luma": 46.4,
+   "still_runs": [],
+   "lufs": -14.47,
+   "silences": [],
+   "script": {
+    "banned_found": [],
+    "cliches_found": [],
+    "money_mentions": [],
+    "hook_first_sentence": "DEE: Why can't you quit?",
+    "hook_words": 5,
+    "open_loop_in_first_15pct": [
+     "?",
+     "but ",
+     "why "
+    ],
+    "questions": 1,
+    "word_count": 37
+   },
+   "hookscore": {
+    "hook": "DEE: Why can't you quit?",
+    "checks": {
+     "LENGTH": {
+      "score": 100.0,
+      "detail": "5 words, 24 chars, ~1.8s spoken (want 5-12 words)"
+     },
+     "SPECIFICITY": {
+      "score": 75,
+      "detail": "1 concrete marker(s): Why"
+     },
+     "STAKES": {
+      "score": 100.0,
+      "detail": "2 tension marker(s): can't, quit"
+     },
+     "FRONTLOAD": {
+      "score": 100.0,
+      "detail": "payload at word 3"
+     },
+     "ADDRESS": {
+      "score": 100.0,
+      "detail": "speaks to the viewer"
+     }
+    },
+    "weakest": "SPECIFICITY",
+    "flags": [],
+    "score": 87.0,
+    "verdict": "STRONG"
+   }
+  }
+ },
+ "contact_sheet": "/home/claude/reel-studio/media/shorts/smoke2/smoke2_qa_sheet.jpg",
+ "hook_frames": "/home/claude/reel-studio/media/shorts/smoke2/smoke2_qa_hook.jpg",
+ "manual": {
+  "critic_notes": "Contact sheet + hook frames read: 0-4 shaking hand in the ashtray with the question on screen; 5-15 cough, coins by empty fridge, coins thrown (cost is clear without sound); 17 shadow answers; 21-28 TV memory reads as the first night (slowest part, watch retention there); 28-35 wall count, shadow shrinks; 36 'just one' shadow huge; 39-43 butt to lips (tension); 50 DAY 1 line; end card with source. Weak: close-up hand is simple, TV section long.",
+  "scores": {
+   "hook": 8,
+   "retention": 7,
+   "originality": 8,
+   "clarity": 8,
+   "shareability": 8,
+   "edit": 7,
+   "script": 8,
+   "closing": 8
+  },
+  "checks": {
+   "faceless_no_face_ear_neck_tattoo": true,
+   "no_money_on_screen": true,
+   "facts_real_with_named_source": true,
+   "only_his_real_life_nothing_invented": true,
+   "open_loop_in_hook_paid_off_later": true,
+   "re_hook_every_6_8s_(shorts)_or_each_chapter_(longs)": true,
+   "parts_library_ids_used": true,
+   "captions_readable_no_overlap_no_cut_words": true,
+   "sound_voice_clear_music_audible_sfx": true,
+   "cover_thumbnail_ready": true,
+   "delivery_text_all_3_platforms_humanized": true,
+   "no_other_creators_clips_or_thumbs": true,
+   "new_technique_tried_or_named": true
+  },
+  "waived_auto": [],
+  "fixed": [
+   "loudness raised to -14.5 LUFS",
+   "trimmed to 57.9 s"
+  ]
+ },
+ "status": "PASS",
+ "signed": "2026-12-17T20:31:45",
+ "sign_errors": []
+}

@@ -1,6 +1,6 @@
 """EP1 v4 STORYBOARD (16 Dec 2026): one still per beat P1-P24 of skills/library/scenarios/longs/ep1/script.md,
 each with its script line + a short Persian note, on boards of 4 (phone-readable). For HIS review BEFORE any voice credit.
-Run: python3 ep1_v4_board.py WORK OUT_DIR   (WORK = studio work dir with sm/ real clips)
+Run: python3 ep1_v4_board.py - OUT_DIR [P14,P15]   (17 Dec: animation only, NO real clips - rule 5.6b)
 The panel functions are the first draft of the v4 shots (same parts: kit_v4).
 """
 import math, os, sys
@@ -14,10 +14,6 @@ import kit_v4 as K
 cast5.POSES['bedsad'] = dict(cast5.POSES['sit'], chair=False, tilt=16)
 cast5.POSES['bedreach'] = dict(cast5.POSES['sitreach'], chair=False)
 T = 1.3                                            # fixed noise time for stills
-
-def clipf(c, key, at=0.45):
-    cap = cv2.VideoCapture(os.path.join(c, key + '.mp4')); n = cap.get(cv2.CAP_PROP_FRAME_COUNT)
-    cap.set(cv2.CAP_PROP_POS_FRAMES, int(n * at)); ok, f = cap.read(); return f.astype(np.float32)
 
 def half(a, b, xa=None, xb=None):
     """two shots side by side (a montage beat in one still); xa / xb = left edge of each crop (default centre)"""
@@ -69,7 +65,7 @@ def p3(c):
 def p4(c):
     a = bg_of('hall').copy(); K.washer(a, 170); K.box(a, 1000); dee(a, T, 'reach', 'determined', 1500, FLOOR); a = finish(a, 0.1, beat=False)
     b = bg_of('desk').copy(); clock(b, 960, 500, 220, 12, 0); b = finish(b, 0.1, beat=False)
-    r = clipf(c, 'timer', 0.5); r = cv2.resize(r, (W, H)); K.real_mark(r, 'REAL')
+    r = bg_of('desk').copy(); monitor(r, '00:30', glow=True); dee(r, T, 'sitreach', 'tired', 900, FLOOR); r = finish(r, 0.1, beat=False)
     d = np.zeros((H, W, 3), np.float32); K.notebook_pov(d, [('URGES:  |  |  |', 110, None), ('FOCUS 3 / 10', 120, None)], hand=False); d = finish(d, 0.1, beat=False)
     return quad(a, b, r, d)
 
@@ -151,41 +147,61 @@ def p13(c):
     dee(fr, T, 'idle', 'determined', 1000, FLOOR)
     return fin(fr)
 
+def monitor(fr, s, x0=1032, y0=442, x1=1388, y1=638, glow=False):
+    """the desk monitor with the timer on it (animated, never a real screen)"""
+    rrect(fr, x0, y0, x1, y1, (120, 150, 170), 4)
+    if glow: rrect(fr, x0 + 10, y0 + 10, x1 - 10, y1 - 10, (150, 175, 190), 4)
+    text(fr, s, (x0 + x1) / 2, (y0 + y1) / 2, 70, weight='Bold', col=(250, 250, 250))
+
+def door_light(fr, k=1.0, col=(235, 120, 200)):
+    """phone light leaking from under the hall door (the phone is in the other room)"""
+    g = np.zeros_like(fr); cv2.rectangle(g, (1366, FLOOR - 10), (1544, FLOOR), col, -1)
+    cv2.ellipse(g, (1455, FLOOR + 10), (260, 40), 0, 180, 360, col, -1, cv2.LINE_AA)
+    g = cv2.GaussianBlur(g, (0, 0), 18); fr += g * 0.9 * k
+
 def p14(c):
-    fr = K.real_full(np.zeros((H, W, 3), np.float32), clipf(c, 'away', 0.5))
-    K.shadow_man(fr, T, 1640, 1000, 700, lean=-40, alpha=0.9)
-    return fin(fr, 'REAL')
+    fr = bg_of('hall').copy()
+    K.shadow_man(fr, T, 1700, 905, 640, lean=-40, alpha=0.9, glow=0.8)
+    dee(fr, T, 'phone', 'determined', 1180, FLOOR)
+    return fin(K.grade(fr, 0.95, cold=0.2))
 
 def p15(c):
-    a = cv2.resize(clipf(c, 'timer', 0.6), (W, H)); K.real_mark(a)
-    b = cv2.resize(clipf(c, 'paper', 0.6), (W, H)); K.real_mark(b)
-    return finish(half(a, b), 0.1, beat=False)
+    a = bg_of('desk').copy(); monitor(a, '90:00', glow=True); dee(a, T, 'sitreach', 'determined', 900, FLOOR)
+    a = finish(a, 0.1, beat=False)
+    b = np.zeros((H, W, 3), np.float32)
+    K.notebook_pov(b, [('DAY 3 / 66', 100, None), ('URGES:', 100, None)], reveal=0.8)
+    b = finish(b, 0.1, beat=False)
+    return half(a, b, xb=250)
 
 def p16(c):
-    a = bg_of('desk').copy(); rrect(a, 1032, 442, 1388, 638, (120, 150, 170), 4); dee(a, T, 'sitreach', 'calm', 900, FLOOR)
+    a = bg_of('desk').copy(); monitor(a, '58:12'); dee(a, T, 'sitreach', 'calm', 900, FLOOR)
     a = finish(K.dream(a, 1.0), 0.1, beat=False)
-    b = K.real_full(np.zeros((H, W, 3), np.float32), clipf(c, 'work', 0.5))
-    K.shadow_man(b, T, 1650, 990, 260, lean=10); K.real_mark(b)
-    return finish(half(a, b), 0.1, beat=False)
+    b = bg_of('desk').copy(); monitor(b, '41:07', glow=True); dee(b, T, 'sitreach', 'determined', 900, FLOOR)
+    K.shadow_man(b, T, 1300, 905, 300, lean=10, glow=0.7)
+    b = finish(K.grade(b, 1.05, warm=0.5), 0.1, beat=False)
+    return half(a, b)
 
 def p17(c):
-    fr = K.real_full(np.zeros((H, W, 3), np.float32), clipf(c, 'phone_alone', 0.55))
-    sl, sr = K.shoulders(1500, 1040, 900, -160)
-    K.shadow_man(fr, T, 1500, 1040, 900, lean=-160, arms={'l': [(1100, 650), (900, 900), (700, 1000)]})
-    return fin(fr, 'REAL')
+    fr = bg_of('hall').copy() * 0.8; door_light(fr, 1.0)
+    K.shadow_man(fr, T, 1455, 905, 860, lean=-160, arms={'l': [(1050, 560), (850, 600), (700, 640)]})
+    dee(fr, T, 'think', 'tired', 520, FLOOR)
+    return fin(K.grade(fr, 0.9, cold=0.3))
 
 def p18(c):
-    a = cv2.resize(clipf(c, 'urge', 0.55), (W, H)); K.real_mark(a)
-    b = cv2.resize(clipf(c, 'spot', 0.5), (W, H)); K.shadow_man(b, T, 1650, 990, 330); K.real_mark(b)
-    return finish(half(a, b), 0.1, beat=False)
+    a = bg_of('hall').copy() * 0.85; door_light(a, 0.6)
+    K.shadow_man(a, T, 1470, 905, 420, lean=-20, glow=0.8)
+    dee(a, T, 'reach', 'determined', 1000, FLOOR)
+    a = finish(K.grade(a, 0.9, cold=0.2), 0.1, beat=False)
+    b = np.zeros((H, W, 3), np.float32)
+    K.notebook_pov(b, [('DAY 3 / 66', 100, None), ('URGES:  |  |', 100, None)], reveal=0.95)
+    b = finish(b, 0.1, beat=False)
+    return half(a, b, xa=600, xb=250)
 
 def p19(c):
     fr = np.zeros((H, W, 3), np.float32)
     K.notebook_pov(fr, [('DAY 3 / 66', 90, None), ('120 MIN   URGES 2', 90, None), ('FOCUS 3 / 10', 90, None)], hand=False)
     cv2.ellipse(fr, (405, 385), (95, 58), -3, 0, 340, (60, 50, 50), 5, cv2.LINE_AA)
     K.shadow_man(fr, T, 1560, 830, 330, lean=-30, glow=0.9)
-    sm = cv2.resize(clipf(c, 'tally', 0.6), (560, 315)); fr[640:955, 90:650] = sm
-    cv2.rectangle(fr, (90, 640), (650, 955), (230, 230, 235), 4)
     return fin(fr)
 
 def p20(c):
@@ -194,7 +210,8 @@ def p20(c):
     return fin(fr)
 
 def p21(c):
-    a = cv2.resize(clipf(c, 'get1', 0.5), (W, H)); K.real_mark(a)
+    a = bg_of('hall').copy(); dee(a, T, 'phone', 'happy', 1250, FLOOR)
+    a = finish(K.grade(a, 1.12, warm=0.8), 0.1, beat=False)
     b = bg_of('desk').copy(); rrect(b, 1032, 442, 1388, 638, (120, 150, 170), 4); text(b, '00:00', 1210, 540, 70, weight='Bold', col=(250, 250, 250))
     dee(b, T, 'idle', 'happy', 900, FLOOR)
     for i in range(3): cv2.circle(b, (1010, 640), 14 + i * 7, (36, 36, 226), 3, cv2.LINE_AA)     # rolled-up thread in his hand
@@ -215,9 +232,7 @@ def p24(c):
     fr = np.zeros((H, W, 3), np.float32) + 14
     lg = cv2.imread(os.path.join(HERE, '..', '..', '..', 'media', 'channel', 'logo.png')).astype(np.float32)
     lg = cv2.resize(lg, (420, 420)); m = np.zeros((420, 420), np.float32); cv2.circle(m, (210, 210), 205, 1, -1, cv2.LINE_AA)
-    sub = fr[250:670, 750:1170]; sub[:] = sub * (1 - m[..., None]) + lg * m[..., None]
-    for x in (170, 1350): rrect(fr, x, 300, x + 400, 525, (60, 60, 66), 18); text(fr, 'NEXT VIDEO', x + 200, 412, 34, weight='Bold', col=(200, 200, 205))
-    text(fr, 'Voidmind_SRD', W / 2, 730, 54, weight='Bold'); text(fr, 'DAY 4 is next.', W / 2, 800, 38, weight='SemiBold', col=(180, 180, 185))
+    sub = fr[330:750, 750:1170]; sub[:] = sub * (1 - m[..., None]) + lg * m[..., None]
     return fin(fr)
 
 # beat, time, english line(s), persian note
@@ -225,27 +240,27 @@ BEATS = [
     (p1, 'P1', '0:00', '(no words)', 'POV: دست خودت در دفتر می‌نویسد DAY 2 / 66، زیر قانون. بدون صدا، فقط صدای خودکار.'),
     (p2, 'P2', '0:03', '(no words)', 'رؤیا، کم‌رنگ و گرم: پشت میز آفتابی، تایمر روشن، اتاق آرام، هیولا نیست.'),
     (p3, 'P3', '0:06', 'SHADOW: "We can\'t work like this. Not today."', 'لباسشویی خراب، آب روی زمین. هیولا از پشت سرش بلند می‌شود و دست می‌گذارد روی شانه‌اش.'),
-    (p4, 'P4', '0:10', '(no words)', 'مونتاژ سریع: جعبه‌ی ماشین نو، ساعت ۱۲، کلیپ واقعی تایمر، سه خط وسوسه، FOCUS 3/10.'),
-    (p5, 'P5', '0:18', 'SHADOW: "Skip the page. Nobody\'s counting."', 'شب. صفحه‌ی DAY 2 خالی است. دست بلند هیولا آرام دفتر را می‌بندد.'),
+    (p4, 'P4', '0:10', '(no words)', 'مونتاژ سریع: جعبه‌ی ماشین نو، ساعت ۱۲، تایمر فقط ۳۰ دقیقه و Dee خسته، سه خط وسوسه، FOCUS 3/10.'),
+    (p5, 'P5', '0:18', 'SHADOW: "Leave the page. Nobody\'s counting but you, and you\'re tired."', 'شب. صفحه‌ی DAY 2 خالی است. دست بلند هیولا آرام دفتر را می‌بندد.'),
     (p6, 'P6', '0:28', '(no words)', 'صبح روز ۳، یادداشت DAY 3 روی دیوار. گوشی خاموش در دستش. خط‌خطی قرمز = دعوا (بی‌اسم، بی‌آدم).'),
-    (p7, 'P7', '0:33', 'SHADOW: "Play it again. Just once."', 'نخ قرمز از سرش بیرون می‌آید و دور اتاق می‌چرخد. هیولا خم شده در گوشش.'),
+    (p7, 'P7', '0:33', 'SHADOW: "Play it again. Just once more, then we let it go."', 'نخ قرمز از سرش بیرون می‌آید و دور اتاق می‌چرخد. هیولا خم شده در گوشش.'),
     (p8, 'P8', '0:40', '(no words)', 'حلقه‌ی تکرار: نخ‌ها هر بار بیشتر و سریع‌تر، عقربه یک ساعت کامل می‌چرخد، صورت خسته.'),
-    (p9, 'P9', '0:55', 'SHADOW: "Wait until your head is quiet."', 'دو صفحه‌ی خالی کنار هم (DAY 2 و DAY 3). هیولا روی صندلی خود او نشسته.'),
+    (p9, 'P9', '0:55', 'SHADOW: "Wait. Your head isn\'t quiet yet."', 'دو صفحه‌ی خالی کنار هم (DAY 2 و DAY 3). هیولا روی صندلی خود او نشسته.'),
     (p10, 'P10', '1:05', 'SHADOW: "Shh. We can\'t work like this. Rest today."', 'پایین‌ترین نقطه: تاریک‌ترین و سردترین فریم، موسیقی تقریباً قطع. هیولا در بزرگ‌ترین اندازه بغلش می‌کند.'),
     (p11, 'P11', '1:20', '(card, no voice)', 'کارت سیاه ۲ ثانیه: آمار تحقیق. منبع کامل در توضیحات.'),
     (p12, 'P12', '1:26', 'DEE: "Did this happen?"', 'نقطه‌ی چرخش: یک نخ را از توده بیرون می‌کشد و نگاهش می‌کند. روی کاغذ سؤال را می‌نویسد.'),
     (p13, 'P13', '1:34', 'DEE: "No."', 'نخ‌ها یکی‌یکی پاره و محو می‌شوند. اتاق خالی می‌شود، هیولا کوچک‌تر.'),
-    (p14, 'P14', '1:42', '(no words)', 'کلیپ واقعی: گوشی را از اتاق بیرون می‌برد. هیولا دم در ایستاده، از کنارش رد می‌شود.'),
-    (p15, 'P15', '1:50', '(no words)', 'کلیپ واقعی: تایمر شروع می‌شود + کاغذ DAY 3 / URGES.'),
-    (p16, 'P16', '1:58', '(no words)', 'میز رؤیای فریم ۲ تبدیل می‌شود به کلیپ واقعی کار کردنت. رؤیا واقعی شد. هیولا تا زانو.'),
-    (p17, 'P17', '2:08', 'SHADOW: "Just one look. Then we work."', 'کلیپ واقعی: گوشی در اتاق دیگر روشن می‌شود (تار). هیولا در ۲ ثانیه دوباره بزرگ می‌شود.'),
-    (p18, 'P18', '2:18', '(no words)', 'کلیپ واقعی: دستت به سمت جای خالی می‌رود، می‌ایستد، یک خط می‌کشد. هیولا دوباره کوچک می‌شود.'),
-    (p19, 'P19', '2:26', 'SHADOW: "Three out of ten. Was it worth it?"', 'کلیپ واقعی تالی + تایمر ۰۰:۰۰. روی کاغذ: 120 MIN. هیولای کوچک گوشه‌ی کاغذ. Dee جواب نمی‌دهد، دور 120 خط می‌کشد.'),
+    (p14, 'P14', '1:42', 'DEE: "Move."', 'Dee گوشی به دست به سمت در می‌رود. هیولا جلوی در را گرفته. Dee توی چشمش نگاه می‌کند: «برو کنار.» و از کنارش رد می‌شود.'),
+    (p15, 'P15', '1:50', '(no words)', 'تایمر 90:00 روی مانیتور شروع می‌شود + دست POV در دفتر می‌نویسد DAY 3 / URGES.'),
+    (p16, 'P16', '1:58', '(no words)', 'میز رؤیای فریم ۲ (چپ، کم‌رنگ) تبدیل می‌شود به همان میز، پررنگ (راست): Dee واقعاً کار می‌کند. رؤیا واقعی شد. هیولا تا زانو.'),
+    (p17, 'P17', '2:08', 'SHADOW: "One look. Just one, and then we get back to work. Promise."\nDEE: "Not today."', 'نور صورتی گوشی از زیر درِ اتاق دیگر بیرون می‌زند. هیولا از دم در در ۲ ثانیه بزرگ می‌شود و دستش را به سمت Dee دراز می‌کند. Dee جمله‌ی خود هیولا را برمی‌گرداند: «امروز نه.» و هیولا کوچک می‌شود.'),
+    (p18, 'P18', '2:18', '(no words)', 'Dee دستش به سمت در می‌رود، می‌ایستد، برمی‌گردد و در دفتر یک خط وسوسه‌ی دیگر می‌کشد. هیولا دوباره کوچک می‌شود.'),
+    (p19, 'P19', '2:26', 'SHADOW: "Three out of ten. Was it really worth all that?"\nDEE: "Yes."', 'دفتر: 120 MIN. هیولای کوچک گوشه‌ی کاغذ. Dee دور 120 خط می‌کشد و محکم جواب می‌دهد: «آره.»'),
     (p20, 'P20', '2:40', '(no words)', 'صفحه‌ی خالی DAY 2 را پر می‌کند: written a day late (صداقت، نه کمال).'),
-    (p21, 'P21', '2:50', '(no words)', 'کلیپ واقعی: روز، می‌رود گوشی را برمی‌دارد. میز آفتابی رؤیا حالا واقعی است. یک نخ کوچک را لوله می‌کند و در جیبش می‌گذارد: دعوا واقعی بود، برای بعد.'),
-    (p22, 'P22', '3:02', 'SHADOW: "Tomorrow... we can\'t work like this."\nDEE: "We just did."', 'شب. هیولا اندازه‌ی گربه پایین تخت، خواب‌آلود. Dee جمله‌ی خودش را برمی‌گرداند و چراغ را خاموش می‌کند.'),
+    (p21, 'P21', '2:50', '(no words)', 'روز، Dee خوشحال گوشی را از اتاق دیگر برمی‌دارد. میز آفتابی رؤیا حالا واقعی است. یک نخ کوچک را لوله می‌کند و در جیبش می‌گذارد: دعوا واقعی بود، برای بعد.'),
+    (p22, 'P22', '3:02', 'SHADOW: "Tomorrow... we can\'t work like this."\nDEE: "I just did."', 'شب. هیولا اندازه‌ی گربه پایین تخت، خواب‌آلود. Dee جواب می‌دهد «من همین الان انجامش دادم» (من، نه ما: هیولا دشمن است) و چراغ را خاموش می‌کند.'),
     (p23, 'P23', '3:14', '(card, no voice)', 'کارت سیاه آخر: سؤال برای بیننده (همان سؤال کامنت).'),
-    (p24, 'P24', '3:20', '(no words)', 'اند اسکرین ۱۵ ثانیه با لوگوی جدید + دو ویدیوی بعدی. صدای زنگ نرم.'),
+    (p24, 'P24', '3:20', '(no words)', 'اند اسکرین ۱۵ ثانیه: فقط لوگو وسط صفحه (بدون کارت و متن). صدای زنگ نرم.'),
 ]
 
 # ---------------- boards ----------------
@@ -289,7 +304,7 @@ def board(cells, path):
     bd.save(path, quality=88)
 
 if __name__ == '__main__':
-    work, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True); sm = os.path.join(work, 'sm')
+    out = sys.argv[2]; os.makedirs(out, exist_ok=True); sm = None
     only = sys.argv[3].split(',') if len(sys.argv) > 3 else None
     cells = []
     for fn, tag, tm, line, note in BEATS:

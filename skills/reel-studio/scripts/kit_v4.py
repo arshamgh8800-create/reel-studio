@@ -48,6 +48,8 @@ def shoulders(cx, base, h, lean=0.0):
 def head_xy(cx, base, h, lean=0.0):
     y = base - h + 0.085 * h; return cx + lean * (base - y) / h, y
 
+ARMS = False          # user 17 Dec: the shadow has NO arms (head + body only); it only tempts and sometimes talks
+
 def _body_mask(cx, base, h, lean, arms):
     m = np.zeros((H, W), np.float32); y0 = base - h
     def X(xr, yr): y = y0 + yr * h; return cx + xr * h + lean * (base - y) / h, y
@@ -64,6 +66,7 @@ def _body_mask(cx, base, h, lean, arms):
     for side, s in (('l', sl), ('r', sr)):
         pts = arms.get(side)
         if pts is None:
+            if not ARMS: continue
             sx = -1 if side == 'l' else 1
             pts = [(s[0] + sx * 0.05 * h, s[1] + 0.2 * h), (s[0] + sx * 0.045 * h, s[1] + 0.40 * h)]
         if pts: _limb(m, [s] + list(pts), 0.052 * h, 0.026 * h)
@@ -266,3 +269,75 @@ def grade(fr, bright=1.0, cold=0.0, warm=0.0):
     if cold: fr[:] = fr * (1 - 0.35 * cold) + fr.mean(axis=2, keepdims=True) * np.array([1.25, 1.0, 0.8], np.float32) * 0.35 * cold
     if warm: fr[:] = fr * (1 - 0.25 * warm) + fr.mean(axis=2, keepdims=True) * np.array([0.8, 1.0, 1.25], np.float32) * 0.25 * warm
     return fr
+
+# ---------------- THE SHADOW v2 (user 17 Dec drawing): a floating smoke ghost ----------------
+# round head + a tail that tapers down and curls to one side, red oval eyes, crescent grin with jagged teeth, NO arms.
+# cx, base = x / y of the tail tip, h = full height (about the character's height), lean = px the head sits right of cx.
+GHOST_R = 0.26                                    # head radius / h
+
+def ghost_head(cx, base, h, lean=0.0):
+    R = GHOST_R * h; return cx + lean, base - h + R, R
+
+def _taper(m, pts, r0, r1, step=5):
+    pts = np.array(pts, np.float32); seg_l = np.hypot(*np.diff(pts, axis=0).T); L = seg_l.sum(); acc = 0
+    for (a, b), l in zip(zip(pts[:-1], pts[1:]), seg_l):
+        n = max(2, int(l / step))
+        for i in range(n):
+            f = i / n; x, y = a + (b - a) * f; k = (acc + l * f) / max(L, 1)
+            cv2.circle(m, P(x, y), max(1, int(r0 + (r1 - r0) * k ** 0.8)), 1, -1, cv2.LINE_AA)
+        acc += l
+
+_GN = {}
+def _ghost_noise():
+    if 'n' not in _GN:
+        rng = np.random.default_rng(5)
+        _GN['n'] = cv2.GaussianBlur(cv2.resize(rng.random((60, 28)).astype(np.float32), (W, H * 2), interpolation=cv2.INTER_CUBIC), (0, 0), 14)
+    return _GN['n']
+
+def smoke_ghost(fr, t, cx, base, h, lean=0.0, eyes=1.0, mouth=0.0, alpha=1.0, glow=1.0, tail=-1.0, gaze=(0.0, 0.0)):
+    """mouth 0 = closed grin, 1 = wide open (talk / laugh). tail = -1 curls left, +1 curls right. gaze = unit-ish (dx, dy): the face turns that way."""
+    if h < 8 or alpha <= 0: return None
+    hx, hy, R = ghost_head(cx, base, h, lean)
+    w1, w2 = 0.05 * h * math.sin(t * 1.7), 0.07 * h * math.sin(t * 1.3 + 1.1)          # the tail swims
+    tl = [(hx, hy), (hx + tail * 0.06 * h + w1 * 0.3, hy + 0.36 * h), (cx + tail * 0.17 * h + w1, base - 0.22 * h),
+          (cx + tail * 0.30 * h + w2, base)]
+    m = np.zeros((H, W), np.float32)
+    cv2.circle(m, P(hx, hy), int(R), 1, -1, cv2.LINE_AA); _taper(m, _catmull(tl, 10), R * 0.97, 2.0)
+    _composite(fr, t, m, h, base, alpha, glow, None, 0, fade=True)
+    # smoke inside: slow grey swirls drifting up
+    n = _ghost_noise(); off = int(t * 38) % H
+    sw = np.clip((n[off:off + H] - 0.45) * 3.2, 0, 1) * cv2.GaussianBlur(m, (0, 0), 6)
+    fr[:] = fr + sw[..., None] * np.array([20, 19, 24], np.float32) * alpha
+    hx0, hy0 = hx, hy; hx, hy = hx + 0.16 * R * gaze[0], hy + 0.16 * R * gaze[1]          # the face turns toward what it watches
+    # eyes: red ovals, slanted in (angry), glowing
+    ey = np.zeros((H, W), np.float32)
+    for sx in (-1, 1):
+        cv2.ellipse(ey, P(hx + sx * 0.40 * R, hy - 0.14 * R), P(0.19 * R, max(1, 0.27 * R * eyes)), -18 * sx, 0, 360, 1, -1, cv2.LINE_AA)
+    ey *= alpha
+    fr[:] = np.minimum(255, fr + cv2.GaussianBlur(ey, (0, 0), max(3, 0.09 * R))[..., None] * np.array([40, 40, 255], np.float32) * 1.6 * glow)
+    fr[:] = fr * (1 - ey[..., None]) + np.array([40, 40, 225], np.float32) * ey[..., None]
+    core = np.zeros((H, W), np.float32)
+    for sx in (-1, 1): cv2.ellipse(core, P(hx + sx * 0.40 * R, hy - 0.14 * R), P(0.08 * R, max(1, 0.13 * R * eyes)), -18 * sx, 0, 360, 1, -1, cv2.LINE_AA)
+    core = cv2.GaussianBlur(core, (0, 0), 0.04 * R)[..., None] * alpha; fr[:] = fr * (1 - core) + np.array([140, 150, 255], np.float32) * core
+    # crescent grin with jagged teeth (wider open when it talks / laughs)
+    op = clamp01(mouth); mw = 0.70 * R; my = hy + 0.30 * R
+    up = [(hx + mw * math.cos(a), my + 0.10 * R * math.sin(a) - 0.06 * R * (1 - abs(math.cos(a))) * 0) for a in np.linspace(math.pi, 0, 24)]
+    lo = [(hx + mw * math.cos(a), my + (0.24 + 0.30 * op) * R * math.sin(a)) for a in np.linspace(0, math.pi, 24)]
+    mm = np.zeros((H, W), np.float32); cv2.fillPoly(mm, [np.array([P(*p) for p in up + lo], np.int32)], 1, cv2.LINE_AA)
+    tm = np.zeros((H, W), np.float32); nt = 7
+    for i in range(nt):                                                              # upper teeth point down
+        a0 = math.pi * (1 - (i + 0.15) / nt); a1 = math.pi * (1 - (i + 0.85) / nt); am = (a0 + a1) / 2
+        x0, x1, xm = hx + mw * math.cos(a0), hx + mw * math.cos(a1), hx + mw * math.cos(am)
+        ytop = my + 0.10 * R * math.sin(am); L = (0.13 + 0.05 * op) * R * (0.55 + 0.45 * math.sin(am))
+        cv2.fillPoly(tm, [np.array([P(x0, ytop - 4), P(x1, ytop - 4), P(xm, ytop + L)], np.int32)], 1, cv2.LINE_AA)
+    for i in range(4):                                                               # a few lower teeth point up
+        am = math.pi * (0.22 + 0.56 * (i + 0.5) / 4); xm = hx + mw * math.cos(am); yb = my + (0.24 + 0.30 * op) * R * math.sin(am)
+        L = (0.08 + 0.06 * op) * R; d = 0.06 * R
+        cv2.fillPoly(tm, [np.array([P(xm - d, yb + 4), P(xm + d, yb + 4), P(xm, yb - L)], np.int32)], 1, cv2.LINE_AA)
+    tm *= mm; mm = mm * alpha; tm = tm * alpha
+    fr[:] = np.minimum(255, fr + cv2.GaussianBlur(mm, (0, 0), 0.08 * R)[..., None] * np.array([20, 20, 160], np.float32) * glow)
+    fr[:] = fr * (1 - mm[..., None]) + np.array([18, 14, 70], np.float32) * mm[..., None]
+    fr[:] = fr * (1 - tm[..., None]) + np.array([196, 200, 212], np.float32) * tm[..., None]
+    return dict(head=(hx0, hy0), head_r=R)
+
+def clamp01(v): return 0.0 if v < 0 else 1.0 if v > 1 else v

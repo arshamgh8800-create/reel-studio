@@ -101,5 +101,6 @@
   }
  ],
  "no_footage_reason": "",
- "refs": []
+ "refs": [],
+ "handoff": "17 Dec: EP1 v6 re-cut SENT (2:39, 1080p, all gates PASS; mp4 not in git, >100 MB). Re-cut script episodes/ep1_v6_recut.py (needs WORK/parts2.txt from the v5 render). Waiting his notes / upload."
 }

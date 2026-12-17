@@ -1,0 +1,71 @@
+{
+ "video": "/home/user/reel-studio/media/longs/ep1/ep1.mp4",
+ "kind": "long",
+ "sha256": "876b75c85896f7e6f61d3671c4b3b5b42d9353b6161e7f5021e910603dfc017a",
+ "checked": "2026-12-17T10:59:38",
+ "auto": {
+  "fails": [
+   "1 static stretch(es) > 4.0s (dead zones): [[181.5, 186.5]]"
+  ],
+  "warns": [
+   "no open-loop marker in the first 15% of the script"
+  ],
+  "info": {
+   "width": 1920,
+   "height": 1080,
+   "duration": 202.0,
+   "first_frame_luma": 123.9,
+   "still_runs": [
+    [
+     181.5,
+     186.5
+    ]
+   ],
+   "lufs": -13.77,
+   "silences": [],
+   "script": {
+    "banned_found": [],
+    "cliches_found": [],
+    "money_mentions": [],
+    "hook_first_sentence": "Format (user 16 Dec: he watched v3, many problems; \"rebuild EP1 with this formula\"): a short film told by PICTURE.",
+    "hook_words": 20,
+    "open_loop_in_first_15pct": [],
+    "questions": 2,
+    "word_count": 299
+   },
+   "hookscore": {
+    "hook": "Format (user 16 Dec: he watched v3, many problems; \"rebuild EP1 with this formula\"): a short film told by PICTURE.",
+    "checks": {
+     "LENGTH": {
+      "score": 0.0,
+      "detail": "20 words, 114 chars, ~7.3s spoken (want 5-12 words)"
+     },
+     "SPECIFICITY": {
+      "score": 100.0,
+      "detail": "2 concrete marker(s): 16, Dec"
+     },
+     "STAKES": {
+      "score": 20.0,
+      "detail": "0 tension marker(s) - nothing is at stake in this line"
+     },
+     "FRONTLOAD": {
+      "score": 100.0,
+      "detail": "payload at word 3"
+     },
+     "ADDRESS": {
+      "score": 35.0,
+      "detail": "third person, nobody in the room"
+     }
+    },
+    "weakest": "LENGTH",
+    "flags": [],
+    "score": 30.6,
+    "verdict": "WEAK"
+   }
+  }
+ },
+ "contact_sheet": "/home/user/reel-studio/media/longs/ep1/ep1_qa_sheet.jpg",
+ "hook_frames": "/home/user/reel-studio/media/longs/ep1/ep1_qa_hook.jpg",
+ "manual": null,
+ "status": "FAIL"
+}

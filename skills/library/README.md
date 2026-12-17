@@ -1,16 +1,15 @@
 # Content library - map + current status
 
-## STATUS (keep SHORT: only what is open; old lines -> `archive/project-history.md`) - 16 Dec 2026
-- NEW 17 Dec: BODY RIG (rule 5.9): every new video draws people with `rig.Actor` + shadow `rig.Shadow`, props held (sizes in hand lengths), `body_gate.py` (text) must PASS before a render; guide `skills/reel-studio/references/rig.md`, example `episodes/rig_demo_e.py`. startone posted as it is (old drawing). + LIP SYNC (`rig.voices`) + PHONE MOCAP (`mocap.py`, filming guide in rig.md): he can act hard moves on his phone.
-- NEW 16 Dec night: Short `startone` "IT STARTS WITH ONE" (smoking story, 41.5 s, 9:16) DONE + SENT, all gates PASS, no publish time yet (`media/shorts/startone/`, metadata inside). RULE: no real clips of his, subtitles only while characters talk. Credits ElevenLabs ~23.6k.
-- NEXT 1 = EP1 v4 REBUILD (now WITHOUT his real clips: P14-P21 must be redrawn) (16 Dec late: he did NOT upload v3; "rebuild EP1 with this formula"). Script v4 `scenarios/longs/ep1/script.md` (66 words, gate signed, HIS --approve missing). STORYBOARD sent: `media/longs/ep1/storyboard/` (6 boards, P1-P24, drawn by `episodes/ep1_v4_board.py` + parts `scripts/kit_v4.py`). WAITING his notes on the boards, then: approve -> voices (quote first) -> build -> gates. Short #17 (cut from EP1) waits for v4. Drive EP1 folder back to Restricted.
-- NEXT 2 = #18 BRAIN LAB cheap vs earned dopamine, proposed Sat 19 Dec (no-narrator test 2/3): read `archive/videos/short16/lessons.md` + rule 2.3 first; engine `later16v3_build.py`.
-- NEW 16 Dec (later chat): he WATCHED EP1 and found MANY problems -> wants the E&S Archives formula (`archive/references/esarchives-formula.md`, gap list sec. 8) for EP1 rework and every next episode. Answer: NOT uploaded -> EP1 rebuilt as v4 (see NEXT 1).
-- PENDING POSTS: #16 'LATER' (`media/shorts/glow16/`) SCHEDULED by him: Thu 17 Dec 03:00 (= DAY 5/66; pinned comments must say DAY 5, not 3/7). EP0 posted 15 Dec (his feedback in `archive/videos/ep0/feedback/`, read only on request).
-- CREDITS: ElevenLabs ~23.8k (Starter). vidIQ 4 left.
-- CHANNEL MAKEOVER: DONE 16 Dec. Final files `media/channel/`: logo.png = HIS NEW LOGO (16 Dec late: Dee head + humanoid shadow, red ring; old logos deleted, never use them; round copy `assets/profile.png`), banner.png, watermark.png (character only, transparent), about.md. He uploads them; YT handle should = @voidmind_srd.
-- OPEN: Drive `EP0_11.mp4`, `EP0_16b.MOV` -> remind him to set back to Restricted. Cast A/B test blocked until 200 IG followers.
-- Video list (the only one): `video-list.md`. Shorts posted log: `shorts/made.md`.
+## STATUS (keep SHORT: only what is open) - 17 Dec 2026
+- HANDOFF (17 Dec 19:50): smoking part 1 (startone v4) scheduled by him Fri 18 Dec 04:00. Best video so far for him: keep that method (same look, storyboard first 5.10).
+- PLAN to Fri 25 Dec: Shorts every other day 04:00 = Sat 19 SMOKING PART 2, Mon 21 ?, Wed 23 ?, Fri 25 ?. HE picks the topics. No long video in this plan (my suggestion).
+- NOW: smoking part 2 V2 `media/shorts/smoke2/smoke2_v2.mp4` (43.5 s, his notes fixed) DELIVERED 17 Dec, waiting for his OK; v1 rejected; publish Sat 19 Dec 04:00. Then topics for Mon 21 / Wed 23 / Fri 25 (his). Voice links are blocked from the session: he downloads + attaches them.
+- Long videos from HIS story: skill `story-to-long`.
+- EP1 v6 `media/longs/ep1/ep1.mp4` SENT 17 Dec: waiting for his notes + upload. Context line (4.1) starts EP2.
+- #16 `media/shorts/glow16/` was scheduled Thu 17 Dec 03:00 (DAY 5/66): check it went out.
+- Credits (last noted): ElevenLabs ~15.9k, vidIQ 4.
+- Remind him: set Drive `EP0_11.mp4`, `EP0_16b.MOV` back to Restricted.
+- Video list: `video-list.md`. Shorts posted log: `shorts/made.md`.
 
 ## Where everything is
 Filing table (one place per kind of thing): `SKILL.md` in this folder. Short version:

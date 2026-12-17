@@ -10,7 +10,10 @@ description: On-screen caption / subtitle rules for Voidmind_SRD videos (karaoke
   Words at ~40 % opacity; the spoken word snaps to 100 % white + bold. Text never moves. No full stops. Numbers as digits.
 - Position: Shorts top (~y 300 of 1920), clear of the right buttons and the bottom 300 px. Longs: 44-58 px at 1080p (x1.33 at 1440p), one band per video, never over the footage window or the meter.
 - Other modes for special cases: `sentence`, `grow`.
-- 66-day series (user 16 Dec, final): NO captions at all (not even the shadow's lines).
+- 66-day series AND every no-narrator story film (user 17 Dec, final): NO captions / subtitles at all, not even while a character speaks. Words on screen only as things in the scene (notebook, card, timer).
+- CONTEXT LINE (user 17 Dec, from EP2 on): where the viewer may not get what Dee feels / thinks / what is happening, ONE short line top-centre
+  (<= 8 words, present tense, e.g. "Day 3. The fight from last night won't stop."), hand-written font, white with soft shadow, fades in 0.3 s, 2.5-3.5 s on screen,
+  never while someone speaks, never repeats what the picture already says, max ~1 per 30 s. It is NOT a subtitle (no spoken words).
 
 ## 4.2 SILENT STORY text
 `ui.lit_words`: still line near the subject, words light up at 0.18-0.3 s/word; hold 0.35 s/word + 0.6 s (min 1.2 s). Enemy lines = glowing red (`plain: true` = old style).

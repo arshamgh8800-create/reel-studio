@@ -4,7 +4,7 @@ Cap Dee (cast5, limbs in face colour, pink phone in one hand) in dark minimal ro
 his REAL clips in frosted glass windows (rule 6.3), book cards, notebook pages, DAY n / 66 HUD, letterbox, grain.
 
   python3 style_e.py EPISODE.py WORK [still t ...]      EPISODE.py defines SHOTS, VO, SFX, TOT (see episodes/ep1_e.py)
-  -> WORK/<name>_v.mp4 (2560x1440, 24 fps, picture), WORK/<name>_mix.wav, WORK/<name>.mp4 (final), WORK/<name>_words.json
+  -> WORK/<name>_v.mp4 (1920x1080 / 1080x1920, 24 fps, crf 21 max 8 Mb/s: user 17 Dec 'all videos 1K, small file'), WORK/<name>_mix.wav, WORK/<name>.mp4 (final), WORK/<name>_words.json
 Clips are read from WORK/sm/<key>.mp4 (footage engine output scaled to 1280 px), voices from WORK/vo/<line>.wav.
 """
 import os, sys, json, math, subprocess, wave, importlib.util
@@ -80,11 +80,40 @@ def room_hall():
 def room_dark(lvl=10):
     return _base((1.0, 1.0, 1.06), lvl)
 
+
+# ---------------- DAY / MORNING light (user 17 Dec: day = a BRIGHT room, morning = the sun visible in Dee's window) ----------------
+WINDOWS = {'bed': (1270, 250, 290, 310), 'desk': (180, 230, 260, 300)}
+
+def daylight(bg, room, morning=False):
+    """relight a saved room: bright warm walls + furniture, sky in the window, the sun in it (low + orange in the morning)"""
+    tint = np.array([0.86, 0.97, 1.12], np.float32) if morning else np.array([0.97, 1.0, 1.05], np.float32)
+    out = (52 + bg * 2.7) * tint
+    if room in WINDOWS:
+        x, y, w, h = WINDOWS[room]; gx0, gy0, gx1, gy1 = x + 16, y + 16, x + w - 16, y + h - 16
+        sky = np.zeros((gy1 - gy0, gx1 - gx0, 3), np.float32); t = np.linspace(0, 1, gy1 - gy0)[:, None]
+        top, bot = (np.array([235, 200, 150.]), np.array([150, 205, 250.])) if morning else (np.array([245, 205, 140.]), np.array([250, 225, 190.]))
+        sky[:] = (top * (1 - t) + bot * t)[:, None, :].reshape(-1, 1, 3) if False else (top * (1 - t) + bot * t)[:, None, :]
+        out[gy0:gy1, gx0:gx1] = sky
+        sx, sy = (gx0 + int((gx1 - gx0) * 0.62), gy0 + int((gy1 - gy0) * 0.70)) if morning else (gx0 + int((gx1 - gx0) * 0.35), gy0 + int((gy1 - gy0) * 0.28))
+        glow = np.zeros((H, W), np.float32); cv2.circle(glow, (sx, sy), 70, 1, -1)
+        g = cv2.GaussianBlur(glow, (0, 0), 30); g[:gy0] = 0; g[gy1:] = 0; g[:, :gx0] = 0; g[:, gx1:] = 0
+        sun = np.array([120, 200, 255.]) if morning else np.array([200, 245, 255.])
+        out += g[..., None] * sun * 0.9
+        cv2.circle(out, (sx, sy), 38, tuple(float(v) for v in (np.array([150, 225, 255.]) if morning else np.array([225, 252, 255.]))), -1, cv2.LINE_AA)
+        bars = (46 * 2.7 + 52) * 0.8
+        cv2.line(out, (x + w // 2, gy0), (x + w // 2, gy1), (bars, bars * 0.95, bars * 0.9), 8); cv2.line(out, (gx0, y + h // 2), (gx1, y + h // 2), (bars, bars * 0.95, bars * 0.9), 8)
+        b = np.zeros((H, W), np.float32); cv2.fillPoly(b, [np.array([[gx0, gy0], [gx1, gy0], [gx1 + 260, FLOOR], [gx0 - 260, FLOOR]])], 1)
+        out += cv2.GaussianBlur(b, (0, 0), 45)[..., None] * (np.array([90, 170, 240.]) if morning else np.array([120, 160, 170.])) * 0.35
+    return np.clip(out, 0, 245).astype(np.float32)
+
 ROOMS = {}
 def bg_of(name):
     if name not in ROOMS:
         ROOMS[name] = {'bed': room_bed, 'bednight': lambda: room_bed(True), 'desk': room_desk, 'deskeve': lambda: room_desk(True),
-                       'hall': room_hall, 'dark': room_dark}[name]()
+                       'hall': room_hall, 'dark': room_dark,
+                       'bedday': lambda: daylight(room_bed(), 'bed'), 'bedmorning': lambda: daylight(room_bed(), 'bed', True),
+                       'deskday': lambda: daylight(room_desk(), 'desk'), 'deskmorning': lambda: daylight(room_desk(), 'desk', True),
+                       'hallday': lambda: daylight(room_hall(), 'hall')}[name]()
     return ROOMS[name]
 
 
@@ -417,8 +446,8 @@ if __name__ == '__main__':
     for pr in ps: pr.join()
     lst = os.path.join(work, 'parts.txt'); open(lst, 'w').write(''.join(f"file '{p_}'\n" for p_ in parts))
     v = os.path.join(work, f'{name}_v.mp4')
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-vf', ('scale=1080:1920:flags=lanczos' if VERT else 'scale=2560:1440:flags=lanczos'),
-                    '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', v], check=True)
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', v, '-i', os.path.join(work, f'{name}_mix.wav'), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-vf', ('scale=1080:1920:flags=lanczos' if VERT else 'scale=1920:1080:flags=lanczos'),
+                    '-c:v', 'libx264', '-crf', '21', '-preset', 'slow', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', v], check=True)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', v, '-i', os.path.join(work, f'{name}_mix.wav'), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart',
                     '-shortest', os.path.join(work, f'{name}.mp4')], check=True)
     print('done', os.path.join(work, f'{name}.mp4'))

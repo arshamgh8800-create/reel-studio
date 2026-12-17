@@ -1,0 +1,224 @@
+{
+ "video": "smoke2",
+ "kind": "short",
+ "title": "Seven Days Without One. Then \"Just One.\" #Shorts",
+ "candidates": [
+  {
+   "file": "media/shorts/smoke2/thumbs/thumb_A.jpg",
+   "concept": "lips",
+   "text": [],
+   "text_px": [],
+   "waive": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ],
+   "objects": [
+    {
+     "kind": "cartoon",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "file": "media/shorts/smoke2/thumbs/thumb_B.jpg",
+   "concept": "hesitate",
+   "text": [],
+   "text_px": [],
+   "waive": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ],
+   "objects": [
+    {
+     "kind": "cartoon",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "file": "media/shorts/smoke2/thumbs/thumb_C.jpg",
+   "concept": "offer",
+   "text": [],
+   "text_px": [],
+   "waive": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ],
+   "objects": [
+    {
+     "kind": "cartoon",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "file": "media/shorts/smoke2/thumbs/thumb_D.jpg",
+   "concept": "whisper",
+   "text": [],
+   "text_px": [],
+   "waive": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ],
+   "objects": [
+    {
+     "kind": "cartoon",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "file": "media/shorts/smoke2/thumbs/thumb_F.jpg",
+   "concept": "memory",
+   "text": [],
+   "text_px": [],
+   "waive": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ],
+   "objects": [
+    {
+     "kind": "cartoon",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "file": "media/shorts/smoke2/thumbs/thumb_G.jpg",
+   "concept": "seven-tally",
+   "text": [],
+   "text_px": [],
+   "waive": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ],
+   "objects": [
+    {
+     "kind": "cartoon",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "file": "media/shorts/smoke2/thumbs/thumb_H.jpg",
+   "concept": "two-hands",
+   "text": [],
+   "text_px": [],
+   "waive": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ],
+   "objects": [
+    {
+     "kind": "cartoon",
+     "box": [
+      0,
+      0,
+      1080,
+      1920
+     ]
+    }
+   ]
+  }
+ ]
+}

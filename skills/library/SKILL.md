@@ -36,7 +36,7 @@ description: The project's memory and filing system (Voidmind_SRD). Use at the S
 | old memory files (full history) | `archive/` (read only when something is missing) |
 | his feedback on a finished video, split by area (edit, motion, sound, voice, captions, script, footage, publish) | `archive/videos/<name>/feedback/0n-<area>.md` (index `archive/videos/README.md`) - NEVER read unless he asks |
 | his raw footage | Google Drive `66days` (never in the repo) |
-| anything about the website (plans, decisions, offers, pages, tech) | `skills/website-studio/` (its own filing table) |
+| archived, unused things (website, footage rules, extra IG skills, old logs) | `_archive/` - ONLY on his command |
 
 Names: `<name>` = short lowercase id (`wolf10`, `vs9`, `ep0`, `ep1`...), the same in scenarios, reels and media.
 

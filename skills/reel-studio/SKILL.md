@@ -6,7 +6,7 @@ description: Use for the user's Instagram reels / YouTube Shorts / TikToks (9:16
 # Reel Studio: Shorts workflow + engine (9:16, 1080x1920, 45-55 s - rule 2.3)
 
 Rules are split by topic - read only the ones the step needs:
-`skills/rules-core` (always) · `rules-script` (text) · `rules-voice` (voice + sound) · `rules-captions` · `rules-animation` (look, cast, editing, cover) · `rules-footage` (real clips).
+`skills/rules-core` (always) · `rules-script` (text) · `rules-voice` (voice + sound) · `rules-captions` · `rules-animation` (look, cast, editing, cover).
 Long videos: `skills/longform-studio`; the 66-day series: `skills/series-66`.
 
 PIPELINE: every Short runs through `/studio` (`scripts/studio.py`, rule 1.11) - the steps below are what its engines do.

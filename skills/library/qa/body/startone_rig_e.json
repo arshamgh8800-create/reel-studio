@@ -1,0 +1,88 @@
+{
+ "episode": "startone_rig_e.py",
+ "status": "PASS",
+ "sha256": "9a272d659566e5408ccb42b2e154776b10b6bdb84ccc60ea2aa9dc6557db09ec",
+ "fps": 4.0,
+ "issues": [
+  {
+   "level": "WARN",
+   "t0": 0.0,
+   "t1": 2.75,
+   "who": "lu",
+   "code": "too_small",
+   "msg": "face 112 px: too small to read on a phone (>= 115)"
+  },
+  {
+   "level": "WARN",
+   "t0": 0.0,
+   "t1": 2.75,
+   "who": "mo",
+   "code": "too_small",
+   "msg": "face 112 px: too small to read on a phone (>= 115)"
+  },
+  {
+   "level": "WARN",
+   "t0": 0.0,
+   "t1": 2.75,
+   "who": "ob_bg",
+   "code": "too_small",
+   "msg": "face 112 px: too small to read on a phone (>= 115)"
+  },
+  {
+   "level": "WARN",
+   "t0": 0.0,
+   "t1": 2.75,
+   "who": "ob_bg",
+   "code": "ui_zone",
+   "msg": "face under the Reels/Shorts buttons or caption zone"
+  },
+  {
+   "level": "WARN",
+   "t0": 0.0,
+   "t1": 2.75,
+   "who": "x_friend",
+   "code": "too_small",
+   "msg": "face 112 px: too small to read on a phone (>= 115)"
+  },
+  {
+   "level": "WARN",
+   "t0": 14.5,
+   "t1": 14.5,
+   "who": "moF",
+   "code": "ui_zone",
+   "msg": "face under the Reels/Shorts buttons or caption zone"
+  },
+  {
+   "level": "WARN",
+   "t0": 18.5,
+   "t1": 19.25,
+   "who": "moF",
+   "code": "ui_zone",
+   "msg": "face under the Reels/Shorts buttons or caption zone"
+  },
+  {
+   "level": "WARN",
+   "t0": 22.75,
+   "t1": 22.75,
+   "who": "deeG",
+   "code": "prop_belly",
+   "msg": "cig (r hand) sits on his belly - raise the hand (reach) or hold it outside the body"
+  },
+  {
+   "level": "WARN",
+   "t0": 30.0,
+   "t1": 30.0,
+   "who": "-",
+   "code": "no_lips",
+   "msg": "voice line 'dee1' has no lip sync - rig.voices(VO, dee=dee, shadow=sh)"
+  },
+  {
+   "level": "WARN",
+   "t0": 32.3,
+   "t1": 32.3,
+   "who": "-",
+   "code": "no_lips",
+   "msg": "voice line 'shadow4' has no lip sync - rig.voices(VO, dee=dee, shadow=sh)"
+  }
+ ]
+}

@@ -2,15 +2,15 @@
  "video": "ep1",
  "kind": "long",
  "meta": "/home/user/reel-studio/media/longs/ep1/metadata.md",
- "sha256": "a45873ae1ee4a129e5e271c74efdaf4b9a0930a1d9fa8c3cfb22ab5dee7c8465",
- "checked": "2026-12-16T20:36:07",
+ "sha256": "8b69f053dea3dd68506ce8e741c24d2ecac1e453d0be3229d5622923ca805fb0",
+ "checked": "2026-12-17T11:40:02",
  "fails": {},
  "warns": [],
  "info": {
   "titles": [
    [
     "A",
-    "Day 3 of 66: I Lost Before I Even Started"
+    "Day 3 of 66: One Look. Just One."
    ],
    [
     "B",
@@ -18,10 +18,10 @@
    ],
    [
     "C",
-    "Two Hours of Focus on a Day I Wanted to Quit"
+    "Three Out of Ten. Was It Worth It?"
    ]
   ],
-  "title_candidates": 9,
+  "title_candidates": 10,
   "candidates": [
    {
     "title": "My Phone Was In Another Room. My Head Wasn't.",
@@ -29,17 +29,23 @@
    },
    {
     "title": "Day 3 of 66: I Lost Before I Even Started",
-    "fails": []
-   },
-   {
-    "title": "The Voice That Says \"Start Tomorrow\"",
     "fails": [
-     "promise not in the video (misleading-metadata risk): ['say', 'voice'] not said in the script"
+     "promise not in the video (misleading-metadata risk): ['before', 'even', 'lost'] not said in the script"
     ]
    },
    {
-    "title": "I Hid My Phone. The Distraction Was in My Head.",
+    "title": "Day 3 of 66: One Look. Just One.",
     "fails": []
+   },
+   {
+    "title": "Three Out of Ten. Was It Worth It?",
+    "fails": []
+   },
+   {
+    "title": "I Hid My Phone. The Distraction Was in My Head.",
+    "fails": [
+     "promise not in the video (misleading-metadata risk): ['distraction', 'hid'] not said in the script"
+    ]
    },
    {
     "title": "Day 2 and 3 of 66: A Broken Machine and a Bad Morning",
@@ -49,26 +55,30 @@
    },
    {
     "title": "One Question That Got Me Back to My Desk",
-    "fails": []
+    "fails": [
+     "promise not in the video (misleading-metadata risk): ['got', 'question'] not said in the script"
+    ]
    },
    {
     "title": "9 Out of 10 Worries Never Happen. Mine Didn't Either.",
     "fails": [
-     "promise not in the video (misleading-metadata risk): ['9', \"didn't\", 'either'] not said in the script"
+     "promise not in the video (misleading-metadata risk): ['9', \"didn't\", 'either', 'mine'] not said in the script"
     ]
    },
    {
     "title": "I Missed One Day of Tracking. Here's Why It Didn't Matter.",
     "fails": [
-     "promise not in the video (misleading-metadata risk): [\"didn't\", \"here'\", 'matter', 'track'] not said in the script"
+     "promise not in the video (misleading-metadata risk): [\"didn't\", \"here'\", 'matter', 'miss', 'track'] not said in the script"
     ]
    },
    {
     "title": "Two Hours of Focus on a Day I Wanted to Quit",
-    "fails": []
+    "fails": [
+     "promise not in the video (misleading-metadata risk): ['quit', 'want'] not said in the script"
+    ]
    }
   ],
-  "desc_words": 244,
+  "desc_words": 240,
   "hashtags": [
    "discipline",
    "selfimprovement",
@@ -79,36 +89,28 @@
   "chapters": [
    [
     "0:00",
+    "Day two"
+   ],
+   [
+    "0:27",
     "Day three"
    ],
    [
-    "0:16",
-    "The rule"
+    "0:59",
+    "Did it happen?"
    ],
    [
-    "0:40",
-    "Monday"
+    "1:20",
+    "One look"
    ],
    [
-    "1:26",
-    "Tuesday"
-   ],
-   [
-    "3:01",
-    "The numbers"
-   ],
-   [
-    "3:21",
-    "My system"
-   ],
-   [
-    "3:41",
-    "Back to the phone"
+    "1:59",
+    "I just did"
    ]
   ],
   "tags": [
-   "66 days challenge",
    "day 3 of 66",
+   "66 days challenge",
    "discipline",
    "habits",
    "overthinking",
@@ -123,7 +125,7 @@
  },
  "status": "PASS",
  "manual": {
-  "critic_notes": "Cold read as viewer + misleading-metadata reviewer. A 'Day 3 of 66: I Lost Before I Even Started' = the cold open (shadow: you already lost) and the episode shows he came back; pairs with cover A (DAY 3. ALREADY LOST?) without repeating it. B 'My Phone Was In Another Room. My Head Wasn't.' = the DAY THREE chapter exactly; cover B adds the 91% study. C 'Two Hours of Focus on a Day I Wanted to Quit' = 120 min block on Day 3, true; cover C adds the shadow's 'start tomorrow'. Description: first 2 lines = the fight + phone/head contrast; honest numbers (focus 3/10, two lines); both sources named with journals; chapters match the shots (0:16, 0:40, 1:26, 3:01, 3:21, 3:41). Tags only about this video. IG first line = title B, one ask + save line; TikTok hook = the contrast. Bias used: curiosity gap / Zeigarnik (one question promised in the description). No money, no workplace, no partner named (fight stays vague).",
+  "critic_notes": "17 Dec v5 cold read as viewer + misleading-metadata reviewer. A \"Day 3 of 66: One Look. Just One.\" = the shadow's line at 2:02, Dee answers Not today; cover A (DAY 3. ALREADY LOST?) adds the stakes. B \"My Phone Was In Another Room. My Head Wasn't.\" = the whole film (phone out at 1:40, the thread loop in his head); cover B adds the 91% study. C \"Three Out of Ten. Was It Worth It?\" = the shadow's question at 2:21, answered Yes; cover C adds its Not today. Big swings: action quote / contrast / question. Description: first 2 lines = Day 2 he listened, Day 3 the voice; honest numbers (120 min, 2 urges, focus 3/10, Day 2 written a day late); both sources with journals; chapters match the v6 re-cut (0:00, 0:27, 0:59, 1:20, 1:59). Tags only this video, first = day 3 of 66. One ask (what your not-today voice says). Bias: curiosity gap. No money, no workplace, fight kept vague.",
   "scores": {
    "title": {
     "curiosity_gap": 9,
@@ -162,5 +164,5 @@
   }
  },
  "sign_errors": [],
- "signed": "2026-12-16T20:36:11"
+ "signed": "2026-12-17T11:40:02"
 }

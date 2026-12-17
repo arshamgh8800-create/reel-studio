@@ -1,0 +1,327 @@
+{
+ "video": "smoke2",
+ "kind": "short",
+ "title": "Seven Days Without One. Then \"Just One.\" #Shorts",
+ "checked": "2026-12-17T20:35:34",
+ "candidates": [
+  {
+   "file": "/home/claude/reel-studio/media/shorts/smoke2/thumbs/thumb_A.jpg",
+   "concept": "lips",
+   "text": [],
+   "fails": [],
+   "info": {
+    "size": [
+     1080,
+     1920
+    ],
+    "contrast": 54.1,
+    "contrast_168": 52.6,
+    "text_contrast": [],
+    "edge_ring_luma": 39.1,
+    "accent_share": 0.512,
+    "main_hues": 2,
+    "edge_density": 0.048,
+    "corner_edges": 0.032,
+    "faces": [],
+    "words": 0,
+    "title_overlap": 0.0
+   },
+   "score": 70.6,
+   "sha256": "8113d2894acfe5003a759dede1c830726789343b08d9b32175adb6a8fa768d72",
+   "waived": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ]
+  },
+  {
+   "file": "/home/claude/reel-studio/media/shorts/smoke2/thumbs/thumb_B.jpg",
+   "concept": "hesitate",
+   "text": [],
+   "fails": [],
+   "info": {
+    "size": [
+     1080,
+     1920
+    ],
+    "contrast": 52.3,
+    "contrast_168": 50.9,
+    "text_contrast": [],
+    "edge_ring_luma": 40.9,
+    "accent_share": 0.533,
+    "main_hues": 2,
+    "edge_density": 0.047,
+    "corner_edges": 0.035,
+    "faces": [],
+    "words": 0,
+    "title_overlap": 0.0
+   },
+   "score": 69.9,
+   "sha256": "ecc1b6500bead008325d32f821de55a317dba160f72a2b64371cfb6fab3c612d",
+   "waived": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ]
+  },
+  {
+   "file": "/home/claude/reel-studio/media/shorts/smoke2/thumbs/thumb_C.jpg",
+   "concept": "offer",
+   "text": [],
+   "fails": [],
+   "info": {
+    "size": [
+     1080,
+     1920
+    ],
+    "contrast": 49.9,
+    "contrast_168": 48.1,
+    "text_contrast": [],
+    "edge_ring_luma": 80.7,
+    "accent_share": 0.734,
+    "main_hues": 1,
+    "edge_density": 0.058,
+    "corner_edges": 0.072,
+    "faces": [],
+    "words": 0,
+    "title_overlap": 0.0
+   },
+   "score": 72.5,
+   "sha256": "e154c57df38b8b4dde9cb7cd8c696d29ad529a36d533a6baf056cb6b9a881a5a",
+   "waived": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ]
+  },
+  {
+   "file": "/home/claude/reel-studio/media/shorts/smoke2/thumbs/thumb_D.jpg",
+   "concept": "whisper",
+   "text": [],
+   "fails": [
+    "edges melt into DARK mode (ring luma 28): add a coloured bg / frame / light area",
+    "no strong accent colour (4.5% < 6%)"
+   ],
+   "info": {
+    "size": [
+     1080,
+     1920
+    ],
+    "contrast": 56.4,
+    "contrast_168": 54.9,
+    "text_contrast": [],
+    "edge_ring_luma": 28.2,
+    "accent_share": 0.045,
+    "main_hues": 2,
+    "edge_density": 0.052,
+    "corner_edges": 0.02,
+    "faces": [],
+    "words": 0,
+    "title_overlap": 0.0
+   },
+   "score": 58.6,
+   "sha256": "f60317d9bcd13be8e3fb06110d23d795dca15d5171d50084530d0ca4f01a3284",
+   "waived": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ]
+  },
+  {
+   "file": "/home/claude/reel-studio/media/shorts/smoke2/thumbs/thumb_F.jpg",
+   "concept": "memory",
+   "text": [],
+   "fails": [
+    "edges melt into DARK mode (ring luma 30): add a coloured bg / frame / light area",
+    "no strong accent colour (0.2% < 6%)"
+   ],
+   "info": {
+    "size": [
+     1080,
+     1920
+    ],
+    "contrast": 51.9,
+    "contrast_168": 51.0,
+    "text_contrast": [],
+    "edge_ring_luma": 29.7,
+    "accent_share": 0.002,
+    "main_hues": 1,
+    "edge_density": 0.074,
+    "corner_edges": 0.02,
+    "faces": [],
+    "words": 0,
+    "title_overlap": 0.0
+   },
+   "score": 51.5,
+   "sha256": "1e0b1cf32d77579bb43083d92f41e84a7278bc1c1cb6856e95a0f0bc7c41ca6e",
+   "waived": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ]
+  },
+  {
+   "file": "/home/claude/reel-studio/media/shorts/smoke2/thumbs/thumb_G.jpg",
+   "concept": "seven-tally",
+   "text": [],
+   "fails": [],
+   "info": {
+    "size": [
+     1080,
+     1920
+    ],
+    "contrast": 49.8,
+    "contrast_168": 45.8,
+    "text_contrast": [],
+    "edge_ring_luma": 166.0,
+    "accent_share": 0.808,
+    "main_hues": 1,
+    "edge_density": 0.055,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 0,
+    "title_overlap": 0.0
+   },
+   "score": 73.9,
+   "sha256": "a5b70fc69a576666fb96b7f4da8b36d9a0a194224a2f00d6cd0bea3ff6295a37",
+   "waived": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ]
+  },
+  {
+   "file": "/home/claude/reel-studio/media/shorts/smoke2/thumbs/thumb_H.jpg",
+   "concept": "two-hands",
+   "text": [],
+   "fails": [],
+   "info": {
+    "size": [
+     1080,
+     1920
+    ],
+    "contrast": 39.2,
+    "contrast_168": 36.7,
+    "text_contrast": [],
+    "edge_ring_luma": 89.2,
+    "accent_share": 0.888,
+    "main_hues": 1,
+    "edge_density": 0.029,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 0,
+    "title_overlap": 0.0
+   },
+   "score": 69.3,
+   "sha256": "5c1f2b6938567e71ba830f6a43d7fc7b2ced2a37993e64d9a666674f7528197e",
+   "waived": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ]
+  }
+ ],
+ "finalists": [
+  {
+   "file": "/home/claude/reel-studio/media/shorts/smoke2/thumbs/thumb_G.jpg",
+   "sha256": "a5b70fc69a576666fb96b7f4da8b36d9a0a194224a2f00d6cd0bea3ff6295a37",
+   "concept": "seven-tally",
+   "score": 73.9
+  }
+ ],
+ "errors": [],
+ "feed_mock": "/home/claude/reel-studio/media/shorts/smoke2/thumbs/smoke2_feedmock.jpg",
+ "status": "PASS",
+ "manual": {
+  "finalists": [
+   "thumb_G.jpg"
+  ],
+  "checks": {
+   "faceless_no_face_ear_neck_tattoo": true,
+   "payoff_not_revealed": true,
+   "no_money": true,
+   "readable_at_168px": true,
+   "timestamp_corner_clear": true,
+   "finalists_test_different_ideas": true,
+   "looked_at_feed_mock": true
+  },
+  "thumb_G.jpg": {
+   "scores": {
+    "clarity_in_1s_at_mobile_size": 9,
+    "curiosity_gap": 8,
+    "emotion": 8,
+    "feed_pop_dark_and_light": 8,
+    "title_synergy_not_repeat": 8,
+    "truthful_shown_in_video": 8,
+    "series_brand": 9,
+    "different_from_niche": 8
+   },
+   "critic_notes": "Yellow wall, six lines crossed by a burning cigarette, small Dee below. Nothing like part 1 (no red, monster or face close-up). Reads at 120 px: six of something, broken by a cigarette."
+  }
+ },
+ "sign_errors": [],
+ "signed": "2026-12-17T20:35:38"
+}

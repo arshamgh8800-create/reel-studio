@@ -18,13 +18,12 @@ ob.hold(0.0, 'r', 'cig', lit=True)           # prop IN the hand; size from rig.P
 ob.give(3.0, 'r', dee, 'r')                  # both hands meet at chest height, the prop changes hands at 3.0
 dee.reach(4.2, 6.2, 'r', 'mouth').drag(5.0, 5.8)   # IK: the filter goes to HIS lips, hand drawn in front of the face
 dee.key(6.5, 'shrug', mood='tired')          # any cast5 pose or a dict, reached with the profile's timing
-sh.emerge(1.0, 2.6).lean_to(3.4, 9.8, dee, 'ear_l').whisper(3.6, 5.0).touch(6.6, 9.5, 'auto', dee, 'shoulder_l')
+sh.emerge(1.0, 2.6).lean_to(3.4, 9.8, dee, 'ear_l').whisper(3.6, 5.0)
 
 def shot(t, u, d, c):
     fr = bg(t)
     sh.draw(fr, t)                           # 1. the shadow body (behind everyone)
     for a in (mo, lu, ob, dee): a.draw(fr, t)    # 2. actors, back row first
-    sh.draw_front(fr, t)                     # 3. the shadow hand that touches him (over him)
     return finish(fr, t)
 ```
 All times are GLOBAL episode seconds. Sides `l` / `r` = the character's own hands as drawn unflipped.
@@ -47,6 +46,20 @@ All times are GLOBAL episode seconds. Sides `l` / `r` = the character's own hand
 Automatic (no code): feet always on the floor (any pose), breathing, blinking, idle weight shift (lean around the
 feet, never sliding), head follow-through when moving, cups tip toward the mouth when drinking, the cigarette points
 out + down (away from face and body), a hand at the mouth / ear is drawn in front of the face.
+
+## Ready acting beats (`scripts/beats.py`) - use these first
+One line per piece of acting; each returns its END time, so they chain. Timing follows the character (Lu slow, Ob snappy).
+```python
+import beats
+t = beats.offer_cig(ob, dee, 0.5)        # pack out, tap one out, lean in / he looks, pulls back, reaches half way, takes it
+t = beats.light_up(dee, t)               # filter to lips, lighter to the tip, flame, first drag, exhale
+t = beats.cough(dee, t)                  # 3 coughs: bends, fist to mouth, smoke bursts
+beats.tempt(sh, dee, 2.0, 13.5)          # shadow: rise, beside his ear, whisper, hand on shoulder, lets go, sinks
+```
+All beats: offer_cig, light_up, drag, exhale, cough, refuse, scroll_phone, sigh, shrug, nod, shake_head, laugh, wave,
+drink, collapse_sit, look, tempt (shadow), gloat (shadow). Example scene: `episodes/beats_demo_e.py` (gate PASS).
+New beat = a function in beats.py built from rig moves (never pixels). Outside mocap libraries (CMU, Bandai Namco...) are 3D,
+realistic bodies, no prop/partner timing, and Bandai Namco is non-commercial: not used; our own beats + his phone mocap instead.
 
 ## Lip sync (automatic from the voice files)
 ```python
@@ -84,5 +97,14 @@ New prop = one row in `PROPS` + a few lines in `draw_prop()`; never draw a prop 
 runs it first and blocks the render on FAIL. FAIL: hand / prop cut by the frame, frame edge exactly at a joint,
 prop through a face, a face hidden behind someone standing still, sliding without walking, teleports, snapping poses,
 a hand that can't reach (says how many px to move), a hand-off with hands apart, nearer-but-smaller (perspective),
-the shadow's head or arm over his face. WARN: phone UI zones, faces too small for a phone, prop on the belly, edges.
+the shadow's head over his face. WARN: phone UI zones, faces too small for a phone, prop on the belly, edges.
 Workflow: write the scene -> gate -> fix the numbers it names -> gate PASS -> ONE sheet of stills -> build.
+
+## The shadow has NO arms (user 17 Dec, rule 5.2)
+Head + body only. Its moves: emerge, loom, lean_to (beside the ear), whisper, laugh, say (eyes pulse), retreat. `touch()` / `draw_front()` exist for old files but draw nothing.
+
+## THE SHADOW v2 = smoke ghost (user 17 Dec drawing)
+`sh = rig.Shadow(h=680 * dee_scale)` (h = Dee's height). Draw it BEFORE the actors. Moves:
+`sh.peek(t0, t1, dee)` (usual: out from behind his head, back at t1) · `lean_to(t0, t1, dee, 'ear_l')` · `whisper` · `laugh` (grin wide) ·
+`say` / `rig.voices(VO, shadow=sh)` (grin opens with the voice) · `emerge` / `retreat` / `loom`. Example + gate PASS: `episodes/ghost_demo_e.py`.
+MAIN MOVE: `sh.rise_over(t0, t1, dee)` - from behind his head, up like smoke, floats ABOVE him looking down (`look_at`), back behind at t1. Gate `shadow_hidden` FAILs if it stays hidden behind his head > 0.6 s.

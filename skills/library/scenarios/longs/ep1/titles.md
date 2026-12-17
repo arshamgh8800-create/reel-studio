@@ -1,7 +1,8 @@
 # EP1 title candidates (meta gate input, rule 2.6) - one per line, "- " prefix
 - My Phone Was In Another Room. My Head Wasn't.
 - Day 3 of 66: I Lost Before I Even Started
-- The Voice That Says "Start Tomorrow"
+- Day 3 of 66: One Look. Just One.
+- Three Out of Ten. Was It Worth It?
 - I Hid My Phone. The Distraction Was in My Head.
 - Day 2 and 3 of 66: A Broken Machine and a Bad Morning
 - One Question That Got Me Back to My Desk
