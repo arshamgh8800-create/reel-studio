@@ -3,10 +3,10 @@
  "kind": "story_long",
  "voice": "/home/user/reel-studio/skills/library/scenarios/longs/ep1/script.md",
  "scenario": "/home/user/reel-studio/skills/library/scenarios/longs/ep1/scenario.md",
- "voice_sha256": "bbcaec372fb364931fbb775c9d91937411896f1935cc4529fd747bdeec32e5ba",
+ "voice_sha256": "ac14dd86f15befdc56e619c65125d910b72078e91d64aba9e8e077c3c4b8cf0d",
  "scenario_sha256": "9990e61555a642a566611424a5e143df0f4c8388b22ae3b01e6a282d31bad6f7",
  "voice_text": "We can't work like this. Not today. Skip the page. Nobody's counting. Play it again. Just once. Wait until your head is quiet. Shh. We can't work like this. Rest today. Did this happen? No. Just one look. Then we work. Three out of ten. Was it worth it? Tomorrow... we can't work like this. We just did.",
- "checked": "2026-12-17T09:07:35",
+ "checked": "2026-12-17T09:15:07",
  "fails": [
   "humanizer finds: ['Uniform sentence length (variation 0.26)']"
  ],

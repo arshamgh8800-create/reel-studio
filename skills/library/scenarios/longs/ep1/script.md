@@ -4,6 +4,7 @@ Rules: `skills/library/archive/references/esarchives-formula.md`. The shadow = t
 never insults. It is big when he waits, small when he acts. Dee answers rarely. No narrator, no HUD, no chapter cards.
 Time + numbers live IN the scene (notebook page, wall clock, timer, tally). 100 % animation: NO real clips (user 17 Dec, rule 5.6b).
 Shadow = the humanoid smoky figure of the NEW LOGO (head, shoulders, long arms, red rim glow, red eyes). Red THREAD = the replayed fight.
+PACE (17 Dec, rule 5.6b): each beat below is built as 4-6 shots, a change every 1.5-2.5 s; only P10 (the low) and P22 (payoff) hold 3-4 s.
 Storyboard: one still per beat P1-P24 (`media/longs/ep1/storyboard/`). v3 kept as `script_v3_few_words.md`.
 
 ## Not today

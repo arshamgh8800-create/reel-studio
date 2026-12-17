@@ -44,6 +44,11 @@ First 3 s: the viewer SEES the distraction act (phone buzz: shake, light, sound)
 His own clips are OUT of every video from 16 Dec on (long, Short, series): not full screen, not in a small window, not as a proof insert.
 17 Dec (EP1 v4 boards): he FILMS NOTHING any more; the story is told only by animation. Real-life proof (his numbers) = things in the scene (notebook, timer, tally) + description / pinned comment text. Never write a shot list for him. We only take inspiration from the E&S films
 (`archive/references/esarchives-formula.md`). NO subtitles at all (user 17 Dec, rule 4.1).
+PACE (user 17 Dec, "faster so the eye never gets tired"): a change every 1.5-2.5 s (cut, camera move, character action or motion-graphic beat); no shot > 3 s without one.
+A story beat of 8-15 s = 4-6 shots (wide -> close-up -> object insert -> reaction), never one held still. Characters never stand frozen: rig beats
+(`beats.py`: breathe, blink, look, gesture, walk, tempt) so they feel real. MOTION GRAPHICS welcome when they ARE the story: threads that draw / snap,
+timer and tally that tick, notebook text that writes itself, shadow that grows / shrinks, light that spills, whip / match cuts between places.
+Only the planned emotional holds (the low, the payoff) may run 3-4 s, max 2 per video.
 Short canvas = 1080x1920: `STYLE_E_VERT=1`, engine `scripts/style_e.py` + `scripts/kit_v4.py` (logo-shaped shadow, thread, smoke) + episode file
 `episodes/startone_e.py` (cards, bust close-ups, aged Dee, party / street / living room). Gate kinds: `story_short` (script_gate + qa_gate, 30-58 s,
 first word may come late: the hook is the picture). Render is slow (~25 min, smoke): re-render only the shot you change (`render_range`).
