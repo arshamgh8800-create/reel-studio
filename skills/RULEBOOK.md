@@ -21,6 +21,7 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 ## Change log (newest first; older rows in `library/archive/project-history.md`)
 | date | rule | change |
 |---|---|---|
+| 17 Dec | 4.1 | CONTEXT LINE from EP2: one short top-centre line where the feeling / event is unclear (<= 8 words, max ~1 per 30 s, never over speech) |
 | 17 Dec | 5.1 | Export = 1K always (1920x1080 / 1080x1920), crf 21 max 8 Mb/s, small file |
 | 17 Dec | 5.3 | Day scenes = bright room; morning = sun visible in Dee's window (new rooms bedday/bedmorning/deskday/deskmorning/hallday) |
 | 17 Dec | 2.2 | 66-day: shadow = laziness monster = Dee's enemy; Dee fights back (fooled sometimes), says "I", never "we" |

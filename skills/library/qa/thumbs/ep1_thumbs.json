@@ -2,10 +2,10 @@
  "video": "ep1",
  "kind": "long",
  "title": "My Phone Was In Another Room. My Head Wasn't.",
- "checked": "2026-12-16T20:35:48",
+ "checked": "2026-12-17T10:35:05",
  "candidates": [
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_lost.jpg",
+   "file": "/tmp/claude-0/s/271366557289/scratchpad/thumbs/ep1_thumb_lost.jpg",
    "concept": "lost-before-start",
    "text": [
     "DAY 3.",
@@ -18,7 +18,7 @@
      720
     ],
     "contrast": 44.1,
-    "contrast_168": 39.9,
+    "contrast_168": 40.0,
     "text_contrast": [
      4.79,
      5.24
@@ -37,11 +37,11 @@
     "title_overlap": 0.0
    },
    "score": 66.9,
-   "sha256": "7b62dda4810fb9137681c9278894792a72877525f565e2c8c5320354917cc8d2",
+   "sha256": "c759746c925abd7f4af82235fcc282003650d92b20a7a45a6fcbb53f1436f2a7",
    "waived": []
   },
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_head.jpg",
+   "file": "/tmp/claude-0/s/271366557289/scratchpad/thumbs/ep1_thumb_head.jpg",
    "concept": "distraction-inside",
    "text": [
     "PHONE GONE.",
@@ -76,11 +76,11 @@
     "title_overlap": 0.5
    },
    "score": 64.3,
-   "sha256": "8f3d49fc166f9ba163117786adb8260939008f01a1614ce12f368bec9349079a",
+   "sha256": "1d0f93c8f53c4c4331d1b2035f80cb74eb2a46fe1d33d42dbcba58f8ad7bdf98",
    "waived": []
   },
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_min42.jpg",
+   "file": "/tmp/claude-0/s/271366557289/scratchpad/thumbs/ep1_thumb_min42.jpg",
    "concept": "real-number",
    "text": [
     "42 MIN",
@@ -114,11 +114,11 @@
     "title_overlap": 0.0
    },
    "score": 70.9,
-   "sha256": "179bd7e405a413276bd4321f5733226ef28436a43e28d872b0742478abb947b9",
+   "sha256": "3226b4aefb8754b01a225dcc8ee7a8c7bdc75fed9f0241d1c72e38d58ca3bdf4",
    "waived": []
   },
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_lines.jpg",
+   "file": "/tmp/claude-0/s/271366557289/scratchpad/thumbs/ep1_thumb_lines.jpg",
    "concept": "tally-proof",
    "text": [
     "2 LINES.",
@@ -132,16 +132,16 @@
      1280,
      720
     ],
-    "contrast": 43.9,
-    "contrast_168": 41.6,
+    "contrast": 56.6,
+    "contrast_168": 55.1,
     "text_contrast": [
      12.41,
      1.59
     ],
     "edge_ring_luma": 198.0,
-    "accent_share": 0.687,
+    "accent_share": 0.669,
     "main_hues": 1,
-    "edge_density": 0.059,
+    "edge_density": 0.04,
     "corner_edges": 0.0,
     "faces": [],
     "words": 4,
@@ -151,12 +151,12 @@
     ],
     "title_overlap": 0.0
    },
-   "score": 66.6,
-   "sha256": "4f771be4d9b36d26444d295c63a5699eae71696167a5ebafdc1860ceb1fc4bbb",
+   "score": 75.7,
+   "sha256": "64f416bb2dae13ff0fcc973bd536030085eb3536c7d8cbe8ff89c35a50d8f538",
    "waived": []
   },
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_never.jpg",
+   "file": "/tmp/claude-0/s/271366557289/scratchpad/thumbs/ep1_thumb_never.jpg",
    "concept": "worry-study",
    "text": [
     "91%",
@@ -169,7 +169,7 @@
      720
     ],
     "contrast": 40.2,
-    "contrast_168": 36.3,
+    "contrast_168": 36.2,
     "text_contrast": [
      8.95,
      9.02
@@ -187,16 +187,16 @@
     ],
     "title_overlap": 0.0
    },
-   "score": 68.5,
-   "sha256": "b0a8c47157d53c1bbc892fe9178cb4e825f278354ecd60c7a27a535897fe732a",
+   "score": 68.4,
+   "sha256": "85607254bd75b0eec3a60931c2b3f470f2beb4e37c5cb01bbedf76eacdd59ce9",
    "waived": []
   },
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_tomorrow.jpg",
-   "concept": "the-shadow-says-tomorrow",
+   "file": "/tmp/claude-0/s/271366557289/scratchpad/thumbs/ep1_thumb_tomorrow.jpg",
+   "concept": "the-shadow-says-not-today",
    "text": [
-    "START",
-    "TOMORROW"
+    "NOT",
+    "TODAY."
    ],
    "fails": [],
    "info": {
@@ -204,52 +204,52 @@
      1280,
      720
     ],
-    "contrast": 57.5,
-    "contrast_168": 54.1,
+    "contrast": 63.3,
+    "contrast_168": 60.5,
     "text_contrast": [
-     12.44,
-     12.66
+     12.42,
+     12.43
     ],
-    "edge_ring_luma": 60.8,
-    "accent_share": 0.119,
+    "edge_ring_luma": 65.6,
+    "accent_share": 0.193,
     "main_hues": 1,
-    "edge_density": 0.054,
-    "corner_edges": 0.008,
+    "edge_density": 0.05,
+    "corner_edges": 0.009,
     "faces": [],
     "words": 2,
     "text_ratio": [
-     0.151,
-     0.101
+     0.157,
+     0.157
     ],
     "title_overlap": 0.0
    },
-   "score": 68.3,
-   "sha256": "f00cc1a550581375536b8d296d3b732812a77ac88a54b0317d97c581da80c184",
+   "score": 78.3,
+   "sha256": "8506f6bb168df93a73efdb511f094279a89c25d7c247171591a6ab247a776ec2",
    "waived": []
   }
  ],
  "finalists": [
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_never.jpg",
-   "sha256": "b0a8c47157d53c1bbc892fe9178cb4e825f278354ecd60c7a27a535897fe732a",
-   "concept": "worry-study",
-   "score": 68.5
-  },
-  {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_tomorrow.jpg",
-   "sha256": "f00cc1a550581375536b8d296d3b732812a77ac88a54b0317d97c581da80c184",
-   "concept": "the-shadow-says-tomorrow",
-   "score": 68.3
-  },
-  {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_thumb_lost.jpg",
-   "sha256": "7b62dda4810fb9137681c9278894792a72877525f565e2c8c5320354917cc8d2",
+   "file": "/tmp/claude-0/s/271366557289/scratchpad/thumbs/ep1_thumb_lost.jpg",
+   "sha256": "c759746c925abd7f4af82235fcc282003650d92b20a7a45a6fcbb53f1436f2a7",
    "concept": "lost-before-start",
    "score": 66.9
+  },
+  {
+   "file": "/tmp/claude-0/s/271366557289/scratchpad/thumbs/ep1_thumb_never.jpg",
+   "sha256": "85607254bd75b0eec3a60931c2b3f470f2beb4e37c5cb01bbedf76eacdd59ce9",
+   "concept": "worry-study",
+   "score": 68.4
+  },
+  {
+   "file": "/tmp/claude-0/s/271366557289/scratchpad/thumbs/ep1_thumb_tomorrow.jpg",
+   "sha256": "8506f6bb168df93a73efdb511f094279a89c25d7c247171591a6ab247a776ec2",
+   "concept": "the-shadow-says-not-today",
+   "score": 78.3
   }
  ],
  "errors": [],
- "feed_mock": "/tmp/claude-0/s/214328449491/scratchpad/thC/ep1_feedmock.jpg",
+ "feed_mock": "/tmp/claude-0/s/271366557289/scratchpad/thumbs/ep1_feedmock.jpg",
  "status": "PASS",
  "manual": {
   "ep1_thumb_lost.jpg": {
@@ -279,7 +279,7 @@
    }
   },
   "ep1_thumb_tomorrow.jpg": {
-   "critic_notes": "C v2 (user 16 Dec): the red-eyed shadow looms in from the left, its arm hangs over Dee, a yellow speech bubble from its head says START TOMORROW, Dee stands stunned (shock face). The villain SAYS the line = the exact story beat; the biggest, most dramatic of the 3; yellow bubble pops in dark and light, reads at 168 px.",
+   "critic_notes": "C v3 (17 Dec, script v4.2): the FIXED logo-shaped shadow (rule 5.2) looms from the left, its arm over stunned Dee, yellow bubble NOT TODAY. = its first line (0:10) and the line Dee turns back on it (2:07). Biggest, most dramatic; reads at 168 px in dark and light feed mock.",
    "scores": {
     "clarity_in_1s_at_mobile_size": 9,
     "curiosity_gap": 9,
@@ -300,8 +300,13 @@
    "finalists_test_different_ideas": true,
    "looked_at_feed_mock": true
   },
-  "vidiq_after_upload": {}
+  "vidiq_after_upload": {},
+  "finalists": [
+   "ep1_thumb_lost.jpg",
+   "ep1_thumb_never.jpg",
+   "ep1_thumb_tomorrow.jpg"
+  ]
  },
  "sign_errors": [],
- "signed": "2026-12-16T20:35:58"
+ "signed": "2026-12-17T10:35:18"
 }

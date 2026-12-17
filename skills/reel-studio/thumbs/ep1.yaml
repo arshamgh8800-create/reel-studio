@@ -107,56 +107,38 @@ candidates:
     x: 2050
     bottom: 1180
 - name: tomorrow
-  concept: the-shadow-says-tomorrow
+  concept: the-shadow-says-not-today
   bg:
   - 52
   - 52
   - 66
   items:
   - shadow:
-      cx: 470
+      cx: 640
       base: 1500
-      size: 2.2
-      lean: 300
-      arm:
-      - - 860
-        - 800
-        - 105
-      - - 1280
-        - 640
-        - 80
-      - - 1700
-        - 580
-        - 58
-      - - 2000
-        - 580
-        - 44
-      - - 2100
-        - 610
-        - 38
-      claws:
-      - - 2050
-        - 675
-        - 58
-      - - 2110
-        - 690
-        - 54
-      - - 2170
-        - 672
-        - 48
-      claw_ang: 8
+      h: 1500
+      lean: 120
+      arms:
+        r:
+        - - 1250
+          - 820
+        - - 1700
+          - 760
+        - - 1880
+          - 740
+        l: []
   - bubble:
-    - - START
-      - 290
+    - - NOT
+      - 300
       - ink
-    - - TOMORROW
-      - 290
+    - - TODAY.
+      - 300
       - ink
     box:
     - 960
     - 30
-    - 2260
-    - 500
+    - 2380
+    - 620
     tail:
     - 880
     - 420
