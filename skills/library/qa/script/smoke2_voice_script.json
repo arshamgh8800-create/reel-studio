@@ -1,0 +1,72 @@
+{
+ "name": "smoke2_voice",
+ "kind": "story_short",
+ "voice": "/home/claude/reel-studio/skills/library/scenarios/shorts/smoke2_voice.md",
+ "scenario": "/home/claude/reel-studio/skills/library/scenarios/shorts/smoke2.md",
+ "voice_sha256": "630c1871d070602bceebf9e933bbcff8a8d598c918ef6715451b3bffb9258826",
+ "scenario_sha256": "e818233bee55a945d71a644f32c9514ef5081dcfa851be8df88ff6c3c7bee281",
+ "voice_text": "Why can't you quit? You're losing everything. No. But I'm still here. Just one. You earned it. But wait. Once, I did seven whole days without one. So maybe I can quit.",
+ "checked": "2026-12-17T20:14:54",
+ "fails": [],
+ "warns": [
+  "no --refs: originality not checked (fine only when nothing was used as inspiration)"
+ ],
+ "info": {
+  "words": 32,
+  "est_seconds": 53.3,
+  "lines": 5,
+  "hook": "Why can't you quit? You're losing everything.",
+  "hookscore": 87.0,
+  "hook_weakest": "SPECIFICITY",
+  "hook_options": 3,
+  "hook_option_scores": [
+   [
+    87.0,
+    "Why can't you quit? You're losing everything.",
+    true
+   ],
+   [
+    55.4,
+    "Three in the morning, and you want one butt?",
+    false
+   ],
+   [
+    51.8,
+    "Why did you start again after seven days?",
+    false
+   ]
+  ],
+  "first_rehook_s": 20.0,
+  "rehook_gaps": []
+ },
+ "status": "PASS",
+ "manual": {
+  "critic_notes": "Cold read: the picture opens on a shaking hand in a full ashtray, then he asks himself why he cannot quit - stake is clear in 3 s. Cough, three coins and an empty fridge show the cost without words. The shadow answers 'still here' (enemy visible). Dark TV brings back part 1. The counted week shrinks the shadow, 'just one' blows it up: the mechanism is readable with sound off. The pause with the butt is the open question; ending is a small honest step, not a victory speech.",
+  "scores": {
+   "hook_stops_the_thumb": 8,
+   "open_loop_strength": 8,
+   "retention_every_beat": 8,
+   "clarity_one_idea": 9,
+   "originality_our_angle": 8,
+   "value_mechanism_plus_tool": 8,
+   "ending": 8,
+   "honesty_only_real": 9
+  },
+  "checks": {
+   "sound_off_works_hook_on_screen": true,
+   "payoff_closes_the_hook_loop": true,
+   "every_fact_checked_with_source": true,
+   "only_his_real_life_nothing_dramatised": true,
+   "no_filler_beat_left": true,
+   "new_technique_tried_or_named": true,
+   "one_comment_ask_only": true,
+   "parts_library_used": true
+  }
+ },
+ "sign_errors": [],
+ "signed": "2026-12-17T20:14:54",
+ "user_approved": {
+  "quote": "\u0628\u0633\u0627\u0632. \u0633\u06cc\u06af\u0627\u0631 2 \u0631\u0648 . \u062a\u0623\u06cc\u06cc\u062f\u0647 (17 Dec 20:14)",
+  "at": "2026-12-17T20:14:54"
+ }
+}
