@@ -19,7 +19,9 @@ description: Visual rules for Voidmind_SRD videos - the UI-explainer look (cards
 
 ## 5.2 The cast (4 fixed characters + THE SHADOW, ONE look: the line cast of `cast5.py`)
 - FIXED FOREVER (user 17 Dec): Mo, Dee, Ob, Lu + the shadow (logo-shaped smoky man, red eyes + red rim: `kit_v4.shadow_man` / `rig.Shadow`).
-  THE SHADOW HAS NO ARMS (user 17 Dec): head + body only, never hands or gestures; it only tempts (rises, leans to his ear, whispers, laughs) and sometimes talks (eyes pulse). No new characters, no redesigns; extras only as `cast.EXTRAS` in the background.
+  THE SHADOW v2 (user 17 Dec, his drawing): a FLOATING SMOKE GHOST about the size of the character - round head, tail tapering down
+  and curling, black smoke body, red oval eyes, crescent grin with jagged teeth, NO ARMS. It only tempts and sometimes talks (grin opens).
+  Usual entrance: out from BEHIND the boy's head (`sh.peek(t0, t1, dee)`), back behind it at the end. Code: `rig.Shadow` -> `kit_v4.smoke_ghost`. No new characters, no redesigns; extras only as `cast.EXTRAS` in the background.
 - Mo / Dee / Ob / Lu: names, looks, roles fixed (`references/cast.md`). Dee = the viewer / the user in the 66-day series.
 - DEE = the user in the 66-day series = the CAP Dee in STYLE E (5.1). Others = `cast.EXTRAS`, never new leads.
 - Cast in >= half the scenes of a Short and on the cover.
@@ -68,7 +70,7 @@ first word may come late: the hook is the picture). Render is slow (~25 min, smo
 - Longs: >= 6 candidates with 6 different ideas in `thumbs/<name>.yaml` -> `scripts/thumbkit.py` (1280x720 from 2560x1440) -> 3 finalists.
 - Design: max 4 words; headline >= 14 % height, smallest >= 8 %; contrast >= 4.5:1 (also at 168 px); nothing touches the edge / collides; coloured background that doesn't melt into YouTube dark or light mode;
   1 accent, max 3 colours; nothing in the bottom-right timestamp corner; no real face (cartoon cast ok); no money / clickbait; adds to the title (<= 50 % shared words); never reveals the payoff; true to the video.
-- STORY COVER (user 16 Dec, EP1 C): show the villain SAYING the temptation - the red-eyed shadow looms over Dee from one side (no arms, rule 5.2),
+- STORY COVER (user 16 Dec, EP1 C): show the villain SAYING the temptation - the smoke ghost (rule 5.2) peeks over Dee's shoulder,
   the words in its speech bubble (thumbkit items `shadow:` + `bubble:`, yellow bubble = the accent), Dee stunned. Words inside a bubble = allowed by the gate.
 - `python3 skills/reel-studio/scripts/thumb_gate.py spec.json` -> critic on the feed mock (every score >= 8) -> `--sign manual.json` -> PASS in `qa/thumbs/`.
 - After upload: `vidiq_score_thumbnail` each finalist (< 60 -> replace); YouTube Test & compare (winner = watch time), log it in `metadata.md`.
@@ -82,7 +84,7 @@ Rule 1.10. `/reel-critic` on ONE contact sheet + first 3 s + sound; re-render on
 - Props are HELD: `hold()` puts them in a hand, size from `rig.PROPS` in hand lengths (cigarette = 1.1 hands, not bigger).
   Hand to mouth / ear / another person = `reach()` (IK, fixed bone lengths); passing = `give()`; moving = `walk()` (feet planted).
 - Each character moves in his own way (`rig.PROFILES`: Dee steady, Mo bouncy, Ob snappy + fidgety, Lu slow + smooth);
-  the shadow floats, leans BESIDE his ear, whispers / laughs, never covers his face (no arms, rule 5.2).
+  the shadow (smoke ghost) peeks from behind his head, floats, leans BESIDE his ear, whispers / laughs, never covers his face (rule 5.2).
 - Framing: show a limb whole or cut it mid-limb, never at a wrist / elbow / knee; hands and props inside the frame.
 - Acting = `beats.py` first (offer_cig, light_up, drag, cough, refuse, scroll_phone, sigh, tempt...): one line per beat; write a new beat
   only when none fits, and add it to beats.py for next time.
