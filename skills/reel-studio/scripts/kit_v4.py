@@ -48,6 +48,8 @@ def shoulders(cx, base, h, lean=0.0):
 def head_xy(cx, base, h, lean=0.0):
     y = base - h + 0.085 * h; return cx + lean * (base - y) / h, y
 
+ARMS = False          # user 17 Dec: the shadow has NO arms (head + body only); it only tempts and sometimes talks
+
 def _body_mask(cx, base, h, lean, arms):
     m = np.zeros((H, W), np.float32); y0 = base - h
     def X(xr, yr): y = y0 + yr * h; return cx + xr * h + lean * (base - y) / h, y
@@ -64,6 +66,7 @@ def _body_mask(cx, base, h, lean, arms):
     for side, s in (('l', sl), ('r', sr)):
         pts = arms.get(side)
         if pts is None:
+            if not ARMS: continue
             sx = -1 if side == 'l' else 1
             pts = [(s[0] + sx * 0.05 * h, s[1] + 0.2 * h), (s[0] + sx * 0.045 * h, s[1] + 0.40 * h)]
         if pts: _limb(m, [s] + list(pts), 0.052 * h, 0.026 * h)
