@@ -1,18 +1,18 @@
 {
  "video": "/home/user/reel-studio/media/shorts/startone/startone_rig.mp4",
  "kind": "story_short",
- "sha256": "551342e14a3865983dcbe0576ab12aecfd74ac8164b03022717c345b1f4f82ce",
- "checked": "2026-12-17T09:37:44",
+ "sha256": "364423539c11c599277eb9c26d70e5fa0f7194092bd19ab67b4e38df6d8e819d",
+ "checked": "2026-12-17T09:39:56",
  "auto": {
   "fails": [],
   "warns": [],
   "info": {
    "width": 1080,
    "height": 1920,
-   "duration": 41.5,
-   "first_frame_luma": 56.3,
+   "duration": 41.52,
+   "first_frame_luma": 56.4,
    "still_runs": [],
-   "lufs": -13.81,
+   "lufs": -13.83,
    "silences": [],
    "last_word_t": 34.25,
    "script": {
@@ -98,6 +98,6 @@
   "new_technique_tried_or_named": true
  },
  "status": "PASS",
- "signed": "2026-12-17T09:38:05",
+ "signed": "2026-12-17T09:39:56",
  "sign_errors": []
 }
