@@ -121,6 +121,18 @@ def cmd_status(a):
     return nxt
 
 
+def body_gate(P):
+    """rule 5.9: a STYLE E episode drawn with rig.py must pass body_gate.py (text only) BEFORE the full render"""
+    import re as _re
+    m = _re.search(r'([\w./-]+_e\.py)', P.get('build_cmd', '')) ; ep = P.get('episode_py') or (m.group(1) if m else None)
+    if not ep: return
+    path = ep if os.path.isabs(ep) else os.path.normpath(os.path.join(HERE, ep))
+    if not os.path.exists(path) or 'import rig' not in open(path).read():
+        print(f'body gate: skipped ({os.path.basename(path)} does not use rig.py - legacy drawing, rule 5.9 needs rig for new videos)'); return
+    r = subprocess.run([sys.executable, 'body_gate.py', path], cwd=HERE)
+    if r.returncode: sys.exit('BLOCKED: body gate FAIL - fix the lines above (numbers, not stills), run body_gate.py again, then build')
+
+
 def run(P, stage):
     n = P['name']
     if stage == 'script':
@@ -158,6 +170,7 @@ def run(P, stage):
             if os.path.exists(out) and out != P['video_hq']: shutil.copy(out, P['video_hq'])
         else:
             if not P.get('build_cmd'): sys.exit('set "build_cmd" in the manifest (longs: ' + EPKIT + ')')
+            body_gate(P)
             subprocess.run(P['build_cmd'].format(work=P['work'], name=n), shell=True, cwd=HERE, check=True)
         if not os.path.exists(P['video_hq']): sys.exit(f'build made no {P["video_hq"]}')
         py('qa_gate.py', P['video_hq'], '--kind', P['kind'], '--words', R(P['words']), '--script', R(P['voice_script']), '--out', P['work'])

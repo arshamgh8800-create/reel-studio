@@ -398,6 +398,7 @@ def audio(EP, work, name):
 
 
 if __name__ == '__main__':
+    os.environ['STYLE_E_WORK'] = sys.argv[2]          # rig.py lip sync reads WORK/vo/<line>.wav
     EP = load_episode(sys.argv[1]); work = sys.argv[2]; name = os.path.splitext(os.path.basename(sys.argv[1]))[0]
     if len(sys.argv) > 3 and sys.argv[3] == 'still':
         clips = Clips(os.path.join(work, 'sm')); os.makedirs(os.path.join(work, 'stills'), exist_ok=True)
