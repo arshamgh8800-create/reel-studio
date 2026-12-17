@@ -10,10 +10,9 @@ A "no" means fix it first. Rule numbers point to the full rule. New mistake from
 - [ ] Voice pauses tight: none over 0.4 s mid-video (`retime.py`); long pace about 160 wpm after tightening (2.3).
 
 ## Picture + pace
-- [ ] No empty or placeholder frame anywhere: every "glass window" shows a REAL clip, never a "YOUR CLIP" tile (5.6). EP0 0:07 was empty.
+- [ ] No empty or placeholder frame anywhere. No real footage of his, ever: 100 % animation (5.6b).
 - [ ] Something new on screen at least every 3-4 s (a cut, a pop-in, a punch-in, a caption change); no static wait (5.6).
 - [ ] Captions <= 38 characters per phrase, never cut off at the edge; text inside the safe area.
-- [ ] Real clips: crop shows the subject (no ceiling / floor), graded, no face / ear / neck tattoo (6.3 footage engine PASS).
 - [ ] No prices, balances or money on screen. No other creators' clips or thumbnails, except a short TV glimpse with credit.
 - [ ] End screen = empty page + channel logo in the centre only, 15 s hold, no boxes (he adds cards in YouTube Studio) (5.6).
 

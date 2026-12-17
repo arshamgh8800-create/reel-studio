@@ -7,7 +7,7 @@ description: Use for the user's long YouTube videos (16:9, 2K, 6-12 min) on Void
 
 PIPELINE: every long / episode runs through `/studio` (`skills/reel-studio/scripts/studio.py`, rule 1.11): script -> footage -> voice + build -> package -> export, each engine gated.
 
-Rules: `skills/rules-core` (always), `rules-script`, `rules-voice`, `rules-captions`, `rules-animation` (CALM long style), `rules-footage`.
+Rules: `skills/rules-core` (always), `rules-script`, `rules-voice`, `rules-captions`, `rules-animation` (CALM long style).
 The running long series = the 66-day series -> `skills/series-66/SKILL.md` (episode workflow) + `skills/library/longs/66-days/`.
 Other long ideas (old L1-L14, Monk Mode scenario ready) are in `skills/library/ideas.md`.
 
@@ -19,7 +19,7 @@ Other long ideas (old L1-L14, Monk Mode scenario ready) are in `skills/library/i
 - **Structure:** hook + promise in the first 10 s, intro under 30 s, chapters of 1-3 min, each opens with a chapter change
   (background switch / chapter card); every chapter has its own loop chain inside the big loop; re-hook every 45-60 s;
   mini-recap + reason to keep watching before each new chapter; ending = strong line + question + channel card.
-- **Pace:** calm style (see rules-animation): one visual per 4-8 s, slow motion only; alternate footage window -> card / chart -> cast moment.
+- **Pace:** calm style (see rules-animation): one visual per 4-8 s, slow motion only; alternate card / chart -> cast moment (no real footage, 5.6b).
 - **Voice:** `speed: 1.0`, ~130-140 wpm, in parts at chapter boundaries (rules-voice). Cost check: ~890 credits per minute.
 - **Before delivering:** contact sheet at ~1 frame / 4 s (ONE image), fix layout bugs; `reel-critic` only if the user asks.
 - **Thumbnail:** 1280x720 from a 2560x1440 render, 3-4 big words, a cast character or one object, no payoff.

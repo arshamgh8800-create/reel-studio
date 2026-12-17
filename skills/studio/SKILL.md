@@ -10,7 +10,7 @@ One manifest per video: `skills/library/projects/<name>.json` (paths, clips, bui
 | # | engine | raw material in | output | gate (hook-enforced) | rule |
 |---|---|---|---|---|---|
 | 1 | SCRIPT | his facts / words, topic, parts library | scenario.md (facts, 3 hooks, tool, parts) + voice script (`reels/<name>.yaml` Shorts, `script.md` longs) | `script_gate.py` - ElevenLabs is blocked without PASS | 2.2 |
-| 2 | FOOTAGE | his raw clips (Drive 66days -> WORK/raw) | trimmed, cropped, graded (NIGHT / DAY), cleaned clips + raw-vs-graded sheet | `footage_engine.py` (no face, 3-12 s, sharp, exposure) | 6.3 |
+| 2 | FOOTAGE | OFF since 17 Dec (rule 5.6b: no real footage) | set `no_footage_reason` in the manifest (stage = NONE) | - | 5.6b |
 | 3 | VOICE + BUILD | PASS script, graded clips | voice (Declan Sage, 1 take) -> words -> edit, captions, music, SFX, mix (`reelkit.py` / episode engine) | `qa_gate.py` - sending a video without PASS is blocked | 1.10 |
 | 4 | PACKAGE | the PASS video, script, words | covers (>= 6 long / >= 3 short -> 3 / 1) + metadata skeleton (chapters, sources, credits auto by `meta_engine.py`) + titles / description / tags / captions | `thumb_gate.py` + `meta_gate.py` - sending a non-PASS cover is blocked | 5.7, 2.6 |
 | 5 | EXPORT | every gate PASS | repo copy (< 100 MB), HQ file to send, delivery package checklist | refuses while any gate is not PASS | 1.4 |

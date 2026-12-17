@@ -11,7 +11,7 @@ Memory (read BEFORE writing anything): `skills/library/longs/66-days/story-bible
 `skills/library/longs/66-days/plan.md` (20-episode schedule, themes, experiments, filming system, episode look).
 NEW CHAT PER EPISODE (user 15 Dec, token saving; replaces the 11 Dec one-ongoing-chat rule): the chain lives in the story bible + plan,
 not in the chat. Start each episode chat by reading only the story bible's last episode row + open loops.
-Rules used: `skills/rules-core`, `rules-script`, `rules-voice`, `rules-captions`, `rules-animation`, `rules-footage`, `skills/longform-studio` (long-video engine).
+Rules used: `skills/rules-core`, `rules-script`, `rules-voice`, `rules-captions`, `rules-animation`, `skills/longform-studio` (long-video engine).
 
 ## Each episode (production day = the day before upload)
 RULE (user 13 Dec): topic = the BIGGEST REAL PROBLEM in his log for those days -> fix -> ONE new piece of MY SYSTEM

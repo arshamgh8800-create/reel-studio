@@ -68,9 +68,7 @@ Each episode -> 1 EPISODE CUT Short (Mon / Fri 03:00, rule 2.2) + A/B thumbnails
 Load: ~16 min of voice a week -> ElevenLabs Creator plan needed (free tier cannot voice even EP0).
 
 ## EPISODE LOOK (user 11 Dec, CONFIRMED idea) - mockup `skills/reel-studio/assets/ep_mock_glass.png`
-Animation first: Dee (A LINE) DOES what he did that day (sits at the desk, puts the phone away, fights an urge...).
-At that moment his REAL clip of the same action plays inside a frosted GLASS window (rounded, blur behind, white rim,
-pill "● REAL · DAY n · hh:mm:ss"). Real clip = proof, cartoon = story. Never full-screen footage.
+Animation only: Dee DOES what he did that day. No real clip of his anywhere (rule 5.6b, 17 Dec).
 Every small beat that teaches something carries ONE source card: a named STUDY (author, year) or ONE line from a known
 book (exact quote only if verified, else "idea from <book>"). Cards: cream, blue label STUDY / BOOK.
 Real life challenges (work, money stress, family, bad sleep, a missed day) go in as they happened - his log line is
