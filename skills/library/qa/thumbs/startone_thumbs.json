@@ -2,10 +2,46 @@
  "video": "startone",
  "kind": "short",
  "title": "Take It. Only Kids Say No.",
- "checked": "2026-12-17T00:30:48",
+ "checked": "2026-12-17T08:57:16",
  "candidates": [
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/startone/thumbs/startone_cover_A.jpg",
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/thumbs2/startone_cover_D.jpg",
+   "concept": "just-one-tired-face",
+   "text": [
+    "JUST",
+    "ONE?"
+   ],
+   "fails": [],
+   "info": {
+    "size": [
+     1080,
+     1920
+    ],
+    "contrast": 55.6,
+    "contrast_168": 53.2,
+    "text_contrast": [
+     19.06,
+     14.17
+    ],
+    "edge_ring_luma": 80.4,
+    "accent_share": 0.617,
+    "main_hues": 1,
+    "edge_density": 0.062,
+    "corner_edges": 0.052,
+    "faces": [],
+    "words": 2,
+    "text_ratio": [
+     0.117,
+     0.155
+    ],
+    "title_overlap": 0.0
+   },
+   "score": 75.3,
+   "sha256": "c97e441b5a3012c1da27214143503ee55da58997beec742f211b580069f2bbc4",
+   "waived": []
+  },
+  {
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/thumbs2/startone_cover_A.jpg",
    "concept": "one-cigarette",
    "text": [
     "JUST ONE."
@@ -38,7 +74,7 @@
    "waived": []
   },
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/startone/thumbs/startone_cover_B.jpg",
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/thumbs2/startone_cover_B.jpg",
    "concept": "peer-voice",
    "text": [
     "TAKE IT."
@@ -74,7 +110,7 @@
    "waived": []
   },
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/startone/thumbs/startone_cover_C.jpg",
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/thumbs2/startone_cover_C.jpg",
    "concept": "cost-years-later",
    "text": [
     "IT STARTS",
@@ -112,25 +148,25 @@
  ],
  "finalists": [
   {
-   "file": "/tmp/claude-0/s/214328449491/scratchpad/studio/startone/thumbs/startone_cover_A.jpg",
-   "sha256": "b7c94c72fc90542c78a7957002bee0bf6c1d4f57c2c808243e4e224948875df8",
-   "concept": "one-cigarette",
-   "score": 81.4
+   "file": "/tmp/claude-0/s/214328449491/scratchpad/thumbs2/startone_cover_D.jpg",
+   "sha256": "c97e441b5a3012c1da27214143503ee55da58997beec742f211b580069f2bbc4",
+   "concept": "just-one-tired-face",
+   "score": 75.3
   }
  ],
  "errors": [],
- "feed_mock": "/tmp/claude-0/s/214328449491/scratchpad/studio/startone/thumbs/startone_feedmock.jpg",
+ "feed_mock": "/tmp/claude-0/s/214328449491/scratchpad/thumbs2/startone_feedmock.jpg",
  "status": "PASS",
  "manual": {
-  "startone_cover_A.jpg": {
-   "critic_notes": "Cold viewer at 120 px phone size: a red framed cover, big white JUST ONE., a wide-eyed cap boy with a lit cigarette, a huge red-eyed shadow behind him. In 1 s the question is: just one what, and why is the shadow there. Reads in grayscale (text + shadow silhouette). The title says first cigarette never last; the cover adds the quote JUST ONE. instead of repeating it. Payoff (old red-eyed Dee) is not shown, so the loop stays open. Nothing here glamorises smoking: the boy looks scared, the shadow is the pressure.",
+  "startone_cover_D.jpg": {
+   "critic_notes": "Cold viewer at 120 px phone size: red framed cover, big white JUST over yellow ONE? , a tired cap boy with half-closed red eyes, dark bags and a lit cigarette, smoke rising from the tip, a huge red-eyed shadow behind him. In 1 s the question is: just one what, and what has it done to him. Reads in grayscale (text + shadow silhouette). The cover adds the question instead of repeating the title. The cigarette is shown as a cost (tired, red eyes), not as cool; the old-age payoff of the film is hinted by the wrinkles but the ending is not shown. Smoke clears the eyes. Finalist picked by the owner (17 Dec): his reference image of the tired middle Dee; it passed every auto check.",
    "scores": {
     "clarity_in_1s_at_mobile_size": 8,
     "curiosity_gap": 8,
     "emotion": 8,
     "feed_pop_dark_and_light": 9,
     "title_synergy_not_repeat": 8,
-    "truthful_shown_in_video": 9,
+    "truthful_shown_in_video": 8,
     "series_brand": 8,
     "different_from_niche": 8
    }
@@ -144,8 +180,11 @@
    "finalists_test_different_ideas": true,
    "looked_at_feed_mock": true
   },
-  "vidiq_after_upload": {}
+  "vidiq_after_upload": {},
+  "finalists": [
+   "startone_cover_D.jpg"
+  ]
  },
  "sign_errors": [],
- "signed": "2026-12-17T00:31:13"
+ "signed": "2026-12-17T08:57:16"
 }

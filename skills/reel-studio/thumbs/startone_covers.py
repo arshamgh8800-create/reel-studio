@@ -60,7 +60,7 @@ def cand_C():       # IT STARTS WITH ONE. - the cost: old Dee
 def cand_D():       # JUST ONE? - the tired middle Dee (his reference 17 Dec): cap, half-closed red eyes, bags, cigarette in the mouth, red shadow behind
     fr = base(0.5)
     S.smoke(fr, 5.0, 0.3, (120, 80, 110), 0.2)
-    K.shadow_man(fr, 1.0, 560, 1560, 1000, lean=-40, eyes=1.0, glow=1.5)
+    K.shadow_man(fr, 1.0, 560, 1640, 1000, lean=-40, eyes=1.0, glow=1.5)
     cx, cy, r = 540, 1420, 320
     S.bust(fr, cx, cy, r, aged=True); S.head(fr, 'zombie', cx, cy, r, aged=True)
     for sx in (-1, 1):                                                                    # heavy lids: half-closed, tired
@@ -80,7 +80,7 @@ def cand_D():       # JUST ONE? - the tired middle Dee (his reference 17 Dec): c
         plume(tx + (i - 2) * 8, ty - 10, hg, dr, 26, w1, a0, 10 + i)
     for i, (dr, hg, w1, a0) in enumerate(((-160, 900, 160, 0.6), (-300, 700, 150, 0.5))):
         plume(mx - 10, my - 20, hg, dr, 20, w1, a0, 30 + i)
-    t1, h1 = put_text(fr, 'JUST', W / 2, 90, 190, stroke=6); t2, h2 = put_text(fr, 'ONE?', W / 2, 90 + h1 + 20, 250, col=(255, 215, 60), stroke=7)
+    t1, h1 = put_text(fr, 'JUST', W / 2, 270, 170, stroke=6); t2, h2 = put_text(fr, 'ONE?', W / 2, 270 + h1 + 16, 225, col=(255, 215, 60), stroke=7)
     return frame(fr), ['JUST', 'ONE?'], [h1, h2], [t1, t2], [dict(kind='cartoon', box=[170, 1050, 920, 1900])]
 
 if __name__ == '__main__':

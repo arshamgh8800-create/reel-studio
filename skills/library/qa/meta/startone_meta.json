@@ -2,8 +2,8 @@
  "video": "startone",
  "kind": "short",
  "meta": "/home/user/reel-studio/media/shorts/startone/metadata.md",
- "sha256": "5b22910a82bf428da5676acca13bb984e5e2bdfeead1559d351f235e55294cb3",
- "checked": "2026-12-17T08:52:12",
+ "sha256": "b83cf07aef1ffad9199c50c4858d9a5086f45596c9c86a1262d02149e5309aa9",
+ "checked": "2026-12-17T08:57:23",
  "fails": {},
  "warns": [],
  "info": {
@@ -113,5 +113,5 @@
   }
  },
  "sign_errors": [],
- "signed": "2026-12-17T08:52:12"
+ "signed": "2026-12-17T08:57:23"
 }
