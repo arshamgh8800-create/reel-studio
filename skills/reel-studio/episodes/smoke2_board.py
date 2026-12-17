@@ -103,12 +103,35 @@ def q5():                                   # self blame, the shadow answers
     fr,d,h=old('sad:d',rest=(600,1150),ghost_kw=dict(hx=330,hy=700,Rr=190,look=(690,900),mouth=0.5))
     text(fr,'"Can\'t you even quit?"',300,2.1); text(fr,'"No. But I\'m still here."',420,2.0,(90,90,255))
     return done(fr)
-def q6():                                   # silence: the young Dee looks at him from the black TV
-    fr=np.zeros((H,W,3),np.float32)+np.array((22,16,16),np.float32)
-    blob(fr,[(60,330),(1020,330),(1020,1330),(60,1330)],(48,36,30),16)
-    d=A('dee',540,1900,2.3,mood='sad',name='y'); m=fr.copy(); d.draw(m,T)
-    fr[346:1314,76:1004]=m[346:1314,76:1004]*0.8+np.array((30,18,6),np.float32)
-    hh=np.ascontiguousarray(S.head_img('sad:d',210,True)); paste(fr,hh,330,1570)
+def q6():                                   # his TV is off; a blurred vintage memory appears on its glass
+    fr=cv2.GaussianBlur(night(),(0,0),18)*0.35
+    def rbox(x0,y0,x1,y1,r,col,lw=9):
+        m=np.zeros((H,W),np.uint8)
+        cv2.rectangle(m,(x0+r,y0),(x1-r,y1),255,-1); cv2.rectangle(m,(x0,y0+r),(x1,y1-r),255,-1)
+        for c in ((x0+r,y0+r),(x1-r,y0+r),(x0+r,y1-r),(x1-r,y1-r)): cv2.circle(m,c,r,255,-1,cv2.LINE_AA)
+        a=m.astype(np.float32)[...,None]/255; fr[:]=fr*(1-a)+np.array(col,np.float32)*a
+        cs,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE); cv2.drawContours(fr,cs,-1,INKC,lw,cv2.LINE_AA)
+        return a
+    bar(fr,(380,480),(230,230),18,(90,90,100)); bar(fr,(700,480),(860,250),18,(90,90,100))      # antennas
+    blob(fr,[(60,1620),(1020,1620),(1020,1920),(60,1920)],(35,50,80))                             # stand
+    rbox(40,470,1040,1600,90,(52,70,110))                                                        # wooden cabinet
+    scr=rbox(100,530,980,1400,130,(18,16,18),14)
+    for x in (380,540,700): oval(fr,(x,1500),(42,42),(150,160,170))
+    d,o=two(); reach(o,'r',(575,1340)); d.face(1,'scared:l'); m=party(); d.draw(m,T); o.draw(m,T)
+    mem=cv2.resize(m[640:1510,100:980],(880,870))
+    mem=cv2.GaussianBlur(mem,(0,0),4.5)
+    g=mem.mean(axis=2,keepdims=True)
+    mem=g*np.array([0.78,0.98,1.18],np.float32)*1.1+18                                            # sepia (BGR)
+    yy,xx=np.mgrid[0:870,0:880].astype(np.float32)
+    d2=np.sqrt(((xx-440)/450)**2+((yy-435)/445)**2)
+    mem*=np.clip(1.25-d2,0,1)[...,None]**0.8                                                      # black vignette
+    rng=np.random.default_rng(5)
+    mem+=rng.normal(0,9,(870,880,1)).astype(np.float32)                                           # film grain
+    mem[::6]*=0.82                                                                                # screen lines
+    for x in (190,610,735): mem[:,x:x+3]+=70                                                      # old film scratches
+    a=scr[530:1400,100:980]; z=fr[530:1400,100:980]
+    fr[530:1400,100:980]=z*(1-a)+np.clip(mem,0,255)*a
+    cv2.ellipse(fr,(540,965),(385,370),0,200,250,(210,215,220),14,cv2.LINE_AA)                    # glass shine
     return done(fr)
 def wall(n,gs,dee_mood,gmouth,day):
     fr=np.zeros((H,W,3),np.float32)+np.array((150,190,215),np.float32)
