@@ -31,6 +31,7 @@ Session start (new chat): read `skills/library/SKILL.md` (3 steps + filing table
 | look, cast, scenes, editing, cover | `/rules-animation` |
 | make ANY video: the 5-engine pipeline + its gates (start here) | `/studio` |
 | make a Short | `/reel-studio` |
+| HIS OWN story -> long video (breakdown, hook, loops, parts, build) | `/story-to-long` |
 | make a long video | `/longform-studio` |
 | 66-day series episode (scenario chat, shots, build) | `/series-66` |
 | scenario design (attention psychology) | `/scenario-architect` |
