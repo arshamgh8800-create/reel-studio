@@ -47,3 +47,4 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 | 16 Dec | 1.3 | channel logo = HIS NEW LOGO (Dee + humanoid shadow); old logos deleted, never used again |
 | 16 Dec | 5.6b | NO real footage of his in any video from now; subtitles only while someone speaks; vertical Style E (`STYLE_E_VERT`), gate kind `story_short` |
 | 16 Dec | 1.11 | STORYBOARD before any voice credit for a long: one still per beat + its line (`episodes/ep1_v4_board.py`, parts `kit_v4.py`) |
+| 17 Dec | 1.8 | one chat per STAGE (script / build+QA / package / export) + handoff in the manifest; unused plugins/connectors off (~40-50k tokens per message) |

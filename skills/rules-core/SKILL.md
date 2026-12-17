@@ -44,6 +44,12 @@ never the same format twice in a row, no reused clips of others, only own / lice
 
 ## 1.8 Token saving
 - ONE chat per video / task, one per 66-day episode (memory = `library/longs/66-days/story-bible.md`).
+- ONE CHAT PER STAGE (user 17 Dec): script | voice + build + video QA | package (covers + metadata) | export, each in a NEW chat.
+  End of a stage: write a 5-line HANDOFF at the top of `projects/<name>.json` `"handoff"` (done, files, gate state, NEXT, open issues)
+  + commit/push; tell him "new chat: /studio <name>". A new chat runs only `studio.py status <name>` (prints gates + HANDOFF) + STATUS.
+  Inside a stage: give all fixes in ONE batch before re-render; `/compact` when the chat gets long.
+- Fixed overhead (measured 17 Dec): unused claude.ai plugins / connectors add ~40-50k tokens to EVERY message. Keep on only
+  ElevenLabs + vidIQ (+ Drive when footage is needed); off: education-agent-skills, Vercel, Runway, Postfast, HyperFrames, Remotion.
 - Longs = `episodes/<name>.yaml` (epkit), covers = `thumbs/<name>.yaml` (thumbkit); never copy a Python file.
 - Read only the needed skill + STATUS; `grep` / `sed -n`, not whole files. Critic = `skills/studio/gates.md` + the ONE gate sheet.
 - One small contact sheet; re-render only fixed scenes; never repeat a paid generation. Short answers.
