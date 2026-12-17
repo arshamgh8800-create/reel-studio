@@ -15,6 +15,10 @@ If the context is ever lost / summarized, this file is the memory: update it aft
   Daily rhythm (user 16 Dec): 90-min block ~12:00 -> ends in daylight; he works 16:00-00:30 (workplace PRIVATE). Block scenes = DAY look, not night.
 - Day 1 = Sun 13 Dec 2026 (EP0 upload day). Day 66 = Tue 16 Feb 2027.
 
+## Characters (user 17 Dec)
+- DEE = him, a FIGHTER: wants his goals, fights for his life. Sometimes the shadow fools him; mostly he argues back and fights. Says "I", never "we" with the shadow.
+- THE SHADOW = the laziness monster inside him, his enemy. Soft, calm, deceiving voice (Grav, rule 3.1); says "we" to pretend it is on his side. Big when he waits, small when he acts.
+
 ## Open loops (close them in order, never drop one)
 - L0 (series): will he make it to day 66? -> closes EP19.
 - Callbacks to plant: the abandoned 5-year plan (EP5 tears one), fear of judgment (EP16 tells a friend), perfectionism (EP12).
