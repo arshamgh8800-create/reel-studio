@@ -113,7 +113,15 @@ for t0, key, txt in VO:
     if key == 'shadow1': sh.say(t0, key, txt)
     if key == 'shadow2': shF.say(t0, key, txt)
     if key == 'shadow3': shG.say(t0, key, txt)
-SAID_ELSEWHERE = ['dee1', 'shadow4']           # sofa scenes (kept drawing): old Dee + laughing shadow
+SAID_ELSEWHERE = ['shadow4']                    # sofa scene: the laughing shadow's jaw already moves (legacy grin)
+# old Dee on the sofa (kept drawing) still gets real lips: the viseme rides on the mood of the aged head
+lipD = rig.Speech(next(t0 for t0, k, _ in VO if k == 'dee1'), 'dee1', next(x for _, k, x in VO if k == 'dee1'), None)
+_sofa = S.sofa_scene
+def _sofa_lips(fr, t, u, *a, mood='zombie', **kw):
+    v = lipD.viseme(t)
+    if v and v != 'x': mood = (mood or 'sad').split('@')[0] + '@' + v
+    return _sofa(fr, t, u, *a, mood=mood, **kw)
+S.sofa_scene = _sofa_lips
 
 O = S._inner
 SHOTS = [(0.0, 3.0, sA), (3.0, 6.8, sB), (6.8, 9.5, sC), (9.5, 12.5, sD), (12.5, 14.5, O[12.5]), (14.5, 19.8, sF), (19.8, 25.0, sG),
