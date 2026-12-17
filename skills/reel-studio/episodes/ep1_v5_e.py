@@ -383,14 +383,17 @@ VO = [(10.6, 'shadow1', "We can't work like this. Not today."), (28.2, 'shadow2'
       (141.0, 'shadow7', 'Three out of ten. Was it really worth all that?'), (146.9, 'dee5', 'Yes.'),
       (171.2, 'shadow8', "Tomorrow... we can't work like this."), (175.0, 'dee6', 'I just did.')]
 
-SFX = [(0.2, 'scratch'), (2.2, 'scratch'), (4.0, 'whoosh'), (8.0, 'whoosh'), (10.2, 'boom'), (15.0, 'whoosh'), (17.0, 'tick'), (18.5, 'beep'),
-       (20.7, 'pop'), (21.5, 'pop'), (22.3, 'pop'), (23.2, 'scratch'), (26.0, 'whoosh'), (32.6, 'thud'), (36.0, 'whoosh'), (38.6, 'scratch'),
-       (41.0, 'whoosh'), (48.0, 'whoosh'), (49.8, 'tick'), (52.8, 'whoosh'), (54.0, 'tick'), (56.0, 'whoosh'), (58.0, 'whoosh'), (66.0, 'boom'),
-       (80.0, 'ding'), (84.0, 'whoosh'), (88.8, 'scratch'), (93.6, 'pop'), (94.4, 'pop'), (95.2, 'pop'), (96.0, 'pop'), (99.0, 'whoosh'),
-       (105.6, 'thud'), (106.2, 'beep'), (110.2, 'scratch'), (112.0, 'whoosh'), (120.3, 'buzz'), (121.4, 'buzz'), (127.6, 'whoosh'),
-       (134.8, 'scratch'), (138.2, 'beep'), (143.6, 'scratch'), (150.2, 'scratch'), (157.0, 'whoosh'), (163.4, 'pop'), (169.0, 'whoosh'),
-       (178.6, 'thud'), (181.0, 'boom'), (187.4, 'chime')]
-SFX_GAIN = {'boom': 0.3, 'whoosh': 0.2, 'thud': 0.3, 'tick': 0.3, 'pop': 0.25, 'scratch': 0.35, 'beep': 0.25, 'buzz': 0.3, 'ding': 0.3, 'chime': 0.35}
+SFX = [(0.2, 'pen'), (2.1, 'pen'), (4.0, 'whoosh_soft'), (6.2, 'click'), (8.0, 'whoosh_low'), (9.7, 'heartbeat'), (10.2, 'boom'),
+       (15.0, 'thud'), (17.0, 'tick'), (18.5, 'click'), (20.7, 'pop'), (21.5, 'pop'), (22.3, 'pop'), (23.1, 'pen'), (26.0, 'whoosh_low'),
+       (27.0, 'riser'), (32.6, 'paper'), (33.4, 'thud'), (36.0, 'whoosh_soft'), (38.6, 'heartbeat'), (41.0, 'riser'), (48.0, 'whoosh_low'),
+       (49.8, 'tick'), (51.4, 'heartbeat'), (52.8, 'whoosh_soft'), (54.0, 'tick'), (55.0, 'heartbeat'), (56.0, 'whoosh_low'), (58.0, 'paper'),
+       (66.0, 'boom'), (67.0, 'heartbeat'), (80.0, 'ding'), (84.0, 'whoosh_soft'), (85.6, 'snap'), (88.7, 'pen'), (93.7, 'snap'), (94.5, 'snap'),
+       (95.3, 'snap'), (96.1, 'snap'), (99.0, 'whoosh_soft'), (105.6, 'thud'), (106.1, 'click'), (110.1, 'pen'), (112.0, 'whoosh_soft'),
+       (113.3, 'ding'), (120.3, 'vibrate'), (121.4, 'vibrate'), (122.0, 'riser'), (127.6, 'whoosh_low'), (130.4, 'heartbeat'), (134.7, 'pen'),
+       (138.2, 'beep'), (140.4, 'paper'), (143.4, 'pen'), (150.1, 'paper'), (150.6, 'pen'), (157.0, 'whoosh_soft'), (158.4, 'click'),
+       (163.4, 'snap'), (169.0, 'whoosh_low'), (178.6, 'click'), (181.0, 'boom'), (187.4, 'chime')]
+SFX_GAIN = {'boom': 0.28, 'thud': 0.3, 'tick': 0.25, 'pop': 0.2, 'pen': 0.22, 'paper': 0.3, 'whoosh_soft': 0.22, 'whoosh_low': 0.3, 'click': 0.25,
+            'heartbeat': 0.4, 'snap': 0.22, 'riser': 0.22, 'vibrate': 0.35, 'beep': 0.2, 'ding': 0.25, 'chime': 0.35}
 CUES = [(0.0, 66.5, 'dark_tense_pulse', 0.28), (66.0, 84.0, 'dark_tense_pulse', 0.12), (84.0, 169.5, 'hopeful_felt_piano', 0.30),
         (169.0, 187.0, 'resolve_piano_strings', 0.30)]
 QUIET = [(187.0, TOT)]
