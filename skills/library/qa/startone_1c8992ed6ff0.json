@@ -2,7 +2,7 @@
  "video": "/home/user/reel-studio/media/shorts/startone/startone.mp4",
  "kind": "story_short",
  "sha256": "1c8992ed6ff0e23fa7d783684fe2a95baf8681bb6c5d7a50109da6216cfbfe0b",
- "checked": "2026-12-17T07:50:08",
+ "checked": "2026-12-17T08:57:42",
  "auto": {
   "fails": [],
   "warns": [],
@@ -96,6 +96,6 @@
   ]
  },
  "status": "PASS",
- "signed": "2026-12-17T07:50:08",
+ "signed": "2026-12-17T08:57:42",
  "sign_errors": []
 }

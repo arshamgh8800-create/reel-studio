@@ -1,7 +1,7 @@
 # Short "IT STARTS WITH ONE" - the first cigarette (9:16, 41.5 s)
 
 Publish: not scheduled yet (he picks the time). Platforms: Instagram Reel + YouTube Shorts + TikTok.
-Cover: `startone_cover_9x16.jpg` (JUST ONE.). No real footage, no real person. Voice: AI (shadow + Dee), synthetic content = Yes.
+Cover: `startone_cover_9x16.jpg` (JUST ONE?). No real footage, no real person. Voice: AI (shadow + Dee), synthetic content = Yes.
 
 ## YouTube Shorts
 ### Titles
@@ -17,7 +17,7 @@ Who offered you the first one? Comment one word.
 ### Tags
 only kids say no, take it, first cigarette, smoking story, peer pressure, quit smoking, habits, cartoon story
 
-Settings: Category People & Blogs · Not made for kids · Altered or synthetic content: Yes
+Settings: Category Howto & Style · Not made for kids · Altered or synthetic content: Yes
 
 ## Instagram
 Take it. Only kids say no.

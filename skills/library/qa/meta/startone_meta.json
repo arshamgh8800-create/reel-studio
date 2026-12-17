@@ -2,8 +2,8 @@
  "video": "startone",
  "kind": "short",
  "meta": "/home/user/reel-studio/media/shorts/startone/metadata.md",
- "sha256": "8111af713bc851342db7270d0f65fe1cb49de50c14bd4a00bbc67e1b1ddadd48",
- "checked": "2026-12-17T07:49:37",
+ "sha256": "b83cf07aef1ffad9199c50c4858d9a5086f45596c9c86a1262d02149e5309aa9",
+ "checked": "2026-12-17T08:57:23",
  "fails": {},
  "warns": [],
  "info": {
@@ -69,9 +69,9 @@
    "quit smoking",
    "habits",
    "cartoon story",
-   "Settings: Category People & Blogs \u00b7 Not made for kids \u00b7 Altered or synthetic content: Yes"
+   "Settings: Category Howto & Style \u00b7 Not made for kids \u00b7 Altered or synthetic content: Yes"
   ],
-  "tag_chars": 208,
+  "tag_chars": 207,
   "ig_caption": "READY"
  },
  "status": "PASS",
@@ -113,5 +113,5 @@
   }
  },
  "sign_errors": [],
- "signed": "2026-12-17T07:49:37"
+ "signed": "2026-12-17T08:57:23"
 }
