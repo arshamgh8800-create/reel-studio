@@ -465,7 +465,7 @@ class Actor:
         st = s.state(t)
         mood = s.mood.at(t); bl = _blink(t, s.pf['blink'], s.seed)
         vis = next((v for v in (L.viseme(t) for L in s.says) if v), None)
-        if st['walking'] and cast.CAST[s.key_].get('ink') == 'sam': mood = mood.split('@')[0].partition(':')[0] + ':R'   # side head
+        if st['walking'] and (cast.CAST[s.key_].get('ink') == 'sam' or cast.CAST[s.key_].get('turn')): mood = mood.split('@')[0].partition(':')[0] + ':R'   # side head
         if vis and vis != 'x': mood = mood.split('@')[0] + '@' + vis
         if bl and not mood.startswith('~') and not mood.startswith('sleep'): mood = '~' + mood
         props = []

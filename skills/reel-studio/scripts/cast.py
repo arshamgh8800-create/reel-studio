@@ -29,7 +29,7 @@ CAST = {
  'mo': dict(name='Mo', role='MOTIVATION', col=ui.ORANGE, hair='messy', hc=(250, 200, 70), top='hoodie',
             tc=ui.ORANGE, pc=(80, 86, 110), sc=(245, 245, 245), mouth='grin',
             trait="Starts fastest, loudest. Quits the moment the feeling is gone.", line="LET'S GOOO!"),
- 'dee': dict(name='Dee', role='DISCIPLINE', col=ui.BLUE, hair='cap', hc=(60, 42, 30), cap=(28, 30, 40),
+ 'dee': dict(turn=True, name='Dee', role='DISCIPLINE', col=ui.BLUE, hair='cap', hc=(60, 42, 30), cap=(28, 30, 40),
              top='jacket', tc=ui.BLUE, pc=(40, 44, 62), sc=(30, 30, 36), mouth='flat', watch=True,
              trait="Slow, boring, same pace every day. Never stops. Usually wins.", line="Same time tomorrow."),
  'ob': dict(name='Ob', role='OBSESSION', col=ui.RED, hair='band', hc=(40, 26, 24), band=(245, 245, 245),

@@ -10,7 +10,7 @@ Poses: see POSES. Moods: idle happy calm smirk think determined shock scared sad
 """
 import math, sys, functools
 from PIL import Image, ImageDraw
-import cast, sam
+import cast, sam, dee_head
 
 SS = 3
 CW, CH = 680, 860
@@ -164,6 +164,7 @@ def draw_head(p, key, mood, hx, hy, r=110):
     if blink: E = 'closed'                                          # rig.py blink: eyes only
     if E == 'up': gy = -6
     if c.get('ink') == 'sam': return sam.head(p, c, E, B, M, g, hx, hy, r, draw_mouth)
+    if c.get('turn') and dee_head.view_of(g) != 'front': return dee_head.head(p, c, E, B, M, g, hx, hy, r, draw_mouth, mood)
     k = r / 120; sk = c.get('skin', SKIN); skd = dk(sk, 0.88)
     _hair_back(p, c, hx, hy, r)
     p.el((hx - r * 1.09, hy - 4 * k, hx - r * 0.86, hy + 34 * k), sk, OW); p.el((hx + r * 0.86, hy - 4 * k, hx + r * 1.09, hy + 34 * k), sk, OW)  # ears

@@ -50,6 +50,9 @@ Automatic (no code): feet always on the floor (any pose), breathing, blinking, i
 feet, never sliding), head follow-through when moving, cups tip toward the mouth when drinking, the cigarette points
 out + down (away from face and body), a hand at the mouth / ear is drawn in front of the face.
 
+## Dee turned heads (`scripts/dee_head.py`, user 17 Dec)
+Same gaze letters as Sam: `:r`/`:l` = 3/4 head, `:R`/`:L` = side head (cap brim forward); `:u`/`:d`/none = old front head. Walking/running Dee auto-uses the side head. NOTE: `:r`/`:l` on Dee now TURNS the head (before: eyes only). Flag is `CAST['dee']['turn']`.
+
 ## Move library (`scripts/acts.py`, user 17 Dec) - Sam + Dee, look here FIRST
 37 one-line moves, each returns its end time: `t = acts.run(sam, 0, to_x=800); t = acts.fall_forward(sam, t); acts.get_up(sam, t)`.
 walk run jump fall_back fall_forward get_up sit stand_up look_back smile laugh excited sly sad cry scared surprised angry regret
