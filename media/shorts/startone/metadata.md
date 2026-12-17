@@ -17,7 +17,7 @@ Who offered you the first one? Comment one word.
 ### Tags
 only kids say no, take it, first cigarette, smoking story, peer pressure, quit smoking, habits, cartoon story
 
-Settings: Category People & Blogs · Not made for kids · Altered or synthetic content: Yes
+Settings: Category Howto & Style · Not made for kids · Altered or synthetic content: Yes
 
 ## Instagram
 Take it. Only kids say no.
