@@ -102,5 +102,5 @@
  ],
  "no_footage_reason": "",
  "refs": [],
- "handoff": "17 Dec: script v4.2 APPROVED. WAIT until the character MOVES LIBRARY chat (token-saving chat) is finished and merged to main, then build using it. Steps: (1) git pull main, read the moves library guide (rig.md / beats.py); (2) redraw day beats on the boards with the bright rooms (rule 5.3: P2/P15/P16/P21 = deskday, P6 = bedmorning with the sun, P14/P18/P21 hall = hallday; night stays dark); (3) voice: credits 16.1k left 17 Dec; shadow = Grav ALL 8 lines ONE take with [softly] (~190 cr, estimate done, NOT generated), Dee = Lip 6 lines one take (~40 cr); (4) build with rig.Actor + beats (5.9), change every 1.5-2.5 s, 4-6 shots per beat (5.6b), NO subtitles, NO real clips, end = logo only; export 1K (1920x1080 crf 21, rule 5.1); (5) qa_gate -> critic -> sign, meta + thumb gates."
+ "handoff": "17 Dec: EP1 v6 re-cut SENT (2:39, 1080p, all gates PASS; mp4 not in git, >100 MB). Re-cut script episodes/ep1_v6_recut.py (needs WORK/parts2.txt from the v5 render). Waiting his notes / upload."
 }

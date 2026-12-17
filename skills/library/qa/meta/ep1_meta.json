@@ -2,8 +2,8 @@
  "video": "ep1",
  "kind": "long",
  "meta": "/home/user/reel-studio/media/longs/ep1/metadata.md",
- "sha256": "4fd2c817946b977fc1e7c38ad8a1c7c79e203106f320698582ea9e628636de73",
- "checked": "2026-12-17T10:36:00",
+ "sha256": "8b69f053dea3dd68506ce8e741c24d2ecac1e453d0be3229d5622923ca805fb0",
+ "checked": "2026-12-17T11:40:02",
  "fails": {},
  "warns": [],
  "info": {
@@ -92,19 +92,19 @@
     "Day two"
    ],
    [
-    "0:36",
+    "0:27",
     "Day three"
    ],
    [
-    "1:20",
+    "0:59",
     "Did it happen?"
    ],
    [
-    "1:46",
+    "1:20",
     "One look"
    ],
    [
-    "2:37",
+    "1:59",
     "I just did"
    ]
   ],
@@ -125,7 +125,7 @@
  },
  "status": "PASS",
  "manual": {
-  "critic_notes": "17 Dec v5 cold read as viewer + misleading-metadata reviewer. A \"Day 3 of 66: One Look. Just One.\" = the shadow's line at 2:02, Dee answers Not today; cover A (DAY 3. ALREADY LOST?) adds the stakes. B \"My Phone Was In Another Room. My Head Wasn't.\" = the whole film (phone out at 1:40, the thread loop in his head); cover B adds the 91% study. C \"Three Out of Ten. Was It Worth It?\" = the shadow's question at 2:21, answered Yes; cover C adds its Not today. Big swings: action quote / contrast / question. Description: first 2 lines = Day 2 he listened, Day 3 the voice; honest numbers (120 min, 2 urges, focus 3/10, Day 2 written a day late); both sources with journals; chapters match the cuts (0:00, 0:36, 1:20, 1:46, 2:37). Tags only this video, first = day 3 of 66. One ask (what your not-today voice says). Bias: curiosity gap. No money, no workplace, fight kept vague.",
+  "critic_notes": "17 Dec v5 cold read as viewer + misleading-metadata reviewer. A \"Day 3 of 66: One Look. Just One.\" = the shadow's line at 2:02, Dee answers Not today; cover A (DAY 3. ALREADY LOST?) adds the stakes. B \"My Phone Was In Another Room. My Head Wasn't.\" = the whole film (phone out at 1:40, the thread loop in his head); cover B adds the 91% study. C \"Three Out of Ten. Was It Worth It?\" = the shadow's question at 2:21, answered Yes; cover C adds its Not today. Big swings: action quote / contrast / question. Description: first 2 lines = Day 2 he listened, Day 3 the voice; honest numbers (120 min, 2 urges, focus 3/10, Day 2 written a day late); both sources with journals; chapters match the v6 re-cut (0:00, 0:27, 0:59, 1:20, 1:59). Tags only this video, first = day 3 of 66. One ask (what your not-today voice says). Bias: curiosity gap. No money, no workplace, fight kept vague.",
   "scores": {
    "title": {
     "curiosity_gap": 9,
@@ -164,5 +164,5 @@
   }
  },
  "sign_errors": [],
- "signed": "2026-12-17T10:36:09"
+ "signed": "2026-12-17T11:40:02"
 }

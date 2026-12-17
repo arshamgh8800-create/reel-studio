@@ -30,6 +30,7 @@ Shorts narration x1.08 (reelkit `speed: 1.08`). Longs `speed: 1.0` then `retime.
 - SFX: transitions ~-10 dB under voice, impacts ~voice level. Final ~-17 LUFS, peak < -1 dB.
 
 ## 3.5 SFX
+- (user 17 Dec, EP1: "SFX are bad, change the pen sound, use varied sounds") Library now has code-made `pen` (soft felt-tip strokes, NEVER the old `scratch`), `paper`, `whoosh_soft`, `whoosh_low`, `click`, `heartbeat`, `snap`, `riser`, `vibrate`. Also `step` (footsteps on EVERY walk, ~1.8 / s for Dee), `clock` (tick-tock on every clock / running timer on screen); `pen` = soft ballpoint, gain ~0.14. Never the same SFX twice in a row; vary whoosh soft/low. A sound-only fix = remix audio (`style_e.py EP WORK audio`) + mux with `-c:v copy`: no re-render (~1 min).
 Every edit has all four (checked in the video gate): (1) music for the whole video (except a planned silence before the realisation);
 (2) a transition sound on EVERY cut; (3) short SFX on every pop-in / text / card and real actions; (4) impact on each chapter's key moment + riser ~1 s before reveals + soft chime on the logo.
 - Shorts: `ui.build_audio` kinds pop click ding thud tick whoosh whip snap impact riser glitch swipe type cash heartbeat; glitch on temptation, ding / cash on a win.
