@@ -1,0 +1,6 @@
+- Take It. Only Kids Say No. #Shorts
+- The Voice That Said Everyone Does
+- Only Kids Say No. Until Years Later
+- It Was Just One. Take It.
+- Everyone Does. We Do.
+- See? Feels Good.

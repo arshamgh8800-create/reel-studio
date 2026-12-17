@@ -1,0 +1,72 @@
+{
+ "name": "startone",
+ "kind": "story_short",
+ "voice": "/home/user/reel-studio/skills/reel-studio/reels/startone.yaml",
+ "scenario": "/home/user/reel-studio/skills/library/scenarios/shorts/startone.md",
+ "voice_sha256": "c5600cd3596b7a00d0d44b689a4b26ddcfd9cd46657ba064102af7ab0d71a1b5",
+ "scenario_sha256": "14ae9bca7155c4dbc055df9f59dc1a8bb3a89d7af068afd53bb0ea8f7662cc89",
+ "voice_text": "Take it. Only kids say no. Everyone does. We do. See? Feels good. It was just one. Take it. Only kids quit.",
+ "checked": "2026-12-16T23:58:43",
+ "fails": [],
+ "warns": [
+  "no --refs: originality not checked (fine only when nothing was used as inspiration)"
+ ],
+ "info": {
+  "words": 22,
+  "est_seconds": 36.7,
+  "lines": 5,
+  "hook": "Take it. Only kids say no.",
+  "hookscore": 85.8,
+  "hook_weakest": "SPECIFICITY",
+  "hook_options": 3,
+  "hook_option_scores": [
+   [
+    85.8,
+    "Take it. Only kids say no.",
+    true
+   ],
+   [
+    59.6,
+    "It was only one cigarette. That is what they all say.",
+    false
+   ],
+   [
+    44.4,
+    "Everyone remembers the first one.",
+    false
+   ]
+  ],
+  "first_rehook_s": 18.3,
+  "rehook_gaps": []
+ },
+ "status": "PASS",
+ "manual": {
+  "critic_notes": "Cold read, sound on: 0:03 a friendly voice says Take it, only kids say no - peer pressure is understood in 2 s, the thumb stops on the hand holding the cigarette. Beat by beat: party (pressure) -> street (everyone does, we do) -> dizzy first drag (See? feels good) -> years later wrinkled Dee, red eyes (cost) -> It was just one -> the same line flipped by the shadow, now huge. Sound off: pictures alone carry it (cigarette offered, cough, friends smoking, old Dee, smoke, black card). No filler beat, 5 lines, 22 words. Fact only on the closing card and sourced (Surgeon General 2012 / CDC wording: daily smokers). No glamour, no how-to, no brand.",
+  "scores": {
+   "hook_stops_the_thumb": 8,
+   "open_loop_strength": 8,
+   "retention_every_beat": 8,
+   "clarity_one_idea": 9,
+   "originality_our_angle": 8,
+   "value_mechanism_plus_tool": 8,
+   "ending": 9,
+   "honesty_only_real": 9
+  },
+  "checks": {
+   "sound_off_works_hook_on_screen": true,
+   "payoff_closes_the_hook_loop": true,
+   "every_fact_checked_with_source": true,
+   "only_his_real_life_nothing_dramatised": true,
+   "no_filler_beat_left": true,
+   "new_technique_tried_or_named": true,
+   "one_comment_ask_only": true,
+   "parts_library_used": true
+  }
+ },
+ "sign_errors": [],
+ "signed": "2026-12-16T23:58:43",
+ "user_approved": {
+  "quote": "\u0627\u0631\u0647\u060c \u0647\u0645\u06cc\u0646\u0648 \u0628\u0633\u0627\u0632 \u0648 \u0634\u0648\u0631\u062a \u0631\u0648 \u0628\u0647\u0645 \u062a\u062d\u0648\u06cc\u0644 \u0628\u062f\u0647 (16 Dec, 3 answers: vertical yes, same Dee, ending IT STARTS WITH ONE)",
+  "at": "2026-12-16T23:58:43"
+ }
+}

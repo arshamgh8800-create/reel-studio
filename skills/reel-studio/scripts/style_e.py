@@ -18,8 +18,9 @@ cast5.LEG_FILL = 'skin'
 cast5.POSES['bedphone'] = dict(cast5.POSES['sitphone'], chair=False)
 cast5.POSES['bedsit'] = dict(cast5.POSES['sit'], chair=False)
 
-W, H, FPS, LB = 1920, 1080, 24, 96
-FLOOR = 905
+VERT = bool(os.environ.get('STYLE_E_VERT'))          # 9:16 Short canvas (user 16 Dec: startone), no letterbox, own backgrounds
+W, H, FPS, LB = (1080, 1920, 24, 0) if VERT else (1920, 1080, 24, 96)
+FLOOR = 1560 if VERT else 905
 FONT = '/usr/share/fonts/opentype/inter/Inter-%s.otf'
 HAND = os.path.join(HERE, '..', 'assets', 'fonts', 'PatrickHand-Regular.ttf')
 YY, XX = np.mgrid[0:H, 0:W]
@@ -366,6 +367,12 @@ def audio(EP, work, name):
                 n = int(0.16 * SR); xx = np.arange(n) / SR; put(t0 + k * 0.3, np.sin(2 * np.pi * 1760 * xx) * np.sin(np.pi * xx / 0.16), 0.22)
         elif kind == 'thud':
             n = int(0.5 * SR); xx = np.arange(n) / SR; put(t0, np.sin(2 * np.pi * 70 * xx) * np.exp(-xx * 12), 0.6)
+        elif kind == 'cough':                    # one cough: noise burst + falling voiced thump (synth, 0 credits)
+            n = int(0.3 * SR); xx = np.arange(n) / SR; nz = np.convolve(r.uniform(-1, 1, n), np.ones(5) / 5, 'same')
+            put(t0, (0.8 * nz + 0.55 * np.sin(2 * np.pi * (230 - 380 * xx) * xx)) * np.exp(-xx * 13) * (1 - np.exp(-xx * 220)), 0.7)
+        elif kind == 'crackle':                  # cigarette paper burning while he drags
+            n = int(0.8 * SR); xx = np.arange(n) / SR; imp = (r.random(n) > 0.9985) * r.uniform(-1, 1, n)
+            put(t0, np.convolve(imp, np.exp(-np.arange(300) / 40.0), 'same') * 6 * np.sin(np.pi * xx / 0.8), 0.5)
         elif kind == 'chime':
             n = int(2.5 * SR); xx = np.arange(n) / SR
             put(t0, sum(np.sin(2 * np.pi * f * xx) for f in (523, 659, 784)) / 3 * np.exp(-xx * 1.6), 0.25)
@@ -396,7 +403,7 @@ if __name__ == '__main__':
         clips = Clips(os.path.join(work, 'sm')); os.makedirs(os.path.join(work, 'stills'), exist_ok=True)
         for s_ in sys.argv[4:]:
             t = float(s_); s = shot_at(EP, t); fr = s[2](t, t - s[0], s[1] - s[0], clips)
-            cv2.imwrite(os.path.join(work, 'stills', f'{t:06.1f}.jpg'), cv2.resize(np.clip(fr, 0, 255).astype(np.uint8), (960, 540)))
+            cv2.imwrite(os.path.join(work, 'stills', f'{t:06.1f}.jpg'), cv2.resize(np.clip(fr, 0, 255).astype(np.uint8), (W // 2, H // 2) if VERT else (960, 540)))
         sys.exit()
     if len(sys.argv) > 3 and sys.argv[3] == 'audio': audio(EP, work, name); sys.exit()
     n = int(EP.TOT * FPS); K = int(os.environ.get('JOBS', 4)); parts = []
@@ -409,7 +416,7 @@ if __name__ == '__main__':
     for pr in ps: pr.join()
     lst = os.path.join(work, 'parts.txt'); open(lst, 'w').write(''.join(f"file '{p_}'\n" for p_ in parts))
     v = os.path.join(work, f'{name}_v.mp4')
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-vf', 'scale=2560:1440:flags=lanczos',
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-vf', ('scale=1080:1920:flags=lanczos' if VERT else 'scale=2560:1440:flags=lanczos'),
                     '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', v], check=True)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', v, '-i', os.path.join(work, f'{name}_mix.wav'), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
                     '-shortest', os.path.join(work, f'{name}.mp4')], check=True)

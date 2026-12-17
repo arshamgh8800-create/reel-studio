@@ -17,6 +17,8 @@ QA_DIR = os.path.join(ROOT, 'skills', 'library', 'qa')
 
 SPEC = {
     'short': dict(res=(1080, 1920), dur=(44, 58), lufs=(-15.5, -12.5), still=2.5, hold=0),
+    # story Short (user 16 Dec, startone): a ~40 s film told by picture, first word may come late (hook = the picture)
+    'story_short': dict(res=(1080, 1920), dur=(30, 58), lufs=(-15.5, -12.5), still=2.5, hold=0),
     'long':  dict(res=(2560, 1440), dur=(120, 3600), lufs=(-15.0, -13.0), still=4.0, hold=14),
 }
 BANNED = ["10 habits", "wake up at 5", "weak men", "strong men", "dopamine detox", "1% better",
@@ -132,7 +134,7 @@ def run_auto(a):
     if (w, h) != sp['res']:
         fails.append(f'resolution {w}x{h} != {sp["res"][0]}x{sp["res"][1]}')
     if not sp['dur'][0] <= dur <= sp['dur'][1]:
-        (fails if a.kind == 'short' else warns).append(f'duration {dur:.1f}s outside {sp["dur"]}')
+        (fails if a.kind in ('short', 'story_short') else warns).append(f'duration {dur:.1f}s outside {sp["dur"]}')
     if not has_a:
         fails.append('no audio stream')
 
@@ -284,7 +286,7 @@ def run_sign(a):
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('video')
-    p.add_argument('--kind', choices=['short', 'long'])
+    p.add_argument('--kind', choices=['short', 'long', 'story_short'])
     p.add_argument('--words')
     p.add_argument('--script')
     p.add_argument('--meta')

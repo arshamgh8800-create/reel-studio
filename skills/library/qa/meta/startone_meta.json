@@ -1,0 +1,117 @@
+{
+ "video": "startone",
+ "kind": "short",
+ "meta": "/home/user/reel-studio/media/shorts/startone/metadata.md",
+ "sha256": "2dce0d72cea9888af1b681ce336e351158fe9f1e7d1e6c55252fde83120c9a9a",
+ "checked": "2026-12-17T00:31:05",
+ "fails": {},
+ "warns": [],
+ "info": {
+  "titles": [
+   [
+    "A",
+    "Take It. Only Kids Say No. #Shorts"
+   ]
+  ],
+  "title_candidates": 6,
+  "candidates": [
+   {
+    "title": "Take It. Only Kids Say No. #Shorts",
+    "fails": []
+   },
+   {
+    "title": "The Voice That Said Everyone Does",
+    "fails": [
+     "Shorts title needs #Shorts",
+     "promise not in the video (misleading-metadata risk): ['said', 'voice'] not said in the script"
+    ]
+   },
+   {
+    "title": "Only Kids Say No. Until Years Later",
+    "fails": [
+     "Shorts title needs #Shorts"
+    ]
+   },
+   {
+    "title": "It Was Just One. Take It.",
+    "fails": [
+     "Shorts title needs #Shorts"
+    ]
+   },
+   {
+    "title": "Everyone Does. We Do.",
+    "fails": [
+     "Shorts title needs #Shorts"
+    ]
+   },
+   {
+    "title": "See? Feels Good.",
+    "fails": [
+     "too short to carry a promise (< 20 chars)",
+     "Shorts title needs #Shorts"
+    ]
+   }
+  ],
+  "desc_words": 105,
+  "hashtags": [
+   "discipline",
+   "selfimprovement",
+   "habits",
+   "quitsmoking",
+   "Shorts"
+  ],
+  "tags": [
+   "only kids say no",
+   "take it",
+   "first cigarette",
+   "smoking story",
+   "peer pressure",
+   "quit smoking",
+   "habits",
+   "cartoon story",
+   "Settings: Category People & Blogs \u00b7 Not made for kids \u00b7 Altered or synthetic content: Yes"
+  ],
+  "tag_chars": 208,
+  "ig_caption": "READY"
+ },
+ "status": "PASS",
+ "manual": {
+  "critic_notes": "Cold viewer + misleading-metadata reviewer: title A is the first line the shadow says in the video (0:03), so the promise is delivered at once, with the ending flipped later. The description tells the exact story, gives the sourced figure (nearly 9 in 10 daily smokers tried it by 18, U.S. Surgeon General 2012, CDC page) and one honest tip (the first no is the cheapest). It says daily smokers, as the source does, not all smokers. No cure claims, no medical advice, no clickbait, the cartoon is flagged as synthetic. IG first line is the same hook, the save line and one question sit at the end, five hashtags. TikTok caption is the hook plus one question, four hashtags. Bias used: social proof as the villain's weapon (everyone does).",
+  "scores": {
+   "title": {
+    "curiosity_gap": 8,
+    "clarity_in_1s": 8,
+    "truthful_video_delivers_it": 9,
+    "search_or_browse_fit": 8,
+    "adds_to_thumbnail": 8
+   },
+   "description": {
+    "first_2_lines_hook": 8,
+    "value_and_honesty": 9,
+    "reads_human": 8
+   },
+   "tags": {
+    "relevance": 9
+   },
+   "captions": {
+    "ig_hook_first_line": 8,
+    "tiktok_hook": 8
+   }
+  },
+  "checks": {
+   "every_title_promise_is_in_the_video": true,
+   "no_misleading_metadata": true,
+   "sources_named": true,
+   "creator_credited_if_used": true,
+   "altered_content_yes_if_ai": true,
+   "one_bias_from_marketing_psychology_used": true,
+   "humanizer_pass_done": true,
+   "titles_are_big_swings_not_word_swaps": true
+  },
+  "vidiq_title_scores": {
+   "A": null
+  }
+ },
+ "sign_errors": [],
+ "signed": "2026-12-17T00:31:13"
+}

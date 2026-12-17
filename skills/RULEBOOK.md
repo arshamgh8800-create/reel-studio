@@ -45,4 +45,5 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 | 16 Dec | 5.7 | STORY COVER: shadow says the temptation in a speech bubble, looms over stunned Dee (thumbkit `shadow:` + `bubble:`) |
 | 16 Dec | 2.2 | script gate kind `story_long` (E&S story film: few words, 0.3 wps, hook by voice or picture) |
 | 16 Dec | 1.3 | channel logo = HIS NEW LOGO (Dee + humanoid shadow); old logos deleted, never used again |
+| 16 Dec | 5.6b | NO real footage of his in any video from now; subtitles only while someone speaks; vertical Style E (`STYLE_E_VERT`), gate kind `story_short` |
 | 16 Dec | 1.11 | STORYBOARD before any voice credit for a long: one still per beat + its line (`episodes/ep1_v4_board.py`, parts `kit_v4.py`) |

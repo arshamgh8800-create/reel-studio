@@ -1,0 +1,10 @@
+# SHORT "IT STARTS WITH ONE" (user 16 Dec 2026): Dee's first cigarette at a party, the shadow tempts, years later. 9:16, ~40 s,
+# no narrator, no real footage, subtitles ONLY while someone speaks. Looks: STYLE E (vertical), shadow = logo figure.
+name: startone
+tail: 0.8
+scenes:
+  - say: "Take it. Only kids say no."
+  - say: "Everyone does. We do."
+  - say: "See? Feels good."
+  - say: "It was just one."
+  - say: "Take it. Only kids quit."

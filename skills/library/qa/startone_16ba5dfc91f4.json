@@ -1,0 +1,74 @@
+{
+ "video": "/home/user/reel-studio/media/shorts/startone/startone.mp4",
+ "kind": "story_short",
+ "sha256": "16ba5dfc91f48f45bc71d6db54c08976edcd1c1c4380087e844f8e57e64a74cc",
+ "checked": "2026-12-17T00:26:24",
+ "auto": {
+  "fails": [
+   "1 static stretch(es) > 2.5s (dead zones): [[38.5, 41.5]]"
+  ],
+  "warns": [
+   "no --meta given: delivery text (rule 1.4) not checked"
+  ],
+  "info": {
+   "width": 1080,
+   "height": 1920,
+   "duration": 41.52,
+   "first_frame_luma": 56.2,
+   "still_runs": [
+    [
+     38.5,
+     41.5
+    ]
+   ],
+   "lufs": -13.82,
+   "silences": [],
+   "last_word_t": 34.25,
+   "script": {
+    "banned_found": [],
+    "cliches_found": [],
+    "money_mentions": [],
+    "hook_first_sentence": "Take it.",
+    "hook_words": 2,
+    "open_loop_in_first_15pct": [
+     "?"
+    ],
+    "questions": 1,
+    "word_count": 22
+   },
+   "hookscore": {
+    "hook": "Take it.",
+    "checks": {
+     "LENGTH": {
+      "score": 40,
+      "detail": "2 words, 8 chars, ~0.7s spoken (want 5-12 words)"
+     },
+     "SPECIFICITY": {
+      "score": 15.0,
+      "detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+     },
+     "STAKES": {
+      "score": 20.0,
+      "detail": "0 tension marker(s) - nothing is at stake in this line"
+     },
+     "FRONTLOAD": {
+      "score": 30.0,
+      "detail": "no payload word anywhere in the line"
+     },
+     "ADDRESS": {
+      "score": 90.0,
+      "detail": "imperative opener (\"take\")"
+     }
+    },
+    "weakest": "SPECIFICITY",
+    "flags": [],
+    "score": 29.4,
+    "verdict": "WEAK"
+   }
+  }
+ },
+ "contact_sheet": "/home/user/reel-studio/media/shorts/startone/startone_qa_sheet.jpg",
+ "hook_frames": "/home/user/reel-studio/media/shorts/startone/startone_qa_hook.jpg",
+ "manual": null,
+ "status": "FAIL"
+}
