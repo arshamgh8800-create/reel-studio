@@ -1,0 +1,71 @@
+# RIG - bodies, props, the shadow (rule 5.9, user 17 Dec)
+
+Why: the old way pasted fixed pose pictures and drew props at GUESSED pixels (`cig(fr, t, hx, hy + 6, 95, 150)`).
+Result: giant cigarettes, cigarettes stuck to bellies, hands cut by the frame, 10 rounds of picture fixes.
+Now: every body is a skeleton (`scripts/rig.py`), props hang on the hand, and `body_gate.py` checks it all in TEXT.
+
+Reference episode with every move: `episodes/rig_demo_e.py` (passes the gate).
+
+## Write a scene
+```python
+import rig
+dee = rig.Actor('dee', x=360, feet=1500, sc=1.0)            # mo / dee / ob / lu / x_friend ... (cast.py keys)
+ob  = rig.Actor('ob',  x=650, feet=1500, sc=1.0, flip=True)  # flip mirrors the whole body
+sh  = rig.Shadow(cx=150, base=1540, h=1050)
+
+dee.walk(0.0, 2.2, to_x=360)                 # planted feet: step length + bob come from the leg bones
+ob.hold(0.0, 'r', 'cig', lit=True)           # prop IN the hand; size from rig.PROPS (hand lengths), never pixels
+ob.give(3.0, 'r', dee, 'r')                  # both hands meet at chest height, the prop changes hands at 3.0
+dee.reach(4.2, 6.2, 'r', 'mouth').drag(5.0, 5.8)   # IK: the filter goes to HIS lips, hand drawn in front of the face
+dee.key(6.5, 'shrug', mood='tired')          # any cast5 pose or a dict, reached with the profile's timing
+sh.emerge(1.0, 2.6).lean_to(3.4, 9.8, dee, 'ear_l').whisper(3.6, 5.0).touch(6.6, 9.5, 'auto', dee, 'shoulder_l')
+
+def shot(t, u, d, c):
+    fr = bg(t)
+    sh.draw(fr, t)                           # 1. the shadow body (behind everyone)
+    for a in (mo, lu, ob, dee): a.draw(fr, t)    # 2. actors, back row first
+    sh.draw_front(fr, t)                     # 3. the shadow hand that touches him (over him)
+    return finish(fr, t)
+```
+All times are GLOBAL episode seconds. Sides `l` / `r` = the character's own hands as drawn unflipped.
+
+## Moves (Actor)
+| call | what it does |
+|---|---|
+| `key(t, pose, mood=, dur=, la=(a1,a2), ra=, tilt=, hand_r='open')` | go to a pose over `dur` (default = profile) with wind-up + overshoot |
+| `face(t, mood)` / `turn(t, flip)` / `lean(t, deg)` | face (`happy:r` = gaze right), facing side, body lean around the feet |
+| `walk(t0, t1, to_x, feet=, sc=)` | walk there; feet never slide; arms swing against the legs |
+| `slide(t0, t1, x=, feet=, sc=)` | moved by something else (car, chair, camera push) - allowed by the gate |
+| `place(t, x=, feet=, sc=)` | jump to a new spot ONLY at a cut |
+| `hold(t, side, prop, lit=, tip=)` / `hold(t, side, None)` | take / let go of a prop |
+| `reach(t0, t1, side, target)` | hand (or the prop's use point) to `'mouth'`, `'ear_r'`, `'look'` (phone to read), `(other, 'shoulder_l')`, `(x, y)` or `f(t)` |
+| `give(t, side, other, side2)` | hand-to-hand pass |
+| `mouth(t, 'cig')` / `drag(t0, t1)` | cigarette in the lips / ember glows |
+| `tip(t, side)` | screen point of the prop tip (for `wisp()` smoke) |
+| `joint(t, name)` | screen point of a joint: head mouth eye ear_l/r neck shoulder_l/r elbow_l/r hand_l/r hip knee foot |
+
+Automatic (no code): feet always on the floor (any pose), breathing, blinking, idle weight shift (lean around the
+feet, never sliding), head follow-through when moving, cups tip toward the mouth when drinking, the cigarette points
+out + down (away from face and body), a hand at the mouth / ear is drawn in front of the face.
+
+## Personality = how each one MOVES (`rig.PROFILES`)
+| who | feel | numbers |
+|---|---|---|
+| Dee (discipline) | steady, economical, upright | 0.42 s moves, small overshoot, slow sway, 1.8 steps/s |
+| Mo (motivation) | bouncy, quick, big wind-up + overshoot | 0.30 s, overshoot 1.5, fast sway, 2.2 steps/s, big bob |
+| Ob (obsession) | tense, snappy, leans in, fidgety hands | 0.22 s, almost no overshoot, hand jitter, blinks fast |
+| Lu (lust) | slow, smooth, leans back, lazy sway | 0.70 s, big slow sway, 1.5 steps/s |
+| extras | neutral | 0.45 s |
+| the shadow | floats, sways, blinks; leans beside his ear (never over his face); whisper = narrow eyes + small nods; laugh = shoulders shake | `rig.Shadow` |
+
+## Props (`rig.PROPS`, size in HAND LENGTHS; hand = 59.5 px at sc 1)
+cig 1.1 · lighter 0.48 · phone 0.95 · cup 0.66 · bottle 1.3 · book 1.25 · notebook 1.2 · pen 0.9 · dumbbell 1.4 · remote 0.9.
+New prop = one row in `PROPS` + a few lines in `draw_prop()`; never draw a prop by pixels in an episode.
+
+## The gate (text only, ~1 min for a Short)
+`python3 scripts/body_gate.py episodes/NAME_e.py` -> PASS / FAIL lines with times + the fix. `studio.py run NAME build`
+runs it first and blocks the render on FAIL. FAIL: hand / prop cut by the frame, frame edge exactly at a joint,
+prop through a face, a face hidden behind someone standing still, sliding without walking, teleports, snapping poses,
+a hand that can't reach (says how many px to move), a hand-off with hands apart, nearer-but-smaller (perspective),
+the shadow's head or arm over his face. WARN: phone UI zones, faces too small for a phone, prop on the belly, edges.
+Workflow: write the scene -> gate -> fix the numbers it names -> gate PASS -> ONE sheet of stills -> build.

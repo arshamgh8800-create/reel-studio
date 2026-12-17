@@ -62,3 +62,15 @@ first word may come late: the hook is the picture). Render is slow (~25 min, smo
 
 ## 5.8 Check before delivering
 Rule 1.10. `/reel-critic` on ONE contact sheet + first 3 s + sound; re-render only the weak scenes.
+
+## 5.9 BODY RIG - every body, prop and shadow move in code (user 17 Dec, STRICT GATE)
+- New videos draw people ONLY with `rig.Actor` and the shadow with `rig.Shadow` (`reel-studio/scripts/rig.py`, guide
+  `reel-studio/references/rig.md`, example `episodes/rig_demo_e.py`). Never paste a pose picture and never draw a prop by pixels.
+- Props are HELD: `hold()` puts them in a hand, size from `rig.PROPS` in hand lengths (cigarette = 1.1 hands, not bigger).
+  Hand to mouth / ear / another person = `reach()` (IK, fixed bone lengths); passing = `give()`; moving = `walk()` (feet planted).
+- Each character moves in his own way (`rig.PROFILES`: Dee steady, Mo bouncy, Ob snappy + fidgety, Lu slow + smooth);
+  the shadow floats, leans BESIDE his ear, touches from the nearest shoulder (`'auto'`), never covers his face.
+- Framing: show a limb whole or cut it mid-limb, never at a wrist / elbow / knee; hands and props inside the frame.
+- Gate: `body_gate.py episodes/NAME_e.py` = PASS before any full render (studio build blocks on FAIL). Fix the numbers it names;
+  look at ONE stills sheet only after PASS (token rule 1.8).
+

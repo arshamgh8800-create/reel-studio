@@ -1,0 +1,72 @@
+{
+ "episode": "rig_demo_e.py",
+ "status": "PASS",
+ "sha256": "f2cf5661d1eee096fb6735edf9fd147c71e687c8e6b93a58e43179f007a299f9",
+ "fps": 4.0,
+ "issues": [
+  {
+   "level": "WARN",
+   "t0": 0.0,
+   "t1": 11.75,
+   "who": "lu",
+   "code": "ui_zone",
+   "msg": "face under the Reels/Shorts buttons or caption zone"
+  },
+  {
+   "level": "WARN",
+   "t0": 0.5,
+   "t1": 0.5,
+   "who": "lu",
+   "code": "prop_belly",
+   "msg": "phone (r hand) sits on his belly - raise the hand (reach) or hold it outside the body"
+  },
+  {
+   "level": "WARN",
+   "t0": 0.75,
+   "t1": 0.75,
+   "who": "dee",
+   "code": "head_edge",
+   "msg": "head touching the frame edge"
+  },
+  {
+   "level": "WARN",
+   "t0": 4.5,
+   "t1": 4.5,
+   "who": "dee",
+   "code": "prop_belly",
+   "msg": "cig (r hand) sits on his belly - raise the hand (reach) or hold it outside the body"
+  },
+  {
+   "level": "WARN",
+   "t0": 8.25,
+   "t1": 9.25,
+   "who": "mo",
+   "code": "face_hidden",
+   "msg": "mo's face 42% hidden behind ob - re-stage"
+  },
+  {
+   "level": "WARN",
+   "t0": 9.0,
+   "t1": 10.0,
+   "who": "lu",
+   "code": "face_hidden",
+   "msg": "lu's face 53% hidden behind ob - re-stage"
+  },
+  {
+   "level": "WARN",
+   "t0": 9.5,
+   "t1": 10.0,
+   "who": "ob",
+   "code": "ui_zone",
+   "msg": "face under the Reels/Shorts buttons or caption zone"
+  },
+  {
+   "level": "WARN",
+   "t0": 10.0,
+   "t1": 10.0,
+   "who": "ob",
+   "code": "head_edge",
+   "msg": "head touching the frame edge"
+  }
+ ]
+}

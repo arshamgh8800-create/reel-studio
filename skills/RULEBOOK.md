@@ -8,7 +8,7 @@ Every rule lives in exactly ONE numbered section; cite by number ("rule 2.5"). N
 | 2 Script & text | `skills/rules-script/SKILL.md` | 2.1 topic source · 2.2 scenario + script gate · 2.3 length & pace · 2.4 lines · 2.5 endings · 2.6 posting text + metadata gate |
 | 3 Voice & sound | `skills/rules-voice/SKILL.md` | 3.1 voices · 3.2 file + timings · 3.3 pace · 3.4 mix · 3.5 SFX · 3.6 music |
 | 4 Captions | `skills/rules-captions/SKILL.md` | 4.1 karaoke · 4.2 silent story · 4.3 Persian · 4.4 labels |
-| 5 Look & edit | `skills/rules-animation/SKILL.md` | 5.1 look · 5.2 cast · 5.3 places · 5.4 problem object · 5.5 Shorts edit · 5.6 longs edit · 5.7 cover gate · 5.8 check |
+| 5 Look & edit | `skills/rules-animation/SKILL.md` | 5.1 look · 5.2 cast · 5.3 places · 5.4 problem object · 5.5 Shorts edit · 5.6 longs edit · 5.7 cover gate · 5.8 check · 5.9 body rig |
 | 6 Footage | `skills/rules-footage/SKILL.md` | 6.1 filming · 6.2 files · 6.3 edit + footage gate · 6.4 in Shorts · 6.5 stock · 6.6 DaVinci |
 
 Appendices (read only the one needed): parts library `rules-script/references/parts/`, formats `formats.md`, value `value-strategy.md`,
@@ -48,3 +48,4 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 | 16 Dec | 5.6b | NO real footage of his in any video from now; subtitles only while someone speaks; vertical Style E (`STYLE_E_VERT`), gate kind `story_short` |
 | 16 Dec | 1.11 | STORYBOARD before any voice credit for a long: one still per beat + its line (`episodes/ep1_v4_board.py`, parts `kit_v4.py`) |
 | 17 Dec | 1.8 | one chat per STAGE (script / build+QA / package / export) + handoff in the manifest; unused plugins/connectors off (~40-50k tokens per message) |
+| 17 Dec | 5.9 | BODY RIG: rig.py skeleton (IK, held props sized in hand lengths, planted-feet walk, personalities, shadow moves) + body_gate.py text gate before every render |

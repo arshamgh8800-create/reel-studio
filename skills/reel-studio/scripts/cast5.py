@@ -123,8 +123,9 @@ def _neck_tattoo(p, cx, y, w, k=1.0):
     p.ln(pts, (52, 56, 66), 2.2 * k)
 
 def draw_head(p, key, mood, hx, hy, r=110):
-    c = cast.CAST[key]; mood, _, g = mood.partition(':')
+    c = cast.CAST[key]; blink = mood.startswith('~'); mood, _, g = mood.lstrip('~').partition(':')
     E, B, M = FACE.get(mood, FACE['idle']); gx, gy = GAZES.get(g, (0, 0))
+    if blink: E = 'closed'                                          # rig.py blink: eyes only
     if E == 'up': gy = -6
     k = r / 120; sk = c.get('skin', SKIN); skd = dk(sk, 0.88)
     _hair_back(p, c, hx, hy, r)
@@ -274,7 +275,8 @@ def hand(p, wrist, ang, kind='relax', flip=1, S=1.7):
     thumb_crease = (L(tb[0] + 2, tb[1] - 3.2), L(tb[0] + 6, tb[1] - 2.2))
     # outline = dilated silhouette in ink under the skin fill
     ow = int(3.2 * SS) | 1
-    out = lay.filter(ImageFilter.MaxFilter(ow * 2 + 1))
+    import numpy as _np, cv2 as _cv2                                  # same square max filter, ~30x faster than PIL's
+    out = Image.fromarray(_cv2.dilate(_np.asarray(lay), _np.ones((ow * 2 + 1, ow * 2 + 1), _np.uint8)))
     ink = Image.new('RGBA', (W2, W2), INK + (255,)); skin = Image.new('RGBA', (W2, W2), GLOVE + (255,))
     tile = Image.new('RGBA', (W2, W2), (0, 0, 0, 0)); tile.paste(ink, (0, 0), out); tile.paste(skin, (0, 0), lay)
     td = ImageDraw.Draw(tile)
@@ -315,14 +317,24 @@ def chair():
     """The empty chair of the sit poses (same canvas as figure()), e.g. after a character stands up."""
     p = Pen(); _chair(p, HIPY + POSES['sit']['dy']); return p.out()
 
-def figure(key='mo', pose='idle', mood='idle', prop=True):
-    c = cast.CAST[key]; P = POSES[pose]; p = Pen(); dy = P.get('dy', 0) - P.get('jump', 0)
+PROP_HOOK = None   # rig.py sets it: fn(pen, side, hand_joints, layer) draws held props ('under' the fingers / 'over')
+
+def hand_points(wrist, ang, flip, S=1.7):
+    """key points of a hand() in canvas px: palm, pinch (between index + middle finger), tip, thumb, length, dir, across"""
+    d = vec(ang, 1); n = (-d[1] * flip, d[0] * flip)
+    def L(u, v): return (wrist[0] + (u * d[0] + v * n[0]) * S, wrist[1] + (u * d[1] + v * n[1]) * S)
+    return dict(wrist=wrist, palm=L(12, 0), pinch=L(24, 4.8), tip=L(35, 0), thumb=L(14, 13), hl=35 * S, d=d, n=n, ang=ang)
+
+def figure(key='mo', pose='idle', mood='idle', prop=True, joints=False):
+    """pose = a POSES name or a dict of the same keys (rig.py). joints=True -> (image, joints dict in canvas px)."""
+    c = cast.CAST[key]; P = POSES[pose] if isinstance(pose, str) else pose; p = Pen(); dy = P.get('dy', 0) - P.get('jump', 0)
+    J = {}
     shY, hipY = SHY + dy, HIPY + dy
     if P.get('chair'): _chair(p, hipY)
     # legs + shoes
     shoe = c.get('sc', (240, 240, 240))
     for (a1, a2), hip, side in ((P['ll'], (CX - 30, hipY - 6), -1), (P['rl'], (CX + 30, hipY - 6), 1)):
-        k, f = fk(hip, a1, TH, a2, SH)
+        k, f = fk(hip, a1, TH, a2, SH); J['hip_' + 'lr'[side > 0]], J['knee_' + 'lr'[side > 0]], J['foot_' + 'lr'[side > 0]] = hip, k, (f[0], f[1] + 14)
         if LEG_FILL: p.ln([hip, k, f], INK, LW + 22); p.ln([hip, k, f], c.get('skin', SKIN) if LEG_FILL == 'skin' else LEG_FILL, LW + 12)
         else: p.ln([hip, k, f], INK, LW)
         toe = 1 if P.get('chair') else side; sx = f[0] + toe * 18
@@ -347,7 +359,11 @@ def figure(key='mo', pose='idle', mood='idle', prop=True):
             p.ln(pts, INK, LW + 18); p.ln(pts, c.get('skin', SKIN) if LEG_FILL == 'skin' else LEG_FILL, LW + 8)
         else:
             p.ln(pts, INK, LW + 2)
-        hand(p, h, math.degrees(math.atan2(h[0] - cx_, h[1] - cy_)), hk, flip=-sgn)
+        ang = math.degrees(math.atan2(h[0] - cx_, h[1] - cy_)); sd = 'lr'[sgn > 0]
+        hp_ = hand_points(h, ang, -sgn); J.update({'shoulder_' + sd: sh, 'elbow_' + sd: e, 'hand_' + sd: hp_})
+        if PROP_HOOK: PROP_HOOK(p, sd, hp_, 'under')
+        hand(p, h, ang, hk, flip=-sgn)
+        if PROP_HOOK: PROP_HOOK(p, sd, hp_, 'over')
     if not P.get('front'):
         draw_arm(arms[0]); draw_arm(arms[1])
     p.poly([(CX - 62, hipY - 30), (CX + 62, hipY - 30), (CX + 56, hipY + 18), (CX - 56, hipY + 18)], pc, OW)   # pants waist
@@ -355,7 +371,7 @@ def figure(key='mo', pose='idle', mood='idle', prop=True):
     if c.get('neck_tat'):
         sk = c.get('skin', SKIN); p.poly([(CX - 26, shY - 40), (CX + 30, shY - 40), (CX + 28, shY + 22), (CX - 24, shY + 22)], sk)
         _neck_tattoo(p, CX + 2, shY + 10, 52)
-    if P.get('front'):
+    if P.get('front') and P.get('front') != 'over':
         draw_arm(arms[0]); draw_arm(arms[1])
     ph = P.get('phone') if prop else None
     if ph == 'chest':                   # user 16 Dec: hands hold the phone from below, the phone stays visible on top
@@ -364,9 +380,17 @@ def figure(key='mo', pose='idle', mood='idle', prop=True):
         p.poly([(mx - 19, my - 53), (mx + 19, my - 53), (mx + 19, my + 18), (mx - 19, my + 18)], (255, 105, 180))   # PINK phone (user 16 Dec: blue melted into his blue top)
     # head
     hp = Pen(); draw_head(hp, key, mood, CX + 4, shY - 116, 112)
-    hd = hp.out(); t = P.get('tilt', 0)
-    if t: hd = hd.rotate(-t, resample=Image.BICUBIC, center=(CX, shY - 20))
-    p.im.alpha_composite(hd.resize((CW * SS, CH * SS), Image.LANCZOS))
+    hd = hp.im; t = P.get('tilt', 0)                                   # stays at SS size (one resample less, sharper, faster)
+    ca, sa = math.cos(math.radians(t)), math.sin(math.radians(t)); pc0 = (CX, shY - 20)
+    def rot(x, y): return (pc0[0] + (x - pc0[0]) * ca - (y - pc0[1]) * sa, pc0[1] + (x - pc0[0]) * sa + (y - pc0[1]) * ca)
+    hx_, hy_, r_ = CX + 4, shY - 116, 112
+    J.update(head=rot(hx_, hy_), head_r=r_, mouth=rot(hx_ + 0.04 * r_, hy_ + 0.52 * r_), eye=rot(hx_ + 4, hy_ + 6),
+             ear_l=rot(hx_ - 0.98 * r_, hy_ + 15), ear_r=rot(hx_ + 0.98 * r_, hy_ + 15), neck=(CX, shY - 6),
+             torso=(CX - 84, shY - 26, CX + 84, hipY - 4), tilt=t)
+    if t: hd = hd.rotate(-t, resample=Image.BICUBIC, center=(CX * SS, (shY - 20) * SS))
+    p.im.alpha_composite(hd)
+    if P.get('front') == 'over':        # rig.py: a hand at the mouth / ear / eyes is IN FRONT of the face
+        draw_arm(arms[0]); draw_arm(arms[1])
     if ph == 'hand':                    # user 16 Dec: ONE hand; the phone stands on the fist, a thumb holds its side
         h = arms[1][2]; sk = c.get('skin', SKIN); bx, by = h[0] - 6, h[1] - 14
         p.poly([(bx - 24, by - 86), (bx + 24, by - 86), (bx + 24, by), (bx - 24, by)], (40, 40, 48), OW * 0.7)
@@ -378,7 +402,7 @@ def figure(key='mo', pose='idle', mood='idle', prop=True):
         p.poly([(h[0] - 26, h[1] - 74), (h[0] + 22, h[1] - 74), (h[0] + 22, h[1] + 4), (h[0] - 26, h[1] + 4)], (40, 40, 48), OW * 0.7)
         p.poly([(h[0] - 19, h[1] - 67), (h[0] + 15, h[1] - 67), (h[0] + 15, h[1] - 4), (h[0] - 19, h[1] - 4)], (255, 105, 180))   # PINK phone (user 16 Dec: blue melted into his blue top)
         hand(p, h, 180, 'relax', flip=-1)
-    return p.out()
+    return (p.out(), J) if joints else p.out()
 
 def sheet(out):
     import ui
