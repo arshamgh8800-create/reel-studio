@@ -18,6 +18,7 @@ Engines: `style_e.py` plays `sfx/<kind>.mp3` when it exists (SFX list in the epi
 | beep | `sfx/beep.mp3` | digital timer, 3 short beeps (2.5 s) | timer, alarm, done, focus session | "Digital countdown timer alarm finishing, three short beeps, clean electronic beep beep beep" / eleven_text_to_sound_v3 | 8 | EP1 |
 | thud | `sfx/thud.mp3` | soft low muffled hit (0.8 s) | text slam, title, punch, emphasis | "Soft low thud impact, muffled punchy hit for text appearing on screen, short, cinematic" / eleven_text_to_sound_v3 | 8 | EP1 |
 | chime | `sfx/chime.mp3` | warm shimmering bells resolving (1.6 s) | logo, ending, win, success, resolve | "Gentle warm logo chime, soft shimmering bells resolving, calm ending sting, 2 seconds" / eleven_text_to_sound_v3 | 8 | EP1 |
+| v_* | `sfx/v_<name>.mp3` | one real sound per action: fridge, coin, jar, crumple, stinger, projector, chalk, heart, inhale, static, breath, satchel | story, foley | vidIQ sound library (s3 host allowed by user 17 Dec) | 0 | smoke2 v2 |
 
 ## MUSIC (cues, rule 3.6: one short cue per emotion, instrumental)
 | name | file | mood | length | made with (prompt / model) | credits | first used |

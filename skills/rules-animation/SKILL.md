@@ -104,4 +104,4 @@ Rule 1.10. `/reel-critic` on ONE contact sheet + first 3 s + sound; re-render on
   (refusing, lighting up, collapsing) = he acts them on his phone -> `mocap.py` -> `actor.play()`; never invent big acting by guessing angles.
 - Gate: `body_gate.py episodes/NAME_e.py` = PASS before any full render (studio build blocks on FAIL). Fix the numbers it names;
   look at ONE stills sheet only after PASS (token rule 1.8).
-
+- ACTING (user 17 Dec, smoke2 notes): the face changes with every beat (never one mood per shot); mouth follows the voice audio (`episodes/smoke2_v2.py` vis()); props that set the scene (empty packs) are there from frame 1; every memory uses the old-film look (vintage()); tempo fast, a cut every 2-6 s; no subtitles on story Shorts.
