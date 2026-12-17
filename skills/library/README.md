@@ -3,7 +3,7 @@
 ## STATUS (keep SHORT: only what is open) - 17 Dec 2026
 - HANDOFF (17 Dec 19:50): smoking part 1 (startone v4) scheduled by him Fri 18 Dec 04:00. Best video so far for him: keep that method (same look, storyboard first 5.10).
 - PLAN to Fri 25 Dec: Shorts every other day 04:00 = Sat 19 SMOKING PART 2, Mon 21 ?, Wed 23 ?, Fri 25 ?. HE picks the topics. No long video in this plan (my suggestion).
-- NOW: waiting for his 2-3 line idea for smoking part 2 (he asked how to write a gripping story; advice given: show the pain in a scene, open question, monster = enemy, honest ending).
+- NOW: smoking part 2 (his real story, ~60 s): 12-panel storyboard SENT 17 Dec (`skills/reel-studio/episodes/smoke2_board.py`), waiting for his panel notes / yes. Then script gate, voice, animate.
 - Long videos from HIS story: skill `story-to-long`.
 - EP1 v6 `media/longs/ep1/ep1.mp4` SENT 17 Dec: waiting for his notes + upload. Context line (4.1) starts EP2.
 - #16 `media/shorts/glow16/` was scheduled Thu 17 Dec 03:00 (DAY 5/66): check it went out.
