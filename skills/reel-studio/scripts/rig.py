@@ -727,9 +727,11 @@ def _sample(arr, f):
     return arr[i] * (1 - k) + arr[i + 1] * k
 
 # ---------------- the shadow (kit_v4 logo shadow, now with a rig) ----------------
+SHADOW_ARMS = False                                                                     # the shadow has no arms (user 17 Dec)
+
 class Shadow:
     """the humanoid smoky shadow. Size = habit strength. Moves: emerge, loom, lean_to (head beside his ear), whisper,
-    laugh, touch (IK arm, bones 0.2 h each), retreat. Idle: floats, sways, blinks. Never covers his face (gate)."""
+    laugh, retreat. NO ARMS (user 17 Dec): head + body only, it tempts with its head and voice; touch() is a no-op. Idle: floats, sways, blinks. Never covers his face (gate)."""
     def __init__(s, cx=800, base=1600, h=1100, name='shadow'):
         s.name = name; s.cx, s.base, s.h, s.leanT = Track(), Track(), Track(), Track()
         s.eyes, s.alpha, s.glow = Track(), Track(), Track()
@@ -753,7 +755,8 @@ class Shadow:
     def laugh(s, t0, t1): s.moods.append(('laugh', t0, t1)); return s
     def touch(s, t0, t1, side, actor, joint, ramp=0.6):
         """side 'auto' (best) = the shoulder nearest the target, so the arm never crosses his face; elbow goes UP and out"""
-        s.arms.append(dict(t0=t0, t1=t1, side=side, actor=actor, joint=joint, ramp=ramp)); return s
+        if SHADOW_ARMS: s.arms.append(dict(t0=t0, t1=t1, side=side, actor=actor, joint=joint, ramp=ramp))
+        return s                                                                  # no arms (user 17 Dec): ignored
     def state(s, t):
         cx, base, h = s.cx.at(t), s.base.at(t), s.h.at(t); lean = s.leanT.at(t)
         eyes, alpha, glow = s.eyes.at(t), s.alpha.at(t), s.glow.at(t)

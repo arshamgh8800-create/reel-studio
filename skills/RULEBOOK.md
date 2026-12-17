@@ -57,3 +57,4 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 | 17 Dec | 5.9 | BODY RIG: rig.py skeleton (IK, held props sized in hand lengths, planted-feet walk, personalities, shadow moves) + body_gate.py text gate before every render |
 | 17 Dec | 5.9 | LIP SYNC (rig.voices from the voice wavs, shadow eyes pulse) + PHONE MOCAP (mocap.py -> motions/, actor.play) |
 | 17 Dec | 5.9 | ACTING BEATS library (beats.py: offer_cig, light_up, drag, cough, refuse, scroll_phone, sigh, tempt...) + pack prop, lighter flame, smoke puffs/wisps |
+| 17 Dec | 5.2 | THE SHADOW HAS NO ARMS: head + body only, it tempts and sometimes talks (kit_v4 / rig.Shadow draw no arms, touch() ignored) |

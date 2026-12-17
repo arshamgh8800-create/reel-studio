@@ -179,8 +179,8 @@ def collapse_sit(a, t):
     return t + 1.4 * k
 
 # ---------------- the shadow ----------------
-def tempt(sh, a, t0, t1, whisper=True, touch=True):
-    """rise behind him, head beside his ear, whisper, hand on his shoulder, slow retreat at t1"""
+def tempt(sh, a, t0, t1, whisper=True, touch=False):
+    """rise behind him, head beside his ear, whisper, slow retreat at t1 (no arms, user 17 Dec)"""
     sh.emerge(t0, t0 + 1.2); sh.lean_to(t0 + 0.8, t1, a, 'ear_l' if sh.cx.at(t0) < a.x.at(t0) else 'ear_r')
     if whisper: sh.whisper(t0 + 1.4, min(t1, t0 + 3.2))
     if touch: sh.touch(t0 + 2.0, t1 - 1.2, 'auto', a, 'shoulder_l' if sh.cx.at(t0) < a.x.at(t0) else 'shoulder_r')   # hand lets go first
