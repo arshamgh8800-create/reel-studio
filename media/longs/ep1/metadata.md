@@ -1,5 +1,5 @@
 # EP1 - "Days 2-3" (66-day series, long 16:9, STYLE E) - v5 (17 Dec, script v4.2)
-File: ep1.mp4 (3:22 incl. 15 s logo hold, 1920x1080 1K, 24 fps, small file). Publish: his choice (not uploaded yet).
+File: ep1.mp4 (2:39 incl. 15 s logo hold; v6 re-cut 17 Dec: faster, max 5 s shots, 1920x1080 1K, 24 fps, small file). Publish: his choice (not uploaded yet).
 Voices: the shadow = Grav (one take, [softly], rule 3.1), Dee = Lip; eleven_v4 (~220 credits). Script: `skills/library/scenarios/longs/ep1/script.md`.
 100 % animation (no real clips, rule 5.6b), no subtitles. Engine: `skills/reel-studio/scripts/style_e.py` + `skills/reel-studio/episodes/ep1_v5_e.py` (rig + beats), covers `skills/reel-studio/thumbs/ep1.yaml`.
 
@@ -16,10 +16,10 @@ This episode is that voice, and the one question that shut it up long enough to 
 
 Chapters
 0:00 Day two
-0:36 Day three
-1:20 Did it happen?
-1:46 One look
-2:37 I just did
+0:27 Day three
+0:59 Did it happen?
+1:20 One look
+1:59 I just did
 
 The question I write before every block now: did this actually happen, or is it only in my head?
 Most of what was in my head had not happened. A desk, a timer and noon were real. So I worked two hours, with two lines on the paper and a focus of three out of ten. Not great. But I came back, and I wrote Day 2 in, a day late.

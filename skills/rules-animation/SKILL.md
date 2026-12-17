@@ -55,6 +55,8 @@ A story beat of 8-15 s = 4-6 shots (wide -> close-up -> object insert -> reactio
 (`beats.py`: breathe, blink, look, gesture, walk, tempt) so they feel real. MOTION GRAPHICS welcome when they ARE the story: threads that draw / snap,
 timer and tally that tick, notebook text that writes itself, shadow that grows / shrinks, light that spills, whip / match cuts between places.
 Only the planned emotional holds (the low, the payoff) may run 3-4 s, max 2 per video.
+HARD CAP (user 17 Dec, EP1 v5 'boring, silly'): NO shot over 5 s (end screen aside); writing on paper = fast (a line in <= 1 s), montages ~0.6-1 s per cut;
+no idle gestures without a reason (EP1 hand wave cut). Too slow after a render = re-cut the frames (`episodes/ep1_v6_recut.py`: trim + speed per piece, sound rebuilt) instead of re-rendering.
 Short canvas = 1080x1920: `STYLE_E_VERT=1`, engine `scripts/style_e.py` + `scripts/kit_v4.py` (logo-shaped shadow, thread, smoke) + episode file
 `episodes/startone_e.py` (cards, bust close-ups, aged Dee, party / street / living room). Gate kinds: `story_short` (script_gate + qa_gate, 30-58 s,
 first word may come late: the hook is the picture). Render is slow (~25 min, smoke): re-render only the shot you change (`render_range`).
