@@ -60,3 +60,4 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 | 17 Dec | 5.9 | ACTING BEATS library (beats.py: offer_cig, light_up, drag, cough, refuse, scroll_phone, sigh, tempt...) + pack prop, lighter flame, smoke puffs/wisps |
 | 17 Dec | 5.2 | THE SHADOW HAS NO ARMS: head + body only, it tempts and sometimes talks (kit_v4 / rig.Shadow draw no arms, touch() ignored) |
 | 17 Dec | 5.2 | THE SHADOW v2 = floating smoke ghost from his drawing (round head + curling tail, red oval eyes, toothy grin that talks), character size, peeks from behind the boy's head (`kit_v4.smoke_ghost`, `Shadow.peek`) |
+| 17 Dec | 5.2 | shadow main move rise_over: from behind his head, up like smoke, floats ABOVE him looking down, never hidden (gate shadow_hidden) |

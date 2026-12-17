@@ -294,8 +294,8 @@ def _ghost_noise():
         _GN['n'] = cv2.GaussianBlur(cv2.resize(rng.random((60, 28)).astype(np.float32), (W, H * 2), interpolation=cv2.INTER_CUBIC), (0, 0), 14)
     return _GN['n']
 
-def smoke_ghost(fr, t, cx, base, h, lean=0.0, eyes=1.0, mouth=0.0, alpha=1.0, glow=1.0, tail=-1.0):
-    """mouth 0 = closed grin, 1 = wide open (talk / laugh). tail = -1 curls left, +1 curls right."""
+def smoke_ghost(fr, t, cx, base, h, lean=0.0, eyes=1.0, mouth=0.0, alpha=1.0, glow=1.0, tail=-1.0, gaze=(0.0, 0.0)):
+    """mouth 0 = closed grin, 1 = wide open (talk / laugh). tail = -1 curls left, +1 curls right. gaze = unit-ish (dx, dy): the face turns that way."""
     if h < 8 or alpha <= 0: return None
     hx, hy, R = ghost_head(cx, base, h, lean)
     w1, w2 = 0.05 * h * math.sin(t * 1.7), 0.07 * h * math.sin(t * 1.3 + 1.1)          # the tail swims
@@ -308,6 +308,7 @@ def smoke_ghost(fr, t, cx, base, h, lean=0.0, eyes=1.0, mouth=0.0, alpha=1.0, gl
     n = _ghost_noise(); off = int(t * 38) % H
     sw = np.clip((n[off:off + H] - 0.45) * 3.2, 0, 1) * cv2.GaussianBlur(m, (0, 0), 6)
     fr[:] = fr + sw[..., None] * np.array([20, 19, 24], np.float32) * alpha
+    hx0, hy0 = hx, hy; hx, hy = hx + 0.16 * R * gaze[0], hy + 0.16 * R * gaze[1]          # the face turns toward what it watches
     # eyes: red ovals, slanted in (angry), glowing
     ey = np.zeros((H, W), np.float32)
     for sx in (-1, 1):
@@ -337,6 +338,6 @@ def smoke_ghost(fr, t, cx, base, h, lean=0.0, eyes=1.0, mouth=0.0, alpha=1.0, gl
     fr[:] = np.minimum(255, fr + cv2.GaussianBlur(mm, (0, 0), 0.08 * R)[..., None] * np.array([20, 20, 160], np.float32) * glow)
     fr[:] = fr * (1 - mm[..., None]) + np.array([18, 14, 70], np.float32) * mm[..., None]
     fr[:] = fr * (1 - tm[..., None]) + np.array([196, 200, 212], np.float32) * tm[..., None]
-    return dict(head=(hx, hy), head_r=R)
+    return dict(head=(hx0, hy0), head_r=R)
 
 def clamp01(v): return 0.0 if v < 0 else 1.0 if v > 1 else v

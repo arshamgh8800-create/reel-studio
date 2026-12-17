@@ -107,3 +107,4 @@ Head + body only. Its moves: emerge, loom, lean_to (beside the ear), whisper, la
 `sh = rig.Shadow(h=680 * dee_scale)` (h = Dee's height). Draw it BEFORE the actors. Moves:
 `sh.peek(t0, t1, dee)` (usual: out from behind his head, back at t1) · `lean_to(t0, t1, dee, 'ear_l')` · `whisper` · `laugh` (grin wide) ·
 `say` / `rig.voices(VO, shadow=sh)` (grin opens with the voice) · `emerge` / `retreat` / `loom`. Example + gate PASS: `episodes/ghost_demo_e.py`.
+MAIN MOVE: `sh.rise_over(t0, t1, dee)` - from behind his head, up like smoke, floats ABOVE him looking down (`look_at`), back behind at t1. Gate `shadow_hidden` FAILs if it stays hidden behind his head > 0.6 s.

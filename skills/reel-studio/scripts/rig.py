@@ -739,9 +739,31 @@ class Shadow:
         s.name = name; s.cx, s.base, s.h, s.leanT = Track(), Track(), Track(), Track()
         s.eyes, s.alpha, s.glow, s.tail = Track(), Track(), Track(), Track()
         for tr, v in ((s.cx, cx), (s.base, base), (s.h, h), (s.leanT, 0.0), (s.eyes, 1.0), (s.alpha, 1.0), (s.glow, 0.95), (s.tail, -1.0)): tr.add(-1e9, v)
-        s.arms = []; s.leans = []; s.moods = []; s.seed = 11; s.says = []
+        s.arms = []; s.leans = []; s.moods = []; s.seed = 11; s.says = []; s.watch = []; s.stretch = []
     def set(s, t, dur=0.6, **kw):
         for k, v in kw.items(): getattr(s, k if k != 'lean' else 'leanT').add(t, v, dur)
+        return s
+    def look_at(s, t0, t1, actor, joint='head'):
+        """its face turns toward his head (it watches him)"""
+        s.watch.append((t0, t1, actor, joint)); return s
+    def rise_over(s, t0, t1, actor, side='auto', h=None, rise=1.3, back=0.9):
+        """THE MAIN MOVE (user 17 Dec): comes out from BEHIND his head, flows UP like smoke and settles ABOVE his head
+        (a little to one side, fully visible), looks DOWN at him and tempts; at t1 it pours back behind his head and fades.
+        h default = 1.1 x his head size. Draw the shadow BEFORE the actor."""
+        import kit_v4 as K
+        J = actor.screen_joints(t0); hx0, hy0 = J['head']; r = J['head_r'] * J.get('scale', 1.0)
+        H_ = h or (1.0 * r / K.GHOST_R); s.h.add(t0 - 1e-3, H_); R = K.GHOST_R * H_
+        sd = side if side in (-1, 1) else (1 if hx0 < K.W / 2 else -1)
+        s.tail.add(t0 - 1e-3, -sd)
+        s.alpha.add(t0 - 1e-3, 0.0); s.eyes.add(t0 - 1e-3, 0.0)
+        s._put(t0 - 1e-3, hx0, hy0 + 0.1 * r)                                      # hidden behind his head
+        s.alpha.add(t0, 1.0, 0.3)
+        mx, my = hx0 + sd * (r + 0.6 * R), hy0 - 0.2 * r                           # out beside his head first (like smoke)
+        tx = hx0 + sd * 0.55 * R; ty = max(R + 110, hy0 - r - 0.62 * R)              # then ABOVE his head, a bit to one side
+        s._put(t0, mx, my, rise * 0.45); s._put(t0 + rise * 0.45, tx, ty, rise * 0.55)
+        s.stretch.append((t0, t0 + rise))                                          # long smoky body while it flows
+        s.eyes.add(t0 + rise * 0.7, 1.0, 0.3); s.look_at(t0 + rise * 0.5, t1, actor)
+        s._put(t1, hx0, hy0 + 0.1 * r, back); s.alpha.add(t1 + back * 0.5, 0.0, back * 0.5); s.eyes.add(t1, 0.0, back * 0.4)
         return s
     def emerge(s, t0, t1, h=None):
         H_ = h or s.h.at(t0); s.h.add(t0 - 1e-3, H_ * 0.25); s.alpha.add(t0 - 1e-3, 0.0); s.eyes.add(t0 - 1e-3, 0.0)
@@ -802,7 +824,15 @@ class Shadow:
                 if kind == 'whisper': eyes *= 0.6; mouth = max(mouth, 0.15 + 0.1 * abs(math.sin(t * 14)))
                 if kind == 'laugh': eyes *= 0.45; mouth = max(mouth, 0.55 + 0.45 * abs(math.sin(t * 15))); base += 0.012 * h * abs(math.sin(t * 15))
         if _blink(t, (3.5, 6.0), s.seed): eyes *= 0.08
-        return dict(cx=cx, base=base, h=h, lean=lean, eyes=eyes, alpha=alpha, glow=glow, tail=tail, mouth=mouth)
+        for a, b in s.stretch:                                                    # flowing: the tail streams out longer
+            if a <= t <= b + 0.4: k = math.sin(math.pi * clamp((t - a) / (b + 0.4 - a), 0, 1)); hx_, hy_ = cx + lean, base - h + K.GHOST_R * h; h *= 1 + 0.45 * k; base = hy_ + h - K.GHOST_R * h; lean = hx_ - cx
+        gaze = (0.0, 0.0)
+        for a, b, act, jn in s.watch:
+            if a <= t <= b:
+                w = smooth((t - a) / 0.4) * (1 - smooth((t - b) / 0.4)) if t > b - 0.4 else smooth((t - a) / 0.4)
+                tx, ty = act.joint(t, jn); hx_, hy_ = cx + lean, base - h + K.GHOST_R * h; d = math.hypot(tx - hx_, ty - hy_) or 1
+                gaze = ((tx - hx_) / d * w, (ty - hy_) / d * w)
+        return dict(cx=cx, base=base, h=h, lean=lean, eyes=eyes, alpha=alpha, glow=glow, tail=tail, mouth=mouth, gaze=gaze)
     def joint(s, t, name='head', ik=False):
         import kit_v4 as K
         st = s.state(t); hx, hy, R = K.ghost_head(st['cx'], st['base'], st['h'], st['lean']); return hx, hy
@@ -811,7 +841,7 @@ class Shadow:
         import kit_v4 as K
         st = s.state(t)
         K.smoke_ghost(fr, t, st['cx'], st['base'], st['h'], lean=st['lean'], eyes=st['eyes'], mouth=st['mouth'],
-                      alpha=st['alpha'], glow=st['glow'], tail=st['tail'])
+                      alpha=st['alpha'], glow=st['glow'], tail=st['tail'], gaze=st['gaze'])
         hx, hy, R = K.ghost_head(st['cx'], st['base'], st['h'], st['lean'])
         if LOGGING and st['alpha'] > 0.05:
             LOG.append(dict(t=FRAME.get('t', t), shot=FRAME.get('shot'), kind='shadow', name=s.name, W=fr.shape[1], H=fr.shape[0],

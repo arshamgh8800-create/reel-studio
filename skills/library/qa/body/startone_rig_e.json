@@ -1,7 +1,7 @@
 {
  "episode": "startone_rig_e.py",
  "status": "PASS",
- "sha256": "eb09350fb52cb871345c520a2e2dc91f59447c2c19ec5b4825ef1fef52f0374d",
+ "sha256": "9a272d659566e5408ccb42b2e154776b10b6bdb84ccc60ea2aa9dc6557db09ec",
  "fps": 4.0,
  "issues": [
   {

@@ -74,6 +74,7 @@ def circ_overlap(c1, r1, c2, r2):
 LIMBS = [('shoulder_{s}', 'elbow_{s}', 'arm'), ('hip_{s}', 'knee_{s}', 'leg')]
 
 def check(LOG, dt, EP):
+    HID = {}
     out = []; prev = {}; by_t = {}
     for i, e in enumerate(LOG): e['_i'] = i; by_t.setdefault(e['t'], []).append(e)
     for t in sorted(by_t):
@@ -158,9 +159,17 @@ def check(LOG, dt, EP):
                 if e['key'] != 'dee' and len([x for x in acts if x['key'] == 'dee']): continue
                 J = e['joints']; cov = circ_overlap(s['head'], s['head_r'], J['head'], J['head_r'] * J['scale'])
                 if cov > 0.2 and s['_i'] > e['_i']: out.append(('FAIL', t, 'shadow', 'shadow_face', f"the shadow's head covers {e['name']}'s face ({cov * 100:.0f}%)"))
+                cov2 = circ_overlap(s['head'], s['head_r'], J['head'], J['head_r'] * J['scale'] * 1.1)
+                if cov2 > 0.4 and s['_i'] < e['_i'] and s['alpha'] > 0.5: HID.setdefault(s['name'], []).append(t)
             for side, miss in s['misses']:
                 if miss > 0.03 * s['h']: out.append(('FAIL', t, 'shadow', 'reach', f"shadow's {side} hand {miss:.0f} px short of its target - move it closer"))
             if s['alpha'] > 0.5 and not inside(s['head'], s['W'], s['H']): out.append(('WARN', t, 'shadow', 'head_out', "the shadow's head (its eyes) is out of frame"))
+    for nm, ts in HID.items():                                                   # hidden behind his head for > 0.6 s = FAIL (user 17 Dec)
+        run = [ts[0]]
+        for a_, b_ in zip(ts, ts[1:] + [None]):
+            if b_ is not None and b_ - a_ <= dt * 1.5: run.append(b_); continue
+            if run[-1] - run[0] >= 0.6: out += [('FAIL', x, 'shadow', 'shadow_hidden', f"{nm} hidden behind his head - rise_over() puts it above him") for x in run]
+            if b_ is not None: run = [b_]
     return out
 
 def group(issues):

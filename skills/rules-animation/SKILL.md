@@ -21,7 +21,8 @@ description: Visual rules for Voidmind_SRD videos - the UI-explainer look (cards
 - FIXED FOREVER (user 17 Dec): Mo, Dee, Ob, Lu + the shadow (logo-shaped smoky man, red eyes + red rim: `kit_v4.shadow_man` / `rig.Shadow`).
   THE SHADOW v2 (user 17 Dec, his drawing): a FLOATING SMOKE GHOST about the size of the character - round head, tail tapering down
   and curling, black smoke body, red oval eyes, crescent grin with jagged teeth, NO ARMS. It only tempts and sometimes talks (grin opens).
-  Usual entrance: out from BEHIND the boy's head (`sh.peek(t0, t1, dee)`), back behind it at the end. Code: `rig.Shadow` -> `kit_v4.smoke_ghost`. No new characters, no redesigns; extras only as `cast.EXTRAS` in the background.
+  MAIN MOVE (user 17 Dec): out from BEHIND the boy's head, flows UP like smoke, floats ABOVE his head (fully visible, never hidden
+  behind him), looks DOWN at him and tempts; pours back behind his head at the end: `sh.rise_over(t0, t1, dee)`. Gate FAILs if it hides > 0.6 s. Code: `rig.Shadow` -> `kit_v4.smoke_ghost`. No new characters, no redesigns; extras only as `cast.EXTRAS` in the background.
 - Mo / Dee / Ob / Lu: names, looks, roles fixed (`references/cast.md`). Dee = the viewer / the user in the 66-day series.
 - DEE = the user in the 66-day series = the CAP Dee in STYLE E (5.1). Others = `cast.EXTRAS`, never new leads.
 - Cast in >= half the scenes of a Short and on the cover.

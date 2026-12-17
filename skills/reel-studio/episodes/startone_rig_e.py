@@ -39,9 +39,8 @@ CS = 2.2; CFEET = 2120                                               # waist-up:
 dee = rig.Actor('dee', x=400, feet=CFEET, sc=CS).key(-1, 'idle', mood='idle:r')
 ob = rig.Actor('ob', x=1190, feet=CFEET, sc=CS, flip=True, name='ob_close').key(-1, 'idle', mood='smirk:l')
 ob.hold(-1, 'r', 'cig', lit=True)
-sh = rig.Shadow(cx=760, base=1960, h=1150)
-sh.emerge(3.0, 4.2).lean_to(3.6, 12.0, dee, 'ear_r').whisper(3.2, 6.6)
-sh.touch(5.4, 8.6, 'auto', dee, 'shoulder_r')
+sh = rig.Shadow()                                                   # THE SHADOW v2: smoke ghost, no arms
+sh.rise_over(3.0, 10.3, dee, rise=1.0).whisper(4.6, 6.6)          # out from behind his head -> above him, looks down
 near = lambda tt: (dee.joint(tt, 'shoulder_r')[0] + 170, dee.joint(tt, 'shoulder_r')[1] + 120)
 ob.reach(3.4, 6.3, 'r', near, ramp=1.6)                              # the hand slowly brings it in from the right
 dee.face(4.6, 'scared:r'); dee.lean(4.8, -2.0, 0.5)
@@ -77,14 +76,13 @@ def sD(t, u, d, c):
     S.smoke(fr, t, 0.55 + 0.8 * seg(u, 0.0, 2.2), (136, 134, 144), 0.8)
     S.tilt(fr, 7 * math.sin(u * 2.2)); S.wobble(fr, t, 0.7 * seg(u, 0.5, 2.0)); S.dark(fr, seg(u, 2.0, 3.0))
     return finish(fr, t, 1.0, beat=False)
-sh.retreat(10.3, 12.2)
 
 # ---------------- F  14.5-19.8  street: everyone smokes, the shadow behind Dee ----------------
 obF = rig.Actor('ob', x=170, feet=1560, sc=1.05, name='obF').key(-1, 'idle', mood='smirk:r').hold(-1, 'r', 'cig', lit=True)
 moF = rig.Actor('mo', x=920, feet=1560, sc=1.05, flip=True, name='moF').key(-1, 'idle', mood='happy:l').hold(-1, 'r', 'cig', lit=True)
 deeF = rig.Actor('dee', x=545, feet=1640, sc=1.3, name='deeF').key(-1, 'idle', mood='idle:l')
-shF = rig.Shadow(cx=760, base=1660, h=1180, name='shadowF')
-shF.emerge(14.5, 15.1).lean_to(14.9, 19.8, deeF, 'ear_r').whisper(14.95, 17.4)
+shF = rig.Shadow(name='shadowF')
+shF.rise_over(14.5, 19.3, deeF, rise=0.9).whisper(16.6, 17.4)
 beats.drag(obF, 14.8); beats.drag(moF, 15.6, deep=True); beats.drag(obF, 17.9)
 beats.look(deeF, 16.3, moF, 'scared'); beats.look(deeF, 18.0, obF, 'idle')
 
@@ -96,8 +94,8 @@ def sF(t, u, d, c):
 
 # ---------------- G  19.8-25  the second one: dizzy, the shadow smiles ----------------
 deeG = rig.Actor('dee', x=420, feet=CFEET, sc=CS, name='deeG').key(-1, 'idle', mood='idle').hold(-1, 'r', 'cig', lit=True)
-shG = rig.Shadow(cx=780, base=2000, h=1500, name='shadowG')
-shG.lean_to(19.8, 25.0, deeG, 'ear_r'); shG.whisper(21.9, 23.9); beats.gloat(shG, 23.6, 1.3)
+shG = rig.Shadow(name='shadowG')
+shG.rise_over(19.8, 26.0, deeG, rise=1.2); beats.gloat(shG, 23.6, 1.3)
 beats.drag(deeG, 20.6, deep=True)                                    # crackle 21.0
 deeG.face(21.2, 'scared'); deeG.face(23.4, 'zombie'); deeG.lean(22.0, -2.5, 1.2); deeG.lean(23.5, 1.5, 1.0)
 
@@ -122,6 +120,23 @@ def _sofa_lips(fr, t, u, *a, mood='zombie', **kw):
     if v and v != 'x': mood = (mood or 'sad').split('@')[0] + '@' + v
     return _sofa(fr, t, u, *a, mood=mood, **kw)
 S.sofa_scene = _sofa_lips
+
+# sofa scenes: the old shadow is replaced by the smoke ghost ABOVE old Dee's head, looking down, laughing (shadow4)
+import kit_v4 as _K
+SOFA_HEAD, SOFA_R = (670, 790), 190                                   # old Dee's head on the sofa (measured on a still)
+class _GhostK:
+    def __getattr__(s, k): return getattr(_K, k)
+    def head_xy(s, *a, **k): return (-5000.0, -5000.0)                # the legacy grin is drawn off-screen
+    def shadow_man(s, fr, t, cx, base, h, lean=0.0, eyes=1.0, alpha=1.0, glow=1.0, **kw):
+        laugh = max(0.0, (eyes - 0.5) / 0.4)
+        R = 1.1 * SOFA_R * min(1.0, h / 1130); H_ = R / _K.GHOST_R; bob = 0.02 * H_ * math.sin(2 * math.pi * 0.45 * t)
+        hx, hy = SOFA_HEAD[0] + 0.55 * R, SOFA_HEAD[1] - SOFA_R - 0.7 * R + bob
+        lean = 0.12 * H_; cx = hx - lean; base = hy + H_ - R
+        d = math.hypot(SOFA_HEAD[0] - hx, SOFA_HEAD[1] - hy) or 1
+        mouth = laugh * (0.55 + 0.45 * abs(math.sin(t * 15)))
+        _K.smoke_ghost(fr, t, cx, base, H_, lean=lean, eyes=0.6 + 0.4 * (1 - laugh) + 0.25 * laugh, mouth=mouth, alpha=alpha, glow=glow,
+                       tail=-1.0, gaze=((SOFA_HEAD[0] - hx) / d, (SOFA_HEAD[1] - hy) / d))
+S.K = _GhostK()
 
 O = S._inner
 SHOTS = [(0.0, 3.0, sA), (3.0, 6.8, sB), (6.8, 9.5, sC), (9.5, 12.5, sD), (12.5, 14.5, O[12.5]), (14.5, 19.8, sF), (19.8, 25.0, sG),
