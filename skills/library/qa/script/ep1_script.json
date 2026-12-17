@@ -3,20 +3,18 @@
  "kind": "story_long",
  "voice": "/home/user/reel-studio/skills/library/scenarios/longs/ep1/script.md",
  "scenario": "/home/user/reel-studio/skills/library/scenarios/longs/ep1/scenario.md",
- "voice_sha256": "ac14dd86f15befdc56e619c65125d910b72078e91d64aba9e8e077c3c4b8cf0d",
+ "voice_sha256": "155bd155b365b580b21c65160ec40d51c3c2c318229810f727d10f7ef493f274",
  "scenario_sha256": "9990e61555a642a566611424a5e143df0f4c8388b22ae3b01e6a282d31bad6f7",
- "voice_text": "We can't work like this. Not today. Skip the page. Nobody's counting. Play it again. Just once. Wait until your head is quiet. Shh. We can't work like this. Rest today. Did this happen? No. Just one look. Then we work. Three out of ten. Was it worth it? Tomorrow... we can't work like this. We just did.",
- "checked": "2026-12-17T09:15:07",
- "fails": [
-  "humanizer finds: ['Uniform sentence length (variation 0.26)']"
- ],
+ "voice_text": "We can't work like this. Not today. Leave the page. Nobody's counting but you, and you're tired. Play it again. Just once more, then we let it go. Wait. Your head isn't quiet yet. Shh. We can't work like this. Rest today. Did this happen? No. One look. Just one, and then we get back to work. Promise. Three out of ten. Was it really worth all that? Tomorrow... we can't work like this. We just did.",
+ "checked": "2026-12-17T09:17:05",
+ "fails": [],
  "warns": [
   "chapter \"We just did\" opens without a loop / question (R8)",
   "no --refs: originality not checked (fine only when nothing was used as inspiration)"
  ],
  "info": {
-  "words": 58,
-  "est_seconds": 193.3,
+  "words": 77,
+  "est_seconds": 256.7,
   "lines": 11,
   "hook": "We can't work like this. Not today.",
   "hookscore": 81.4,
@@ -39,8 +37,33 @@
     false
    ]
   ],
-  "first_rehook_s": 40.0,
+  "first_rehook_s": 56.7,
   "rehook_gaps": []
  },
- "status": "FAIL"
+ "status": "PASS",
+ "manual": {
+  "critic_notes": "17 Dec re-sign after his notes: 100 % animation (no real clips), shadow lines varied in length so they sound human (humanizer PASS), same soft deceiving 'we' voice; refrain 'We can't work like this' kept at 0:06 / 1:05 / 3:02 and flipped by Dee. Lines: Leave the page / Play it again, just once more / Wait, your head isn't quiet yet / One look, just one, promise / Was it really worth all that. 77 words, every sentence <= 9 words. Old PASS had counted 8 note words as dialogue; fixed. Originality: lines unchanged in idea from the 0 %-shared v4; new words are ours. Pace rule 5.6b: 4-6 shots per beat.",
+  "scores": {
+   "hook_stops_the_thumb": 8,
+   "open_loop_strength": 9,
+   "retention_every_beat": 8,
+   "clarity_one_idea": 9,
+   "originality_our_angle": 8,
+   "value_mechanism_plus_tool": 8,
+   "ending": 9,
+   "honesty_only_real": 9
+  },
+  "checks": {
+   "sound_off_works_hook_on_screen": true,
+   "payoff_closes_the_hook_loop": true,
+   "every_fact_checked_with_source": true,
+   "only_his_real_life_nothing_dramatised": true,
+   "no_filler_beat_left": true,
+   "new_technique_tried_or_named": true,
+   "one_comment_ask_only": true,
+   "parts_library_used": true
+  }
+ },
+ "sign_errors": [],
+ "signed": "2026-12-17T09:17:16"
 }
