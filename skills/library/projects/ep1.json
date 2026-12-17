@@ -102,5 +102,5 @@
  ],
  "no_footage_reason": "",
  "refs": [],
- "handoff": "17 Dec v5: script v4.2 approved; voices DONE (media/longs/ep1/ep1_voice_shadow.mp3 + ep1_voice_dee.mp3, one take each; cut points in episodes/ep1_v5_e.py VO); episode episodes/ep1_v5_e.py body gate PASS; covers A/B/C thumb gate PASS (C = logo shadow NOT TODAY.); metadata meta gate PASS. LEFT: render 1K + qa_gate long -> critic -> sign -> send. If the render was lost: rebuild WORK/vo by cutting the two mp3 at the word times (shadow 0.16-2.8, 3.12-7.44, 7.76-10.96, 11.28-13.28, 13.76-17.4, 17.68-21.56, 21.84-24.72, 24.96-27.6; dee 0-0.88, 1.44-1.92, 2.32-2.96, 3.2-4.12, 4.4-4.92, 5.04-6.0; pad -0.06/+0.2 s; lines.json dur + shift 0.06), then: cd skills/reel-studio/episodes && JOBS=4 python3 ../scripts/style_e.py ep1_v5_e.py WORK (~30-40 min), then qa_gate.py WORK/ep1_v5_e.mp4 --kind long, copy to media/longs/ep1/ep1.mp4. 0 credits needed."
+ "handoff": "17 Dec: EP1 v5 DONE + SENT (media/longs/ep1/ep1.mp4, 3:22, 1080p, 189 MB; all gates PASS). Waiting his notes / upload. Weak spots noted in qa json: 1:57 + 2:48 framing."
 }

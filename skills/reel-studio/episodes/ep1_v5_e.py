@@ -337,7 +337,7 @@ def p22d(t, u, d, c): return finish(night22(t, seg(u, 0.8, 1.2)), t, beat=False)
 # P23 181-187  the question card; P24 187-202 logo only
 def p23(t, u, d, c):
     fr = np.zeros((H, W, 3), np.float32); K.card(fr, 'DID IT HAPPEN,\nOR IS IT ONLY IN YOUR HEAD?', 92); fr *= seg(u, 0, 0.8) * (1 - seg(u, d - 0.5, d))
-    return finish(fr, t, 1.0, beat=False)
+    return finish(fr, t, push(u, d, 1.0, 1.12), beat=False)
 _LOGO = None
 def p24(t, u, d, c):
     global _LOGO
