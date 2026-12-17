@@ -1,6 +1,8 @@
 # reel-studio (Voidmind_SRD: Instagram / YouTube / TikTok, discipline + habit niche, faceless animation)
 
 Reply to the user in Persian, short and precise. All video text and voice in English.
+ARCHIVE `_archive/` (user 17 Dec, to save tokens): NEVER read, search or load anything in it unless HE asks (by name, or "بایگانی").
+Search with `grep -r ... skills/`, not the repo root. To bring a skill back: `git mv` it to `skills/` and restore its link in `.claude/skills/`.
 RULES = ONE BOOK: `skills/RULEBOOK.md` (chapters 1-6, numbered sections, which chapter for which task, change log).
 EVERY VIDEO RUNS THROUGH `/studio` (rule 1.11): script -> footage -> voice + build -> package -> export, each engine gated.
 SCRIPT + HOOK: strict gate rule 2.2 (`script_gate.py`, Shorts + longs) BEFORE any voice credit; hook blocks ElevenLabs without PASS.
@@ -17,7 +19,6 @@ Session start (new chat): read `skills/library/SKILL.md` (3 steps + filing table
 | `skills/rules-*` | HOW we make it (rules, one skill per topic) |
 | `skills/reel-studio/` | Shorts workflow + the engine (`scripts/`, `reels/`, `assets/`) |
 | `skills/longform-studio/`, `skills/series-66/` | long videos / the 66-day series workflow |
-| `skills/website-studio/` | the future website(s): plan, decisions, offers, pages, tech, competitors (strict filing) |
 
 ## Skills (slash commands via `.claude/skills/`)
 | need | skill |
@@ -28,7 +29,6 @@ Session start (new chat): read `skills/library/SKILL.md` (3 steps + filing table
 | narrator voice, credits, timings, music, SFX, mix | `/rules-voice` |
 | on-screen captions / subtitles | `/rules-captions` |
 | look, cast, scenes, editing, cover | `/rules-animation` |
-| his real footage: filming lists + editing clips in | `/rules-footage` |
 | make ANY video: the 5-engine pipeline + its gates (start here) | `/studio` |
 | make a Short | `/reel-studio` |
 | make a long video | `/longform-studio` |
@@ -36,10 +36,9 @@ Session start (new chat): read `skills/library/SKILL.md` (3 steps + filing table
 | scenario design (attention psychology) | `/scenario-architect` |
 | honest critique of a render | `/reel-critic` |
 | trending topics | `/trend-scout` |
-| anything about his website (service page, shop, freebie, email list, payments, domain) | `/website-studio` |
 | copy a style from a link | `/reel-style-cloner` |
-| Instagram pack (`/ig-reel`, `/ig-caption`, `/ig-human`, `/ig-plan`...), upstream MIT | `skills/instagram-agent/` (copy `voice.md` to `~/.claude/instagram/voice.md` at session start; our rules win) |
-| AI-tell cleanup / psychology biases (upstream MIT) | `/humanizer`, `/marketing-psychology` |
+| Instagram pack (`/ig-reel`, `/ig-caption`, `/ig-human`), upstream MIT | `skills/instagram-agent/` (copy `voice.md` to `~/.claude/instagram/voice.md` at session start; our rules win) |
+| AI-tell cleanup (upstream MIT) | `/humanizer` |
 
 ## Keep the repo up to date (user asked - do not wait to be told)
 After any finished video, changed decision or engine change: update `skills/library/README.md` STATUS, `skills/library/requests.md`
