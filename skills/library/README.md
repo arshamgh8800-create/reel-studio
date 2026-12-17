@@ -1,6 +1,7 @@
 # Content library - map + current status
 
 ## STATUS (keep SHORT: only what is open; old lines -> `archive/project-history.md`) - 16 Dec 2026
+- NEW 17 Dec: startone v4 (storyboard first, rule 5.10) `media/shorts/startone/startone_v4.mp4`: he said it was great; which file to post is not yet decided. Repo QA / body gates NOT run on v4; known flaw: a bit of leg under the sofa.
 - NEW 17 Dec: THE SHADOW v2 (rule 5.2, his drawing): floating smoke ghost, Dee-sized, red oval eyes, toothy grin that talks, NO arms, peeks from behind the boy's head (`rig.Shadow` -> `kit_v4.smoke_ghost`, demo `episodes/ghost_demo_e.py`). Thumbnail `shadow:` item still the old shape.
 - NEW 17 Dec: startone RIG REMAKE `media/shorts/startone/startone_rig.mp4` (same audio, 0-25 s redrawn with rig + beats, body gate + QA PASS) SENT for before/after (v3: smoke-ghost shadow above his head + old Dee's lips); HE CHOSE THE NEW ONE: post `startone_rig.mp4` (not startone.mp4).
 - NEW 17 Dec: BODY RIG (rule 5.9): every new video draws people with `rig.Actor` + shadow `rig.Shadow`, props held (sizes in hand lengths), `body_gate.py` (text) must PASS before a render; guide `skills/reel-studio/references/rig.md`, example `episodes/rig_demo_e.py`. startone posted as it is (old drawing). + LIP SYNC (`rig.voices`) + PHONE MOCAP (`mocap.py`, filming guide in rig.md): he can act hard moves on his phone. + ACTING BEATS `scripts/beats.py` (one line per move, example `episodes/beats_demo_e.py`).

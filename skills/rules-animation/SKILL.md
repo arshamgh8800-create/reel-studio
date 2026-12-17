@@ -47,6 +47,15 @@ First 3 s: the viewer SEES the distraction act (phone buzz: shake, light, sound)
 - SILENT STORY: pace changes on purpose (slow trap, 0.5-0.8 s montage, 3-5 s payoff hold); first shot = last shot changed.
 - DAY n/66 meter in a top corner on every Short; end card max ~1 s.
 
+## 5.10 STORYBOARD FIRST (user 17 Dec, approved on startone v4)
+Every Short with characters: 1) per shot, write what the viewer must understand WITH SOUND OFF; 2) draw ONE still per shot
+(example `episodes/startone_v4_board.py`), send one numbered sheet; 3) fix by his panel numbers; 4) animate only after his yes;
+5) he reviews the video by seconds, all notes at once.
+What worked: two characters far enough apart that heads never touch; a visible gap between hands = hesitation; the shadow
+rises fully above the cap (grin visible); cough smoke goes to the empty side; dizzy = body sways + hand on head, not only blur;
+memory = bubble over a face close-up; OLD / SEATED character = upper body only, the seat hides everything below the waist.
+Example of the animation: `episodes/startone_v4_e.py`. Moves: `beats.reach_halfway`, `beats.dizzy`.
+
 ## 5.6b STORY FILMS (user 16 Dec, "IT STARTS WITH ONE"; FINAL 17 Dec): NO real footage of his, ever - 100 % animation
 His own clips are OUT of every video from 16 Dec on (long, Short, series): not full screen, not in a small window, not as a proof insert.
 17 Dec (EP1 v4 boards): he FILMS NOTHING any more; the story is told only by animation. Real-life proof (his numbers) = things in the scene (notebook, timer, tally) + description / pinned comment text. Never write a shot list for him. We only take inspiration from the E&S films

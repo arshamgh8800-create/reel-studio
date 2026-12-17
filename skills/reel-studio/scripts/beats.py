@@ -178,6 +178,18 @@ def collapse_sit(a, t):
     a.key(t + 0.6 * k, None, ll=(70, -40), rl=(-70, 40), dur=0.5 * k)
     return t + 1.4 * k
 
+def reach_halfway(a, t0, t1, other, side='r', other_side='r', k=0.35):
+    """hesitation: the hand goes part of the way to other's hand and stops (keep a visible gap). -> t1"""
+    a.reach(t0, t1, side, lambda tt: _lerp(a.joint(tt, 'shoulder_' + side), other.joint(tt, 'hand_' + other_side), 1 - k), ramp=0.8)
+    return t1
+
+def dizzy(a, t, side_free='l'):
+    """sways 1.6 s with a hand on the head, legs giving way. -> end time (add stars / wobble in the shot)"""
+    a.reach(t, t + 2.1, side_free, 'head', ramp=0.4)
+    for dt, deg in ((0.0, -6), (0.35, 12), (0.85, -18), (1.35, -4)):
+        a.lean(t + dt, deg, 0.45); a.key(t + dt, None, tilt=deg, ll=(-4 - deg * 0.8, 0), rl=(4 - deg * 0.5, 0), dur=0.45)
+    return t + 1.6
+
 # ---------------- the shadow ----------------
 def tempt(sh, a, t0, t1, whisper=True, touch=False):
     """rise behind him, head beside his ear, whisper, slow retreat at t1 (no arms, user 17 Dec)"""
@@ -193,7 +205,7 @@ def gloat(sh, t, dur=1.2):
 def _lerp(a, b, k): return (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)
 
 BEATS = ['offer_cig', 'light_up', 'drag', 'exhale', 'cough', 'refuse', 'scroll_phone', 'sigh', 'shrug', 'nod', 'shake_head',
-         'laugh', 'wave', 'drink', 'collapse_sit', 'look', 'tempt', 'gloat']
+         'laugh', 'wave', 'drink', 'collapse_sit', 'reach_halfway', 'dizzy', 'look', 'tempt', 'gloat']
 
 if __name__ == '__main__':
     print(__doc__); print('beats:', ', '.join(BEATS))

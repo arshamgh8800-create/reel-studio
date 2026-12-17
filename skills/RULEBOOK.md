@@ -20,6 +20,7 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 
 ## Change log (newest first; older rows in `library/archive/project-history.md`)
 | date | rule | change |
+| 17 Dec | 5.10 | STORYBOARD FIRST for character Shorts: intent per shot (sound off), one still each, his yes, then animate; beats reach_halfway + dizzy |
 |---|---|---|
 | 17 Dec | 5.6b + 3.5 | Hard cap 5 s per shot, fast writing, no idle gestures; footsteps on every walk, clock ticks, soft pen |
 | 17 Dec | 4.1 | CONTEXT LINE from EP2: one short top-centre line where the feeling / event is unclear (<= 8 words, max ~1 per 30 s, never over speech) |
