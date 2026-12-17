@@ -5,6 +5,8 @@ description: Rules for the user's REAL footage in Voidmind_SRD videos - how he f
 
 # Chapter 6 - Real footage   · index: `skills/RULEBOOK.md`
 
+**RETIRED 17 Dec (rule 5.6b): he films nothing, no real clip in any video. This chapter is history only; use it only if he brings real footage back himself.**
+
 ## 6.1 How he films
 - Faceless real footage (hands, desk, screens, room, feet); no private data on screen. His tattoos may show (Dee carries them too, user 16 Dec); his real face never. LANDSCAPE 16:9, action in the centre third (crops to 9:16), max resolution, 30 fps.
 - Weak camera -> fix with light: clean lens, lamp ~50 cm away, "dark" shots still lit low (darkness is made in the edit), lock focus / exposure, no zoom, phone on books / tripod, same spot daily.

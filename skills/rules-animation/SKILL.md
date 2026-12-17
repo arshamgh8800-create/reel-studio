@@ -37,8 +37,9 @@ First 3 s: the viewer SEES the distraction act (phone buzz: shake, light, sound)
 - SILENT STORY: pace changes on purpose (slow trap, 0.5-0.8 s montage, 3-5 s payoff hold); first shot = last shot changed.
 - DAY n/66 meter in a top corner on every Short; end card max ~1 s.
 
-## 5.6b STORY FILMS (user 16 Dec, "IT STARTS WITH ONE"): NO real footage of his, ever
-His own clips are OUT of every video from 16 Dec on (long, Short, series). We only take inspiration from the E&S films
+## 5.6b STORY FILMS (user 16 Dec, "IT STARTS WITH ONE"; FINAL 17 Dec): NO real footage of his, ever - 100 % animation
+His own clips are OUT of every video from 16 Dec on (long, Short, series): not full screen, not in a small window, not as a proof insert.
+17 Dec (EP1 v4 boards): he FILMS NOTHING any more; the story is told only by animation. Real-life proof (his numbers) = things in the scene (notebook, timer, tally) + description / pinned comment text. Never write a shot list for him. We only take inspiration from the E&S films
 (`archive/references/esarchives-formula.md`). Subtitles ONLY while a character speaks (red-tinted = shadow, white = Dee), never over silence.
 Short canvas = 1080x1920: `STYLE_E_VERT=1`, engine `scripts/style_e.py` + `scripts/kit_v4.py` (logo-shaped shadow, thread, smoke) + episode file
 `episodes/startone_e.py` (cards, bust close-ups, aged Dee, party / street / living room). Gate kinds: `story_short` (script_gate + qa_gate, 30-58 s,
@@ -46,9 +47,9 @@ first word may come late: the hook is the picture). Render is slow (~25 min, smo
 
 ## 5.6 Editing - long videos (calm style)
 - Something new every 3-4 s (cut, pop-in, punch-in, caption change); shots 2-4 s with slow pans, Ken Burns 1.0 -> 1.04-1.1; punch zoom only on 1-2 key moments per chapter; soft dip cuts.
-- Rotate footage window -> card / chart -> cast moment, never 3 of one type in a row. ONE running meter (`DAY n / 66`).
-- No card still > 4 s (animate it); hook (first 30 s) = real clips, not a title card; same card never twice; source cards >= 42 px body, >= 4 s; first frame never black.
-- End: 15 s hold = empty page + channel logo centred only (he adds end-screen cards). A video we mention = his real footage of it with a credit pill, never a placeholder.
+- Rotate scene -> card / chart -> cast moment, never 3 of one type in a row. ONE running meter (`DAY n / 66`).
+- No card still > 4 s (animate it); hook (first 30 s) = animated scene, not a title card; same card never twice; source cards >= 42 px body, >= 4 s; first frame never black.
+- End: 15 s hold = empty page + channel logo centred only (he adds end-screen cards). A video we mention = an animated still of it with a credit pill, never a placeholder.
 
 ## 5.7 Cover / thumbnail (STRICT GATE, hook-enforced)
 - Shorts: >= 3 candidates -> 1 finalist 1080x1920, all words in the centre 3:4 crop, headline >= 10 % width, smallest >= 6 %. Adapt `scripts/thumb_wolf10.py`.

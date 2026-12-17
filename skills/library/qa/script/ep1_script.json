@@ -3,19 +3,21 @@
  "kind": "story_long",
  "voice": "/home/user/reel-studio/skills/library/scenarios/longs/ep1/script.md",
  "scenario": "/home/user/reel-studio/skills/library/scenarios/longs/ep1/scenario.md",
- "voice_sha256": "c2f505607d63340899db92aa9da7f12808a421103dc4b6e0b485e47a068f6ebf",
+ "voice_sha256": "bbcaec372fb364931fbb775c9d91937411896f1935cc4529fd747bdeec32e5ba",
  "scenario_sha256": "9990e61555a642a566611424a5e143df0f4c8388b22ae3b01e6a282d31bad6f7",
- "voice_text": "We can't work like this. Not today. Skip the page. Nobody's counting. Play it again. Just once. Wait until your head is quiet. Shh. We can't work like this. Rest today. Did this happen? No. Just one look. Then we work. Three out of ten. Was it worth it? Tomorrow... we can't work like this. We just did. its numbers go to the description + pinned comment.",
- "checked": "2026-12-16T22:51:38",
- "fails": [],
+ "voice_text": "We can't work like this. Not today. Skip the page. Nobody's counting. Play it again. Just once. Wait until your head is quiet. Shh. We can't work like this. Rest today. Did this happen? No. Just one look. Then we work. Three out of ten. Was it worth it? Tomorrow... we can't work like this. We just did.",
+ "checked": "2026-12-17T09:07:35",
+ "fails": [
+  "humanizer finds: ['Uniform sentence length (variation 0.26)']"
+ ],
  "warns": [
   "chapter \"We just did\" opens without a loop / question (R8)",
-  "chapter \"Real clips (POV inserts, full frame, small REAL mark)\" opens without a loop / question (R8)"
+  "no --refs: originality not checked (fine only when nothing was used as inspiration)"
  ],
  "info": {
-  "words": 66,
-  "est_seconds": 220.0,
-  "lines": 12,
+  "words": 58,
+  "est_seconds": 193.3,
+  "lines": 11,
   "hook": "We can't work like this. Not today.",
   "hookscore": 81.4,
   "hook_weakest": "ADDRESS",
@@ -38,33 +40,7 @@
    ]
   ],
   "first_rehook_s": 40.0,
-  "rehook_gaps": [],
-  "originality": "CRIPT: 1009 words\n\nPASS     0.0% shared 5-word chunks  longest shared run  0 words   <- /tmp/claude-0/s/214328449491/scratchpad/ref/ref_H1pd5DV_cv4.txt\nPASS     0.0% shared 5-word chunks  longest shared run  0 words   <- /tmp/claude-0/s/214328449491/scratchpad/ref/ref_uHRSBmStC5g.txt\n\nOVERALL: PASS\n"
+  "rehook_gaps": []
  },
- "status": "PASS",
- "manual": {
-  "critic_notes": "v4 = E&S story formula on his real Day 2-3. Hook = the shadow's title line at 0:07 over a picture that works muted (dead machine, hand on his shoulder). Loops: title line (0:07 -> low 1:05 -> flipped 3:02), dream desk (0:03 -> real 1:58/2:50), empty page (0:18 -> 0:55 -> filled 2:40), shadow size. 11 lines / 66 words, none explains a lesson; the lesson is an action (pull a thread, ask, it snaps) + the end card. Honest setbacks kept (focus 3/10 both days, phone lights up). Originality vs both reference films: 0 % shared 5-word chunks. Weak spot to watch in the build: P8 loop montage must be fast (0.5 s cuts) or the act drags.",
-  "scores": {
-   "hook_stops_the_thumb": 8,
-   "open_loop_strength": 9,
-   "retention_every_beat": 8,
-   "clarity_one_idea": 9,
-   "originality_our_angle": 8,
-   "value_mechanism_plus_tool": 8,
-   "ending": 9,
-   "honesty_only_real": 9
-  },
-  "checks": {
-   "sound_off_works_hook_on_screen": true,
-   "payoff_closes_the_hook_loop": true,
-   "every_fact_checked_with_source": true,
-   "only_his_real_life_nothing_dramatised": true,
-   "no_filler_beat_left": true,
-   "new_technique_tried_or_named": true,
-   "one_comment_ask_only": true,
-   "parts_library_used": true
-  }
- },
- "sign_errors": [],
- "signed": "2026-12-16T22:51:50"
+ "status": "FAIL"
 }
