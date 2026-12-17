@@ -27,7 +27,8 @@ description: Rules for every TEXT of a Voidmind_SRD video - topic source, scenar
   IN THE CHAT: the WHOLE script, every line, each English line followed by its Persian translation (meaning-based where no exact
   equivalent); source cards too; NO summary instead of the script. Also saved as `script_review.md` next to `script.md`. Then WAIT. Only his explicit OK -> `script_gate.py ... --approve "his words"`.
   Voice, build and every later stage stay blocked until then (hook + qa_gate check `user_approved`); any script change = gate + his OK again.
-- 66-DAY SERIES FORMAT (user 16 Dec, final): NO NARRATOR. Only DEE and the SHADOW speak (user 16 Dec, later: the series = his fight with the monster inside); Dee also acts with his face in silent beats.
+- 66-DAY SERIES FORMAT (user 16 Dec, final): NO NARRATOR. Only DEE and the SHADOW speak (user 16 Dec, later: the series = his fight with the monster inside; 17 Dec: the shadow = the LAZINESS monster in him = his ENEMY. Dee is the fighter:
+  he falls for it sometimes, mostly he argues back and fights for his goals. Only the shadow says "we" (it fakes being on his side); Dee always says "I", never "we"); Dee also acts with his face in silent beats.
   Facts / numbers / studies are things in the scene (a book page card, his notebook, the timer, the DAY/FOCUS counters).
   FEW WORDS (user 16 Dec, EP1 v2 refused "they talk too much"): they speak ONLY where the viewer needs it to understand; pictures (100 % animation, rule 5.6b) tell the rest.
   The SHADOW tempts / stops him in 1-2 short sentences max ("Leave it for tomorrow. Rest today."). His own log sentence is WRITTEN on screen, not said.

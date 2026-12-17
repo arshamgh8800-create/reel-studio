@@ -1,7 +1,8 @@
-# EP1 - "Days 2-3" - SCRIPT v4.1 = E&S STORY FORMULA (16 Dec 2026; shadow lines varied 17 Dec) - WAITING FOR HIS APPROVAL (rule 2.2)
+# EP1 - "Days 2-3" - SCRIPT v4.2 = E&S STORY FORMULA (16 Dec 2026; shadow lines varied + Dee fights back 17 Dec) - WAITING FOR HIS APPROVAL (rule 2.2)
 Format (user 16 Dec: he watched v3, many problems; "rebuild EP1 with this formula"): a short film told by PICTURE.
 Rules: `skills/library/archive/references/esarchives-formula.md`. The shadow = the voice in his head: it COMFORTS and says "we",
-never insults. It is big when he waits, small when he acts. Dee answers rarely. No narrator, no HUD, no chapter cards.
+never insults. It is big when he waits, small when he acts. DEE FIGHTS IT (user 17 Dec): the shadow = the laziness monster inside him, his ENEMY;
+he falls for it sometimes (Day 2), mostly he argues back and fights (Day 3). Only the shadow says "we" (it pretends to be on his side); Dee always says "I". No narrator, no HUD, no chapter cards.
 Time + numbers live IN the scene (notebook page, wall clock, timer, tally). 100 % animation: NO real clips (user 17 Dec, rule 5.6b).
 Shadow = the humanoid smoky figure of the NEW LOGO (head, shoulders, long arms, red rim glow, red eyes). Red THREAD = the replayed fight.
 PACE (17 Dec, rule 5.6b): each beat below is built as 4-6 shots, a change every 1.5-2.5 s; only P10 (the low) and P22 (payoff) hold 3-4 s.
@@ -33,24 +34,29 @@ SHADOW: Shh. We can't work like this. Rest today.
 DEE: Did this happen?
 [P13 1:34 He looks at the thread. It snaps and fades. The next one. The next. The room starts to clear; the shadow is a little smaller.]
 DEE: No.
-[P14 1:42 Hall: Dee carries the phone to the door of the other room. The shadow stands in the doorway; he walks past it.]
+[P14 1:42 Hall: Dee carries the phone to the door of the other room. The shadow stands in the doorway, blocking it. He looks it in the eye.]
+DEE: Move.
+[He walks past it.]
 
 ## One look
 [P15 1:50 The monitor timer starts at 90:00. POV hand writes: DAY 3 / 66 - URGES:]
 [P16 1:58 Match cut: the faded DREAM desk from P2 -> the same desk, solid and lit: Dee working, the timer at 41:07. The dream is real. The shadow shrinks to knee height.]
 [P17 2:08 Pink phone light leaks from under the door of the other room. Nobody comes. The shadow grows back in two seconds, a hand on his shoulder.]
 SHADOW: One look. Just one, and then we get back to work. Promise.
+DEE: Not today.
+[His own words back at it: the shadow's 'Not today' from P3, turned against it. It shrinks.]
 [P18 2:18 Dee's hand reaches toward the door, stops, comes back. POV hand draws one more line: URGES | |. The shadow shrinks again.]
 [P19 2:26 The timer hits 00:00. On his page: 120 MIN - URGES 2 - FOCUS 3 / 10. The shadow, small, on the desk corner.]
 SHADOW: Three out of ten. Was it really worth all that?
-[Dee circles 120 on the page. He does not answer.]
+[Dee circles 120 on the page.]
+DEE: Yes.
 [P20 2:40 He opens the notebook at the empty DAY 2 page and fills it: DAY 2 - 90 MIN - WRITTEN A DAY LATE.]
 
 ## We just did
 [P21 2:50 Daylight: Dee walks to the other room and picks up the phone, smiling. The sunny desk from the dream, real now. One short red thread is still there (the fight was real): he rolls it up and puts it in his pocket. For later. Not for the block.]
 [P22 3:02 Night. The shadow, cat-sized, curled at the foot of his bed. Sleepy whisper:]
 SHADOW: Tomorrow... we can't work like this.
-DEE: We just did.
+DEE: I just did.
 [He switches off the light.]
 [P23 3:14 Black card: DID IT HAPPEN, OR IS IT ONLY IN YOUR HEAD?]
 [P24 3:20 End screen 15 s: the new channel logo, soft chime.]
