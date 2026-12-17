@@ -2,7 +2,7 @@
  "video": "smoke2",
  "kind": "short",
  "title": "Seven Days Without One. Then \"Just One.\" #Shorts",
- "checked": "2026-12-17T20:33:26",
+ "checked": "2026-12-17T20:35:34",
  "candidates": [
   {
    "file": "/home/claude/reel-studio/media/shorts/smoke2/thumbs/thumb_A.jpg",
@@ -204,14 +204,92 @@
      "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
     }
    ]
+  },
+  {
+   "file": "/home/claude/reel-studio/media/shorts/smoke2/thumbs/thumb_G.jpg",
+   "concept": "seven-tally",
+   "text": [],
+   "fails": [],
+   "info": {
+    "size": [
+     1080,
+     1920
+    ],
+    "contrast": 49.8,
+    "contrast_168": 45.8,
+    "text_contrast": [],
+    "edge_ring_luma": 166.0,
+    "accent_share": 0.808,
+    "main_hues": 1,
+    "edge_density": 0.055,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 0,
+    "title_overlap": 0.0
+   },
+   "score": 73.9,
+   "sha256": "a5b70fc69a576666fb96b7f4da8b36d9a0a194224a2f00d6cd0bea3ff6295a37",
+   "waived": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ]
+  },
+  {
+   "file": "/home/claude/reel-studio/media/shorts/smoke2/thumbs/thumb_H.jpg",
+   "concept": "two-hands",
+   "text": [],
+   "fails": [],
+   "info": {
+    "size": [
+     1080,
+     1920
+    ],
+    "contrast": 39.2,
+    "contrast_168": 36.7,
+    "text_contrast": [],
+    "edge_ring_luma": 89.2,
+    "accent_share": 0.888,
+    "main_hues": 1,
+    "edge_density": 0.029,
+    "corner_edges": 0.0,
+    "faces": [],
+    "words": 0,
+    "title_overlap": 0.0
+   },
+   "score": 69.3,
+   "sha256": "5c1f2b6938567e71ba830f6a43d7fc7b2ced2a37993e64d9a666674f7528197e",
+   "waived": [
+    {
+     "match": "text_boxes missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "no text spec",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    },
+    {
+     "match": "text_px missing",
+     "reason": "user 17 Dec: thumbnail with NO text, only a scene from the video"
+    }
+   ]
   }
  ],
  "finalists": [
   {
-   "file": "/home/claude/reel-studio/media/shorts/smoke2/thumbs/thumb_A.jpg",
-   "sha256": "8113d2894acfe5003a759dede1c830726789343b08d9b32175adb6a8fa768d72",
-   "concept": "lips",
-   "score": 70.6
+   "file": "/home/claude/reel-studio/media/shorts/smoke2/thumbs/thumb_G.jpg",
+   "sha256": "a5b70fc69a576666fb96b7f4da8b36d9a0a194224a2f00d6cd0bea3ff6295a37",
+   "concept": "seven-tally",
+   "score": 73.9
   }
  ],
  "errors": [],
@@ -219,9 +297,18 @@
  "status": "PASS",
  "manual": {
   "finalists": [
-   "thumb_A.jpg"
+   "thumb_G.jpg"
   ],
-  "thumb_A.jpg": {
+  "checks": {
+   "faceless_no_face_ear_neck_tattoo": true,
+   "payoff_not_revealed": true,
+   "no_money": true,
+   "readable_at_168px": true,
+   "timestamp_corner_clear": true,
+   "finalists_test_different_ideas": true,
+   "looked_at_feed_mock": true
+  },
+  "thumb_G.jpg": {
    "scores": {
     "clarity_in_1s_at_mobile_size": 9,
     "curiosity_gap": 8,
@@ -232,18 +319,9 @@
     "series_brand": 9,
     "different_from_niche": 8
    },
-   "critic_notes": "Seen at 120 px on dark, light and gray: monster, tired red eyes and cigarette at the lips read at once; asks will he smoke it. Background made redder than the scene itself."
-  },
-  "checks": {
-   "faceless_no_face_ear_neck_tattoo": true,
-   "payoff_not_revealed": true,
-   "no_money": true,
-   "readable_at_168px": true,
-   "timestamp_corner_clear": true,
-   "finalists_test_different_ideas": true,
-   "looked_at_feed_mock": true
+   "critic_notes": "Yellow wall, six lines crossed by a burning cigarette, small Dee below. Nothing like part 1 (no red, monster or face close-up). Reads at 120 px: six of something, broken by a cigarette."
   }
  },
  "sign_errors": [],
- "signed": "2026-12-17T20:33:35"
+ "signed": "2026-12-17T20:35:38"
 }
