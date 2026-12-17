@@ -16,7 +16,8 @@ description: Visual rules for Voidmind_SRD videos - the UI-explainer look (cards
   Only DEE and the SHADOW speak (no narrator). Ref film 3 (Day One Films) = inspiration only.
   Old looks (STORY LOOK / glow.py, real-face Dee look B, STYLE D cut-out, puppet rig) = DELETED 16 Dec (git history only); never use them again.
 
-## 5.2 The cast (4 fixed characters, ONE look: the line cast of `cast5.py`)
+## 5.2 The cast (4 fixed characters + THE SHADOW, ONE look: the line cast of `cast5.py`)
+- FIXED FOREVER (user 17 Dec): Mo, Dee, Ob, Lu + the shadow (logo-shaped smoky man, red eyes + red rim: `kit_v4.shadow_man` / `rig.Shadow`). No new characters, no redesigns; extras only as `cast.EXTRAS` in the background.
 - Mo / Dee / Ob / Lu: names, looks, roles fixed (`references/cast.md`). Dee = the viewer / the user in the 66-day series.
 - DEE = the user in the 66-day series = the CAP Dee in STYLE E (5.1). Others = `cast.EXTRAS`, never new leads.
 - Cast in >= half the scenes of a Short and on the cover.
@@ -27,6 +28,8 @@ description: Visual rules for Voidmind_SRD videos - the UI-explainer look (cards
 - TODO: rebuild `reels/onemore.yaml` bed arms with fixed lengths.
 
 ## 5.3 Places
+FIXED PLACES (user 17 Dec): reuse the saved rooms, same look every video (Style E rooms `style_e.bg_of`: bed, bednight, desk, deskeve, hall, dark; sheet `assets/places_style_e.png`).
+A new place = drawn ONCE in the same style, added to `style_e.bg_of` + the sheet, then reused; never a one-off room inside an episode file.
 >= 3 places / times of day per video (`scripts/scenes.py`, 20 places x 4 times x alone / crowd; 50 vertical scenes `scenes.FIFTY`, catalogue `assets/scenes_50.png`). A missing place goes into the library, never a one-off.
 
 ## 5.4 Clarity of the problem object
@@ -40,7 +43,7 @@ First 3 s: the viewer SEES the distraction act (phone buzz: shake, light, sound)
 ## 5.6b STORY FILMS (user 16 Dec, "IT STARTS WITH ONE"; FINAL 17 Dec): NO real footage of his, ever - 100 % animation
 His own clips are OUT of every video from 16 Dec on (long, Short, series): not full screen, not in a small window, not as a proof insert.
 17 Dec (EP1 v4 boards): he FILMS NOTHING any more; the story is told only by animation. Real-life proof (his numbers) = things in the scene (notebook, timer, tally) + description / pinned comment text. Never write a shot list for him. We only take inspiration from the E&S films
-(`archive/references/esarchives-formula.md`). Subtitles ONLY while a character speaks (red-tinted = shadow, white = Dee), never over silence.
+(`archive/references/esarchives-formula.md`). NO subtitles at all (user 17 Dec, rule 4.1).
 Short canvas = 1080x1920: `STYLE_E_VERT=1`, engine `scripts/style_e.py` + `scripts/kit_v4.py` (logo-shaped shadow, thread, smoke) + episode file
 `episodes/startone_e.py` (cards, bust close-ups, aged Dee, party / street / living room). Gate kinds: `story_short` (script_gate + qa_gate, 30-58 s,
 first word may come late: the hook is the picture). Render is slow (~25 min, smoke): re-render only the shot you change (`render_range`).

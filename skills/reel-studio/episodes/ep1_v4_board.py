@@ -232,9 +232,7 @@ def p24(c):
     fr = np.zeros((H, W, 3), np.float32) + 14
     lg = cv2.imread(os.path.join(HERE, '..', '..', '..', 'media', 'channel', 'logo.png')).astype(np.float32)
     lg = cv2.resize(lg, (420, 420)); m = np.zeros((420, 420), np.float32); cv2.circle(m, (210, 210), 205, 1, -1, cv2.LINE_AA)
-    sub = fr[250:670, 750:1170]; sub[:] = sub * (1 - m[..., None]) + lg * m[..., None]
-    for x in (170, 1350): rrect(fr, x, 300, x + 400, 525, (60, 60, 66), 18); text(fr, 'NEXT VIDEO', x + 200, 412, 34, weight='Bold', col=(200, 200, 205))
-    text(fr, 'Voidmind_SRD', W / 2, 730, 54, weight='Bold'); text(fr, 'DAY 4 is next.', W / 2, 800, 38, weight='SemiBold', col=(180, 180, 185))
+    sub = fr[330:750, 750:1170]; sub[:] = sub * (1 - m[..., None]) + lg * m[..., None]
     return fin(fr)
 
 # beat, time, english line(s), persian note
@@ -262,7 +260,7 @@ BEATS = [
     (p21, 'P21', '2:50', '(no words)', 'روز، Dee خوشحال گوشی را از اتاق دیگر برمی‌دارد. میز آفتابی رؤیا حالا واقعی است. یک نخ کوچک را لوله می‌کند و در جیبش می‌گذارد: دعوا واقعی بود، برای بعد.'),
     (p22, 'P22', '3:02', 'SHADOW: "Tomorrow... we can\'t work like this."\nDEE: "We just did."', 'شب. هیولا اندازه‌ی گربه پایین تخت، خواب‌آلود. Dee جمله‌ی خودش را برمی‌گرداند و چراغ را خاموش می‌کند.'),
     (p23, 'P23', '3:14', '(card, no voice)', 'کارت سیاه آخر: سؤال برای بیننده (همان سؤال کامنت).'),
-    (p24, 'P24', '3:20', '(no words)', 'اند اسکرین ۱۵ ثانیه با لوگوی جدید + دو ویدیوی بعدی. صدای زنگ نرم.'),
+    (p24, 'P24', '3:20', '(no words)', 'اند اسکرین ۱۵ ثانیه: فقط لوگو وسط صفحه (بدون کارت و متن). صدای زنگ نرم.'),
 ]
 
 # ---------------- boards ----------------

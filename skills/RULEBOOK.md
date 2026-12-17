@@ -21,6 +21,7 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 ## Change log (newest first; older rows in `library/archive/project-history.md`)
 | date | rule | change |
 |---|---|---|
+| 17 Dec | 3.1 + 4.1 + 5.2 + 5.3 | Shadow voice fixed forever (Grav, soft + deceiving, one take per video); NO subtitles in story films; cast = 4 + shadow, fixed; places fixed, new place saved to the library first |
 | 17 Dec | 5.6b (+2.2, 5.6, ch 6) | FINAL: 100 % animation, he films nothing; no real clip anywhere (no small window either); chapter 6 retired |
 | 16 Dec | 5.2 + 6.1 | Dee = full copy of his real face (green eyes, tattoos); real footage stays faceless, tattoos allowed |
 | 16 Dec | 2.2 | Approval send = full script in chat, line by line with Persian translation, never a summary |
