@@ -14,8 +14,8 @@
     }
   },
   "enabledPlugins": {
-    "ponytail@ponytail": true,
-    "egm@egm": true
+    "ponytail@ponytail": false,
+    "egm@egm": false
   },
   "permissions": {
     "allow": [
