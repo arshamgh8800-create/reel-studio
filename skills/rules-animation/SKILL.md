@@ -28,7 +28,9 @@ description: Visual rules for Voidmind_SRD videos - the UI-explainer look (cards
 - TODO: rebuild `reels/onemore.yaml` bed arms with fixed lengths.
 
 ## 5.3 Places
-FIXED PLACES (user 17 Dec): reuse the saved rooms, same look every video (Style E rooms `style_e.bg_of`: bed, bednight, desk, deskeve, hall, dark; sheet `assets/places_style_e.png`).
+FIXED PLACES (user 17 Dec): reuse the saved rooms, same look every video (Style E rooms `style_e.bg_of`: bed, bednight, desk, deskeve, hall, dark; sheet `assets/places_style_e.png`, 11 rooms).
+LIGHT BY TIME (user 17 Dec): DAY = a BRIGHT room (`bedday`, `deskday`, `hallday`), never the dark theme; MORNING = the sun visible in Dee's window
+(`bedmorning`, `deskmorning`); dark rooms only for night / evening / the shadow's low moments. Relight any room with `style_e.daylight(bg, room, morning)`.
 A new place = drawn ONCE in the same style, added to `style_e.bg_of` + the sheet, then reused; never a one-off room inside an episode file.
 >= 3 places / times of day per video (`scripts/scenes.py`, 20 places x 4 times x alone / crowd; 50 vertical scenes `scenes.FIFTY`, catalogue `assets/scenes_50.png`). A missing place goes into the library, never a one-off.
 

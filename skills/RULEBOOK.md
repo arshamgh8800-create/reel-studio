@@ -21,6 +21,7 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 ## Change log (newest first; older rows in `library/archive/project-history.md`)
 | date | rule | change |
 |---|---|---|
+| 17 Dec | 5.3 | Day scenes = bright room; morning = sun visible in Dee's window (new rooms bedday/bedmorning/deskday/deskmorning/hallday) |
 | 17 Dec | 2.2 | 66-day: shadow = laziness monster = Dee's enemy; Dee fights back (fooled sometimes), says "I", never "we" |
 | 17 Dec | 5.6b | Story-film pace: change every 1.5-2.5 s, beat = 4-6 shots, characters always moving (rig beats), motion graphics that are part of the story |
 | 17 Dec | 3.1 + 4.1 + 5.2 + 5.3 | Shadow voice fixed forever (Grav, soft + deceiving, one take per video); NO subtitles in story films; cast = 4 + shadow, fixed; places fixed, new place saved to the library first |
