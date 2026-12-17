@@ -52,6 +52,7 @@ CW, CH, CX, GROUND = cast5.CW, cast5.CH, cast5.CX, cast5.GROUND
 ARMS = ('la', 'ra'); LEGS = ('ll', 'rl')
 CHAN = ('la1', 'la2', 'ra1', 'ra2', 'll1', 'll2', 'rl1', 'rl2', 'tilt', 'jump')
 LOGGING = False; LOG = []; FRAME = {}
+SAYS = []                              # every say() (lip sync) -> body_gate checks each voice line has a moving mouth
 INKB = (28, 22, 24)                    # BGR ink for screen-space bits
 
 def P(*xy): return tuple(int(round(v)) for v in xy)
@@ -292,7 +293,7 @@ class Actor:
         s.extra = Steps({}); s.props = {'l': Steps(None), 'r': Steps(None)}; s.mouthprop = Steps(None)
         s.reaches = []; s.walks = []; s.slides = []; s.drags = []; s.events = []
         s.key(-1e9, 'idle')
-        s.idle_on = True
+        s.idle_on = True; s.says = []; s.clips = []
 
     # --- authoring ---
     def key(s, t, pose=None, mood=None, dur=None, ease=None, **ch):
@@ -336,6 +337,15 @@ class Actor:
         target = 'mouth' | 'ear_r' ... (own joint) | (actor, joint) | (x, y) screen | callable(t) -> (x, y)"""
         s.reaches.append(dict(t0=t0, t1=t1, side=side, target=target, ramp=ramp or s.pf['dur'] * 1.2)); return s
     def drag(s, t0, t1): s.drags.append((t0, t1)); return s
+    def say(s, t0, key=None, text='', wav=None):
+        """LIP SYNC: the mouth follows the voice file (WORK/vo/<key>.wav, loudness -> how open, letters -> shape A E O M S).
+        Without the wav (gate, stills before voices) it flaps from the text at ~2.6 words/s. Also small talking nods."""
+        L = Speech(t0, key, text, wav); s.says.append(L); SAYS.append((s.name, L)); return s
+    def play(s, t0, motion, speed=1.0, parts=('arms', 'head', 'lean'), blend=0.25, mirror=False, amount=1.0):
+        """MOCAP: play a motion recorded from a phone video (mocap.py -> motions/<name>.json) from t0.
+        parts: arms / legs / head (tilt) / lean. mirror swaps left and right. amount < 1 = calmer copy."""
+        m = load_motion(motion); s.clips.append(dict(t0=t0, m=m, speed=speed, parts=set(parts), blend=blend, mirror=mirror, amount=amount))
+        return s
     def walk(s, t0, t1, to_x, feet=None, sc=None):
         """walk to to_x between t0 and t1: feet stay planted, stride + cadence from the profile"""
         x0 = s.x.at(t0); s.x.add(t0, to_x, t1 - t0, lambda f: f)
@@ -377,8 +387,26 @@ class Actor:
             for arm, leg, hold in (('la', 'll1', hold_l), ('ra', 'rl1', hold_r)):    # arm swings against its own leg
                 k = 0.3 if hold else 1.0
                 pd[arm + '1'] -= pd[leg] * 0.7 * k; pd[arm + '2'] -= pd[leg] * 0.95 * k
+        # mocap clips (phone video of him acting): replace the chosen channels, blended in / out
+        cw = 0.0
+        for c_ in s.clips:
+            m = c_['m']; dur = m['n'] / m['fps'] / c_['speed']
+            if not (c_['t0'] <= t <= c_['t0'] + dur): continue
+            w = smooth((t - c_['t0']) / c_['blend']) * (1 - smooth((t - c_['t0'] - dur + c_['blend']) / c_['blend'])) * c_['amount']
+            f = (t - c_['t0']) * c_['speed'] * m['fps']; cw = max(cw, w)
+            for ch, part in (('la1', 'arms'), ('la2', 'arms'), ('ra1', 'arms'), ('ra2', 'arms'), ('ll1', 'legs'), ('ll2', 'legs'),
+                             ('rl1', 'legs'), ('rl2', 'legs'), ('tilt', 'head')):
+                if part not in c_['parts']: continue
+                src = ch if not c_['mirror'] else {'la1': 'ra1', 'la2': 'ra2', 'ra1': 'la1', 'ra2': 'la2', 'll1': 'rl1', 'll2': 'rl2', 'rl1': 'll1', 'rl2': 'll2'}.get(ch, ch)
+                v = _sample(m['ch'][src], f) * (-1 if c_['mirror'] else 1)
+                pd[ch] += (v - pd[ch]) * w
+            if 'lean' in c_['parts']: lean += _sample(m['ch']['lean'], f) * (-1 if c_['mirror'] else 1) * w
+        # talking: small nods on the loud syllables
+        for L in s.says:
+            lv = L.level(t)
+            if lv is not None: pd['tilt'] += 2.5 * (lv - 0.35) * math.sin(t * 5.3 + s.seed)
         # idle life: weight-shift lean (pivot = feet, so feet never slide), head follow-through, fidget
-        if s.idle_on and not walking:
+        if s.idle_on and not walking and cw < 0.5:
             lean += s.pf['sway'] * math.sin(2 * math.pi * s.pf['sway_hz'] * t + s.seed)
             pd['tilt'] += 0.6 * s.pf['sway'] * math.sin(2 * math.pi * s.pf['sway_hz'] * t + s.seed - 0.8)
             if s.pf['fidget']:
@@ -427,6 +455,8 @@ class Actor:
     def render(s, t):
         st = s.state(t)
         mood = s.mood.at(t); bl = _blink(t, s.pf['blink'], s.seed)
+        vis = next((v for v in (L.viseme(t) for L in s.says) if v), None)
+        if vis and vis != 'x': mood = mood.split('@')[0] + '@' + vis
         if bl and not mood.startswith('~') and not mood.startswith('sleep'): mood = '~' + mood
         props = []
         for side in 'lr':
@@ -560,6 +590,70 @@ def _log(s, t, st, SJ, J, M, bb, Wf, Hf):
                     bbox=(min(c[0] for c in corners), min(c[1] for c in corners), max(c[0] for c in corners), max(c[1] for c in corners)),
                     events=[e for e in s.events if e['t'] <= t < e['t'] + FRAME.get('dt', 1e-3)]))
 
+# ---------------- lip sync ----------------
+VOWEL = {'a': 'a', 'e': 'e', 'i': 'e', 'y': 'e', 'o': 'o', 'u': 'o', 'w': 'o', 'm': 'm', 'b': 'm', 'p': 'm', 'f': 's', 'v': 's'}
+
+class Speech:
+    """one voice line: loudness envelope (wav) or a text estimate -> level 0..1 + viseme per frame (held >= 2 frames)"""
+    def __init__(s, t0, key, text, wav):
+        s.t0, s.key, s.text, s.wav = t0, key, text or '', wav; s.env = None; s.fps = 48; s.src = None
+    def _load(s):
+        if s.env is not None: return
+        import os, wave
+        path = s.wav or (os.path.join(os.environ.get('STYLE_E_WORK', ''), 'vo', f'{s.key}.wav') if s.key else None)
+        if path and os.path.exists(path):
+            with wave.open(path) as w_:
+                sr = w_.getframerate(); y = np.frombuffer(w_.readframes(w_.getnframes()), np.int16).astype(np.float32) / 32768
+                if w_.getnchannels() == 2: y = y.reshape(-1, 2).mean(1)
+            hop = sr // s.fps; n = len(y) // hop
+            rms = np.sqrt(np.convolve((y[:n * hop].reshape(n, hop) ** 2).mean(1), np.ones(3) / 3, 'same'))
+            s.env = np.clip(rms / (np.percentile(rms[rms > 1e-4], 95) if (rms > 1e-4).any() else 1), 0, 1); s.src = 'wav'
+        else:                                                                     # text estimate: ~2.6 words/s, 3 syllable pulses / word
+            words = s.text.split() or ['...']; dur = max(0.6, len(words) / 2.6); n = int(dur * s.fps)
+            tt = np.arange(n) / s.fps; env = np.zeros(n, np.float32)
+            for i in range(len(words)):
+                a = dur * i / len(words); b = dur * (i + 0.85) / len(words); k = (tt >= a) & (tt < b)
+                env[k] = 0.55 + 0.45 * np.abs(np.sin((tt[k] - a) / (b - a) * math.pi * max(1, len(words[i]) // 3)))
+            s.env = env; s.src = 'text'
+        s.dur = len(s.env) / s.fps
+    def level(s, t):
+        s._load(); i = int((t - s.t0) * s.fps)
+        return float(s.env[i]) if 0 <= i < len(s.env) else None
+    def viseme(s, t):
+        lv = s.level(t)
+        if lv is None: return None
+        t2 = s.t0 + math.floor((t - s.t0) * 12) / 12                                # on twos (12 changes / s): no chatter
+        lv = s.level(t2) or 0.0
+        if lv < 0.12: return 'x'
+        letters = [c for c in s.text.lower() if c.isalpha()] or ['a']
+        c = letters[min(len(letters) - 1, int((t2 - s.t0) / max(s.dur, 1e-6) * len(letters)))]
+        v = VOWEL.get(c, 's')
+        if lv < 0.35: return 'm' if v == 'm' else 's'
+        return v if v in 'aeo' else ('a' if lv > 0.7 else 's')
+
+def voices(VO, **who):
+    """lip sync every line of an episode's VO list: voices(VO, dee=dee, shadow=sh) matches the key prefix ('dee1' -> dee)"""
+    for t0, key, txt in VO:
+        for name, a in who.items():
+            if key.startswith(name): a.say(t0, key, txt); break
+
+# ---------------- mocap motions ----------------
+@functools.lru_cache(maxsize=32)
+def _load_motion_file(path):
+    import json; return json.load(open(path))
+
+def load_motion(m):
+    if isinstance(m, dict): return m
+    import os
+    path = m if os.path.exists(m) else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'motions', m if m.endswith('.json') else m + '.json')
+    return _load_motion_file(os.path.abspath(path))
+
+def _sample(arr, f):
+    if not arr: return 0.0
+    i = int(f); k = f - i
+    if i >= len(arr) - 1: return arr[-1]
+    return arr[i] * (1 - k) + arr[i + 1] * k
+
 # ---------------- the shadow (kit_v4 logo shadow, now with a rig) ----------------
 class Shadow:
     """the humanoid smoky shadow. Size = habit strength. Moves: emerge, loom, lean_to (head beside his ear), whisper,
@@ -568,7 +662,7 @@ class Shadow:
         s.name = name; s.cx, s.base, s.h, s.leanT = Track(), Track(), Track(), Track()
         s.eyes, s.alpha, s.glow = Track(), Track(), Track()
         for tr, v in ((s.cx, cx), (s.base, base), (s.h, h), (s.leanT, 0.0), (s.eyes, 1.0), (s.alpha, 1.0), (s.glow, 0.95)): tr.add(-1e9, v)
-        s.arms = []; s.leans = []; s.moods = []; s.seed = 11
+        s.arms = []; s.leans = []; s.moods = []; s.seed = 11; s.says = []
     def set(s, t, dur=0.6, **kw):
         for k, v in kw.items(): getattr(s, k if k != 'lean' else 'leanT').add(t, v, dur)
         return s
@@ -581,6 +675,9 @@ class Shadow:
         """head goes BESIDE the target joint (behind his ear), never over his face"""
         s.leans.append(dict(t0=t0, t1=t1, actor=actor, joint=joint, gap=gap)); return s
     def whisper(s, t0, t1): s.moods.append(('whisper', t0, t1)); return s
+    def say(s, t0, key=None, text='', wav=None):
+        """its voice line: eyes and red glow pulse with the loudness (no mouth)"""
+        L = Speech(t0, key, text, wav); s.says = getattr(s, 'says', []) + [L]; SAYS.append((s.name, L)); return s
     def laugh(s, t0, t1): s.moods.append(('laugh', t0, t1)); return s
     def touch(s, t0, t1, side, actor, joint, ramp=0.6):
         """side 'auto' (best) = the shoulder nearest the target, so the arm never crosses his face; elbow goes UP and out"""
@@ -588,6 +685,9 @@ class Shadow:
     def state(s, t):
         cx, base, h = s.cx.at(t), s.base.at(t), s.h.at(t); lean = s.leanT.at(t)
         eyes, alpha, glow = s.eyes.at(t), s.alpha.at(t), s.glow.at(t)
+        for L in s.says:                                                          # it has no mouth: eyes + glow pulse with its voice
+            lv = L.level(t)
+            if lv is not None: eyes *= 1 + 0.45 * lv; glow *= 1 + 0.6 * lv
         base += 0.008 * h * math.sin(2 * math.pi * 0.33 * t)                      # floats
         lean += 0.015 * h * math.sin(2 * math.pi * 0.21 * t + 1.3)                # sways
         for L in s.leans:

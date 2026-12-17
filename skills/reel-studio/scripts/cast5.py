@@ -123,8 +123,10 @@ def _neck_tattoo(p, cx, y, w, k=1.0):
     p.ln(pts, (52, 56, 66), 2.2 * k)
 
 def draw_head(p, key, mood, hx, hy, r=110):
-    c = cast.CAST[key]; blink = mood.startswith('~'); mood, _, g = mood.lstrip('~').partition(':')
+    c = cast.CAST[key]; blink = mood.startswith('~'); mood, _, vis = mood.lstrip('~').partition('@'); mood, _, g = mood.partition(':')
+    if '@' in g: g, _, vis = g.partition('@')
     E, B, M = FACE.get(mood, FACE['idle']); gx, gy = GAZES.get(g, (0, 0))
+    M = {'m': 'flat', 'a': 'open', 'e': 'wide', 'o': 'o', 's': 'talk'}.get(vis, M)      # rig.py lip sync: '@a' etc.
     if blink: E = 'closed'                                          # rig.py blink: eyes only
     if E == 'up': gy = -6
     k = r / 120; sk = c.get('skin', SKIN); skd = dk(sk, 0.88)
@@ -175,6 +177,14 @@ def draw_head(p, key, mood, hx, hy, r=110):
         p.arc((mx - s, my - s * 0.6, mx + s, my + s), 0, 180, INK, 4 * k); p.ln([(mx - s, my + s * 0.2), (mx + s, my + s * 0.2)], INK, 4 * k)
         p.el((mx - s * 0.4, my + s * 0.45, mx + s * 0.4, my + s * 0.75), (235, 120, 120))
     elif M == 'o': p.el((mx - s * 0.45, my - s * 0.5, mx + s * 0.45, my + s * 0.8), lip, OW * 0.7)
+    elif M == 'open':                   # lip sync A: wide open, tongue
+        p.el((mx - s * 0.62, my - s * 0.45, mx + s * 0.62, my + s * 0.95), (90, 22, 32), OW * 0.7)
+        p.chord((mx - s * 0.42, my + s * 0.35, mx + s * 0.42, my + s * 0.9), 180, 360, (230, 110, 120))
+    elif M == 'wide':                   # lip sync E: wide, teeth showing
+        p.poly([(mx - s * 0.8, my - s * 0.25), (mx + s * 0.8, my - s * 0.25), (mx + s * 0.6, my + s * 0.45), (mx - s * 0.6, my + s * 0.45)], (90, 22, 32), OW * 0.7)
+        p.poly([(mx - s * 0.66, my - s * 0.16), (mx + s * 0.66, my - s * 0.16), (mx + s * 0.6, my + s * 0.06), (mx - s * 0.6, my + s * 0.06)], WHITE)
+    elif M == 'talk':                   # lip sync S / small open
+        p.el((mx - s * 0.4, my - s * 0.2, mx + s * 0.4, my + s * 0.4), (90, 22, 32), OW * 0.6)
     elif M == 'frown': p.arc((mx - s * 0.7, my - s * 0.1, mx + s * 0.7, my + s * 0.9), 200, 340, INK, 5 * k)
     elif M == 'flat': p.ln([(mx - s * 0.5, my), (mx + s * 0.5, my)], INK, 5 * k)
     elif M == 'smirk': p.ln([(mx - s * 0.6, my + 2 * k), (mx + s * 0.3, my + 2 * k), (mx + s * 0.7, my - 8 * k)], INK, 5 * k)

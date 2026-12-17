@@ -49,3 +49,4 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 | 16 Dec | 1.11 | STORYBOARD before any voice credit for a long: one still per beat + its line (`episodes/ep1_v4_board.py`, parts `kit_v4.py`) |
 | 17 Dec | 1.8 | one chat per STAGE (script / build+QA / package / export) + handoff in the manifest; unused plugins/connectors off (~40-50k tokens per message) |
 | 17 Dec | 5.9 | BODY RIG: rig.py skeleton (IK, held props sized in hand lengths, planted-feet walk, personalities, shadow moves) + body_gate.py text gate before every render |
+| 17 Dec | 5.9 | LIP SYNC (rig.voices from the voice wavs, shadow eyes pulse) + PHONE MOCAP (mocap.py -> motions/, actor.play) |

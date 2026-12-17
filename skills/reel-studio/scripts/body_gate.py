@@ -35,6 +35,9 @@ def main():
     issues = check(rig.LOG, dt, EP)
     legacy = [w for w in ('cig(', 'fist_cig(', 'actor(', 'cast5.figure(', 'fg(') if re.search(r'(?<![\w.])' + re.escape(w), src)]
     if legacy: issues.append(('WARN', 0, EP.TOT, '-', 'legacy', f"old free drawing in the file ({', '.join(legacy)}): not checked - move it to rig.Actor"))
+    said = {L.key for _, L in rig.SAYS}
+    for t0_, key, txt in getattr(EP, 'VO', []):
+        if key not in said: issues.append(('WARN', t0_, t0_, '-', 'no_lips', f"voice line '{key}' has no lip sync - rig.voices(VO, dee=dee, shadow=sh)"))
     if not rig.LOG: issues.append(('FAIL', 0, EP.TOT, '-', 'no_rig', 'no rig.Actor / rig.Shadow drawn: nothing to check (use rig.py, rule 5.9)'))
     lines = group(issues)
     fails = sum(1 for l in lines if l[0] == 'FAIL'); warns = len(lines) - fails

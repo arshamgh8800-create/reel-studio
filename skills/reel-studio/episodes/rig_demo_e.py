@@ -35,6 +35,10 @@ mo.hold(0.0, 'r', 'cup').reach(4.0, 5.2, 'r', 'mouth').key(0.0, 'idle', mood='ha
 lu.hold(0.0, 'r', 'phone').reach(0.0, 12.0, 'r', 'look').face(0.0, 'calm:d')   # phone held up to read, in her hand
 sh.emerge(1.0, 2.6).lean_to(3.4, 9.8, dee, 'ear_l').whisper(3.6, 5.0).touch(6.6, 9.5, 'auto', dee, 'shoulder_l').laugh(8.6, 9.6)
 ob.walk(8.0, 11.5, to_x=1300).face(8.0, 'idle')
+dee.play(9.6, 'test_tpose', parts=('arms', 'head', 'lean'), amount=0.8)       # MOCAP: arms copied from a phone video
+
+VO = [(3.6, 'shadow1', 'Take it. Only kids say no.'), (6.4, 'dee1', 'It was just one.')]
+rig.voices(VO, dee=dee, shadow=sh)                             # LIP SYNC: mouths / shadow eyes follow the voice files
 
 def s1(t, u, d, c):
     fr = bg(t)
@@ -44,4 +48,4 @@ def s1(t, u, d, c):
     return finish(fr, t, 1.0, beat=False)
 
 SHOTS = [(0.0, TOT, s1)]
-VO, SFX, SFX_GAIN, CUES, QUIET, MUSIC = [], [], {}, [], [], []
+SFX, SFX_GAIN, CUES, QUIET, MUSIC = [], {}, [], [], []

@@ -1,7 +1,7 @@
 {
  "episode": "rig_demo_e.py",
  "status": "PASS",
- "sha256": "f2cf5661d1eee096fb6735edf9fd147c71e687c8e6b93a58e43179f007a299f9",
+ "sha256": "7b91a8c965c240d1365bcc427724eb422320b3341624f88bc56edc3db70be8dd",
  "fps": 4.0,
  "issues": [
   {

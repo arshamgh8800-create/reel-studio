@@ -71,6 +71,8 @@ Rule 1.10. `/reel-critic` on ONE contact sheet + first 3 s + sound; re-render on
 - Each character moves in his own way (`rig.PROFILES`: Dee steady, Mo bouncy, Ob snappy + fidgety, Lu slow + smooth);
   the shadow floats, leans BESIDE his ear, touches from the nearest shoulder (`'auto'`), never covers his face.
 - Framing: show a limb whole or cut it mid-limb, never at a wrist / elbow / knee; hands and props inside the frame.
+- Speaking = `rig.voices(VO, dee=dee, shadow=sh)` (lip sync from the voice files; the shadow's eyes pulse). Hard or personal moves
+  (refusing, lighting up, collapsing) = he acts them on his phone -> `mocap.py` -> `actor.play()`; never invent big acting by guessing angles.
 - Gate: `body_gate.py episodes/NAME_e.py` = PASS before any full render (studio build blocks on FAIL). Fix the numbers it names;
   look at ONE stills sheet only after PASS (token rule 1.8).
 

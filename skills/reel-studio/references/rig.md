@@ -48,6 +48,23 @@ Automatic (no code): feet always on the floor (any pose), breathing, blinking, i
 feet, never sliding), head follow-through when moving, cups tip toward the mouth when drinking, the cigarette points
 out + down (away from face and body), a hand at the mouth / ear is drawn in front of the face.
 
+## Lip sync (automatic from the voice files)
+```python
+VO = [(3.6, 'shadow1', 'Take it.'), (6.4, 'dee1', 'It was just one.')]
+rig.voices(VO, dee=dee, shadow=sh)          # key prefix -> who speaks
+```
+Mouth follows WORK/vo/<key>.wav: loudness = how open, the letters = the shape (A wide, E teeth, O round, M closed, S small),
+changes on twos (12 / s, no chatter), small talking nods. The shadow has no mouth: its eyes + red glow pulse with its voice.
+Before the voices exist (gate, early stills) it flaps from the text. Gate WARN: a voice line with no lip sync.
+
+## Mocap from his phone (`scripts/mocap.py`)
+Film: phone on a stand at chest height, 2-3 m away, WHOLE body in frame, plain wall, good light, face the camera, act
+slow and big, 3-15 s. Then `python3 mocap.py clip.mp4 refuse --start 1 --end 6` -> `motions/refuse.json` (prints how much
+of the body it found + angle ranges). Use: `dee.play(12.0, 'refuse', parts=('arms', 'head', 'lean'), amount=1.0, mirror=False)`.
+Like a mirror: his image-left arm = the character's screen-left arm. Legs only with `parts=(..., 'legs')` (feet stay on the
+floor anyway). The video is only read for the skeleton: it never goes into a video or the repo (faceless rule).
+Example motion: `motions/test_tpose.json` (from a test photo, arms out).
+
 ## Personality = how each one MOVES (`rig.PROFILES`)
 | who | feel | numbers |
 |---|---|---|
