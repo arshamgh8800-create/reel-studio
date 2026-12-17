@@ -11,7 +11,8 @@ description: Visual rules for Voidmind_SRD videos - the UI-explainer look (cards
 - STYLE E = THE ONLY CHARACTER LOOK (user 16 Dec: "save this style, delete the old ones, keep only this"). All code, 0 credits per video except voices.
   Character = the CAP Dee (`cast5.py`, key 'dee', `cast5.LEG_FILL = "skin"`): arms + legs in his FACE colour with an ink outline; PINK phone held in ONE hand (`phone='hand'`; blue melted into his blue top).
   Sheet `assets/dee_real/style_e/dee_cap_sheet.jpg`. Engine / test `scripts/style_e_test.py`.
-  Rooms = DARK minimal rooms drawn in code so he reads (cold window light, pink phone light on his face, vignette, grain, letterbox 96 px, small HUD `DAY n / 66` top-left).
+  EXPORT (user 17 Dec): EVERY video = 1K (1920x1080 long / 1080x1920 Short), 24 fps, H.264 crf 21 max 8 Mb/s, AAC 160k, faststart -> small file (~40-60 MB per 3-4 min). No 1440p / 4K.
+  Rooms = minimal rooms drawn in code (light by time of day, rule 5.3) so he reads (cold window light, pink phone light on his face, vignette, grain, letterbox 96 px, small HUD `DAY n / 66` top-left).
   THE SHADOW (his inner monster) = tall black figure drawn in code, red glow, red slit eyes; grows out of him when he spirals, shrinks when he acts.
   Only DEE and the SHADOW speak (no narrator). Ref film 3 (Day One Films) = inspiration only.
   Old looks (STORY LOOK / glow.py, real-face Dee look B, STYLE D cut-out, puppet rig) = DELETED 16 Dec (git history only); never use them again.

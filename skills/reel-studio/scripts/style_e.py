@@ -4,7 +4,7 @@ Cap Dee (cast5, limbs in face colour, pink phone in one hand) in dark minimal ro
 his REAL clips in frosted glass windows (rule 6.3), book cards, notebook pages, DAY n / 66 HUD, letterbox, grain.
 
   python3 style_e.py EPISODE.py WORK [still t ...]      EPISODE.py defines SHOTS, VO, SFX, TOT (see episodes/ep1_e.py)
-  -> WORK/<name>_v.mp4 (2560x1440, 24 fps, picture), WORK/<name>_mix.wav, WORK/<name>.mp4 (final), WORK/<name>_words.json
+  -> WORK/<name>_v.mp4 (1920x1080 / 1080x1920, 24 fps, crf 21 max 8 Mb/s: user 17 Dec 'all videos 1K, small file'), WORK/<name>_mix.wav, WORK/<name>.mp4 (final), WORK/<name>_words.json
 Clips are read from WORK/sm/<key>.mp4 (footage engine output scaled to 1280 px), voices from WORK/vo/<line>.wav.
 """
 import os, sys, json, math, subprocess, wave, importlib.util
@@ -446,8 +446,8 @@ if __name__ == '__main__':
     for pr in ps: pr.join()
     lst = os.path.join(work, 'parts.txt'); open(lst, 'w').write(''.join(f"file '{p_}'\n" for p_ in parts))
     v = os.path.join(work, f'{name}_v.mp4')
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-vf', ('scale=1080:1920:flags=lanczos' if VERT else 'scale=2560:1440:flags=lanczos'),
-                    '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', v], check=True)
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', v, '-i', os.path.join(work, f'{name}_mix.wav'), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-vf', ('scale=1080:1920:flags=lanczos' if VERT else 'scale=1920:1080:flags=lanczos'),
+                    '-c:v', 'libx264', '-crf', '21', '-preset', 'slow', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', v], check=True)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', v, '-i', os.path.join(work, f'{name}_mix.wav'), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart',
                     '-shortest', os.path.join(work, f'{name}.mp4')], check=True)
     print('done', os.path.join(work, f'{name}.mp4'))
