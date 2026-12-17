@@ -117,6 +117,7 @@ def cmd_status(a):
     for s in STAGES: print(f'{s:<8} {st[s]}')
     nxt = next((s for s in STAGES if not ok(st[s])), None)
     print('NEXT:', nxt or 'nothing - delivered')
+    if P.get('handoff'): print('HANDOFF:', P['handoff'] if isinstance(P['handoff'], str) else '\n  '.join(P['handoff']))
     return nxt
 
 
