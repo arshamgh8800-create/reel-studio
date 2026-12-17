@@ -50,6 +50,13 @@ Automatic (no code): feet always on the floor (any pose), breathing, blinking, i
 feet, never sliding), head follow-through when moving, cups tip toward the mouth when drinking, the cigarette points
 out + down (away from face and body), a hand at the mouth / ear is drawn in front of the face.
 
+## Move library (`scripts/acts.py`, user 17 Dec) - Sam + Dee, look here FIRST
+37 one-line moves, each returns its end time: `t = acts.run(sam, 0, to_x=800); t = acts.fall_forward(sam, t); acts.get_up(sam, t)`.
+walk run jump fall_back fall_forward get_up sit stand_up look_back smile laugh excited sly sad cry scared surprised angry regret
+think talk shout wave nod shake_head shrug point phone read drink yawn sleep cheer open_door close_door light_off light_on.
+Doors and the light switch: `scripts/stage.py`. After any change: `python3 scripts/acts_catalog.py OUT` (body check + sheets).
+Limits: Dee has a front head only (look_back = eyes + lean; Sam turns to side view).
+
 ## Ready acting beats (`scripts/beats.py`) - use these first
 One line per piece of acting; each returns its END time, so they chain. Timing follows the character (Lu slow, Ob snappy).
 ```python

@@ -32,6 +32,7 @@ def head(p, c, E, B, M, gaze, hx, hy, r, mouth_fn):
         for x, side in H['ears']: ear(x, side)
     p.poly([T(*q) for q in H['face']], c['skin'], lw)
     gx = {'r': 5, 'l': -5}.get(gaze[-1:], 0) * fx if view == 'front' else 0
+    if E == 'sly' and view == 'front': gx = 9 * fx                                            # side-eye
     gy = -10 if (E == 'up' or gaze.endswith('u')) else 7 if gaze.endswith('d') else -2
     for ex, ey, sc, m in H['eyes']:
         if E == 'closed': line([(ex - 26 * sc, ey), (ex + 26 * sc, ey)], 8); continue
@@ -39,12 +40,13 @@ def head(p, c, E, B, M, gaze, hx, hy, r, mouth_fn):
         big = 1.2 if E == 'wide' else 1.0
         p.poly([T(ex + m * x * sc * big, ey + y * sc * big) for x, y in EYE], EYE_W, 5 * k)
         p.el(box(ex + gx, ey + gy, 9 * sc / big, 9 * sc / big), INK)
+        if E == 'sly': line([(ex - 31 * sc, ey - 8), (ex + 30 * sc, ey - 8)], 9)
         if E == 'half': line([(ex - 32 * sc, ey - 7), (ex + 31 * sc, ey - 7)], 11)
     for i, (ex, ey, sc, m) in enumerate(H['eyes']):
         if E == 'half': break                                                                 # the heavy lid is the brow
         side = -1 if i == 0 else 1; out, inn = ex + side * 24 * sc, ex - side * 22 * sc; y = ey - 27
         dy_out, dy_in = {'flat': (0, 0), 'up': (-6, -6), 'raised': (-14, -14), 'down': (-8, 8), 'worry': (6, -8),
-                         'smirk': (-12, -8) if i else (0, 0)}[B]
+                         'smirk': (-12, -8) if i else (0, 0), 'sly': (4, -2) if i else (-20, -14)}[B]
         line([(out, y + dy_out), (inn, y + dy_in)], 9)
     if H['nose']: line(H['nose'])
     if view == 'side': ear(-20, -1)

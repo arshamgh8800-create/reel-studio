@@ -503,6 +503,14 @@ class Actor:
                 _flame(fr, hp['geom']['tip'], hl, t)
         for t0_, kind, size in s.puffs:
             if t0_ <= t <= t0_ + 3.0: _puff(fr, SJ['mouth'], hl, t - t0_, kind, size, -1 if st['flip'] else 1, s.seed)
+        if s.mood.at(t).lstrip('~').startswith('cry'):                  # tears fall from both eyes
+            k = st['sc']; fx = -1 if st['flip'] else 1
+            for sd in (-1, 1):
+                for j in range(3):
+                    u = (t * 1.3 + j / 3 + (0.17 if sd > 0 else 0)) % 1.0
+                    x = SJ['eye'][0] + fx * sd * 38 * k + sd * u * 14 * k; y = SJ['eye'][1] + 14 * k + u * u * 120 * k
+                    cv2.circle(fr, P(x, y), max(2, int(8 * k)), INKB, -1, cv2.LINE_AA)
+                    cv2.circle(fr, P(x, y), max(1, int(6 * k)), (255, 205, 140), -1, cv2.LINE_AA)
         mp = s.mouthprop.at(t)
         if mp == 'cig':
             m = SJ['mouth']; dirx = -1 if st['flip'] else 1

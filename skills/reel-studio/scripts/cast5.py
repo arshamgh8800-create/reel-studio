@@ -52,7 +52,10 @@ FACE = {   # mood -> eyes, brows, mouth
     'smirk': ('half', 'smirk', 'smirk'), 'think': ('up', 'smirk', 'flat'), 'determined': ('open', 'down', 'flat'),
     'shock': ('wide', 'raised', 'o'), 'scared': ('wide', 'worry', 'wobble'), 'sad': ('open', 'worry', 'frown'),
     'angry': ('open', 'down', 'teeth'), 'tired': ('half', 'worry', 'wobble'), 'sleep': ('closed', 'flat', 'small'),
-    'zombie': ('half', 'flat', 'flat')}
+    'zombie': ('half', 'flat', 'flat'),
+    'sly': ('sly', 'sly', 'smirk'), 'laugh': ('happy', 'up', 'grin'), 'excited': ('wide', 'raised', 'grin'),
+    'cry': ('closed', 'worry', 'shout'), 'shout': ('open', 'down', 'shout'), 'regret': ('half', 'worry', 'frown'),
+    'yawn': ('closed', 'up', 'shout'), 'soft': ('open', 'up', 'smile')}
 GAZES = {'r': (6, 0), 'l': (-6, 0), 'u': (0, -6), 'd': (0, 6), 'dr': (5, 5), 'dl': (-5, 5)}
 
 def _hair_back(p, c, hx, hy, r):
@@ -132,6 +135,9 @@ def draw_mouth(p, c, M, mx, my, k):
         p.chord((mx - s, my - s * 0.6, mx + s, my + s), 0, 180, lip); p.chord((mx - s * 0.75, my - s * 0.5, mx + s * 0.75, my + s * 0.2), 0, 180, WHITE)
         p.arc((mx - s, my - s * 0.6, mx + s, my + s), 0, 180, INK, 4 * k); p.ln([(mx - s, my + s * 0.2), (mx + s, my + s * 0.2)], INK, 4 * k)
         p.el((mx - s * 0.4, my + s * 0.45, mx + s * 0.4, my + s * 0.75), (235, 120, 120))
+    elif M == 'shout':                  # big open mouth (shout / cry / yawn)
+        p.el((mx - s * 0.75, my - s * 0.55, mx + s * 0.75, my + s * 1.15), (90, 22, 32), OW * 0.7)
+        p.chord((mx - s * 0.5, my + s * 0.45, mx + s * 0.5, my + s * 1.1), 180, 360, (230, 110, 120))
     elif M == 'o': p.el((mx - s * 0.45, my - s * 0.5, mx + s * 0.45, my + s * 0.8), lip, OW * 0.7)
     elif M == 'open':                   # lip sync A: wide open, tongue
         p.el((mx - s * 0.62, my - s * 0.45, mx + s * 0.62, my + s * 0.95), (90, 22, 32), OW * 0.7)
@@ -176,7 +182,7 @@ def draw_head(p, key, mood, hx, hy, r=110):
         elif E == 'wide':
             R = er * 1.3; p.el((ex - R, ey - R, ex + R, ey + R), WHITE, OW * 0.6)
             p.el((ex - er * 0.32 + gx * k, ey - er * 0.32, ex + er * 0.32 + gx * k, ey + er * 0.32), eye)
-        elif E == 'half':
+        elif E in ('half', 'sly'):
             p.el((ex - er, ey - er * 1.1, ex + er, ey + er * 1.1), WHITE, OW * 0.6)
             px = ex + gx * k; p.el((px - er * 0.55, ey - er * 0.2, px + er * 0.55, ey + er * 0.95), eye)
             p.chord((ex - er * 1.05, ey - er * 1.2, ex + er * 1.05, ey + er * 0.7), 180, 360, skd)
@@ -194,6 +200,7 @@ def draw_head(p, key, mood, hx, hy, r=110):
         elif B == 'raised': pts = [(a, by - 10 * k), ((a + b2) / 2, by - 18 * k), (b2, by - 10 * k)]
         elif B == 'down': pts = [(outer, by - 8 * k), (inner, by + 8 * k)]
         elif B == 'worry': pts = [(outer, by + 6 * k), (inner, by - 8 * k)]
+        elif B == 'sly': pts = [(a, by - 16 * k), ((a + b2) / 2, by - 22 * k), (b2, by - 14 * k)] if side < 0 else [(a, by + 6 * k), (b2, by - 2 * k)]
         else: pts = [(a, by), (b2, by)] if side < 0 else [(a, by - 6 * k), ((a + b2) / 2, by - 12 * k), (b2, by - 6 * k)]
         p.ln(pts, bc if not c.get('thick_brows') else (28, 22, 20), bw * k)
     draw_mouth(p, c, M, hx + 6 * k, hy + 62 * k, k)
