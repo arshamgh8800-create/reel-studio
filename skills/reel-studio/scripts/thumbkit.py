@@ -57,6 +57,15 @@ class T:   # writer that records every text line (ink box + height) and every ob
 
 def shadow_item(fr, sp):          # the STYLE E shadow drawn by style_e.shadow at 2560x1440, then leaned over (shear)
     import style_e
+    if 'h' in sp:                 # rule 5.2 (17 Dec): THE fixed shadow = the logo-shaped man (kit_v4.shadow_man); h = full height px
+        import kit_v4 as K
+        K.W, K.H = W, H
+        a = np.zeros((H, W, 3), np.float32); a[:] = np.asarray(fr.convert('RGB'))[..., ::-1]
+        lay = a.copy(); arms = {k: [tuple(p) for p in v] for k, v in sp['arms'].items()} if sp.get('arms') else None
+        K.shadow_man(lay, 2.0, sp['cx'], sp['base'], sp['h'], lean=sp.get('lean', 0), arms=arms, eyes=1.3)
+        im = Image.fromarray(np.clip(lay[..., ::-1], 0, 255).astype(np.uint8)).convert('RGBA'); fr.paste(im, (0, 0))
+        hx, hy = K.head_xy(sp['cx'], sp['base'], sp['h'], sp.get('lean', 0))
+        return [int(sp['cx'] - 0.25 * sp['h']), int(hy - 0.1 * sp['h']), int(sp['cx'] + 0.25 * sp['h']), int(sp['base'])]
     style_e.W, style_e.H = W, H
     a = np.zeros((H, W, 3), np.float32); a[:] = np.asarray(fr.convert('RGB'))[..., ::-1]
     lay = a.copy(); style_e.shadow(lay, 2.0, sp['cx'], sp['base'], sp['size'], eyes=1.0)
