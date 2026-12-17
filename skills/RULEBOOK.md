@@ -51,3 +51,4 @@ shot list / clips: 6 · voice / mix: 3 · captions: 4 · cover / look: 5.
 | 17 Dec | 1.8 | one chat per STAGE (script / build+QA / package / export) + handoff in the manifest; unused plugins/connectors off (~40-50k tokens per message) |
 | 17 Dec | 5.9 | BODY RIG: rig.py skeleton (IK, held props sized in hand lengths, planted-feet walk, personalities, shadow moves) + body_gate.py text gate before every render |
 | 17 Dec | 5.9 | LIP SYNC (rig.voices from the voice wavs, shadow eyes pulse) + PHONE MOCAP (mocap.py -> motions/, actor.play) |
+| 17 Dec | 5.9 | ACTING BEATS library (beats.py: offer_cig, light_up, drag, cough, refuse, scroll_phone, sigh, tempt...) + pack prop, lighter flame, smoke puffs/wisps |
