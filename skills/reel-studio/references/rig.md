@@ -48,6 +48,20 @@ Automatic (no code): feet always on the floor (any pose), breathing, blinking, i
 feet, never sliding), head follow-through when moving, cups tip toward the mouth when drinking, the cigarette points
 out + down (away from face and body), a hand at the mouth / ear is drawn in front of the face.
 
+## Ready acting beats (`scripts/beats.py`) - use these first
+One line per piece of acting; each returns its END time, so they chain. Timing follows the character (Lu slow, Ob snappy).
+```python
+import beats
+t = beats.offer_cig(ob, dee, 0.5)        # pack out, tap one out, lean in / he looks, pulls back, reaches half way, takes it
+t = beats.light_up(dee, t)               # filter to lips, lighter to the tip, flame, first drag, exhale
+t = beats.cough(dee, t)                  # 3 coughs: bends, fist to mouth, smoke bursts
+beats.tempt(sh, dee, 2.0, 13.5)          # shadow: rise, beside his ear, whisper, hand on shoulder, lets go, sinks
+```
+All beats: offer_cig, light_up, drag, exhale, cough, refuse, scroll_phone, sigh, shrug, nod, shake_head, laugh, wave,
+drink, collapse_sit, look, tempt (shadow), gloat (shadow). Example scene: `episodes/beats_demo_e.py` (gate PASS).
+New beat = a function in beats.py built from rig moves (never pixels). Outside mocap libraries (CMU, Bandai Namco...) are 3D,
+realistic bodies, no prop/partner timing, and Bandai Namco is non-commercial: not used; our own beats + his phone mocap instead.
+
 ## Lip sync (automatic from the voice files)
 ```python
 VO = [(3.6, 'shadow1', 'Take it.'), (6.4, 'dee1', 'It was just one.')]

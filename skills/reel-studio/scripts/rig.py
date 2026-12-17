@@ -45,6 +45,7 @@ PROPS = {
     'pen':      dict(len=0.90, wid=0.09, grip='pinch', use='tip', upright=False),
     'dumbbell': dict(len=1.40, wid=0.40, grip='palm', use='center', upright=False),
     'remote':   dict(len=0.90, wid=0.26, grip='palm', use='tip', upright=False),
+    'pack':     dict(len=0.80, wid=0.55, grip='palm', use='top', upright=True),
 }
 HL = 35 * 1.7                         # hand length in canvas px (cast5.hand_points)
 UA, FA, TH, SH = cast5.UA, cast5.FA, cast5.TH, cast5.SH
@@ -228,6 +229,9 @@ def draw_prop(p, name, hp, opts):
     elif name == 'dumbbell':
         p.ln([p0, p1], cast5.INK, 9); p.ln([p0, p1], (150, 150, 160), 5)
         for q in (_lerp(p0, p1, 0.08), _lerp(p0, p1, 0.92)): p.poly(_quad(_lerp(q, p0 if q == _lerp(p0, p1, 0.08) else p1, 0.0), q, w), (60, 60, 70), ow) if False else p.el((q[0] - w / 2, q[1] - w / 2, q[0] + w / 2, q[1] + w / 2), (60, 60, 70), ow)
+    elif name == 'pack':
+        p.poly(_quad(p0, p1, w), (245, 245, 240), ow); p.poly(_quad(_lerp(p0, p1, 0.62), p1, w * 0.98), (200, 40, 45), 0)
+        p.poly(_quad(_lerp(p0, p1, 0.98), _lerp(p0, p1, 1.12), w * 0.22), (226, 150, 70), 0)          # one filter sticking out
     elif name == 'remote':
         p.poly(_quad(p0, p1, w), (50, 50, 58), ow); p.el((p1[0] - 5, p1[1] - 5, p1[0] + 5, p1[1] + 5), (220, 60, 60))
 
@@ -293,7 +297,7 @@ class Actor:
         s.extra = Steps({}); s.props = {'l': Steps(None), 'r': Steps(None)}; s.mouthprop = Steps(None)
         s.reaches = []; s.walks = []; s.slides = []; s.drags = []; s.events = []
         s.key(-1e9, 'idle')
-        s.idle_on = True; s.says = []; s.clips = []
+        s.idle_on = True; s.says = []; s.clips = []; s.flames = []; s.puffs = []
 
     # --- authoring ---
     def key(s, t, pose=None, mood=None, dur=None, ease=None, **ch):
@@ -337,6 +341,10 @@ class Actor:
         target = 'mouth' | 'ear_r' ... (own joint) | (actor, joint) | (x, y) screen | callable(t) -> (x, y)"""
         s.reaches.append(dict(t0=t0, t1=t1, side=side, target=target, ramp=ramp or s.pf['dur'] * 1.2)); return s
     def drag(s, t0, t1): s.drags.append((t0, t1)); return s
+    def flame(s, t0, t1, side='l'): s.flames.append((t0, t1, side)); return s
+    def puff(s, t, kind='exhale', size=1.0):
+        """smoke out of the mouth: exhale (a long stream out + up) | cough (short bursts) | sigh (soft cloud)"""
+        s.puffs.append((t, kind, size)); return s
     def say(s, t0, key=None, text='', wav=None):
         """LIP SYNC: the mouth follows the voice file (WORK/vo/<key>.wav, loudness -> how open, letters -> shape A E O M S).
         Without the wav (gate, stills before voices) it flaps from the text at ~2.6 words/s. Also small talking nods."""
@@ -486,6 +494,13 @@ class Actor:
             if hp and hp.get('prop') == 'cig':
                 pr = s.props[side].at(t); lit = dict(pr[1]).get('lit', True) if pr else False
                 if lit: _ember(fr, hp['geom']['tip'], hl, t, 1.0 + 1.4 * _in(t, s.drags))
+            if hp and hp.get('prop') == 'cig':
+                pr = s.props[side].at(t)
+                if pr and dict(pr[1]).get('lit', True): _wisp(fr, hp['geom']['tip'], hl, t, s.seed)
+            if hp and hp.get('prop') == 'lighter' and any(a <= t <= b and sd == side for a, b, sd in s.flames):
+                _flame(fr, hp['geom']['tip'], hl, t)
+        for t0_, kind, size in s.puffs:
+            if t0_ <= t <= t0_ + 3.0: _puff(fr, SJ['mouth'], hl, t - t0_, kind, size, -1 if st['flip'] else 1, s.seed)
         mp = s.mouthprop.at(t)
         if mp == 'cig':
             m = SJ['mouth']; dirx = -1 if st['flip'] else 1
@@ -548,6 +563,63 @@ def _in(t, spans):
     v = 0.0
     for a, b in spans: v = max(v, smooth((t - a) / 0.25) * (1 - smooth((t - b) / 0.25)))
     return v
+
+def _blend_patch(fr, x0, y0, m, col, amax=1.0):
+    Hf, Wf = fr.shape[:2]; h, w = m.shape
+    xa, ya, xb, yb = max(0, x0), max(0, y0), min(Wf, x0 + w), min(Hf, y0 + h)
+    if xa >= xb or ya >= yb: return
+    a = np.clip(m[ya - y0:yb - y0, xa - x0:xb - x0], 0, 1)[..., None] * amax
+    fr[ya:yb, xa:xb] = fr[ya:yb, xa:xb] * (1 - a) + np.array(col, np.float32) * a
+
+def _smoke(fr, blobs, col=(178, 176, 182), blur=0.5):
+    """blobs = [(x, y, r, alpha)] -> one soft grey cloud (drawn in a local box, cheap)"""
+    if not blobs: return
+    pad = int(max(b[2] for b in blobs) * 2 + 4)
+    x0 = int(min(b[0] for b in blobs)) - pad; y0 = int(min(b[1] for b in blobs)) - pad
+    x1 = int(max(b[0] for b in blobs)) + pad; y1 = int(max(b[1] for b in blobs)) + pad
+    if x1 - x0 < 2 or y1 - y0 < 2 or (x1 - x0) * (y1 - y0) > 4e6: return
+    m = np.zeros((y1 - y0, x1 - x0), np.float32)
+    for x, y, r, a in blobs:
+        cv2.circle(m, (int(x - x0), int(y - y0)), max(1, int(r)), float(a), -1, cv2.LINE_AA)
+    m = cv2.GaussianBlur(m, (0, 0), max(1.0, blur * max(b[2] for b in blobs)))
+    _blend_patch(fr, x0, y0, m, col)
+
+def _wisp(fr, p, hl, t, seed):
+    """thin smoke rising from a lit cigarette tip"""
+    bl = []
+    for i in range(9):
+        k = i / 8; y = p[1] - k * 3.2 * hl; x = p[0] + math.sin(t * 1.7 + i * 0.7 + seed) * k * 0.45 * hl
+        bl.append((x, y, 0.07 * hl + k * 0.16 * hl, 0.35 * (1 - k)))
+    _smoke(fr, bl, blur=0.8)
+
+def _puff(fr, m, hl, u, kind, size, dirx, seed):
+    """u = seconds since the puff. exhale: stream out + up that swells and fades; cough: 3 short bursts; sigh: soft cloud"""
+    bl = []; rng = np.random.default_rng(seed + int(kind == 'cough'))
+    bursts = [0.0, 0.35, 0.7] if kind == 'cough' else [0.0]
+    for b in bursts:
+        v = u - b
+        if v < 0: continue
+        for i in range(10):
+            f = (i + 1) / 10; age = v - f * 0.25
+            if age < 0: continue
+            sp = (1.4 if kind == 'exhale' else 0.9 if kind == 'cough' else 0.5) * hl
+            x = m[0] + dirx * (sp * min(age, 0.8) * 1.6 + rng.uniform(-0.2, 0.2) * hl)
+            y = m[1] - age * 0.9 * hl - (age ** 2) * 0.6 * hl
+            r = (0.18 + age * 0.55) * hl * size; a = 0.55 * max(0.0, 1 - age / (2.4 if kind != 'cough' else 1.3))
+            bl.append((x, y, r, a))
+    _smoke(fr, bl, blur=0.55)
+
+def _flame(fr, p, hl, t):
+    h = 0.5 * hl * (1 + 0.12 * math.sin(t * 31)); w = 0.16 * hl
+    g = np.zeros((int(3 * h) + 4, int(3 * h) + 4), np.float32); c = (g.shape[1] // 2, int(2.2 * h))
+    cv2.ellipse(g, c, (max(1, int(w)), max(1, int(h * 0.55))), 0, 0, 360, 1.0, -1, cv2.LINE_AA)
+    cv2.ellipse(g, (c[0], c[1] - int(h * 0.35)), (max(1, int(w * 0.6)), max(1, int(h * 0.5))), 0, 0, 360, 1.0, -1, cv2.LINE_AA)
+    x0, y0 = int(p[0]) - c[0], int(p[1]) - c[1]
+    glow = cv2.GaussianBlur(g, (0, 0), max(1, 0.4 * h))
+    Hf, Wf = fr.shape[:2]; xa, ya, xb, yb = max(0, x0), max(0, y0), min(Wf, x0 + g.shape[1]), min(Hf, y0 + g.shape[0])
+    if xa < xb and ya < yb:
+        fr[ya:yb, xa:xb] = np.minimum(255, fr[ya:yb, xa:xb] + glow[ya - y0:yb - y0, xa - x0:xb - x0, None] * np.array([60, 160, 255], np.float32) * 1.4)
+    _blend_patch(fr, x0, y0, cv2.GaussianBlur(g, (0, 0), 1.0), (90, 210, 255), 0.95)
 
 def _map_pt(M, p): return (M[0, 0] * p[0] + M[0, 1] * p[1] + M[0, 2], M[1, 0] * p[0] + M[1, 1] * p[1] + M[1, 2])
 
