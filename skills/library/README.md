@@ -1,7 +1,7 @@
 # Content library - map + current status
 
 ## STATUS (keep SHORT: only what is open; old lines -> `archive/project-history.md`) - 16 Dec 2026
-- NEW 17 Dec: THE SHADOW HAS NO ARMS from now on (rule 5.2): head + body only, it tempts + sometimes talks. Engine already draws it so.
+- NEW 17 Dec: THE SHADOW v2 (rule 5.2, his drawing): floating smoke ghost, Dee-sized, red oval eyes, toothy grin that talks, NO arms, peeks from behind the boy's head (`rig.Shadow` -> `kit_v4.smoke_ghost`, demo `episodes/ghost_demo_e.py`). Thumbnail `shadow:` item still the old shape.
 - NEW 17 Dec: startone RIG REMAKE `media/shorts/startone/startone_rig.mp4` (same audio, 0-25 s redrawn with rig + beats, body gate + QA PASS) SENT for before/after (v2: old Dee's lips move on "It was just one."); HE CHOSE THE NEW ONE: post `startone_rig.mp4` (not startone.mp4).
 - NEW 17 Dec: BODY RIG (rule 5.9): every new video draws people with `rig.Actor` + shadow `rig.Shadow`, props held (sizes in hand lengths), `body_gate.py` (text) must PASS before a render; guide `skills/reel-studio/references/rig.md`, example `episodes/rig_demo_e.py`. startone posted as it is (old drawing). + LIP SYNC (`rig.voices`) + PHONE MOCAP (`mocap.py`, filming guide in rig.md): he can act hard moves on his phone. + ACTING BEATS `scripts/beats.py` (one line per move, example `episodes/beats_demo_e.py`).
 - NEW 16 Dec night: Short `startone` "IT STARTS WITH ONE" (smoking story, 41.5 s, 9:16) DONE + SENT, all gates PASS, no publish time yet (`media/shorts/startone/`, metadata inside). RULE: no real clips of his, subtitles only while characters talk. Credits ElevenLabs ~23.6k.

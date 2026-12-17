@@ -730,12 +730,15 @@ def _sample(arr, f):
 SHADOW_ARMS = False                                                                     # the shadow has no arms (user 17 Dec)
 
 class Shadow:
-    """the humanoid smoky shadow. Size = habit strength. Moves: emerge, loom, lean_to (head beside his ear), whisper,
-    laugh, retreat. NO ARMS (user 17 Dec): head + body only, it tempts with its head and voice; touch() is a no-op. Idle: floats, sways, blinks. Never covers his face (gate)."""
-    def __init__(s, cx=800, base=1600, h=1100, name='shadow'):
+    """THE SHADOW v2 (user 17 Dec drawing): a floating smoke ghost about the size of the character - round head, tail that
+    tapers down and curls, red oval eyes, crescent grin with jagged teeth, NO arms. It tempts and sometimes talks.
+    Moves: peek (comes out from BEHIND his head - the usual entrance), emerge, lean_to (beside his ear), whisper, laugh,
+    say (mouth opens with its voice), retreat. Idle: floats, tail swims, blinks. Never covers his face (gate).
+    cx, base = tail tip, h = full height (default 680 = Dee at sc 1.0; scale it with the actor), lean = head x - cx."""
+    def __init__(s, cx=800, base=1600, h=680, name='shadow'):
         s.name = name; s.cx, s.base, s.h, s.leanT = Track(), Track(), Track(), Track()
-        s.eyes, s.alpha, s.glow = Track(), Track(), Track()
-        for tr, v in ((s.cx, cx), (s.base, base), (s.h, h), (s.leanT, 0.0), (s.eyes, 1.0), (s.alpha, 1.0), (s.glow, 0.95)): tr.add(-1e9, v)
+        s.eyes, s.alpha, s.glow, s.tail = Track(), Track(), Track(), Track()
+        for tr, v in ((s.cx, cx), (s.base, base), (s.h, h), (s.leanT, 0.0), (s.eyes, 1.0), (s.alpha, 1.0), (s.glow, 0.95), (s.tail, -1.0)): tr.add(-1e9, v)
         s.arms = []; s.leans = []; s.moods = []; s.seed = 11; s.says = []
     def set(s, t, dur=0.6, **kw):
         for k, v in kw.items(): getattr(s, k if k != 'lean' else 'leanT').add(t, v, dur)
@@ -745,81 +748,76 @@ class Shadow:
         s.h.add(t0, H_, t1 - t0); s.alpha.add(t0, 1.0, (t1 - t0) * 0.6); s.eyes.add(t0 + (t1 - t0) * 0.6, 1.0, (t1 - t0) * 0.4); return s
     def retreat(s, t0, t1): s.h.add(t0, s.h.at(t0) * 0.35, t1 - t0); s.alpha.add(t0, 0.0, t1 - t0); s.eyes.add(t0, 0.0, (t1 - t0) * 0.5); return s
     def loom(s, t0, t1, h): s.h.add(t0, h, t1 - t0); return s
-    def lean_to(s, t0, t1, actor, joint='ear_r', gap=0.07):
-        """head goes BESIDE the target joint (behind his ear), never over his face"""
+    def _put(s, t, hx, hy, dur=0.0):
+        """move so the HEAD centre is at (hx, hy) (tail follows below)"""
+        import kit_v4 as K
+        h = s.h.at(t); R = K.GHOST_R * h; tl = s.tail.at(t)
+        cx = hx - tl * 0.12 * h; s.leanT.add(t, hx - cx, dur); s.cx.add(t, cx, dur); s.base.add(t, hy + h - R, dur)
+    def peek(s, t0, t1, actor, side='auto', out=0.9, back=0.8, h=None):
+        """the usual entrance: starts hidden BEHIND his head, floats up + out beside it (eyes on him), holds until t1,
+        then slips back behind his head and fades. Draw the shadow BEFORE the actor."""
+        import kit_v4 as K
+        if h: s.h.add(t0 - 1e-3, h)
+        J = actor.screen_joints(t0); hx0, hy0 = J['head']; r = J['head_r'] * J.get('scale', 1.0)
+        W_ = K.W
+        sd = side if side in (-1, 1) else (1 if hx0 < W_ / 2 else -1)
+        H_ = s.h.at(t0); R = K.GHOST_R * H_
+        s.tail.add(t0 - 1e-3, -sd)                                                  # tail curls back toward him
+        s.alpha.add(t0 - 1e-3, 0.0); s.eyes.add(t0 - 1e-3, 0.0)
+        s._put(t0 - 1e-3, hx0, hy0 + 0.2 * R)                                       # hidden behind his head
+        s.alpha.add(t0, 1.0, 0.35); s.eyes.add(t0 + out * 0.5, 1.0, out * 0.5)
+        tx = hx0 + sd * (r + 0.85 * R); ty = hy0 - 0.45 * R
+        s._put(t0, tx, ty, out)
+        s._put(t1, hx0, hy0 + 0.2 * R, back); s.alpha.add(t1 + back * 0.5, 0.0, back * 0.5); s.eyes.add(t1, 0.0, back * 0.4)
+        return s
+    def lean_to(s, t0, t1, actor, joint='ear_r', gap=0.04):
+        """head goes BESIDE the target joint (beside his ear), never over his face"""
         s.leans.append(dict(t0=t0, t1=t1, actor=actor, joint=joint, gap=gap)); return s
     def whisper(s, t0, t1): s.moods.append(('whisper', t0, t1)); return s
     def say(s, t0, key=None, text='', wav=None):
-        """its voice line: eyes and red glow pulse with the loudness (no mouth)"""
+        """its voice line: the grin opens with the loudness, eyes flare"""
         L = Speech(t0, key, text, wav); s.says = getattr(s, 'says', []) + [L]; SAYS.append((s.name, L)); return s
     def laugh(s, t0, t1): s.moods.append(('laugh', t0, t1)); return s
-    def touch(s, t0, t1, side, actor, joint, ramp=0.6):
-        """side 'auto' (best) = the shoulder nearest the target, so the arm never crosses his face; elbow goes UP and out"""
-        if SHADOW_ARMS: s.arms.append(dict(t0=t0, t1=t1, side=side, actor=actor, joint=joint, ramp=ramp))
-        return s                                                                  # no arms (user 17 Dec): ignored
+    def touch(s, *a, **k): return s                                               # no arms (user 17 Dec): ignored
     def state(s, t):
+        import kit_v4 as K
         cx, base, h = s.cx.at(t), s.base.at(t), s.h.at(t); lean = s.leanT.at(t)
-        eyes, alpha, glow = s.eyes.at(t), s.alpha.at(t), s.glow.at(t)
-        for L in s.says:                                                          # it has no mouth: eyes + glow pulse with its voice
+        eyes, alpha, glow, tail = s.eyes.at(t), s.alpha.at(t), s.glow.at(t), s.tail.at(t)
+        mouth = 0.0
+        for L in s.says:
             lv = L.level(t)
-            if lv is not None: eyes *= 1 + 0.45 * lv; glow *= 1 + 0.6 * lv
-        base += 0.008 * h * math.sin(2 * math.pi * 0.33 * t)                      # floats
-        lean += 0.015 * h * math.sin(2 * math.pi * 0.21 * t + 1.3)                # sways
+            if lv is not None:
+                t2 = L.t0 + math.floor((t - L.t0) * 12) / 12; mouth = max(mouth, (L.level(t2) or 0.0)); glow *= 1 + 0.3 * lv
+        bob = 0.025 * h * math.sin(2 * math.pi * 0.45 * t); base += bob              # floats
+        lean += 0.02 * h * math.sin(2 * math.pi * 0.23 * t + 1.3)                   # drifts
+        R = K.GHOST_R * h
         for L in s.leans:
             if L['t0'] <= t <= L['t1'] + 0.6:
                 w = smooth((t - L['t0']) / 0.6) * (1 - smooth((t - L['t1']) / 0.6))
                 tx, ty = L['actor'].joint(t, L['joint']); side = 1 if tx >= cx else -1
-                hr = 0.08 * h; want = tx + side * (L['gap'] * h + hr)             # beside the ear, outside his head
-                lean += ((want - cx) / 0.915 - lean) * w
+                want = tx + side * (L['gap'] * h + R); lean += (want - cx - lean) * w
+                base += ((ty - 0.25 * R) - (base - h + R)) * w                     # head at his ear height
         for kind, a, b in s.moods:
             if a <= t <= b:
-                if kind == 'whisper': eyes *= 0.55; lean += 0.008 * h * math.sin(t * 18)
-                if kind == 'laugh': eyes *= 0.35; base += 0.012 * h * abs(math.sin(t * 22)); lean += 0.006 * h * math.sin(t * 22)
+                if kind == 'whisper': eyes *= 0.6; mouth = max(mouth, 0.15 + 0.1 * abs(math.sin(t * 14)))
+                if kind == 'laugh': eyes *= 0.45; mouth = max(mouth, 0.55 + 0.45 * abs(math.sin(t * 15))); base += 0.012 * h * abs(math.sin(t * 15))
         if _blink(t, (3.5, 6.0), s.seed): eyes *= 0.08
-        return dict(cx=cx, base=base, h=h, lean=lean, eyes=eyes, alpha=alpha, glow=glow)
+        return dict(cx=cx, base=base, h=h, lean=lean, eyes=eyes, alpha=alpha, glow=glow, tail=tail, mouth=mouth)
     def joint(s, t, name='head', ik=False):
         import kit_v4 as K
-        st = s.state(t); return K.head_xy(st['cx'], st['base'], st['h'], st['lean'])
-    def _arms(s, t, st):
-        import kit_v4 as K
-        h = st['h']; arms = {}; misses = []
-        sl, sr = K.shoulders(st['cx'], st['base'], h, st['lean'])
-        for a in s.arms:
-            if not (a['t0'] <= t <= a['t1'] + a['ramp']): continue
-            w = smooth((t - a['t0']) / a['ramp']) * (1 - smooth((t - a['t1']) / a['ramp']))
-            tx, ty = a['actor'].joint(t, a['joint'])
-            sd = a['side'] if a['side'] != 'auto' else ('l' if abs(sl[0] - tx) < abs(sr[0] - tx) else 'r')
-            sh = sl if sd == 'l' else sr; sx = -1 if sd == 'l' else 1
-            hang = [(sh[0] + sx * 0.05 * h, sh[1] + 0.2 * h), (sh[0] + sx * 0.045 * h, sh[1] + 0.40 * h)]
-            FL_ = 0.099 * h                                             # kit_v4 hand + fingers reach past the last point
-            dirv = (0.0, 1.0); reachp = (tx, ty - FL_)                   # first guess: hand comes DOWN onto the target
-            for _ in range(4):                                          # fingertips (not the wrist) land on the target
-                reachp = (tx - dirv[0] * FL_, ty - dirv[1] * FL_)
-                e, hnd, miss = _ik_pts(sh, reachp, 0.2 * h, 0.2 * h, sd, up=True)
-                dl = math.hypot(hnd[0] - e[0], hnd[1] - e[1]) or 1; dirv = ((hnd[0] - e[0]) / dl, (hnd[1] - e[1]) / dl)
-            tipx = (hnd[0] + dirv[0] * FL_, hnd[1] + dirv[1] * FL_); miss = math.hypot(tipx[0] - tx, tipx[1] - ty)
-            if w > 0.95: misses.append((sd, miss))
-            arms[sd] = [(hang[0][0] + (e[0] - hang[0][0]) * w, hang[0][1] + (e[1] - hang[0][1]) * w),
-                               (hang[1][0] + (hnd[0] - hang[1][0]) * w, hang[1][1] + (hnd[1] - hang[1][1]) * w)]
-        return arms, misses, (sl, sr)
+        st = s.state(t); hx, hy, R = K.ghost_head(st['cx'], st['base'], st['h'], st['lean']); return hx, hy
     def draw(s, fr, t):
-        """the body, BEHIND the actors (draw it first). A touching arm is left out here: draw_front() puts it over them."""
+        """draw it BEFORE the actors: it lives behind them"""
         import kit_v4 as K
-        st = s.state(t); h = st['h']; arms, misses, _ = s._arms(t, st)
-        K.shadow_man(fr, t, st['cx'], st['base'], h, lean=st['lean'], arms={k: [] for k in arms} or None, eyes=st['eyes'], alpha=st['alpha'], glow=st['glow'])
-        hx, hy = K.head_xy(st['cx'], st['base'], h, st['lean'])
+        st = s.state(t)
+        K.smoke_ghost(fr, t, st['cx'], st['base'], st['h'], lean=st['lean'], eyes=st['eyes'], mouth=st['mouth'],
+                      alpha=st['alpha'], glow=st['glow'], tail=st['tail'])
+        hx, hy, R = K.ghost_head(st['cx'], st['base'], st['h'], st['lean'])
         if LOGGING and st['alpha'] > 0.05:
             LOG.append(dict(t=FRAME.get('t', t), shot=FRAME.get('shot'), kind='shadow', name=s.name, W=fr.shape[1], H=fr.shape[0],
-                            head=(hx, hy), head_r=0.085 * h, misses=misses, h=h, alpha=st['alpha']))
-        return dict(head=(hx, hy), head_r=0.085 * h)
-    def draw_front(s, fr, t):
-        """the touching arm(s), drawn AFTER the actors so the hand lies on his shoulder, not behind him"""
-        import kit_v4 as K
-        st = s.state(t); arms, _, (sl, sr) = s._arms(t, st)
-        for side, pts in arms.items():
-            K.shadow_arm(fr, t, sl if side == 'l' else sr, pts, st['h'], alpha=st['alpha'], glow=st['glow'])
-            if LOGGING: LOG.append(dict(t=FRAME.get('t', t), shot=FRAME.get('shot'), kind='shadow_arm', name=s.name, W=fr.shape[1], H=fr.shape[0],
-                                        pts=[sl if side == 'l' else sr] + list(pts) + [_ext(pts[-2], pts[-1], 0.099 * st['h'])], width=0.052 * st['h']))
+                            head=(hx, hy), head_r=R, misses=[], h=st['h'], alpha=st['alpha']))
+        return dict(head=(hx, hy), head_r=R)
+    def draw_front(s, fr, t): return None                                          # no arms: nothing in front
 
 def _ext(a, b, L):
     d = math.hypot(b[0] - a[0], b[1] - a[1]) or 1; return (b[0] + (b[0] - a[0]) / d * L, b[1] + (b[1] - a[1]) / d * L)

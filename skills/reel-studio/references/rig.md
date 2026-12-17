@@ -102,3 +102,8 @@ Workflow: write the scene -> gate -> fix the numbers it names -> gate PASS -> ON
 
 ## The shadow has NO arms (user 17 Dec, rule 5.2)
 Head + body only. Its moves: emerge, loom, lean_to (beside the ear), whisper, laugh, say (eyes pulse), retreat. `touch()` / `draw_front()` exist for old files but draw nothing.
+
+## THE SHADOW v2 = smoke ghost (user 17 Dec drawing)
+`sh = rig.Shadow(h=680 * dee_scale)` (h = Dee's height). Draw it BEFORE the actors. Moves:
+`sh.peek(t0, t1, dee)` (usual: out from behind his head, back at t1) · `lean_to(t0, t1, dee, 'ear_l')` · `whisper` · `laugh` (grin wide) ·
+`say` / `rig.voices(VO, shadow=sh)` (grin opens with the voice) · `emerge` / `retreat` / `loom`. Example + gate PASS: `episodes/ghost_demo_e.py`.
