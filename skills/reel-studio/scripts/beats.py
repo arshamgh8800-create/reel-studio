@@ -92,19 +92,19 @@ def drag(a, t, side='r', deep=False):
 def exhale(a, t, size=1.0):
     k = _k(a); a.lean(t, -1.5, 0.3 * k); a.puff(t + 0.1, 'exhale', size); a.lean(t + 0.8 * k, 0.0, 0.5 * k); return t + 1.6 * k
 
-def cough(a, t, n=3, side_free=None):
+def cough(a, t, n=3, side_free=None, gap=None):
     """n coughs: body jerks forward, eyes shut, free fist to the mouth, smoke bursts. -> end time"""
     k = max(0.8, _k(a) * 0.8); f = side_free or ('l' if a.props['l'].at(t) is None else 'r')
     a.hold(t, f, None) if a.props[f].at(t) else None
     a.key(t, None, hand_l='fist' if f == 'l' else a.hands['l'].at(t), hand_r='fist' if f == 'r' else a.hands['r'].at(t), dur=0.1)
-    a.reach(t, t + 0.45 * n * k, f, 'mouth', ramp=0.25)
+    a.reach(t, t + n * (gap or 0.45 * k), f, 'mouth', ramp=0.25)
     a.face(t, 'tired'); a.puff(t + 0.15, 'cough', 0.9)
     for i in range(n):
-        ti = t + 0.15 + i * 0.42 * k
+        ti = t + 0.15 + i * (gap or 0.42 * k)
         fw = -1 if a.flip.at(t) else 1                             # bends toward where he faces
         a.lean(ti, 6.0 * fw, 0.08); a.key(ti, None, tilt=9 * fw, dur=0.08)
         a.lean(ti + 0.16, 1.0 * fw, 0.2); a.key(ti + 0.16, None, tilt=2 * fw, dur=0.2)
-    end = t + 0.3 + n * 0.42 * k
+    end = t + 0.3 + n * (gap or 0.42 * k)
     a.lean(end, 0.0, 0.4); a.key(end, None, tilt=0, dur=0.4); a.face(end, 'sad')
     return end + 0.5
 

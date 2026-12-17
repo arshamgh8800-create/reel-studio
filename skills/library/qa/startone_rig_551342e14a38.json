@@ -1,0 +1,103 @@
+{
+ "video": "/home/user/reel-studio/media/shorts/startone/startone_rig.mp4",
+ "kind": "story_short",
+ "sha256": "551342e14a3865983dcbe0576ab12aecfd74ac8164b03022717c345b1f4f82ce",
+ "checked": "2026-12-17T09:37:44",
+ "auto": {
+  "fails": [],
+  "warns": [],
+  "info": {
+   "width": 1080,
+   "height": 1920,
+   "duration": 41.5,
+   "first_frame_luma": 56.3,
+   "still_runs": [],
+   "lufs": -13.81,
+   "silences": [],
+   "last_word_t": 34.25,
+   "script": {
+    "banned_found": [],
+    "cliches_found": [],
+    "money_mentions": [],
+    "hook_first_sentence": "Take it.",
+    "hook_words": 2,
+    "open_loop_in_first_15pct": [
+     "?"
+    ],
+    "questions": 1,
+    "word_count": 22
+   },
+   "hookscore": {
+    "hook": "Take it.",
+    "checks": {
+     "LENGTH": {
+      "score": 40,
+      "detail": "2 words, 8 chars, ~0.7s spoken (want 5-12 words)"
+     },
+     "SPECIFICITY": {
+      "score": 15.0,
+      "detail": "0 concrete marker(s) - no number, no name, nothing checkable"
+     },
+     "STAKES": {
+      "score": 20.0,
+      "detail": "0 tension marker(s) - nothing is at stake in this line"
+     },
+     "FRONTLOAD": {
+      "score": 30.0,
+      "detail": "no payload word anywhere in the line"
+     },
+     "ADDRESS": {
+      "score": 90.0,
+      "detail": "imperative opener (\"take\")"
+     }
+    },
+    "weakest": "SPECIFICITY",
+    "flags": [],
+    "score": 29.4,
+    "verdict": "WEAK"
+   }
+  }
+ },
+ "contact_sheet": "/tmp/claude-0/s/312148228965/scratchpad/so/startone_rig_qa_sheet.jpg",
+ "hook_frames": "/tmp/claude-0/s/312148228965/scratchpad/so/startone_rig_qa_hook.jpg",
+ "manual": {
+  "critic_notes": "Cold viewer, sound on (RIG REMAKE, same audio): 0:00 party, the friend holds a normal-size cigarette out at Dee's chest, crowd moves behind (hook read at once). 0:03 waist-up: the shadow rises behind him, a hand enters from the right edge (cut at the forearm, not a joint) with the cigarette; he looks, pulls back, reaches half way, takes it on the tick. 0:07 filter to his lips, lighter flame at the tip, drag on the crackle, 0:09-0:11 three coughs on the SFX, smoke, tilt, black. 0:14 street: friends HOLD lit cigarettes in their hands and drag, smoke wisps from the tips, the shadow beside his ear, never over his face. 0:20 second deep drag, wobble, the shadow gloats. Cards + sofa scenes as before. Weak spots I accept: 0:10 his face is lost in the smoke (on purpose, as the original), Dee's lips do not move on 'It was just one.' (sofa scene keeps the old drawing), crowd faces are small (background). Body gate PASS 0 fail.",
+  "scores": {
+   "hook": 8,
+   "retention": 8,
+   "originality": 8,
+   "clarity": 9,
+   "shareability": 8,
+   "edit": 8,
+   "script": 9,
+   "closing": 9
+  },
+  "checks": {
+   "faceless_no_face_ear_neck_tattoo": true,
+   "no_money_on_screen": true,
+   "facts_real_with_named_source": true,
+   "only_his_real_life_nothing_invented": true,
+   "open_loop_in_hook_paid_off_later": true,
+   "re_hook_every_6_8s_(shorts)_or_each_chapter_(longs)": true,
+   "parts_library_ids_used": true,
+   "captions_readable_no_overlap_no_cut_words": true,
+   "sound_voice_clear_music_audible_sfx": true,
+   "cover_thumbnail_ready": true,
+   "delivery_text_all_3_platforms_humanized": true,
+   "no_other_creators_clips_or_thumbs": true,
+   "new_technique_tried_or_named": true
+  },
+  "waived_auto": [],
+  "fixed": [
+   "cigarette size from the prop table (was 2.5x a hand)",
+   "cigarettes held in the hands, never on bellies",
+   "hands never half cut by the frame (waist-up cut mid-thigh)",
+   "offer / hesitate / take / light / drag / cough as rig beats on the original SFX",
+   "shadow head beside the ear, its hand on his shoulder, released before it sinks"
+  ],
+  "new_technique_tried_or_named": true
+ },
+ "status": "PASS",
+ "signed": "2026-12-17T09:38:05",
+ "sign_errors": []
+}

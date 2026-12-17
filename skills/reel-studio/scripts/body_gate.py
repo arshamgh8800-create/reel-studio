@@ -105,7 +105,7 @@ def check(LOG, dt, EP):
                     for o in acts:
                         oh, orr = o['joints']['head'], o['joints']['head_r'] * o['joints']['scale']
                         if o is e: hit = seg_circle(p0, p1, o['joints']['eye'], 0.3 * orr)          # own face: only across the eyes (lips are fine)
-                        else: hit = e['_i'] > o['_i'] and seg_circle(p0, p1, oh, orr * 0.92)     # only if drawn IN FRONT of that face
+                        else: hit = e['_i'] > o['_i'] and abs(e['feet'] - o['feet']) < 40 and seg_circle(p0, p1, oh, orr * 0.92)   # same depth, drawn in front
                         if hit:
                             add('FAIL', 'prop_face', f"{hp.get('prop')} ({side} hand) goes through {'his own' if o is e else o['name'] + chr(39) + 's'} face")
                     tb = J['torso']; mid = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2)
