@@ -55,5 +55,5 @@ Posted so far (user, 10 Dec): videos 1-8 ALL POSTED. When the user says one was 
 | 79 | 17 Dec | smoking part 2 (his real story), board approved, "build" | `smoke2_e.py`, 58 s | DELIVERED | `media/shorts/smoke2/` |
 | 80 | 17 Dec | Sam = second character; parts sheet of Dee and of Sam, save both on GitHub | `assets/characters/` (dee_parts, sam_parts, sam_walk.jsx); rule 5.2 | DONE | `skills/reel-studio/assets/characters/` |
 | 81 | 17 Dec | Add Sam to the rig engine | `scripts/sam.py`, `rig.PROFILES`, `cast.CAST`; demo gate PASS | DONE | `skills/reel-studio/scripts/` |
-| 82 | 17 Dec | Library of common moves for Sam + Dee (run, falls, jump, emotions, sit, door, light...) | `scripts/acts.py`, `stage.py`, `acts_catalog.py`; body gate 0 FAIL | SENT, his notes pending | `skills/reel-studio/scripts/` |
-| 83 | 17 Dec | Dee 3/4 + side head (like Sam) so look_back / walk / run read | `scripts/dee_head.py`, `cast.CAST[dee].turn`, `cast5.draw_head`, `rig.py` walking side head; body gate 0 FAIL | SENT, his notes pending | `skills/reel-studio/scripts/` |
+| 82 | 17 Dec | Library of common moves for Sam + Dee (run, falls, jump, emotions, sit, door, light...) | `scripts/acts.py`, `stage.py`, `acts_catalog.py`; body gate 0 FAIL | DONE, approved by user 18 Dec | `skills/reel-studio/scripts/` |
+| 83 | 17 Dec | Dee 3/4 + side head (like Sam) so look_back / walk / run read | `scripts/dee_head.py`, `cast.CAST[dee].turn`, `cast5.draw_head`, `rig.py` walking side head; body gate 0 FAIL | DONE, approved by user 18 Dec | `skills/reel-studio/scripts/` |
